@@ -5,3 +5,10 @@
 # OS files
 .DS_Store
 Thumbs.db
+
+# Local Pandoc exports and intermediate files
+/config/
+/scripts/
+/output/
+/tmp/
+/README.html
