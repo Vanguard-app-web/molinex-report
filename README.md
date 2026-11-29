@@ -265,6 +265,11 @@ El equipo organizó los cambios del backend mediante ramas `feature/*` y Convent
     - [5.2.2.6 Services Documentation Evidence for Sprint Review](#5226-services-documentation-evidence-for-sprint-review)
     - [5.2.2.7 Software Deployment Evidence for Sprint Review](#5227-software-deployment-evidence-for-sprint-review)
     - [5.2.2.8 Team Collaboration Insights during Sprint](#5228-team-collaboration-insights-during-sprint)
+- [5.3 Validation Interviews](#53-validation-interviews)
+  - [5.3.1 Diseño de Entrevistas](#531-diseño-de-entrevistas)
+  - [5.3.2 Registro de Entrevistas](#532-registro-de-entrevistas)
+  - [5.3.3 Evaluaciones según heurísticas](#533-evaluaciones-según-heurísticas)
+- [5.4 Video About-the-Product](#54-video-about-the-product)
 - [Conclusiones](#conclusiones)
 - [Conclusiones y recomendaciones](#conclusiones-y-recomendaciones)
 - [Bibliografía](#bibliografía)
@@ -2687,8 +2692,8 @@ Las gráficas de GitHub Insights muestran la participación de los cinco integra
 
 **Figura.** Comparación de commits en la vista **Top committers**. La captura muestra 31 de `Giova2725`, 14 de `Fabricio1924`, 7 de `brayanjk22`, 5 de `saavedraantony-max` y 1 de `lulu22nhiri`.
 
-### 5.3. Validation Interviews.
-### 5.3.1. Diseño de Entrevistas.
+## 5.3 Validation Interviews
+### 5.3.1 Diseño de Entrevistas
 
 #### Objetivo general
 
@@ -2843,12 +2848,12 @@ Asimismo, solicitamos su autorización para grabar la sesión en video, únicame
 
 Muchas gracias por su tiempo y por compartir su experiencia. Sus respuestas nos permitirán mejorar la facilidad de uso de Molinex y comprobar si sus funcionalidades se adaptan a las necesidades de los operarios de maquinaria y producción.
 
-### 5.3.2. Registro de Entrevistas.
+### 5.3.2 Registro de Entrevistas
 | Nombre y apellido	 | Contexto | Distrito | Segmento | Duración |Resumen descriptivo| Screenshot |Link|
 |:---|:--|:--|:--|:----|:----|:-----------|:--|
 | Yeisen Maculupu Beckam | Entrevista realizada por Antony Jimenez Saavedra para conocer las necesidades y experiencias relacionadas con la gestión de molinos arroceros. | Piura | Segmento1: Gerentes o administradores | 0:00 - 5:05 | Durante la entrevista, Jason, administrador de un molino arrocero, destacó la utilidad de Molinex para gestionar la producción y el mantenimiento de maquinaria, especialmente para anticipar fallas y evitar interrupciones. Asimismo, sugirió agregar precios al registro de materia prima, incorporar filtros de búsqueda y mejorar algunos detalles de la interfaz. En general, consideró que la aplicación es funcional y beneficiosa para el molino. |![Registo 1-cap5.png](assets/Screenshot%20of%20the%20interview/Registo%201-cap5.png)            |https://upcedupe-my.sharepoint.com/:v:/g/personal/u202420031_upc_edu_pe/IQDk-auXMJy3TauRlpsRkVs5Ae_am6uFEoqAHHow4fr19hc?e=rkMsyE&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D
 
-### 5.3.3. Evaluaciones según heurísticas.
+### 5.3.3 Evaluaciones según heurísticas
 La evaluación busca identificar dificultades de uso en Molinex y proponer mejoras para los gerentes, técnicos de mantenimiento y operarios. Se revisaron las capturas de la Web Application del Sprint 2, el mockup de la Landing Page y las observaciones registradas en la entrevista de validación de la sección 5.3.2.
 
 La revisión se organizó en tres dimensiones: usabilidad, diseño inclusivo y arquitectura de información. Para usabilidad se tomaron como referencia las [diez heurísticas de Nielsen](https://www.nngroup.com/articles/ten-usability-heuristics/). Para los aspectos de accesibilidad se consultaron los criterios de W3C citados al final de la sección.
@@ -3015,7 +3020,7 @@ La sugerencia de añadir precios a la recepción de materia prima, registrada en
 
 
 
-### 5.4. Video About-the-Product.
+## 5.4 Video About-the-Product
 
 El video About-the-Product de Molinex presenta el producto desarrollado para el curso de Aplicaciones Web. [Ver el video en Microsoft Stream](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202420031_upc_edu_pe/IQDe6HjgK534RoKJUdNr7jlUAaKKxeSuLTrz5p0nxDTC_Kw?email=U202424008%40upc.edu.pe&e=iyXU9p&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D).
 
