@@ -1767,15 +1767,15 @@ Los modelos fueron elaborados con PlantUML bajo el enfoque Diagram-as-Code. Las 
 | `Quality and Yield Control` | Core Subdomain | Registrar resultados de calidad y merma, consultar indicadores e identificar desviaciones. |
 | `Asset and Maintenance Management` | Core Subdomain | Gestionar el inventario de máquinas y registrar mantenimiento preventivo y correctivo. |
 | `Operational Intelligence` | Core Subdomain | Registrar variables operativas, detectar anomalías y generar alertas e información de atención. |
-| `Reporting and Analytics` | Supporting Subdomain / Read Side | Construir proyecciones para resúmenes, reportes y tendencias sin apropiarse de los Aggregates operativos. |
-| `Commercial Engagement` | Supporting Subdomain | Presentar la oferta comercial y registrar solicitudes de visitantes interesados. No incluye todavía contratación, pago ni activación de suscripciones. |
+| `Reporting and Analytics` | Supporting Subdomain | Consultar resúmenes y tendencias, y persistir reportes generados a partir de datos de producción y calidad. |
+| `Commercial Engagement` | Supporting Subdomain | Gestionar catálogo, consultas comerciales, compras, pagos sandbox y acceso por suscripción. |
 | `Identity and Access Management` | Generic Subdomain | Gestionar usuarios, autenticación, roles, permisos y datos de perfil. |
 
 
 
 #### General overview
 
-El panorama general muestra la comunicación entre los Bounded Contexts mediante Domain Events, las proyecciones consumidas por `Reporting and Analytics` y la participación de los dos sistemas externos planificados.
+El panorama general resume los eventos del dominio, las consultas entre contextos mediante ACL y las integraciones implementadas con Stripe y el endpoint de notificaciones.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Domain-Driven%20Software%20Architecture/design-level-event-storming.svg" alt="Panorama general del Design-Level Event Storming de Molinex" width="100%">

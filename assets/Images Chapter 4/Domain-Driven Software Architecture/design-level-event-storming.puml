@@ -4,49 +4,56 @@
 title Molinex - Design-Level Event Storming Overview
 top to bottom direction
 
+rectangle "Visitor / Platform User\n[Actor]" as actor #FFF3A6
 rectangle "Commercial Engagement\n[Bounded Context]" as commercial #EDF5FC
+rectangle "Plan Purchase Paid / Registered\n[Domain Events]" as commercial_events #FFB26B
+rectangle "Stripe Sandbox\n[External System]" as stripe #F5A3D7
+
 rectangle "Identity and Access Management\n[Bounded Context]" as iam #EDF5FC
+rectangle "User Registered\n[Domain Event]" as user_registered #FFB26B
 
 rectangle "Production Management\n[Bounded Context]" as production #EDF5FC
-rectangle "Production Information\nRecorded / Updated\n[Domain Events]" as event_production #FFB26B
+rectangle "Production Events\n[Domain Events]" as production_events #FFB26B
 rectangle "Quality and Yield Control\n[Bounded Context]" as quality #EDF5FC
-rectangle "Quality or Yield\nDeviation Identified\n[Domain Event]" as event_deviation #FFB26B
-rectangle "Operational Intelligence\n[Bounded Context]" as intelligence #EDF5FC
-rectangle "Operational Anomaly\nDetected\n[Domain Event]" as event_anomaly #FFB26B
-rectangle "Asset and Maintenance Management\n[Bounded Context]" as maintenance #EDF5FC
-rectangle "Maintenance Recorded\n[Domain Events]" as event_maintenance #FFB26B
+rectangle "Quality and Waste Events\n[Domain Events]" as quality_events #FFB26B
 
-rectangle "Rice Mill Sensor Gateway\n[External System]" as external_sensor #F5A3D7
-rectangle "Operational Alert\nGenerated\n[Domain Event]" as event_alert #FFB26B
-rectangle "Notification Delivery Service\n[External System]" as external_notification #F5A3D7
+rectangle "Asset and Maintenance Management\n[Bounded Context]" as assets #EDF5FC
+rectangle "Machine and Maintenance Events\n[Domain Events]" as asset_events #FFB26B
+rectangle "Operational Intelligence\n[Bounded Context]" as operational #EDF5FC
+rectangle "Operational Reading Recorded\n[Domain Event]" as operational_event #FFB26B
+rectangle "Notification Endpoint\n[External System]" as notifications #F5A3D7
 
-rectangle "Reporting and Analytics\n[Bounded Context / Read Side]" as reporting #EDF5FC
-rectangle "Operational Reports and Trends\n[View / Read Models]" as view_reports #B9D98A
+rectangle "Reporting and Analytics\n[Bounded Context]" as reporting #EDF5FC
+rectangle "Summary, Trends and Generated Reports\n[View / Read Models]" as reports #B9D98A
 
-production -right-> event_production
-event_production -right-> quality
-quality -right-> event_deviation
-event_deviation -right-> intelligence
-intelligence -right-> event_anomaly
-event_anomaly -right-> maintenance
-maintenance -right-> event_maintenance
+actor -right-> commercial
+commercial -right-> commercial_events
+commercial -up-> stripe
+commercial -down[dashed]-> iam : paid purchase ACL
+iam -right-> user_registered
 
-external_sensor -down-> intelligence
-intelligence -down-> event_alert
-event_alert -down-> external_notification
+iam -down[dashed]-> production : tenant and authorization
+production -right-> production_events
+quality -left[dashed]-> production : production ACL
+quality -right-> quality_events
 
-event_production -down-> reporting
-event_deviation -down-> reporting
-event_anomaly -down-> reporting
-event_maintenance -down-> reporting
-reporting -right-> view_reports
+assets -right-> asset_events
+operational -left[dashed]-> assets : machine ACL
+operational -right-> operational_event
+operational -down-> notifications
 
-commercial -[hidden]right-> iam
+reporting -up[dashed]-> production : production ACL
+reporting -up[dashed]-> quality : quality ACL
+reporting -right-> reports
+
 commercial -[hidden]down-> production
-iam -[hidden]down-> quality
+production -[hidden]down-> assets
+quality -[hidden]down-> operational
+operational -[hidden]down-> reporting
 
 legend bottom
   |= Color |= Element |
+  |<#FFF3A6> | Actor |
   |<#EDF5FC> | Bounded Context |
   |<#FFB26B> | Domain Event |
   |<#F5A3D7> | External System |
