@@ -1,0 +1,47 @@
+@startuml
+title Identity and Access Management - Persistent Model
+left to right direction
+hide methods
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam packageStyle rectangle
+skinparam classAttributeIconSize 0
+skinparam ArrowColor #486581
+skinparam packageBorderColor #8296A8
+skinparam entityBorderColor #486581
+skinparam nodesep 35
+skinparam ranksep 45
+package "RiceMill aggregate boundary" #F7FAFC {
+  entity "rice_mills" as rice_mills #DCEEF8 {
+    {field} id : bigint [PK] [NN]
+    {field} name : varchar(150) [NN]
+    {field} location : varchar(200) [NN]
+      {field} created_at : datetime(6)
+      {field} updated_at : datetime(6)
+  }
+}
+
+package "User aggregate boundary" #F7FAFC {
+  entity "users" as users #DCEEF8 {
+    {field} id : bigint [PK, AI] [NN]
+    {field} mill_id : bigint [aggregate identity] [NN]
+    {field} email : varchar(254) [NN]
+    {field} password_hash : varchar(100) [NN]
+    {field} full_name : varchar(150) [NN]
+    {field} job_title : varchar(100) [NN]
+    {field} phone_number : varchar(30) [NN]
+    {field} role : varchar(50) [NN]
+    {field} active : tinyint(1) [NN]
+    {field} token_version : int [NN]
+      {field} created_at : datetime(6)
+      {field} updated_at : datetime(6)
+    --
+    UQ (email)
+  }
+}
+
+note bottom
+mill_id identifies the tenant aggregate; User keeps its own consistency boundary.
+end note
+@enduml

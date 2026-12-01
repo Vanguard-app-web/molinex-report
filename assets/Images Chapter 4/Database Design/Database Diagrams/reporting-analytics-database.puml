@@ -1,0 +1,28 @@
+@startuml
+title Reporting and Analytics - Persistent Model
+left to right direction
+hide methods
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam packageStyle rectangle
+skinparam classAttributeIconSize 0
+skinparam ArrowColor #486581
+skinparam packageBorderColor #8296A8
+skinparam entityBorderColor #486581
+skinparam nodesep 35
+skinparam ranksep 45
+package "GeneratedReport aggregate boundary" #F7FAFC {
+  entity "generated_reports" as generated_reports #DCEEF8 {
+    {field} id : char(36) [PK] [NN]
+    {field} mill_id : bigint [tenant identity] [NN]
+    {field} from : datetime(6) [NN]
+    {field} to : datetime(6) [NN]
+    {field} summary_json : longtext [NN]
+      {field} created_at : datetime(6)
+      {field} updated_at : datetime(6)
+    --
+    IDX (mill_id, created_at)
+  }
+}
+@enduml

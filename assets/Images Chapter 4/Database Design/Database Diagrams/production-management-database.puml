@@ -1,0 +1,67 @@
+@startuml
+title Production Management - Persistent Model
+left to right direction
+hide methods
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam packageStyle rectangle
+skinparam classAttributeIconSize 0
+skinparam ArrowColor #486581
+skinparam packageBorderColor #8296A8
+skinparam entityBorderColor #486581
+skinparam nodesep 35
+skinparam ranksep 45
+package "RawMaterialReception aggregate boundary" #F7FAFC {
+  entity "raw_material_receptions" as raw_material_receptions #DCEEF8 {
+    {field} id : bigint [PK, AI] [NN]
+    {field} mill_id : bigint [tenant identity] [NN]
+    {field} supplier : varchar(100) [NN]
+    {field} origin : varchar(150) [NN]
+    {field} quantity_value : decimal(18,6) [NN]
+    {field} quantity_unit : varchar(20) [NN]
+    {field} received_at : datetime(6) [NN]
+      {field} created_at : datetime(6)
+      {field} updated_at : datetime(6)
+  }
+}
+
+package "ProductionBatch aggregate boundary" #F7FAFC {
+  entity "production_batches" as production_batches #DCEEF8 {
+    {field} id : bigint [PK, AI] [NN]
+    {field} mill_id : bigint [tenant identity] [NN]
+    {field} reception_id : bigint [aggregate identity] [NN]
+    {field} code : varchar(50) [NN]
+    {field} registered_at : datetime(6) [NN]
+      {field} created_at : datetime(6)
+      {field} updated_at : datetime(6)
+    --
+    IDX (reception_id)
+    UQ (mill_id, code)
+  }
+}
+
+package "ProductionRecord aggregate boundary" #F7FAFC {
+  entity "production_records" as production_records #DCEEF8 {
+    {field} id : bigint [PK, AI] [NN]
+    {field} mill_id : bigint [tenant identity] [NN]
+    {field} batch_id : bigint [aggregate identity] [NN]
+    {field} process_name : varchar(100) [NN]
+    {field} processed_weight_value : decimal(18,6) [NN]
+    {field} processed_weight_unit : varchar(20) [NN]
+    {field} started_at : datetime(6) [NN]
+      {field} finished_at : datetime(6)
+    {field} status : varchar(20) [NN]
+      {field} created_at : datetime(6)
+      {field} updated_at : datetime(6)
+    --
+    IDX (batch_id)
+    IDX (started_at)
+  }
+}
+
+note bottom
+reception_id and batch_id reference other aggregates by identity.
+Each package remains an independent consistency boundary.
+end note
+@enduml

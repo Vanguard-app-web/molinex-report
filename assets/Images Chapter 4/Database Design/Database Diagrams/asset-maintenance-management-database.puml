@@ -1,0 +1,58 @@
+@startuml
+title Asset and Maintenance Management - Persistent Model
+left to right direction
+hide methods
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam packageStyle rectangle
+skinparam classAttributeIconSize 0
+skinparam ArrowColor #486581
+skinparam packageBorderColor #8296A8
+skinparam entityBorderColor #486581
+skinparam nodesep 35
+skinparam ranksep 45
+package "Machine aggregate boundary" #F7FAFC {
+  entity "machines" as machines #DCEEF8 {
+    {field} id : bigint [PK, AI] [NN]
+    {field} mill_id : bigint [tenant identity] [NN]
+    {field} code : varchar(30) [NN]
+    {field} name : varchar(100) [NN]
+    {field} model : varchar(100) [NN]
+    {field} status : varchar(30) [NN]
+    {field} status_changed_at : datetime(6) [NN]
+      {field} created_at : datetime(6)
+      {field} updated_at : datetime(6)
+    --
+    UQ (mill_id, code)
+  }
+}
+
+package "MaintenanceRecord aggregate boundary" #F7FAFC {
+  entity "maintenance_records" as maintenance_records #DCEEF8 {
+    {field} id : bigint [PK, AI] [NN]
+    {field} mill_id : bigint [tenant identity] [NN]
+    {field} machine_id : bigint [aggregate identity] [NN]
+    {field} type : varchar(20) [NN]
+    {field} description : varchar(500) [NN]
+    {field} performed_at : datetime(6) [NN]
+      {field} anomaly_id : varchar(100)
+      {field} technician_id : varchar(100)
+    {field} technician_name : varchar(100) [NN]
+      {field} failure : varchar(250)
+      {field} cause : varchar(250)
+      {field} action_taken : varchar(500)
+      {field} downtime_minutes : int
+      {field} created_at : datetime(6)
+      {field} updated_at : datetime(6)
+    --
+    IDX (machine_id)
+    IDX (performed_at)
+  }
+}
+
+note bottom
+machine_id is an identity reference to another aggregate.
+It does not make MaintenanceRecord part of the Machine aggregate.
+end note
+@enduml
