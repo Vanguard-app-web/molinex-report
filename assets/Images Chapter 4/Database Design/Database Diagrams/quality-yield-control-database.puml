@@ -1,62 +1,61 @@
 @startuml
-title Quality and Yield Control - Persistent Model
 left to right direction
+hide circle
 hide methods
+skinparam backgroundColor #FFFFFF
 skinparam shadowing false
 skinparam defaultFontName Arial
-skinparam defaultFontSize 12
-skinparam packageStyle rectangle
+skinparam defaultFontSize 13
 skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
 skinparam ArrowColor #486581
+skinparam nodesep 40
+skinparam ranksep 65
+skinparam classBorderColor #486581
 skinparam packageBorderColor #8296A8
-skinparam entityBorderColor #486581
-skinparam nodesep 35
-skinparam ranksep 45
-package "QualityAssessment aggregate boundary" #F7FAFC {
-  entity "quality_assessments" as quality_assessments #DCEEF8 {
-    {field} id : bigint [PK, AI] [NN]
-    {field} mill_id : bigint [tenant identity] [NN]
-    {field} production_record_id : bigint [aggregate identity] [NN]
-    {field} assessed_at : datetime(6) [NN]
-      {field} created_at : datetime(6)
-      {field} updated_at : datetime(6)
+title Molinex - Quality and Yield Control\nDatabase Diagram
+package "Quality and Yield Control - MySQL" #F7FAFC {
+  entity "quality_assessments" as quality_assessments <<EF Core table>> #DCEEF8 {
+    {field} * id : bigint <<PK, AI>>
+    {field} * mill_id : bigint
+    {field} * production_record_id : bigint
+    {field} * assessed_at : datetime(6)
+    {field} created_at : datetime(6)
+    {field} updated_at : datetime(6)
     --
     IDX (production_record_id)
   }
-
-  entity "quality_measurements" as quality_measurements #E8F4D4 {
-    {field} id : bigint [PK, AI] [NN]
-    {field} quality_assessment_id : bigint [owner identity] [NN]
-    {field} indicator : varchar(40) [NN]
-    {field} value : decimal(7,4) [NN]
-    {field} expected_minimum : decimal(7,4) [NN]
-    {field} expected_maximum : decimal(7,4) [NN]
+  entity "quality_measurements" as quality_measurements <<EF Core table>> #DCEEF8 {
+    {field} * id : bigint <<PK, AI>>
+    {field} * quality_assessment_id : bigint <<FK>>
+    {field} * indicator : varchar(40)
+    {field} * value : decimal(7,4)
+    {field} * expected_minimum : decimal(7,4)
+    {field} * expected_maximum : decimal(7,4)
     --
     UQ (quality_assessment_id, indicator)
   }
-
-  quality_assessments ||--|{ quality_measurements : owns
-}
-
-package "WasteRecord aggregate boundary" #F7FAFC {
-  entity "waste_records" as waste_records #DCEEF8 {
-    {field} id : bigint [PK, AI] [NN]
-    {field} mill_id : bigint [tenant identity] [NN]
-    {field} production_record_id : bigint [aggregate identity] [NN]
-    {field} quantity_value : decimal(18,6) [NN]
-    {field} quantity_unit : varchar(20) [NN]
-      {field} base_weight_value : decimal(18,6)
-      {field} base_weight_unit : varchar(20)
-    {field} recorded_at : datetime(6) [NN]
-      {field} created_at : datetime(6)
-      {field} updated_at : datetime(6)
+  entity "waste_records" as waste_records <<EF Core table>> #DCEEF8 {
+    {field} * id : bigint <<PK, AI>>
+    {field} * mill_id : bigint
+    {field} * production_record_id : bigint
+    {field} * quantity_value : decimal(18,6)
+    {field} * quantity_unit : varchar(20)
+    {field} base_weight_value : decimal(18,6)
+    {field} base_weight_unit : varchar(20)
+    {field} * recorded_at : datetime(6)
+    {field} created_at : datetime(6)
+    {field} updated_at : datetime(6)
     --
     IDX (production_record_id)
   }
 }
-
-note bottom
-Only quality_measurements is owned inside its aggregate.
-production_record_id is an external aggregate identity reference.
-end note
+quality_assessments ||--o{ quality_measurements : quality_assessment_id
+legend bottom
+|= Notation |= Meaning |
+| * | NOT NULL |
+| PK / FK | Primary key / foreign key |
+| AI / UQ / IDX | Auto increment / unique index / index |
+| Relationship lines | Physical foreign keys |
+endlegend
 @enduml
