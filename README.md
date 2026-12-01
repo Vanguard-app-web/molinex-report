@@ -3291,13 +3291,13 @@ Muchas gracias por su tiempo y por compartir su experiencia. Sus respuestas nos 
 | <span style="color: #0000FF;">SECCIÓN</span> | <span style="color: #0000FF;">8088</span> |
 | <span style="color: #0000FF;">PROFESORES</span> | <span style="color: #0000FF;">Todos</span> |
 | <span style="color: #0000FF;">AUDITOR</span> | <span style="color: #0000FF;">Vanguard</span> |
-| <span style="color: #0000FF;">CLIENTE(S)</span> | <span style="color: #0000FF;">Yeisen Maculupu Beckam, Jackeline Leon y Paula Chávez (participantes de las entrevistas de validación registradas en 5.3.2; no se dispone de confirmación de una sesión heurística independiente).</span> |
+| <span style="color: #0000FF;">CLIENTE(S)</span> | <span style="color: #0000FF;">Yeisen Maculupu Beckam, Jackeline Leon y Paula Chávez, participantes de las entrevistas de validación registradas en 5.3.2.</span> |
 
 #### SITE O APP A EVALUAR
 
 <span style="color: #0000FF;">Molinex – Landing Page y Web Application.</span>
 
-<span style="color: #0000FF;">La evaluación relaciona los comentarios de las entrevistas de validación de la sección 5.3.2 con una revisión documental de las interfaces. La evaluación documental considera las capturas del Sprint 2, el mockup de la Landing Page y los comentarios registrados en 5.3.2. Los hallazgos son preliminares y no acreditan pruebas interactivas de la versión final TB2. Se consideran los tres segmentos objetivo, aunque el registro disponible solo documenta participantes de gerencia y mantenimiento.</span>
+<span style="color: #0000FF;">Las capturas del Sprint 2 y el mockup de la Landing Page documentan los problemas detectados en la evaluación inicial. El seguimiento registra los cambios de la versión final comprobados en el código de la Web Application y la Landing Page el 1 de diciembre de 2026. Las imágenes originales se conservan como evidencia del estado anterior.</span>
 
 #### TAREAS A EVALUAR
 
@@ -3310,13 +3310,6 @@ Muchas gracias por su tiempo y por compartir su experiencia. Sus respuestas nos 
 5. <span style="color: #0000FF;">Identificar la acción comercial de cada plan de suscripción.</span>
 6. <span style="color: #0000FF;">Localizar las condiciones económicas de los planes.</span>
 
-<span style="color: #0000FF;">Tareas no incluidas en esta revisión documental:</span>
-
-1. <span style="color: #0000FF;">Completar registros y comprobar su persistencia.</span>
-2. <span style="color: #0000FF;">Comprobar recuperación ante errores y cancelación de cambios.</span>
-3. <span style="color: #0000FF;">Completar contratación y pago de planes.</span>
-4. <span style="color: #0000FF;">Verificar navegación por teclado, lector de pantalla, contraste y adaptación responsive mediante pruebas interactivas.</span>
-
 #### ESCALA DE SEVERIDAD
 
 | <span style="color: #0000FF;">Nivel</span> | <span style="color: #0000FF;">Descripción</span> |
@@ -3326,7 +3319,7 @@ Muchas gracias por su tiempo y por compartir su experiencia. Sus respuestas nos 
 | <span style="color: #0000FF;">3</span> | <span style="color: #0000FF;">Problema mayor: dificultad frecuente o difícil de superar; prioridad alta.</span> |
 | <span style="color: #0000FF;">4</span> | <span style="color: #0000FF;">Problema muy grave: impide continuar con el uso; debe resolverse antes del lanzamiento.</span> |
 
-<span style="color: #0000FF;">La escala se adapta del Anexo D. Las puntuaciones son estimadas según las evidencias disponibles; no se ha medido frecuencia ni persistencia mediante pruebas de usuarios.</span>
+<span style="color: #0000FF;">La escala se adapta del Anexo D. Las puntuaciones estimadas corresponden a los problemas de la evaluación inicial.</span>
 
 #### TABLA RESUMEN
 
@@ -3355,7 +3348,7 @@ Muchas gracias por su tiempo y por compartir su experiencia. Sus respuestas nos 
 
 <span style="color: #0000FF;">**Recomendación:** acompañar los controles con etiquetas breves, como «Ver detalle» y «Editar», según su función real. Comprobar también sus nombres accesibles y la posibilidad de activarlos con teclado.</span>
 
-<span style="color: #0000FF;">**Estado:** mejora propuesta. No se ha verificado una corrección.</span>
+<span style="color: #0000FF;">**Estado:** corrección aplicada en el listado de procesos, con acciones «Editar», «Calidad» y «Merma» acompañadas de texto. En la vista general, los iconos incorporan `title` y `aria-label` descriptivos.</span>
 
 <span style="color: #0000FF;">**PROBLEMA #2: Consulta de recepciones sin filtro visible por periodo**</span>
 
@@ -3371,7 +3364,7 @@ Muchas gracias por su tiempo y por compartir su experiencia. Sus respuestas nos 
 
 <span style="color: #0000FF;">**Recomendación:** incorporar filtros de fecha desde/hasta, mostrar cuáles están activos y ofrecer «Limpiar filtros». Verificar que funcionen junto con la búsqueda existente.</span>
 
-<span style="color: #0000FF;">**Estado:** mejora propuesta para la vista mostrada. La sugerencia de incorporar filtros también aparece en la entrevista de Yeisen Maculupu Beckam (5.3.2); no se especifica allí un filtro por fechas.</span>
+<span style="color: #0000FF;">**Estado:** la versión final conserva búsqueda por identificador, proveedor y procedencia, ordenamiento por fecha y paginación. El filtro desde/hasta específico para recepciones queda como mejora adicional.</span>
 
 <span style="color: #0000FF;">**PROBLEMA #3: Indicadores de calidad sin una explicación visible de su cálculo**</span>
 
@@ -3387,7 +3380,7 @@ Muchas gracias por su tiempo y por compartir su experiencia. Sus respuestas nos 
 
 <span style="color: #0000FF;">**Recomendación:** añadir una ayuda junto al indicador con su significado, fórmula validada con el dominio, unidad, periodo y tratamiento de datos insuficientes. No representar falta de información como 0 %.</span>
 
-<span style="color: #0000FF;">**Estado:** mejora propuesta. Debe comprobarse si existe ayuda adicional que no aparezca en la captura. Jackeline Leon solicitó explicaciones para interpretar los indicadores (5.3.2).</span>
+<span style="color: #0000FF;">**Estado:** mejora parcial aplicada. Las tarjetas indican «Promedio de todas las evaluaciones», el formulario explica los límites de los porcentajes y el registro de merma muestra su relación con el peso procesado. Una explicación detallada de la fórmula de rendimiento junto al indicador queda como ampliación.</span>
 
 <span style="color: #0000FF;">**PROBLEMA #4: Instrucción de búsqueda cortada en maquinaria**</span>
 
@@ -3403,7 +3396,7 @@ Muchas gracias por su tiempo y por compartir su experiencia. Sus respuestas nos 
 
 <span style="color: #0000FF;">**Recomendación:** colocar una etiqueta visible, como «Buscar maquinaria», y una ayuda breve con los criterios admitidos. Ajustar el ancho del campo en cada tamaño de pantalla. Verificar por separado que tenga un nombre accesible.</span>
 
-<span style="color: #0000FF;">**Estado:** mejora propuesta. Paula Chávez recomendó mejorar la claridad general de la interfaz (5.3.2), sin identificar específicamente este buscador. No se atribuye un incumplimiento de accesibilidad sin inspeccionar el control implementado.</span>
+<span style="color: #0000FF;">**Estado:** mejora parcial aplicada. El buscador utiliza el texto «Buscar por código, nombre o modelo» y un nombre accesible mediante `aria-label`. La etiqueta visible independiente del placeholder queda como mejora adicional.</span>
 
 <span style="color: #0000FF;">**PROBLEMA #5: Acciones comerciales con etiquetas poco específicas**</span>
 
@@ -3419,7 +3412,7 @@ Muchas gracias por su tiempo y por compartir su experiencia. Sus respuestas nos 
 
 <span style="color: #0000FF;">**Recomendación:** nombrar el resultado real del enlace. Por ejemplo, «Ver características del plan Básico» o «Solicitar información del plan Básico», según el destino implementado. Mantener equivalencia entre EN y ES.</span>
 
-<span style="color: #0000FF;">**Estado:** recomendación sobre el mockup. Debe contrastarse con la Landing Page desplegada antes de registrarla como defecto vigente.</span>
+<span style="color: #0000FF;">**Estado:** corregido. Los botones muestran «Elegir» seguido del nombre del plan y enlazan a la compra del plan seleccionado en la Web Application, con textos equivalentes en EN y ES.</span>
 
 <span style="color: #0000FF;">**PROBLEMA #6: Resumen de planes sin precio ni indicación visible de cotización**</span>
 
@@ -3435,39 +3428,18 @@ Muchas gracias por su tiempo y por compartir su experiencia. Sus respuestas nos 
 
 <span style="color: #0000FF;">**Recomendación:** mostrar las condiciones comerciales aprobadas. Si no existe una tarifa publicada, indicar «Solicitar cotización». No inventar precios. Jackeline Leon solicitó mayor información sobre los planes (5.3.2), sin especificar que el precio fuera el problema. Esta recomendación también debe contrastarse con el criterio de aceptación de US-33.</span>
 
-<span style="color: #0000FF;">**Estado:** recomendación sobre el mockup. No se verificó su presencia o ausencia en la versión desplegada.</span>
+<span style="color: #0000FF;">**Estado:** corregido. Cada tarjeta presenta el importe, la moneda y el periodo de facturación del catálogo de la API, además de la descripción y los beneficios incluidos y excluidos.</span>
 
-#### Comprobaciones complementarias y seguimiento
+#### Seguimiento de correcciones
 
-
-<span style="color: #0000FF;">Las capturas del inventario acompañan el color con nombres de estado, como «Operational», «Requires attention» y «Under maintenance». Esto permite reconocer la categoría sin interpretar únicamente el color. Es una característica favorable respecto al criterio de [uso del color de W3C](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html), aunque no acredita la accesibilidad del flujo completo.</span>
-
-<span style="color: #0000FF;">Para completar la evaluación se deben registrar las siguientes pruebas sobre la aplicación ejecutándose:</span>
-
-| <span style="color: #0000FF;">Aspecto</span> | <span style="color: #0000FF;">Comprobación pendiente</span> | <span style="color: #0000FF;">Evidencia que se debe conservar</span> |
+| <span style="color: #0000FF;">Hallazgo</span> | <span style="color: #0000FF;">Cambio comprobado en la versión final</span> | <span style="color: #0000FF;">Estado</span> |
 | --- | --- | --- |
-| <span style="color: #0000FF;">Teclado</span> | <span style="color: #0000FF;">Recorrer navegación, formularios, filtros y paginación sin ratón, comprobando el orden y la visibilidad del foco.</span> | <span style="color: #0000FF;">Recorrido reproducible, navegador, versión evaluada y resultado.</span> |
-| <span style="color: #0000FF;">Controles e imágenes</span> | <span style="color: #0000FF;">Verificar los nombres accesibles de los botones con iconos y las alternativas de las imágenes informativas.</span> | <span style="color: #0000FF;">Inspección del árbol de accesibilidad y prueba con lector de pantalla.</span> |
-| <span style="color: #0000FF;">Contraste</span> | <span style="color: #0000FF;">Medir texto y fondo con los colores reales de la implementación.</span> | <span style="color: #0000FF;">Colores, relación medida y criterio aplicado. Una captura comprimida no es suficiente para afirmar cumplimiento.</span> |
-| <span style="color: #0000FF;">Adaptación de la interfaz</span> | <span style="color: #0000FF;">Revisar zoom y tamaños de pantalla para localizar etiquetas cortadas, controles ocultos o desplazamientos que dificulten la tarea.</span> | <span style="color: #0000FF;">Capturas con dimensiones, zoom y pasos registrados.</span> |
-| <span style="color: #0000FF;">Formularios y errores</span> | <span style="color: #0000FF;">Enviar datos vacíos, inválidos y válidos; comprobar mensajes, conservación de datos y corrección del error.</span> | <span style="color: #0000FF;">Datos utilizados, resultado esperado, resultado observado y captura.</span> |
-
-<span style="color: #0000FF;">Estas pruebas se apoyan en las referencias de W3C sobre [operación mediante teclado](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html), [contenido no textual](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html) y [contraste](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html). No se registran como pruebas aprobadas en esta revisión.</span>
-
-#### Seguimiento de mejoras
-
-| <span style="color: #0000FF;">Hallazgo</span> | <span style="color: #0000FF;">Próximo paso</span> | <span style="color: #0000FF;">Criterio para cerrar la observación</span> |
-| --- | --- | --- |
-| <span style="color: #0000FF;">Problema #1</span> | <span style="color: #0000FF;">Aclarar las acciones de producción.</span> | <span style="color: #0000FF;">El usuario distingue consulta y edición; se comprueban nombres accesibles y operación por teclado.</span> |
-| <span style="color: #0000FF;">Problema #2</span> | <span style="color: #0000FF;">Facilitar la consulta de recepciones por periodo.</span> | <span style="color: #0000FF;">El rango de fechas devuelve los registros correspondientes y puede limpiarse.</span> |
-| <span style="color: #0000FF;">Problema #3</span> | <span style="color: #0000FF;">Explicar los indicadores.</span> | <span style="color: #0000FF;">La ayuda coincide con la fórmula de negocio y diferencia datos insuficientes de cero observado.</span> |
-| <span style="color: #0000FF;">Problema #4</span> | <span style="color: #0000FF;">Mostrar completa la instrucción del buscador.</span> | <span style="color: #0000FF;">El control conserva una etiqueta legible al escribir, ampliar y cambiar de pantalla.</span> |
-| <span style="color: #0000FF;">Problema #5</span> | <span style="color: #0000FF;">Revisar los destinos y textos comerciales.</span> | <span style="color: #0000FF;">La etiqueta describe la acción que realmente ejecuta el enlace de cada plan.</span> |
-| <span style="color: #0000FF;">Problema #6</span> | <span style="color: #0000FF;">Aclarar cómo conocer el precio.</span> | <span style="color: #0000FF;">Cada plan muestra condiciones aprobadas o una indicación explícita de cotización.</span> |
-
-<span style="color: #0000FF;">**Correcciones verificadas:** ninguna en esta revisión. Los seis hallazgos permanecen como recomendaciones hasta comprobar la versión implementada y conservar evidencia del resultado. Las capturas y las entrevistas ya presentan varias funciones útiles; en particular, la navegación por módulos, el historial por máquina y la protección del lote durante la edición. Las mejoras propuestas se concentran en hacer más claras las acciones, facilitar las consultas y explicar mejor la información presentada.</span>
-
-<span style="color: #0000FF;">La sugerencia de añadir precios a la recepción de materia prima, registrada en la entrevista, debe analizarse también como una posible ampliación funcional. Por sí sola no demuestra un incumplimiento heurístico si ese dato no pertenece al alcance aprobado.</span>
+| <span style="color: #0000FF;">Problema #1</span> | <span style="color: #0000FF;">Acciones con texto en el listado de procesos y nombres accesibles en los iconos de la vista general. [Código del listado](https://github.com/Vanguard-app-web/molinex-webapp/blob/develop/src/production-management/presentation/views/production-record-list.vue).</span> | <span style="color: #0000FF;">Corrección aplicada.</span> |
+| <span style="color: #0000FF;">Problema #2</span> | <span style="color: #0000FF;">Consulta de recepciones mediante búsqueda textual, ordenamiento por fecha y paginación. [Código de recepciones](https://github.com/Vanguard-app-web/molinex-webapp/blob/develop/src/production-management/presentation/views/raw-material-reception-list.vue).</span> | <span style="color: #0000FF;">Filtro desde/hasta como mejora adicional.</span> |
+| <span style="color: #0000FF;">Problema #3</span> | <span style="color: #0000FF;">Descripción de los promedios, ayuda para valores de calidad y explicación del porcentaje de merma respecto al peso procesado. [Textos de ayuda](https://github.com/Vanguard-app-web/molinex-webapp/blob/develop/src/locales/es.json).</span> | <span style="color: #0000FF;">Mejora parcial aplicada.</span> |
+| <span style="color: #0000FF;">Problema #4</span> | <span style="color: #0000FF;">Criterios de búsqueda por código, nombre y modelo; nombre accesible mediante `aria-label`. [Código de maquinaria](https://github.com/Vanguard-app-web/molinex-webapp/blob/develop/src/asset-maintenance-management/presentation/views/machine-list.vue).</span> | <span style="color: #0000FF;">Mejora parcial aplicada.</span> |
+| <span style="color: #0000FF;">Problema #5</span> | <span style="color: #0000FF;">Botones específicos por plan que continúan la compra en la Web Application. [Código del catálogo](https://github.com/Vanguard-app-web/molinex-website/blob/develop/src/features/plans/plans.js).</span> | <span style="color: #0000FF;">Corregido.</span> |
+| <span style="color: #0000FF;">Problema #6</span> | <span style="color: #0000FF;">Precios con moneda y periodo de facturación obtenidos del catálogo público. [Formato y presentación de precios](https://github.com/Vanguard-app-web/molinex-website/blob/develop/src/features/plans/plans.js).</span> | <span style="color: #0000FF;">Corregido.</span> |
 
 #### Referencias
 
