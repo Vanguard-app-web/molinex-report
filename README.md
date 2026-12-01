@@ -3564,24 +3564,24 @@ Vue.js. (s.f.). *Vue.js Guide*. https://vuejs.org/guide/introduction.html
 
 ## Anexo A. Enlaces de acceso rápido
 
-### Productos desplegados
+Se presentan los accesos registrados para los productos de Molinex y sus repositorios.
+
+### Productos y repositorios
 
 | Producto | Acceso publicado registrado en el informe | Repositorio |
 | --- | --- | --- |
 | Landing Page | [Abrir Landing Page](https://vanguard-app-web.github.io/molinex-website/) | [molinex-website](https://github.com/Vanguard-app-web/molinex-website) |
 | Web Application Vue 3 | [Abrir Web Application](https://red-sand-0da76971e.1.azurestaticapps.net/) | [molinex-webapp](https://github.com/Vanguard-app-web/molinex-webapp) |
-| Backend definitivo C# / ASP.NET Core | [Abrir Backend](https://molinex-backend-appweb-vanguard-bkeyccezegcbc4ga.canadacentral-01.azurewebsites.net) | [molinex-platform](https://github.com/Vanguard-app-web/molinex-platform) |
-| Informe del proyecto | [Abrir informe](https://github.com/Vanguard-app-web/molinex-report/blob/develop/README.md) | [molinex-report](https://github.com/Vanguard-app-web/molinex-report) |
+| Backend definitivo C# / ASP.NET Core | [Abrir documentación del backend](https://molinex-backend-appweb-vanguard-bkeyccezegcbc4ga.canadacentral-01.azurewebsites.net/scalar/v1) | [molinex-platform](https://github.com/Vanguard-app-web/molinex-platform) |
+| Informe del proyecto | [Abrir informe](https://raw.githubusercontent.com/Vanguard-app-web/molinex-report/develop/README.md) | [molinex-report](https://github.com/Vanguard-app-web/molinex-report) |
 
-Documentación del backend definitivo:
+### Documentación del backend definitivo
 
-- [Scalar](https://molinex-backend-appweb-vanguard-bkeyccezegcbc4ga.canadacentral-01.azurewebsites.net/scalar/v1)
-- [Exportación OpenAPI configurada por el host actual](https://molinex-backend-appweb-vanguard-bkeyccezegcbc4ga.canadacentral-01.azurewebsites.net/openapi/v1.json)
-- [Salud del servicio](https://molinex-backend-appweb-vanguard-bkeyccezegcbc4ga.canadacentral-01.azurewebsites.net/health)
-
-La configuración actual de Program.cs utiliza AddOpenApi, MapOpenApi y MapScalarApiReference. La ruta /swagger/v1/swagger.json citada para el backend anterior no debe asumirse como ruta del contrato final. Los enlaces Azure se conservan como destinos registrados en la entrega; no se pudo confirmar su disponibilidad actual durante esta revisión.
-[Fuente del host](https://github.com/Vanguard-app-web/molinex-platform/blob/6fd504b03798906ee43473d5c5e3aad3d9b8f4ae/Program.cs)
-
+| Recurso | Enlace directo |
+|:--|:--|
+| Documentación interactiva | [Abrir Scalar](https://molinex-backend-appweb-vanguard-bkeyccezegcbc4ga.canadacentral-01.azurewebsites.net/scalar/v1) |
+| Exportación del contrato OpenAPI | [Abrir OpenAPI](https://molinex-backend-appweb-vanguard-bkeyccezegcbc4ga.canadacentral-01.azurewebsites.net/openapi/v1.json) |
+| Estado del servicio | [Consultar salud del backend](https://molinex-backend-appweb-vanguard-bkeyccezegcbc4ga.canadacentral-01.azurewebsites.net/health) |
 
 ### Vistas principales de la Web Application
 
@@ -3594,9 +3594,7 @@ La configuración actual de Program.cs utiliza AddOpenApi, MapOpenApi y MapScala
 | Historial de mantenimiento | [Abrir `/assets/maintenance`](https://red-sand-0da76971e.1.azurestaticapps.net/assets/maintenance) |
 | Monitoreo y alertas | [Abrir `/operational`](https://red-sand-0da76971e.1.azurestaticapps.net/operational) |
 | Reportes y tendencias | [Abrir `/reports`](https://red-sand-0da76971e.1.azurestaticapps.net/reports) |
-| Planes públicos | [Abrir `/plans`](https://red-sand-0da76971e.1.azurestaticapps.net/plans) |
-
-### Recursos del Mock Web Service
+| Planes públicos | [Abrir `/plans`](https://red-sand-0da76971e.1.azurestaticapps.net/plans) |### Recursos del Mock Web Service
 
 | Recurso | Enlace directo |
 |:--|:--|
@@ -3620,20 +3618,59 @@ La configuración actual de Program.cs utiliza AddOpenApi, MapOpenApi y MapScala
 
 ## Anexo B. Videos de Exposiciones
 
-| Entrega | Título | Enlace |
-|:--|:--|:--|
-| AV1 | Video de exposición del proyecto | [Ver video](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202420031_upc_edu_pe/IQDe6HjgK534RoKJUdNr7jlUAeca07gXpLXC7_NkXEK444Y?e=faXkz9) |
-| AV1 | Video de demostración de la Landing Page | [Ver video](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202420031_upc_edu_pe/IQBG3ToqxvMbR7DzQq0B5yLIAU1bxtjN3nuWse2Z3NQ_Ik8?e=exijmP) |
-| AV1 | Video del prototipo en Figma | [Ver video](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202420031_upc_edu_pe/IQAuKZpedDkkTr19h5yiaO6hAbRvnrzfZpqPXLHV-w8nY5E?e=2iIVyT) |
-| TB1 | Video de exposición y demostración | [Ver video](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202423883_upc_edu_pe/IQDzs8rzIXmAT5CmAadE7oyvAZIinlAtknqZdx4s19rWHL0?e=4bjecK) |
-| TB2 | Video de exposición  ||
-## Anexo E. Contratos OpenAPI
+| Entrega | Título | Enlace                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+|:--|:--|:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| AV1 | Video de exposición del proyecto | [Ver video](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202420031_upc_edu_pe/IQDe6HjgK534RoKJUdNr7jlUAeca07gXpLXC7_NkXEK444Y?e=faXkz9)                                                                                                                                                                                                                                                                                                                     |
+| AV1 | Video de demostración de la Landing Page | [Ver video](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202420031_upc_edu_pe/IQBG3ToqxvMbR7DzQq0B5yLIAU1bxtjN3nuWse2Z3NQ_Ik8?e=exijmP)                                                                                                                                                                                                                                                                                                                     |
+| AV1 | Video del prototipo en Figma | [Ver video](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202420031_upc_edu_pe/IQAuKZpedDkkTr19h5yiaO6hAbRvnrzfZpqPXLHV-w8nY5E?e=2iIVyT)                                                                                                                                                                                                                                                                                                                     |
+| TB1 | Video de exposición y demostración | [Ver video](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202423883_upc_edu_pe/IQDzs8rzIXmAT5CmAadE7oyvAZIinlAtknqZdx4s19rWHL0?e=4bjecK)                                                                                                                                                                                                                                                                                                                     |
+| TB2 | Video de exposición  | [Ver video](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202420031_upc_edu_pe/IQCG-njWBwW_R7hHGriPz4CuAVX98QYjXgRptl4CxgLWA5M?e=nHCrd8&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)                                                                                                                              |
 
-La documentación del backend definitivo C# / ASP.NET Core corresponde al repositorio molinex-platform. Este anexo reúne enlaces de apoyo a las secciones 5.2.3.6 y 5.2.4.6, Services Documentation Evidence for Sprint Review.
+## Anexo C. Contrato OpenAPI de la API desplegada
 
 | Entrega | Documento | Enlace |
 |:--|:--|:--|
-| Sprint 3 | Contrato OpenAPI anterior incluido en la entrega | [Ver contrato del Sprint 3](https://github.com/Vanguard-app-web/molinex-report/blob/develop/assets/evidence/sprint-3/molinex-web-openapi.json) |
-| Sprint 4 | Extracto del contrato público de planes y solicitudes comerciales | [Ver extracto público](https://github.com/Vanguard-app-web/molinex-website/blob/096bacb6ce74bba3551494231cd3b12f70674f1f/docs/evidence/public-contract.json) |
-| Sprint 4 | Documentación interactiva del backend | [Abrir Scalar](https://molinex-backend-appweb-vanguard-bkeyccezegcbc4ga.canadacentral-01.azurewebsites.net/scalar/v1) |
-| Sprint 4 | Ruta de exportación OpenAPI configurada en el backend | [Abrir exportación OpenAPI](https://molinex-backend-appweb-vanguard-bkeyccezegcbc4ga.canadacentral-01.azurewebsites.net/openapi/v1.json) |
+| TB2 | Contrato OpenAPI completo de la API desplegada | [Ver contrato completo](https://molinex-backend-appweb-vanguard-bkeyccezegcbc4ga.canadacentral-01.azurewebsites.net/openapi/v1.json) |
+| TB2 | Documentación interactiva de Molinex.Platform | [Abrir Scalar](https://molinex-backend-appweb-vanguard-bkeyccezegcbc4ga.canadacentral-01.azurewebsites.net/scalar/v1) |
+| TB2 | Código fuente del backend definitivo C# / ASP.NET Core | [Ver molinex-platform](https://github.com/Vanguard-app-web/molinex-platform) |
+
+## Anexo E. Contratos OpenAPI
+
+### Acceso a la aplicación
+
+| Recurso | Enlace |
+|:--|:--|
+| Landing de Molinex | [Abrir Landing Page](https://vanguard-app-web.github.io/molinex-website/) |
+| Inicio de sesión | [Ingresar a Molinex](https://red-sand-0da76971e.1.azurestaticapps.net/sign-in) |
+| Catálogo público de planes | [Ver planes](https://red-sand-0da76971e.1.azurestaticapps.net/plans) |
+
+### Cuentas sandbox
+
+Molino registrado: **Molino Santa Rosa**, Chiclayo, Lambayeque. Plan indicado en el archivo de cuentas: **Empresarial**.
+
+| Nombre | Rol | Correo | Contraseña de prueba |
+|:--|:--|:--|:--|
+| María Fernanda Salazar | ADMINISTRATOR | administracion.molino.santa.rosa@example.com | Molinex#SantaRosa2026! |
+| José Luis Mendoza | PRODUCTION_OPERATOR | jose.mendoza.molino.santa.rosa@example.com | Molinex#Sandbox2026! |
+| Carla Milagros Ruiz | MAINTENANCE_TECHNICIAN | carla.ruiz.molino.santa.rosa@example.com | Molinex#Sandbox2026! |
+| Ana Lucía Torres | PRODUCTION_OPERATOR | ana.torres.calidad.santa.rosa@example.com | Molinex#Sandbox2026! |
+| Diego Alonso Vallejos | PRODUCTION_OPERATOR | diego.vallejos.produccion.santa.rosa@example.com | Molinex#Sandbox2026! |
+
+### Recorridos de evaluación
+
+| Cuenta o acceso | Prueba sugerida |
+|:--|:--|
+| Administrador | Consultar producción, reportes, usuarios y roles. |
+| Operador de producción | Consultar y registrar información de producción y calidad, según los permisos asignados. |
+| Técnico de mantenimiento | Consultar maquinaria, historial, monitoreo y alertas; probar intervenciones en el entorno sandbox. |
+| Visitante | Comparar planes y completar el formulario de información comercial con datos de prueba. |
+
+### Datos de prueba para Stripe Checkout
+
+| Campo | Valor de prueba |
+|:--|:--|
+| Número de tarjeta | 4242 4242 4242 4242 |
+| Vencimiento | 12/34 |
+| CVC | 123 |
+
+Usar estos datos únicamente cuando Stripe Checkout esté en modo de prueba. Desde el catálogo, elegir un plan y continuar al pago; completar los demás campos que solicite el formulario con datos de prueba. No usar una tarjeta real. Si el entorno está en modo real, detener la prueba y solicitar al equipo que habilite el modo sandbox.
