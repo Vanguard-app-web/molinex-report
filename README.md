@@ -407,25 +407,25 @@ Sabremos que hemos tenido éxito cuando, dentro de los primeros tres meses de ad
 
 #### 1.2.2.3 Lean UX Hypothesis Statements
 
-Hypothesis 1: Operational Dashboard
+Hipótesis 1: Panel de control operativo
 
-We believe we will achieve improved operational decision-making and process visibility If administrators and production supervisors Attain a better understanding of the mill’s performance indicators With a dashboard that displays production performance, waste, and rice quality data.
+Creemos que lograremos mejorar la toma de decisiones operativas y la visibilidad del proceso Si los administradores y supervisores de producción Logran comprender mejor los indicadores de desempeño del molino Con un panel de control que muestra datos sobre el desempeño de la producción, los desperdicios y la calidad del arroz.
 
-Hypothesis 2: Lot Management
+Hipótesis 2: Gestión de lotes
 
-We believe we will achieve better traceability and control of raw materials If administrators and production supervisors Attain faster access to information about received raw materials and production lots With a lot management module that allows users to register, track, and consult lot information.
+Creemos que lograremos una mejor trazabilidad y un mayor control de las materias primas Si los administradores y supervisores de producción Logran acceder más rápidamente a la información sobre las materias primas recibidas y los lotes de producción Con un módulo de gestión de lotes que permite a los usuarios registrar, rastrear y consultar la información de los lotes.
 
-Hypothesis 3: Maintenance Management
+Hipótesis 3: Gestión del mantenimiento
 
-We believe we will achieve reduced unexpected equipment failures and downtime If maintenance technicians and production supervisors Attain better visibility of equipment conditions and scheduled maintenance activities With a maintenance module that allows users to register maintenance activities and identify possible anomalies.
+Creemos que lograremos reducir las fallas inesperadas de los equipos y los tiempos de inactividad Si los técnicos de mantenimiento y los supervisores de producción Logran tener una mejor visibilidad del estado de los equipos y de las actividades de mantenimiento programadas Con un módulo de mantenimiento que permite a los usuarios registrar las actividades de mantenimiento e identificar posibles anomalías.
 
-Hypothesis 4: Intelligent Analysis and Recommendations
+Hipótesis 4: Análisis inteligente y recomendaciones
 
-We believe we will achieve reduced operational losses and improved production performance If administrators, production supervisors, and maintenance technicians Attain timely information about possible causes of losses and operational problems With an intelligent analysis engine that relates operational data and generates alerts and recommendations.
+Creemos que lograremos reducir las pérdidas operativas y mejorar el desempeño de la producción Si los administradores, los supervisores de producción y los técnicos de mantenimiento Obtienen información oportuna sobre las posibles causas de las pérdidas y los problemas operativos Con un motor de análisis inteligente que relaciona los datos operativos y genera alertas y recomendaciones.
 
-Hypothesis 5: Subscription Plans
+Hipótesis 5: Planes de suscripción
 
-We believe we will achieve customer acquisition and recurring revenue If owners and administrators of small, medium-sized, and large rice mills Attain access to functionalities that match their operational needs and available resources With differentiated Basic, Professional, and Enterprise subscription plans.
+Creemos que lograremos captar clientes y generar ingresos recurrentes Si los propietarios y administradores de molinos arroceros pequeños, medianos y grandes Logran acceder a funcionalidades que se ajustan a sus necesidades operativas y a sus recursos disponibles Con planes de suscripción diferenciados Básico, Profesional y Empresarial.
 
 #### 1.2.2.4 Lean UX Canvas
 
