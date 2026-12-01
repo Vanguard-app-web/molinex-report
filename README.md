@@ -85,6 +85,7 @@ Proyecto<br>
 | 2.5 | 01/12/2026 | Antony Jimenez Saavedra | Se alineó la evaluación heurística con la estructura del Anexo D. |
 | 2.6 | 01/12/2026 | Antony Jimenez Saavedra | Se incorporaron y enlazaron 31 capturas de ejecución por rol, servicios, despliegues, releases y contribuidores en los apartados del Sprint 4. |
 | 2.7 | 01/12/2026 | Antony Jimenez Saavedra | Se incorporó documentación de las evidencias de desarrollo, las versiones finales y los productos publicados. |
+| 2.8 | 01/12/2026 | Fabricio Jose Rivera Rupay | Se actualizaron los diagramas Design-Level Event Storming, C4, de clases y de base de datos para reflejar la implementación final del backend y frontend. |
 
 <div style="page-break-after: always;"></div>
 
