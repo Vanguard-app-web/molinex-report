@@ -2991,170 +2991,204 @@ Muchas gracias por su tiempo y por compartir su experiencia. Sus respuestas nos 
 | Paula Chávez  | Entrevista realizada por Luisa Casalino para conocer las necesidades de mantenimiento de maquinaria, validar las funcionalidades de Molinex e identificar oportunidades de mejora.| Piura |Segmento 2 : Técnicos de mantenimiento |0:00 - 4:57 | La entrevistada valoró positivamente las funcionalidades de Molinex, destacando la utilidad del historial de mantenimiento, el seguimiento del estado de la maquinaria y las alertas para prevenir fallas. Como oportunidades de mejora, sugirió simplificar el registro de mantenimientos, permitir adjuntar fotografías, clasificar las alertas por nivel de prioridad, incorporar las horas de funcionamiento de los equipos y enviar notificaciones a dispositivos móviles. Asimismo, recomendó mejorar la claridad de la interfaz para facilitar su uso.|  ![Entrevista 4 Paula Chavez.PNG](assets/Screenshot%20of%20the%20interview/Entrevista%204%20Paula%20Chavez.PNG)                                                                                   | [Ver video](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202424008_upc_edu_pe/IQDzFf6VdCngSLVLRYQNy2RrAUO6WPEjjvYMD36OUpug3dg?e=kBVBu0&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)      |
 
 ### 5.3.3 Evaluaciones según heurísticas
-La evaluación busca identificar dificultades de uso en Molinex y proponer mejoras para los gerentes, técnicos de mantenimiento y operarios. Se revisaron las capturas de la Web Application del Sprint 2, el mockup de la Landing Page y las observaciones registradas en la entrevista de validación de la sección 5.3.2.
 
-La revisión se organizó en tres dimensiones: usabilidad, diseño inclusivo y arquitectura de información. Para usabilidad se tomaron como referencia las [diez heurísticas de Nielsen](https://www.nngroup.com/articles/ten-usability-heuristics/). Para los aspectos de accesibilidad se consultaron los criterios de W3C citados al final de la sección.
+#### UX Heuristics & Principles Evaluation
+<span style="color: #0000FF;">**Usability – Inclusive Design – Information Architecture**</span>
 
-**Alcance de la revisión.** Se trata de una evaluación preliminar de las evidencias visuales del informe, realizada el 13 de noviembre de 2026. Las capturas permiten revisar etiquetas, organización y presentación de la información. No permiten comprobar por sí solas la navegación por teclado, los nombres accesibles, los mensajes después de guardar, la recuperación ante errores ni el comportamiento responsive de la aplicación. Esos puntos quedan pendientes de una evaluación interactiva. El Anexo D mencionado en el backlog no está incluido en el material recibido, por lo que esta estructura deberá contrastarse con ese formato antes de la entrega académica.
-
-#### Escala de severidad
-
-Los problemas se clasificaron con una escala de 1 a 4, basada en la [propuesta de Nielsen](https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/).
-
-| Nivel | Interpretación | Prioridad orientativa |
-| --- | --- | --- |
-| 1 | Detalle cosmético que no dificulta la tarea. | Baja. |
-| 2 | Dificultad menor que puede aumentar el esfuerzo o generar dudas. | Corregir en una próxima iteración. |
-| 3 | Dificultad importante para completar una tarea. | Alta. |
-| 4 | Problema crítico que impide una tarea esencial. | Resolver antes de publicar el flujo afectado. |
-
-La severidad de los hallazgos es una estimación de esta revisión. Su frecuencia y persistencia deben contrastarse al observar a los usuarios. No se asignaron niveles 3 o 4 porque el material estático no demuestra bloqueos de esa magnitud; esto no implica que todos los flujos estén libres de problemas importantes.
-
-#### Revisión de las diez heurísticas de usabilidad
-
-| Heurística | Evidencia y valoración preliminar |
+| <span style="color: #0000FF;">Campo</span> | <span style="color: #0000FF;">Información</span> |
 | --- | --- |
-| 1. Visibilidad del estado del sistema | La navegación lateral resalta el módulo activo y la maquinaria presenta estados con texto. Falta observar la respuesta durante cargas, guardados y fallos. |
-| 2. Relación con el mundo real | Las pantallas utilizan términos del molino, como recepción, lote, peso procesado y mantenimiento. Conviene explicar cómo se calculan los indicadores de calidad. |
-| 3. Control y libertad del usuario | El formulario de edición muestra la acción «Cancelar». No se comprobó su funcionamiento ni el tratamiento de cambios sin guardar. |
-| 4. Consistencia y estándares | Las capturas mantienen la navegación y la disposición de las acciones principales. La coherencia de todos los textos EN/ES requiere una revisión interactiva. |
-| 5. Prevención de errores | El formulario de edición bloquea el lote y explica que su relación no puede cambiar. Las validaciones de peso, fechas y datos obligatorios siguen pendientes de prueba. |
-| 6. Reconocimiento antes que recuerdo | Los títulos y campos orientan la tarea. Las acciones representadas solo mediante iconos pueden resultar ambiguas (H-01). |
-| 7. Flexibilidad y eficiencia de uso | Recepciones ofrece búsqueda y paginación. La vista mostrada no presenta un filtro específico por periodo (H-02). |
-| 8. Diseño estético y minimalista | Las pantallas separan navegación, resumen y contenido operativo. En maquinaria, el texto del buscador queda cortado (H-04). |
-| 9. Reconocimiento y recuperación de errores | Las capturas no muestran escenarios de error. No es posible valorar este comportamiento con las evidencias revisadas. |
-| 10. Ayuda y documentación | La edición contiene una indicación sobre el lote bloqueado. En calidad no se observa una explicación de la fórmula de rendimiento (H-03). |
+| <span style="color: #0000FF;">CARRERA</span> | <span style="color: #0000FF;">Ingeniería de Software</span> |
+| <span style="color: #0000FF;">CURSO</span> | <span style="color: #0000FF;">Aplicaciones Web</span> |
+| <span style="color: #0000FF;">SECCIÓN</span> | <span style="color: #0000FF;">8088</span> |
+| <span style="color: #0000FF;">PROFESORES</span> | <span style="color: #0000FF;">Todos</span> |
+| <span style="color: #0000FF;">AUDITOR</span> | <span style="color: #0000FF;">Vanguard</span> |
+| <span style="color: #0000FF;">CLIENTE(S)</span> | <span style="color: #0000FF;">Yeisen Maculupu Beckam, Jackeline Leon y Paula Chávez (participantes de las entrevistas de validación registradas en 5.3.2; no se dispone de confirmación de una sesión heurística independiente).</span> |
 
-Estas observaciones describen lo visible en cada evidencia. No representan una certificación de cumplimiento de las diez heurísticas.
+#### SITE O APP A EVALUAR
 
-#### Hallazgos y recomendaciones
+<span style="color: #0000FF;">Molinex – Landing Page y Web Application.</span>
 
-**H-01. Acciones de producción representadas solo con iconos**
+<span style="color: #0000FF;">La evaluación relaciona los comentarios de las entrevistas de validación de la sección 5.3.2 con una revisión documental de las interfaces. La evaluación documental considera las capturas del Sprint 2, el mockup de la Landing Page y los comentarios registrados en 5.3.2. Los hallazgos son preliminares y no acreditan pruebas interactivas de la versión final TB2. Se consideran los tres segmentos objetivo, aunque el registro disponible solo documenta participantes de gerencia y mantenimiento.</span>
 
-- **Dimensión:** usabilidad.
-- **Heurística:** reconocimiento antes que recuerdo.
-- **Ubicación:** vista general de producción, acciones debajo de cada proceso.
-- **Evidencia observada:** aparecen dos controles con iconos y sin una etiqueta textual visible al lado.
-- **Dificultad prevista:** una persona que usa la plataforma por primera vez puede dudar sobre qué control consulta información y cuál la modifica.
-- **Severidad estimada:** 2. La acción está disponible visualmente, pero exige interpretar el símbolo.
-- **Recomendación:** acompañar los controles con etiquetas breves, como «Ver detalle» y «Editar», según su función real. Comprobar también sus nombres accesibles y la posibilidad de activarlos con teclado.
-- **Estado:** mejora propuesta. No se ha verificado una corrección.
+#### TAREAS A EVALUAR
 
-![Evidencia H-01: acciones con iconos debajo de los procesos productivos](assets/Images%20Chapter%205/Sprint%202/production-overview.png)
+<span style="color: #0000FF;">Alcance de la revisión visual:</span>
 
-*Fuente: captura production-overview.png del informe. Una imagen no permite confirmar si los controles ya tienen tooltip o nombre accesible.*
+1. <span style="color: #0000FF;">Identificar las acciones de consulta y edición de producción.</span>
+2. <span style="color: #0000FF;">Buscar y consultar recepciones de materia prima por periodo.</span>
+3. <span style="color: #0000FF;">Interpretar los indicadores de calidad y rendimiento.</span>
+4. <span style="color: #0000FF;">Identificar los criterios de búsqueda de maquinaria.</span>
+5. <span style="color: #0000FF;">Identificar la acción comercial de cada plan de suscripción.</span>
+6. <span style="color: #0000FF;">Localizar las condiciones económicas de los planes.</span>
 
-**H-02. Consulta de recepciones sin filtro visible por periodo**
+<span style="color: #0000FF;">Tareas no incluidas en esta revisión documental:</span>
 
-- **Dimensión:** usabilidad y arquitectura de información.
-- **Heurística:** flexibilidad y eficiencia de uso.
-- **Ubicación:** listado de recepciones de materia prima.
-- **Evidencia observada:** el buscador anuncia consultas por identificador, proveedor o procedencia. La pantalla muestra ordenamiento por fecha y paginación, pero no un control específico de fecha inicial y final.
-- **Dificultad prevista:** consultar las recepciones de una semana o de un mes puede requerir revisar varias páginas. Ordenar por fecha no sustituye seleccionar un periodo.
-- **Severidad estimada:** 2. La búsqueda general sigue disponible, aunque no cubre directamente esa consulta.
-- **Recomendación:** incorporar filtros de fecha desde/hasta, mostrar cuáles están activos y ofrecer «Limpiar filtros». Verificar que funcionen junto con la búsqueda existente.
-- **Estado:** mejora propuesta para la vista mostrada. La sugerencia de incorporar filtros también aparece en la sección 5.3.2.
+1. <span style="color: #0000FF;">Completar registros y comprobar su persistencia.</span>
+2. <span style="color: #0000FF;">Comprobar recuperación ante errores y cancelación de cambios.</span>
+3. <span style="color: #0000FF;">Completar contratación y pago de planes.</span>
+4. <span style="color: #0000FF;">Verificar navegación por teclado, lector de pantalla, contraste y adaptación responsive mediante pruebas interactivas.</span>
 
-![Evidencia H-02: búsqueda y paginación del listado de recepciones](assets/Images%20Chapter%205/Sprint%202/raw-material-receptions.png)
+#### ESCALA DE SEVERIDAD
 
-*Fuente: captura raw-material-receptions.png del informe. El hallazgo corresponde a recepciones; no afirma que el historial de producción carezca de filtros.*
+| <span style="color: #0000FF;">Nivel</span> | <span style="color: #0000FF;">Descripción</span> |
+| --- | --- |
+| <span style="color: #0000FF;">1</span> | <span style="color: #0000FF;">Problema superficial: impacto reducido o aparición poco frecuente; corrección si existe disponibilidad.</span> |
+| <span style="color: #0000FF;">2</span> | <span style="color: #0000FF;">Problema menor: aumenta el esfuerzo o la dificultad; prioridad baja para una próxima versión.</span> |
+| <span style="color: #0000FF;">3</span> | <span style="color: #0000FF;">Problema mayor: dificultad frecuente o difícil de superar; prioridad alta.</span> |
+| <span style="color: #0000FF;">4</span> | <span style="color: #0000FF;">Problema muy grave: impide continuar con el uso; debe resolverse antes del lanzamiento.</span> |
 
-**H-03. Indicadores de calidad sin una explicación visible de su cálculo**
+<span style="color: #0000FF;">La escala se adapta del Anexo D. Las puntuaciones son estimadas según las evidencias disponibles; no se ha medido frecuencia ni persistencia mediante pruebas de usuarios.</span>
 
-- **Dimensión:** usabilidad y arquitectura de información.
-- **Heurísticas:** relación con el mundo real y ayuda y documentación.
-- **Ubicación:** pantalla de resultados de calidad.
-- **Evidencia observada:** se muestran porcentajes de arroz entero, arroz quebrado y rendimiento. En la captura no se observa una explicación de la fórmula ni de la base utilizada para el rendimiento.
-- **Dificultad prevista:** los usuarios pueden interpretar de manera diferente un indicador o desconocer qué registros intervienen en él.
-- **Severidad estimada:** 2. La cifra se puede leer, pero su interpretación necesita contexto.
-- **Recomendación:** añadir una ayuda junto al indicador con su significado, fórmula validada con el dominio, unidad, periodo y tratamiento de datos insuficientes. No representar falta de información como 0 %.
-- **Estado:** mejora propuesta. Debe comprobarse si existe ayuda adicional que no aparezca en la captura.
+#### TABLA RESUMEN
 
-![Evidencia H-03: indicadores presentados en la pantalla de calidad](assets/Images%20Chapter%205/Sprint%202/quality-results.png)
+| <span style="color: #0000FF;">#</span> | <span style="color: #0000FF;">Problema</span> | <span style="color: #0000FF;">Escala de severidad</span> | <span style="color: #0000FF;">Heurística/Principio violada(o)</span> |
+| --- | --- | :---: | --- |
+| <span style="color: #0000FF;">1</span> | <span style="color: #0000FF;">Acciones de producción representadas solo con iconos</span> | <span style="color: #0000FF;">2</span> | <span style="color: #0000FF;">Usability: Reconocimiento antes que recuerdo</span> |
+| <span style="color: #0000FF;">2</span> | <span style="color: #0000FF;">Consulta de recepciones sin filtro visible por periodo</span> | <span style="color: #0000FF;">2</span> | <span style="color: #0000FF;">Usability: Flexibilidad y eficiencia de uso</span> |
+| <span style="color: #0000FF;">3</span> | <span style="color: #0000FF;">Indicadores de calidad sin una explicación visible de su cálculo</span> | <span style="color: #0000FF;">2</span> | <span style="color: #0000FF;">Usability: Ayuda y documentación</span> |
+| <span style="color: #0000FF;">4</span> | <span style="color: #0000FF;">Instrucción de búsqueda cortada en maquinaria</span> | <span style="color: #0000FF;">2</span> | <span style="color: #0000FF;">Inclusive Design: Considerar la situación (legibilidad de las instrucciones)</span> |
+| <span style="color: #0000FF;">5</span> | <span style="color: #0000FF;">Acciones comerciales con etiquetas poco específicas</span> | <span style="color: #0000FF;">2</span> | <span style="color: #0000FF;">Information Architecture: Is it usable?</span> |
+| <span style="color: #0000FF;">6</span> | <span style="color: #0000FF;">Resumen de planes sin precio ni indicación visible de cotización</span> | <span style="color: #0000FF;">2</span> | <span style="color: #0000FF;">Information Architecture: Is it findable?</span> |
 
-*Fuente: captura quality-results.png del informe. Los valores corresponden a datos de prueba del Sprint 2.*
+#### DESCRIPCIÓN DE PROBLEMAS
 
-**H-04. Instrucción de búsqueda cortada en maquinaria**
+<span style="color: #0000FF;">**PROBLEMA #1: Acciones de producción representadas solo con iconos**</span>
 
-- **Dimensión:** diseño inclusivo.
-- **Heurísticas:** reconocimiento antes que recuerdo y diseño estético y minimalista.
-- **Ubicación:** buscador del inventario de maquinaria, en la parte superior derecha.
-- **Evidencia observada:** el texto interior comienza con «Search by code, name, or…» y su parte final no se alcanza a leer en el campo mostrado. No se observa una etiqueta persistente encima del control.
-- **Dificultad prevista:** el usuario no recibe la instrucción completa sobre los datos por los que puede buscar. Además, una instrucción situada únicamente dentro del campo puede dejar de verse al escribir.
-- **Severidad estimada:** 2. Afecta la comprensión del control, aunque no demuestra que la búsqueda esté bloqueada.
-- **Recomendación:** colocar una etiqueta visible, como «Buscar maquinaria», y una ayuda breve con los criterios admitidos. Ajustar el ancho del campo en cada tamaño de pantalla. Verificar por separado que tenga un nombre accesible.
-- **Estado:** mejora propuesta. No se atribuye un incumplimiento de accesibilidad sin inspeccionar el control implementado.
+<span style="color: #0000FF;">**Severidad:** 2 (estimada). Los controles permanecen disponibles, pero reconocer su propósito requiere esfuerzo adicional.</span>
 
-![Evidencia H-04: instrucción de búsqueda recortada en maquinaria](assets/Images%20Chapter%205/Sprint%202/machinery.png)
+<span style="color: #0000FF;">**Heurística violada:** Usability: Reconocimiento antes que recuerdo.</span>
 
-*Fuente: captura machinery.png del informe.*
+<span style="color: #0000FF;">**Problema:** Vista general de producción, acciones debajo de cada proceso. Aparecen dos controles con iconos y sin una etiqueta textual visible al lado. Una persona que usa la plataforma por primera vez puede dudar sobre qué control consulta información y cuál la modifica.</span>
 
-**H-05. Acciones comerciales con etiquetas poco específicas**
+![Figura H-01. Acciones de producción mediante iconos (Sprint 2)](assets/Images%20Chapter%205/Sprint%202/production-overview.png)
 
-- **Dimensión:** arquitectura de información.
-- **Heurísticas:** relación con el mundo real y reconocimiento antes que recuerdo.
-- **Ubicación:** sección de planes del mockup de la Landing Page.
-- **Evidencia observada:** los tres planes utilizan la etiqueta «Learn more» para su acción.
-- **Dificultad prevista:** la etiqueta no anticipa si la siguiente pantalla amplía características, abre un formulario o inicia otro paso comercial.
-- **Severidad estimada:** 2. Los planes se distinguen por su nombre, pero la acción necesita mayor precisión.
-- **Recomendación:** nombrar el resultado real del enlace. Por ejemplo, «Ver características del plan Básico» o «Solicitar información del plan Básico», según el destino implementado. Mantener equivalencia entre EN y ES.
-- **Estado:** recomendación sobre el mockup. Debe contrastarse con la Landing Page desplegada antes de registrarla como defecto vigente.
+*Figura H-01. Acciones de producción mediante iconos (Sprint 2). Fuente: repositorio Molinex.*
 
-**H-06. Resumen de planes sin precio ni indicación visible de cotización**
+<span style="color: #0000FF;">**Recomendación:** acompañar los controles con etiquetas breves, como «Ver detalle» y «Editar», según su función real. Comprobar también sus nombres accesibles y la posibilidad de activarlos con teclado.</span>
 
-- **Dimensión:** arquitectura de información.
-- **Heurística:** relación con el mundo real.
-- **Ubicación:** sección de planes del mismo mockup.
-- **Evidencia observada:** las opciones Basic, Professional y Enterprise muestran prestaciones, pero en ese resumen no aparece un precio ni una indicación expresa de que se necesita cotización.
-- **Dificultad prevista:** el visitante cuenta con información funcional para comparar, pero no sabe cómo obtener las condiciones económicas.
-- **Severidad estimada:** 2. La solicitud de información permanece como alternativa, aunque falta orientar ese paso.
-- **Recomendación:** mostrar las condiciones comerciales aprobadas. Si no existe una tarifa publicada, indicar «Solicitar cotización». No inventar precios. Esta recomendación también debe contrastarse con el criterio de aceptación de US-33.
-- **Estado:** recomendación sobre el mockup. No se verificó su presencia o ausencia en la versión desplegada.
+<span style="color: #0000FF;">**Estado:** mejora propuesta. No se ha verificado una corrección.</span>
 
-![Evidencia H-05 y H-06: mockup de Landing Page, incluida su sección de planes](assets/design/landing-mockup.webp)
+<span style="color: #0000FF;">**PROBLEMA #2: Consulta de recepciones sin filtro visible por periodo**</span>
 
-*Fuente: landing-mockup.webp, sección 4.3.2 del informe. Los hallazgos se refieren al diseño representado en esta imagen.*
+<span style="color: #0000FF;">**Severidad:** 2 (estimada). La consulta sigue siendo posible mediante búsqueda y ordenamiento, aunque exige más pasos.</span>
 
-#### Diseño inclusivo: observaciones y pruebas pendientes
+<span style="color: #0000FF;">**Heurística violada:** Usability: Flexibilidad y eficiencia de uso.</span>
 
-Las capturas del inventario acompañan el color con nombres de estado, como «Operational», «Requires attention» y «Under maintenance». Esto permite reconocer la categoría sin interpretar únicamente el color. Es una característica favorable respecto al criterio de [uso del color de W3C](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html), aunque no acredita la accesibilidad del flujo completo.
+<span style="color: #0000FF;">**Problema:** Listado de recepciones de materia prima. El buscador anuncia consultas por identificador, proveedor o procedencia. La pantalla muestra ordenamiento por fecha y paginación, pero no un control específico de fecha inicial y final. Consultar las recepciones de una semana o de un mes puede requerir revisar varias páginas. Ordenar por fecha no sustituye seleccionar un periodo.</span>
 
-Para completar la evaluación se deben registrar las siguientes pruebas sobre la aplicación ejecutándose:
+![Figura H-02. Listado de recepciones sin filtro de fechas visible (Sprint 2)](assets/Images%20Chapter%205/Sprint%202/raw-material-receptions.png)
 
-| Aspecto | Comprobación pendiente | Evidencia que se debe conservar |
+*Figura H-02. Listado de recepciones sin filtro de fechas visible (Sprint 2). Fuente: repositorio Molinex.*
+
+<span style="color: #0000FF;">**Recomendación:** incorporar filtros de fecha desde/hasta, mostrar cuáles están activos y ofrecer «Limpiar filtros». Verificar que funcionen junto con la búsqueda existente.</span>
+
+<span style="color: #0000FF;">**Estado:** mejora propuesta para la vista mostrada. La sugerencia de incorporar filtros también aparece en la entrevista de Yeisen Maculupu Beckam (5.3.2); no se especifica allí un filtro por fechas.</span>
+
+<span style="color: #0000FF;">**PROBLEMA #3: Indicadores de calidad sin una explicación visible de su cálculo**</span>
+
+<span style="color: #0000FF;">**Severidad:** 2 (estimada). Los valores están visibles, pero su interpretación requiere contexto adicional.</span>
+
+<span style="color: #0000FF;">**Heurística violada:** Usability: Ayuda y documentación.</span>
+
+<span style="color: #0000FF;">**Problema:** Pantalla de resultados de calidad. Se muestran porcentajes de arroz entero, arroz quebrado y rendimiento. En la captura no se observa una explicación de la fórmula ni de la base utilizada para el rendimiento. Los usuarios pueden interpretar de manera diferente un indicador o desconocer qué registros intervienen en él.</span>
+
+![Figura H-03. Indicadores de calidad (Sprint 2)](assets/Images%20Chapter%205/Sprint%202/quality-results.png)
+
+*Figura H-03. Indicadores de calidad (Sprint 2). Fuente: repositorio Molinex.*
+
+<span style="color: #0000FF;">**Recomendación:** añadir una ayuda junto al indicador con su significado, fórmula validada con el dominio, unidad, periodo y tratamiento de datos insuficientes. No representar falta de información como 0 %.</span>
+
+<span style="color: #0000FF;">**Estado:** mejora propuesta. Debe comprobarse si existe ayuda adicional que no aparezca en la captura. Jackeline Leon solicitó explicaciones para interpretar los indicadores (5.3.2).</span>
+
+<span style="color: #0000FF;">**PROBLEMA #4: Instrucción de búsqueda cortada en maquinaria**</span>
+
+<span style="color: #0000FF;">**Severidad:** 2 (estimada). El campo sigue disponible, aunque la instrucción incompleta dificulta su comprensión.</span>
+
+<span style="color: #0000FF;">**Heurística violada:** Inclusive Design: Considerar la situación (legibilidad de las instrucciones).</span>
+
+<span style="color: #0000FF;">**Problema:** Buscador del inventario de maquinaria, en la parte superior derecha. El texto interior comienza con «Search by code, name, or…» y su parte final no se alcanza a leer en el campo mostrado. No se observa una etiqueta persistente encima del control. El usuario no recibe la instrucción completa sobre los datos por los que puede buscar. Además, una instrucción situada únicamente dentro del campo puede dejar de verse al escribir.</span>
+
+![Figura H-04. Campo de búsqueda de maquinaria (Sprint 2)](assets/Images%20Chapter%205/Sprint%202/machinery.png)
+
+*Figura H-04. Campo de búsqueda de maquinaria (Sprint 2). Fuente: repositorio Molinex.*
+
+<span style="color: #0000FF;">**Recomendación:** colocar una etiqueta visible, como «Buscar maquinaria», y una ayuda breve con los criterios admitidos. Ajustar el ancho del campo en cada tamaño de pantalla. Verificar por separado que tenga un nombre accesible.</span>
+
+<span style="color: #0000FF;">**Estado:** mejora propuesta. Paula Chávez recomendó mejorar la claridad general de la interfaz (5.3.2), sin identificar específicamente este buscador. No se atribuye un incumplimiento de accesibilidad sin inspeccionar el control implementado.</span>
+
+<span style="color: #0000FF;">**PROBLEMA #5: Acciones comerciales con etiquetas poco específicas**</span>
+
+<span style="color: #0000FF;">**Severidad:** 2 (estimada). Los planes son identificables, pero el destino de la acción resulta ambiguo.</span>
+
+<span style="color: #0000FF;">**Heurística violada:** Information Architecture: Is it usable?</span>
+
+<span style="color: #0000FF;">**Problema:** Sección de planes del mockup de la Landing Page. Los tres planes utilizan la etiqueta «Learn more» para su acción. La etiqueta no anticipa si la siguiente pantalla amplía características, abre un formulario o inicia otro paso comercial.</span>
+
+![Figura H-05. Botones Learn more en los planes (mockup)](assets/design/landing-mockup.webp)
+
+*Figura H-05. Botones Learn more en los planes (mockup). Fuente: repositorio Molinex.*
+
+<span style="color: #0000FF;">**Recomendación:** nombrar el resultado real del enlace. Por ejemplo, «Ver características del plan Básico» o «Solicitar información del plan Básico», según el destino implementado. Mantener equivalencia entre EN y ES.</span>
+
+<span style="color: #0000FF;">**Estado:** recomendación sobre el mockup. Debe contrastarse con la Landing Page desplegada antes de registrarla como defecto vigente.</span>
+
+<span style="color: #0000FF;">**PROBLEMA #6: Resumen de planes sin precio ni indicación visible de cotización**</span>
+
+<span style="color: #0000FF;">**Severidad:** 2 (estimada). Las prestaciones se pueden comparar, pero las condiciones económicas requieren una consulta adicional.</span>
+
+<span style="color: #0000FF;">**Heurística violada:** Information Architecture: Is it findable?</span>
+
+<span style="color: #0000FF;">**Problema:** Sección de planes del mismo mockup. Las opciones Basic, Professional y Enterprise muestran prestaciones, pero en ese resumen no aparece un precio ni una indicación expresa de que se necesita cotización. El visitante cuenta con información funcional para comparar, pero no sabe cómo obtener las condiciones económicas.</span>
+
+![Figura H-06. Planes Basic, Professional y Enterprise sin precio visible (mockup)](assets/design/landing-mockup.webp)
+
+*Figura H-06. Planes Basic, Professional y Enterprise sin precio visible (mockup). Fuente: repositorio Molinex.*
+
+<span style="color: #0000FF;">**Recomendación:** mostrar las condiciones comerciales aprobadas. Si no existe una tarifa publicada, indicar «Solicitar cotización». No inventar precios. Jackeline Leon solicitó mayor información sobre los planes (5.3.2), sin especificar que el precio fuera el problema. Esta recomendación también debe contrastarse con el criterio de aceptación de US-33.</span>
+
+<span style="color: #0000FF;">**Estado:** recomendación sobre el mockup. No se verificó su presencia o ausencia en la versión desplegada.</span>
+
+#### Comprobaciones complementarias y seguimiento
+
+
+<span style="color: #0000FF;">Las capturas del inventario acompañan el color con nombres de estado, como «Operational», «Requires attention» y «Under maintenance». Esto permite reconocer la categoría sin interpretar únicamente el color. Es una característica favorable respecto al criterio de [uso del color de W3C](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html), aunque no acredita la accesibilidad del flujo completo.</span>
+
+<span style="color: #0000FF;">Para completar la evaluación se deben registrar las siguientes pruebas sobre la aplicación ejecutándose:</span>
+
+| <span style="color: #0000FF;">Aspecto</span> | <span style="color: #0000FF;">Comprobación pendiente</span> | <span style="color: #0000FF;">Evidencia que se debe conservar</span> |
 | --- | --- | --- |
-| Teclado | Recorrer navegación, formularios, filtros y paginación sin ratón, comprobando el orden y la visibilidad del foco. | Recorrido reproducible, navegador, versión evaluada y resultado. |
-| Controles e imágenes | Verificar los nombres accesibles de los botones con iconos y las alternativas de las imágenes informativas. | Inspección del árbol de accesibilidad y prueba con lector de pantalla. |
-| Contraste | Medir texto y fondo con los colores reales de la implementación. | Colores, relación medida y criterio aplicado. Una captura comprimida no es suficiente para afirmar cumplimiento. |
-| Adaptación de la interfaz | Revisar zoom y tamaños de pantalla para localizar etiquetas cortadas, controles ocultos o desplazamientos que dificulten la tarea. | Capturas con dimensiones, zoom y pasos registrados. |
-| Formularios y errores | Enviar datos vacíos, inválidos y válidos; comprobar mensajes, conservación de datos y corrección del error. | Datos utilizados, resultado esperado, resultado observado y captura. |
+| <span style="color: #0000FF;">Teclado</span> | <span style="color: #0000FF;">Recorrer navegación, formularios, filtros y paginación sin ratón, comprobando el orden y la visibilidad del foco.</span> | <span style="color: #0000FF;">Recorrido reproducible, navegador, versión evaluada y resultado.</span> |
+| <span style="color: #0000FF;">Controles e imágenes</span> | <span style="color: #0000FF;">Verificar los nombres accesibles de los botones con iconos y las alternativas de las imágenes informativas.</span> | <span style="color: #0000FF;">Inspección del árbol de accesibilidad y prueba con lector de pantalla.</span> |
+| <span style="color: #0000FF;">Contraste</span> | <span style="color: #0000FF;">Medir texto y fondo con los colores reales de la implementación.</span> | <span style="color: #0000FF;">Colores, relación medida y criterio aplicado. Una captura comprimida no es suficiente para afirmar cumplimiento.</span> |
+| <span style="color: #0000FF;">Adaptación de la interfaz</span> | <span style="color: #0000FF;">Revisar zoom y tamaños de pantalla para localizar etiquetas cortadas, controles ocultos o desplazamientos que dificulten la tarea.</span> | <span style="color: #0000FF;">Capturas con dimensiones, zoom y pasos registrados.</span> |
+| <span style="color: #0000FF;">Formularios y errores</span> | <span style="color: #0000FF;">Enviar datos vacíos, inválidos y válidos; comprobar mensajes, conservación de datos y corrección del error.</span> | <span style="color: #0000FF;">Datos utilizados, resultado esperado, resultado observado y captura.</span> |
 
-Estas pruebas se apoyan en las referencias de W3C sobre [operación mediante teclado](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html), [contenido no textual](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html) y [contraste](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html). No se registran como pruebas aprobadas en esta revisión.
+<span style="color: #0000FF;">Estas pruebas se apoyan en las referencias de W3C sobre [operación mediante teclado](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html), [contenido no textual](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html) y [contraste](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html). No se registran como pruebas aprobadas en esta revisión.</span>
 
 #### Seguimiento de mejoras
 
-| Hallazgo | Próximo paso | Criterio para cerrar la observación |
+| <span style="color: #0000FF;">Hallazgo</span> | <span style="color: #0000FF;">Próximo paso</span> | <span style="color: #0000FF;">Criterio para cerrar la observación</span> |
 | --- | --- | --- |
-| H-01 | Aclarar las acciones de producción. | El usuario distingue consulta y edición; se comprueban nombres accesibles y operación por teclado. |
-| H-02 | Facilitar la consulta de recepciones por periodo. | El rango de fechas devuelve los registros correspondientes y puede limpiarse. |
-| H-03 | Explicar los indicadores. | La ayuda coincide con la fórmula de negocio y diferencia datos insuficientes de cero observado. |
-| H-04 | Mostrar completa la instrucción del buscador. | El control conserva una etiqueta legible al escribir, ampliar y cambiar de pantalla. |
-| H-05 | Revisar los destinos y textos comerciales. | La etiqueta describe la acción que realmente ejecuta el enlace de cada plan. |
-| H-06 | Aclarar cómo conocer el precio. | Cada plan muestra condiciones aprobadas o una indicación explícita de cotización. |
+| <span style="color: #0000FF;">Problema #1</span> | <span style="color: #0000FF;">Aclarar las acciones de producción.</span> | <span style="color: #0000FF;">El usuario distingue consulta y edición; se comprueban nombres accesibles y operación por teclado.</span> |
+| <span style="color: #0000FF;">Problema #2</span> | <span style="color: #0000FF;">Facilitar la consulta de recepciones por periodo.</span> | <span style="color: #0000FF;">El rango de fechas devuelve los registros correspondientes y puede limpiarse.</span> |
+| <span style="color: #0000FF;">Problema #3</span> | <span style="color: #0000FF;">Explicar los indicadores.</span> | <span style="color: #0000FF;">La ayuda coincide con la fórmula de negocio y diferencia datos insuficientes de cero observado.</span> |
+| <span style="color: #0000FF;">Problema #4</span> | <span style="color: #0000FF;">Mostrar completa la instrucción del buscador.</span> | <span style="color: #0000FF;">El control conserva una etiqueta legible al escribir, ampliar y cambiar de pantalla.</span> |
+| <span style="color: #0000FF;">Problema #5</span> | <span style="color: #0000FF;">Revisar los destinos y textos comerciales.</span> | <span style="color: #0000FF;">La etiqueta describe la acción que realmente ejecuta el enlace de cada plan.</span> |
+| <span style="color: #0000FF;">Problema #6</span> | <span style="color: #0000FF;">Aclarar cómo conocer el precio.</span> | <span style="color: #0000FF;">Cada plan muestra condiciones aprobadas o una indicación explícita de cotización.</span> |
 
-**Correcciones verificadas:** ninguna en esta revisión. Los seis hallazgos permanecen como recomendaciones hasta comprobar la versión implementada y conservar evidencia del resultado. Las capturas y la entrevista ya presentan varias funciones útiles; en particular, la navegación por módulos, el historial por máquina y la protección del lote durante la edición. Las mejoras propuestas se concentran en hacer más claras las acciones, facilitar las consultas y explicar mejor la información presentada.
+<span style="color: #0000FF;">**Correcciones verificadas:** ninguna en esta revisión. Los seis hallazgos permanecen como recomendaciones hasta comprobar la versión implementada y conservar evidencia del resultado. Las capturas y las entrevistas ya presentan varias funciones útiles; en particular, la navegación por módulos, el historial por máquina y la protección del lote durante la edición. Las mejoras propuestas se concentran en hacer más claras las acciones, facilitar las consultas y explicar mejor la información presentada.</span>
 
-La sugerencia de añadir precios a la recepción de materia prima, registrada en la entrevista, debe analizarse también como una posible ampliación funcional. Por sí sola no demuestra un incumplimiento heurístico si ese dato no pertenece al alcance aprobado.
+<span style="color: #0000FF;">La sugerencia de añadir precios a la recepción de materia prima, registrada en la entrevista, debe analizarse también como una posible ampliación funcional. Por sí sola no demuestra un incumplimiento heurístico si ese dato no pertenece al alcance aprobado.</span>
 
 #### Referencias
 
-- Nielsen, J. (1994, revisión de 2024). [10 Usability Heuristics for User Interface Design](https://www.nngroup.com/articles/ten-usability-heuristics/). Nielsen Norman Group.
-- Nielsen, J. (1994). [Severity Ratings for Usability Problems](https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/). Nielsen Norman Group.
-- W3C WAI. [Understanding Success Criterion 1.1.1: Non-text Content](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html).
-- W3C WAI. [Understanding Success Criterion 1.4.1: Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html).
-- W3C WAI. [Understanding Success Criterion 1.4.3: Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html).
-- W3C WAI. [Understanding Success Criterion 2.1.1: Keyboard](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html).
 
+- <span style="color: #0000FF;">Nielsen, J. (1994, revisión de 2024). [10 Usability Heuristics for User Interface Design](https://www.nngroup.com/articles/ten-usability-heuristics/). Nielsen Norman Group.</span>
+- <span style="color: #0000FF;">Nielsen, J. (1994). [Severity Ratings for Usability Problems](https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/). Nielsen Norman Group.</span>
+- <span style="color: #0000FF;">W3C WAI. [Understanding Success Criterion 1.1.1: Non-text Content](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html).</span>
+- <span style="color: #0000FF;">W3C WAI. [Understanding Success Criterion 1.4.1: Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html).</span>
+- <span style="color: #0000FF;">W3C WAI. [Understanding Success Criterion 1.4.3: Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html).</span>
+- <span style="color: #0000FF;">W3C WAI. [Understanding Success Criterion 2.1.1: Keyboard](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html).</span>
 ## 5.4 Video About-the-Product
 
 | Elemento | Registro disponible al revisar TB2 |
