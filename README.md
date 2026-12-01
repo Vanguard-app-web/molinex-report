@@ -1972,7 +1972,6 @@ El modelado se separa por producto de software y por límite funcional. Cada Bou
 #### Frontend Class Diagrams
 
 
-
 ##### Production Management Frontend
 
 <p align="center">
@@ -2822,6 +2821,26 @@ Link:https://trello.com/invite/b/6aa9c4fdfc659047df591de0/ATTI907effe44c9315a415
 ![Sprint Backlog 4.png](assets/Images%20Chapter%205/Sprint%204/Sprint%20Backlog%204.png)
 
 ### 5.2.4.4. Development Evidence for Sprint Review
+
+La integración final incorpora identidad y acceso, maquinaria y mantenimiento, lecturas operativas, reportes y experiencia comercial. La tabla siguiente usa objetos de commit reales alcanzables desde develop; el nombre de feature se informa cuando puede reconstruirse del merge. Las fechas se expresan en Lima. Sin cuerpo adicional significa que el mensaje no tiene un segundo párrafo.
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Commited on (Date) |
+| --- | --- | --- | --- | --- | --- |
+| molinex-platform | feature/reporting-analytics-api | 0be7d0f | feat(reporting): expose tenant scoped report endpoints | Sin cuerpo adicional | 30/11/2026 01:49 |
+| molinex-platform | feature/operational-intelligence-api | ddbcfad | feat(operations): deliver simulated alerts through http adapter | Sin cuerpo adicional | 30/11/2026 02:15 |
+| molinex-platform | develop (alcanzable) | b8dc650 | style(iam): remove trailing controller whitespace. | Sin cuerpo adicional | 30/11/2026 03:15 |
+| molinex-platform | feature/rich-plan-catalog | 749c542 | feat(plans): publish detailed plan benefits | Sin cuerpo adicional | 30/11/2026 16:37 |
+| molinex-webapp | feature/quality-reporting-validation | bb6dc0e | test(waste): verify recorded timestamps preserve their instant | Sin cuerpo adicional | 30/11/2026 12:54 |
+| molinex-webapp | feature/maintenance-purchase-validation | af2d7c3 | docs(purchase): document checkout recovery and registration checks | Sin cuerpo adicional | 30/11/2026 13:09 |
+| molinex-webapp | develop (alcanzable) | 30dac89 | docs(readme): link completed frontend verification guides. | Sin cuerpo adicional | 30/11/2026 14:01 |
+| molinex-webapp | feature/rich-plan-catalog | 8bc8a4a | feat(plans): display detailed plan benefits | Sin cuerpo adicional | 30/11/2026 16:40 |
+| molinex-website | feature/contact-commercial-inquiries | c696f57 | test(contact): verify failure recovery without automatic retries. | Sin cuerpo adicional | 01/12/2026 00:43 |
+| molinex-website | feature/plans-public-catalog | 4c9b4fc | test(plans): verify stale catalog response handling. | Sin cuerpo adicional | 30/11/2026 23:21 |
+| molinex-website | develop (alcanzable) | 22bd59e | refactor(landing): establish modular shell and local runtime. | Sin cuerpo adicional | 30/11/2026 22:53 |
+| molinex-website | develop (alcanzable) | a50797a | chore(release): prepare version 4.0.0. | Sin cuerpo adicional | 01/12/2026 04:14 |
+
+Historiales: [molinex-platform](https://github.com/Vanguard-app-web/molinex-platform/commits/develop/); [molinex-webapp](https://github.com/Vanguard-app-web/molinex-webapp/commits/develop/); [molinex-website](https://github.com/Vanguard-app-web/molinex-website/commits/develop/).
+
 ### 5.2.4.5. Execution Evidence for Sprint Review
 
 Se verificó el acceso y la consulta de información en la aplicación desplegada con cuentas sandbox de administrador, operador y técnico de mantenimiento. Las capturas muestran datos preexistentes; el formulario correctivo se abrió sin registrar una intervención nueva. La vista de alertas no presenta alertas activas, por lo que no demuestra el recorrido completo de reconocimiento.
