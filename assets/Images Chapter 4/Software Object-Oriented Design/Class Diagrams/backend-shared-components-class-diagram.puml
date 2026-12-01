@@ -1,0 +1,81 @@
+@startuml
+title Backend Shared Components
+left to right direction
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 28
+skinparam ranksep 32
+hide empty members
+package "Domain" #E8F4D4 {
+  interface IAggregateRoot
+  abstract class AggregateRoot
+  abstract class AuditableAggregateRoot
+  interface IEvent
+  interface IIntegrationEvent
+  interface IEntityId
+  class Weight <<Value Object>> {
++ Value: decimal
++ Unit: MeasurementUnit
+}
+  enum MeasurementUnit
+  class Error {
++ Code: string
++ Message: string
++ Type: EErrorType
+}
+}
+package "Application" #EAF3F8 {
+  class Result {
++ Value: object
++ IsSuccess: boolean
++ Error: Error
+}
+  interface IEventHandler
+  interface ICurrentMillContext
+  interface ICurrentMillContextAccessor
+  interface IIntegrationEventOutbox
+}
+package "Persistence and Pipeline" #F0E6FA {
+  class AppDbContext {
++ SaveChangesAsync()
+}
+  abstract class BaseRepository
+  class UnitOfWork {
++ Complete()
+}
+  class CurrentMillContext {
++ MillId: long
++ Set(millId)
++ Clear()
+}
+  class DispatchDomainEventsInterceptor {
++ SavingChangesAsync()
+}
+  class IntegrationEventOutbox {
++ Add(event)
+}
+  class OutboxMessage {
++ Id: Guid
++ Type: string
++ Payload: string
++ OccurredAt: DateTime
++ ProcessedAt: DateTime
+}
+}
+AggregateRoot ..|> IAggregateRoot
+AuditableAggregateRoot --|> AggregateRoot
+Weight --> MeasurementUnit
+Result --> Error
+IEventHandler ..> IEvent
+ICurrentMillContextAccessor --|> ICurrentMillContext
+CurrentMillContext ..|> ICurrentMillContextAccessor
+BaseRepository --> AppDbContext
+UnitOfWork --> AppDbContext
+DispatchDomainEventsInterceptor --> AppDbContext
+IntegrationEventOutbox ..|> IIntegrationEventOutbox
+IntegrationEventOutbox --> OutboxMessage
+IIntegrationEventOutbox ..> IIntegrationEvent
+@enduml

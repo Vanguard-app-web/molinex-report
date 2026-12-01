@@ -4,61 +4,61 @@
 title Identity and Access Management - Design-Level Event Storming
 top to bottom direction
 
-rectangle "User Administration\n[View / Read Model]" as view_admin_register #B9D98A
-rectangle "Administrator\n[Actor]" as actor_admin_register #FFF3A6
-rectangle "Register User\n[Command]" as command_register #A9C7F7
-rectangle "User\n[Aggregate Root]" as aggregate_register #FFE27A
-rectangle "User Registered\n[Domain Event]" as event_registered #FFB26B
-rectangle "User Directory\n[View / Read Model]" as view_directory_out #B9D98A
+rectangle "Paid Purchase\n[View / Read Model]" as paid_purchase #B9D98A
+rectangle "New Customer\n[Actor]" as customer #FFF3A6
+rectangle "Register Paid Administrator\n[Command]" as paid_registration #A9C7F7
+rectangle "Validate Paid Purchase\n[Business Process / Policy]" as purchase_policy #C9A7E8
+rectangle "Commercial Engagement ACL\n[External Bounded Context]" as commercial_acl #EDF5FC
+rectangle "Rice Mill\n[Aggregate Root]" as mill #FFE27A
+rectangle "User\n[Aggregate Root]" as administrator #FFE27A
+rectangle "User Registered\n[Domain Event]" as admin_event #FFB26B
 
-rectangle "User Directory\n[View / Read Model]" as view_directory_in #B9D98A
-rectangle "Administrator\n[Actor]" as actor_admin_role #FFF3A6
-rectangle "Assign Role\n[Command]" as command_role #A9C7F7
-rectangle "User\n[Aggregate Root]" as aggregate_role #FFE27A
-rectangle "Role Assigned\n[Domain Event]" as event_role #FFB26B
-rectangle "Role-Based Authorized\nFunctions\n[View / Read Model]" as view_functions #B9D98A
+rectangle "User Administration\n[View / Read Model]" as user_admin #B9D98A
+rectangle "Administrator\n[Actor]" as admin_actor #FFF3A6
+rectangle "Register Member\n[Command]" as register_member #A9C7F7
+rectangle "User\n[Aggregate Root]" as member #FFE27A
+rectangle "User Registered\n[Domain Event]" as member_event #FFB26B
+rectangle "User Directory\n[View / Read Model]" as directory #B9D98A
 
-rectangle "Sign-In View\n[View / Read Model]" as view_sign_in #B9D98A
-rectangle "Platform User\n[Actor]" as actor_sign_in #FFF3A6
-rectangle "Authenticate User\n[Command]" as command_authenticate #A9C7F7
-rectangle "User\n[Aggregate Root]" as aggregate_authenticate #FFE27A
-rectangle "User Authenticated\n[Domain Event]" as event_authenticated #FFB26B
-rectangle "Authenticated Session\n[View / Read Model]" as view_session #B9D98A
+rectangle "Sign-In View\n[View / Read Model]" as sign_in_view #B9D98A
+rectangle "Platform User\n[Actor]" as sign_in_actor #FFF3A6
+rectangle "Sign In\n[Command]" as sign_in #A9C7F7
+rectangle "User\n[Aggregate Root]" as authenticated_user #FFE27A
+rectangle "Authenticated Session\n[View / Read Model]" as session #B9D98A
 
-rectangle "User Profile\n[View / Read Model]" as view_profile_in #B9D98A
-rectangle "Platform User\n[Actor]" as actor_profile #FFF3A6
-rectangle "Update User Profile\n[Command]" as command_profile #A9C7F7
-rectangle "User\n[Aggregate Root]" as aggregate_profile #FFE27A
-rectangle "User Profile Updated\n[Domain Event]" as event_profile #FFB26B
-rectangle "User Profile\n[View / Read Model]" as view_profile_out #B9D98A
+rectangle "User Directory and Profile\n[View / Read Model]" as management_view #B9D98A
+rectangle "Administrator / Platform User\n[Actor]" as management_actor #FFF3A6
+rectangle "Update Profile / Assign Role / Sign Out\n[Commands]" as management_commands #A9C7F7
+rectangle "User\n[Aggregate Root]" as managed_user #FFE27A
+rectangle "Updated User and Permissions\n[View / Read Model]" as managed_view #B9D98A
 
-view_admin_register -right[dashed]-> actor_admin_register
-actor_admin_register -right-> command_register
-command_register -right-> aggregate_register
-aggregate_register -right-> event_registered
-event_registered -right-> view_directory_out
+paid_purchase -right[dashed]-> customer
+customer -right-> paid_registration
+paid_registration -right-> purchase_policy
+purchase_policy -up[dashed]-> commercial_acl
+purchase_policy -right-> mill
+mill -right-> administrator
+administrator -right-> admin_event
 
-view_directory_in -right[dashed]-> actor_admin_role
-actor_admin_role -right-> command_role
-command_role -right-> aggregate_role
-aggregate_role -right-> event_role
-event_role -right-> view_functions
+user_admin -right[dashed]-> admin_actor
+admin_actor -right-> register_member
+register_member -right-> member
+member -right-> member_event
+member_event -right-> directory
 
-view_sign_in -right[dashed]-> actor_sign_in
-actor_sign_in -right-> command_authenticate
-command_authenticate -right-> aggregate_authenticate
-aggregate_authenticate -right-> event_authenticated
-event_authenticated -right-> view_session
+sign_in_view -right[dashed]-> sign_in_actor
+sign_in_actor -right-> sign_in
+sign_in -right-> authenticated_user
+authenticated_user -right-> session
 
-view_profile_in -right[dashed]-> actor_profile
-actor_profile -right-> command_profile
-command_profile -right-> aggregate_profile
-aggregate_profile -right-> event_profile
-event_profile -right-> view_profile_out
+management_view -right[dashed]-> management_actor
+management_actor -right-> management_commands
+management_commands -right-> managed_user
+managed_user -right-> managed_view
 
-actor_admin_register -[hidden]down-> actor_admin_role
-actor_admin_role -[hidden]down-> actor_sign_in
-actor_sign_in -[hidden]down-> actor_profile
+customer -[hidden]down-> admin_actor
+admin_actor -[hidden]down-> sign_in_actor
+sign_in_actor -[hidden]down-> management_actor
 
 legend bottom
   |= Color |= EventStorming Element |
@@ -67,8 +67,7 @@ legend bottom
   |<#FFE27A> | Aggregate Root |
   |<#FFB26B> | Domain Event |
   |<#C9A7E8> | Business Process / Policy |
-  |<#F5A3D7> | External System |
+  |<#EDF5FC> | External Bounded Context / ACL |
   |<#B9D98A> | View / Read Model |
-  |<#FF8A80> | Question / Risk |
 endlegend
 @enduml

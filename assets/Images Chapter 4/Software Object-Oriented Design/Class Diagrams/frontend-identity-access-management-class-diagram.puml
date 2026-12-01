@@ -1,203 +1,116 @@
 @startuml
+title Identity and Access Management - Frontend Classes
 left to right direction
-
-package "Application" {
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 28
+skinparam ranksep 32
+hide empty members
+package "Presentation" #DCEEF8 {
+  class SignInForm <<Vue View>>
+  class UserForm <<Vue View>>
+  class UserList <<Vue View>>
+  class RoleAssignmentForm <<Vue View>>
+  class ProfileView <<Vue View>>
+  class AccessDenied <<Vue View>>
+}
+package "Application" #EAF3F8 {
   class useIamStore <<Pinia Store>> {
-    +currentSession : AuthenticatedSession?
-    +users : User[]
-    +roles : Role[]
-    +permissions : Permission[]
-    +usersLoaded : boolean
-    +errors : string[]
-    +signIn(command : SignInCommand) : Promise<void>
-    +signUp(command : SignUpCommand) : Promise<void>
-    +signOut() : void
-    +fetchUsers() : Promise<void>
-    +assignRole(userId : UserId, role : Role) : Promise<void>
-    +updateProfile(userId : UserId, profile : UserProfile) : Promise<void>
-  }
+    + currentUser: User
+    + users: User[]
+    + isAuthenticated: boolean
+    + signIn(command)
+    + signUp(command)
+    + registerUser(command)
+    + assignRole(userId, role)
+    + updateProfile(data)
+    + signOut()
+
+}
   class SignInCommand <<Command>> {
-    +email : string
-    +password : string
-  }
++ email: string
++ password: string
+}
   class SignUpCommand <<Command>> {
-    +email : string
-    +password : string
-    +fullName : string
-  }
++ email: string
++ password: string
++ fullName: string
 }
+  class RegisterUserCommand <<Command>> {
++ email: string
++ role: string
+}
+}
+package "Domain" #E8F4D4 {
+  class User <<Entity>> {
+    + id: UserId
+    + email: EmailAddress
+    + profile: UserProfile
+    + role: Role
+    + status: AccountStatus
 
-package "Domain Model" {
-  class User <<Aggregate Root>> {
-    -#id : UserId
-    -#email : EmailAddress
-    -#profile : UserProfile
-    -#role : Role
-    -#status : AccountStatus
-    +id : UserId
-    +email : EmailAddress
-    +profile : UserProfile
-    +role : Role
-    +status : AccountStatus
-    +assignRole(role : Role) : void
-    +updateProfile(profile : UserProfile) : void
-  }
-  class UserId <<Value Object>> {
-    -#value : string
-  }
-  class EmailAddress <<Value Object>> {
-    -#value : string
-    +isValid() : boolean
-  }
-  class FullName <<Value Object>> {
-    -#value : string
-  }
-  class JobTitle <<Value Object>> {
-    -#value : string
-  }
-  class PhoneNumber <<Value Object>> {
-    -#value : string
-  }
+}
   class UserProfile <<Value Object>> {
-    -#fullName : FullName
-    -#jobTitle : JobTitle
-    -#phoneNumber : PhoneNumber
-  }
+    + fullName: FullName
+    + jobTitle: JobTitle
+    + phoneNumber: PhoneNumber
+
+}
   class Role <<Value Object>> {
-    -#type : RoleType
-    -#permissions : Permission[]
-    +allows(permission : Permission) : boolean
-  }
+    + type: RoleType
+    + permissions: Permission[]
+
+}
   class AuthenticatedSession <<Value Object>> {
-    -#userId : UserId
-    -#token : AccessToken
-    -#role : Role
-    +isAuthenticated() : boolean
-  }
-  class AccessToken <<Value Object>> {
-    -#value : string
-  }
-  enum RoleType <<Enumeration>> {
-    ADMINISTRATOR
-    MAINTENANCE_TECHNICIAN
-    PRODUCTION_OPERATOR
-  }
-  enum Permission <<Enumeration>> {
-    MANAGE_USERS
-    MANAGE_PRODUCTION
-    MANAGE_MAINTENANCE
-    VIEW_OPERATIONAL_INFORMATION
-    VIEW_REPORTS
-  }
-  enum AccountStatus <<Enumeration>> {
-    ACTIVE
-    INACTIVE
-    LOCKED
-  }
-}
+    + user: User
+    + accessToken: AccessToken
 
-package "Infrastructure" {
-  class IamApi <<HTTP Adapter>> {
-    -#signInEndpoint : BaseEndpoint
-    -#signUpEndpoint : BaseEndpoint
-    -#usersEndpoint : BaseEndpoint
-    -#profileEndpoint : BaseEndpoint
-    +signIn(request : SignInRequest) : Promise<SignInResource>
-    +signUp(request : SignUpRequest) : Promise<UserResource>
-    +getUsers() : Promise<UserResource[]>
-    +updateProfile(resource : UserResource) : Promise<UserResource>
-  }
+}
+}
+package "Infrastructure" #F0E6FA {
+  class IamApi <<API Client>> {
+    + signIn(data)
+    + signUp(data)
+    + signOut()
+    + getUsers()
+    + updateProfile(data)
+    + assignRole(id, role)
+
+}
+  class TokenStorage {
++ get()
++ set(token)
++ clear()
+}
   class SignInAssembler <<Assembler>> {
-    +{static} toRequest(command : SignInCommand) : SignInRequest
-    +{static} toSession(resource : SignInResource) : AuthenticatedSession
-  }
++ toRequest(command)
++ toSession(resource)
+}
   class SignUpAssembler <<Assembler>> {
-    +{static} toRequest(command : SignUpCommand) : SignUpRequest
-    +{static} toEntity(resource : UserResource) : User
-  }
++ toRequest(command)
++ toUser(resource)
+}
   class UserAssembler <<Assembler>> {
-    +{static} toEntity(resource : UserResource) : User
-    +{static} toResource(entity : User) : UserResource
-    +{static} toEntities(response) : User[]
-  }
-  interface SignInRequest <<Resource>> <<(R,#FF7700)>> {
-    +email : string
-    +password : string
-  }
-  interface SignUpRequest <<Resource>> <<(R,#FF7700)>> {
-    +email : string
-    +password : string
-    +fullName : string
-  }
-  interface SignInResource <<Resource>> <<(R,#FF7700)>> {
-    +userId : string
-    +token : string
-    +role : string
-    +permissions : string[]
-  }
-  interface UserResource <<Resource>> <<(R,#FF7700)>> {
-    +id : string
-    +email : string
-    +fullName : string
-    +jobTitle : string
-    +phoneNumber : string
-    +role : string
-    +permissions : string[]
-    +status : string
-  }
-  class TokenStorage <<Storage Adapter>> {
-    +save(token : AccessToken) : void
-    +get() : AccessToken?
-    +clear() : void
-  }
-  class authenticationGuard <<Router Guard>> {
-    +canActivate() : boolean
-  }
-  class iamInterceptor <<HTTP Interceptor>> {
-    +onRequest(config) : object
-  }
++ toEntity(resource): User
 }
-
-package "Shared Kernel (reference)" {
-  class BaseApi <<Shared Infrastructure>>
-  class BaseEndpoint <<Shared Infrastructure>>
 }
-
+SignInForm --> useIamStore
+UserForm --> useIamStore
+UserList --> useIamStore
+RoleAssignmentForm --> useIamStore
+ProfileView --> useIamStore
+useIamStore --> IamApi
+useIamStore --> TokenStorage
 useIamStore o-- User
 useIamStore o-- AuthenticatedSession
-useIamStore ..> IamApi
-useIamStore ..> SignInAssembler
-useIamStore ..> SignUpAssembler
-useIamStore ..> UserAssembler
-useIamStore ..> TokenStorage
-useIamStore ..> SignInCommand : handles
-useIamStore ..> SignUpCommand : handles
-SignInAssembler ..> SignInCommand : uses
-SignInAssembler ..> SignInRequest : creates
-SignInAssembler ..> SignInResource : uses
-SignInAssembler ..> AuthenticatedSession : creates
-SignUpAssembler ..> SignUpCommand : uses
-SignUpAssembler ..> SignUpRequest : creates
-SignUpAssembler ..> UserResource : uses
-SignUpAssembler ..> User : creates
-UserAssembler ..> UserResource : maps
-UserAssembler ..> User : maps
-User *-- UserId
-User *-- EmailAddress
 User *-- UserProfile
 User *-- Role
-User --> AccountStatus
-UserProfile *-- FullName
-UserProfile *-- JobTitle
-UserProfile *-- PhoneNumber
-Role *-- RoleType
-Role *-- Permission
-AuthenticatedSession *-- UserId : references by identity
-AuthenticatedSession *-- AccessToken
-AuthenticatedSession *-- Role
-IamApi --|> BaseApi
-IamApi *-- BaseEndpoint
-authenticationGuard ..> useIamStore
-iamInterceptor ..> TokenStorage
+IamApi ..> SignInAssembler
+IamApi ..> SignUpAssembler
+IamApi ..> UserAssembler
+SignInAssembler ..> SignInCommand
+SignUpAssembler ..> SignUpCommand
 @enduml
-

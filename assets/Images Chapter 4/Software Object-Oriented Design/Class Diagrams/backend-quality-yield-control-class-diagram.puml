@@ -1,445 +1,135 @@
 @startuml
+title Quality and Yield Control - Backend Classes
 left to right direction
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 28
+skinparam ranksep 32
 hide empty members
-
-package "Molinex.QualityYieldControl.Interfaces.Rest" as Interfaces {
+package "Interfaces" #DCEEF8 {
   class QualityAssessmentsController <<REST Controller>> {
-    -commandService : IQualityCommandService
-    -queryService : IQualityQueryService
-    --
-    +Create(resource : CreateQualityAssessmentResource, cancellationToken : CancellationToken) : Task<IActionResult>
-    +GetById(id : long, cancellationToken : CancellationToken) : Task<IActionResult>
-  }
+    + CreateQualityAssessment(resource)
+    + GetQualityAssessments(productionRecordId)
+
+}
   class WasteRecordsController <<REST Controller>> {
-    -commandService : IQualityCommandService
-    -queryService : IQualityQueryService
-    --
-    +Create(resource : CreateWasteRecordResource, cancellationToken : CancellationToken) : Task<IActionResult>
-    +GetAll(cancellationToken : CancellationToken) : Task<IActionResult>
-  }
+    + CreateWasteRecord(resource)
+    + GetWasteRecords(productionRecordId)
+
+}
   class YieldIndicatorsController <<REST Controller>> {
-    -queryService : IQualityQueryService
-    --
-    +GetIndicators(cancellationToken : CancellationToken) : Task<IActionResult>
-    +Compare(cancellationToken : CancellationToken) : Task<IActionResult>
-    +GetDeviations(cancellationToken : CancellationToken) : Task<IActionResult>
-  }
-
-  class CreateQualityAssessmentResource <<Request Resource>> <<(R,#FF7700)>> {
-    +ProductionRecordId : long
-    +Measurements : IReadOnlyCollection<QualityMeasurementResource>
-    +AssessedAt : DateTimeOffset
-  }
-  class QualityMeasurementResource <<Resource>> <<(R,#FF7700)>> {
-    +Indicator : string
-    +Value : decimal
-    +ExpectedMinimum : decimal
-    +ExpectedMaximum : decimal
-  }
-  class CreateWasteRecordResource <<Request Resource>> <<(R,#FF7700)>> {
-    +ProductionRecordId : long
-    +QuantityValue : decimal
-    +QuantityUnit : string
-    +BaseWeightValue : decimal
-    +RecordedAt : DateTimeOffset
-  }
-  class QualityAssessmentResource <<Response Resource>> <<(R,#FF7700)>> {
-    +Id : long
-    +ProductionRecordId : long
-    +Measurements : IReadOnlyCollection<QualityMeasurementResource>
-    +AssessedAt : DateTimeOffset
-  }
-  class WasteRecordResource <<Response Resource>> <<(R,#FF7700)>> {
-    +Id : long
-    +ProductionRecordId : long
-    +QuantityValue : decimal
-    +QuantityUnit : string
-    +BaseWeightValue : decimal
-    +Percentage : decimal
-    +RecordedAt : DateTimeOffset
-  }
-  class YieldIndicatorResource <<Response Resource>> <<(R,#FF7700)>> {
-    +Name : string
-    +Value : decimal
-  }
-  class QualityComparisonResource <<Response Resource>> <<(R,#FF7700)>> {
-    +Current : decimal
-    +Previous : decimal
-  }
-  class QualityDeviationResource <<Response Resource>> <<(R,#FF7700)>> {
-    +Id : long
-    +SourceId : long
-    +SourceType : string
-    +Indicator : string
-    +ObservedValue : decimal
-    +DetectedAt : DateTimeOffset
-  }
-
-  class RecordQualityAssessmentCommandFromResourceAssembler <<Assembler>> {
-    +{static} ToCommandFromResource(resource : CreateQualityAssessmentResource) : RecordQualityAssessmentCommand
-  }
-  class RecordWasteCommandFromResourceAssembler <<Assembler>> {
-    +{static} ToCommandFromResource(resource : CreateWasteRecordResource) : RecordWasteCommand
-  }
-  class QualityAssessmentResourceFromEntityAssembler <<Assembler>> {
-    +{static} ToResourceFromEntity(entity : QualityAssessment) : QualityAssessmentResource
-  }
-  class WasteRecordResourceFromEntityAssembler <<Assembler>> {
-    +{static} ToResourceFromEntity(entity : WasteRecord) : WasteRecordResource
-  }
-  class YieldIndicatorResourceFromEntityAssembler <<Assembler>> {
-    +{static} ToResourceFromEntity(entity : YieldIndicator) : YieldIndicatorResource
-  }
-  class QualityComparisonResourceFromEntityAssembler <<Assembler>> {
-    +{static} ToResourceFromEntity(entity : QualityComparison) : QualityComparisonResource
-  }
-  class QualityDeviationResourceFromEntityAssembler <<Assembler>> {
-    +{static} ToResourceFromEntity(entity : QualityDeviation) : QualityDeviationResource
-  }
++ GetYieldIndicators(from, to)
 }
-
-package "Molinex.QualityYieldControl.Application" as Application {
-  interface IQualityCommandService <<Command Service>> {
-    +Handle(command : RecordQualityAssessmentCommand, cancellationToken : CancellationToken) : Task<Result<QualityAssessmentId>>
-    +Handle(command : RecordWasteCommand, cancellationToken : CancellationToken) : Task<Result<WasteRecordId>>
-    +Handle(command : IdentifyQualityDeviationCommand, cancellationToken : CancellationToken) : Task<Result<QualityDeviationId>>
-  }
-  interface IQualityQueryService <<Query Service>> {
-    +Handle(query : GetQualityAssessmentByIdQuery, cancellationToken : CancellationToken) : Task<QualityAssessment?>
-    +Handle(query : GetYieldIndicatorsQuery, cancellationToken : CancellationToken) : Task<IEnumerable<YieldIndicator>>
-    +Handle(query : CompareQualityIndicatorsQuery, cancellationToken : CancellationToken) : Task<QualityComparison>
-    +Handle(query : GetQualityDeviationsQuery, cancellationToken : CancellationToken) : Task<IEnumerable<QualityDeviation>>
-  }
-  class QualityCommandService <<Command Service>> {
-    -assessmentRepository : IQualityAssessmentRepository
-    -wasteRepository : IWasteRecordRepository
-    -deviationRepository : IQualityDeviationRepository
-    -externalProductionService : IExternalProductionService
-    -unitOfWork : IUnitOfWork
-  }
-  class QualityQueryService <<Query Service>> {
-    -assessmentRepository : IQualityAssessmentRepository
-    -wasteRepository : IWasteRecordRepository
-    -deviationRepository : IQualityDeviationRepository
-    -externalProductionService : IExternalProductionService
-  }
+  class RiceCompositionController <<REST Controller>> {
++ GetRiceComposition(batchId)
 }
-
-package "Molinex.QualityYieldControl.Domain.Model.Commands" as Commands {
-  class RecordQualityAssessmentCommand <<Command>> {
-    +ProductionRecordId : long
-    +Measurements : IReadOnlyCollection<QualityMeasurementData>
-    +AssessedAt : DateTimeOffset
-  }
-  class QualityMeasurementData <<Command Data>> {
-    +Indicator : string
-    +Value : decimal
-    +ExpectedMinimum : decimal
-    +ExpectedMaximum : decimal
-  }
-  class RecordWasteCommand <<Command>> {
-    +ProductionRecordId : long
-    +QuantityValue : decimal
-    +QuantityUnit : string
-    +BaseWeightValue : decimal
-    +RecordedAt : DateTimeOffset
-  }
-  class IdentifyQualityDeviationCommand <<Command>> {
-    +SourceId : long
-    +SourceType : string
-    +Indicator : string
-    +ObservedValue : decimal
-  }
+  interface IQualityContextFacade <<Published Facade>> {
++ Summarize(productionRecordIds)
 }
-
-package "Molinex.QualityYieldControl.Domain.Model.Queries" as Queries {
-  class GetQualityAssessmentByIdQuery <<Query>> {
-    +Id : long
-  }
-  class GetYieldIndicatorsQuery <<Query>>
-  class CompareQualityIndicatorsQuery <<Query>>
-  class GetQualityDeviationsQuery <<Query>>
 }
+package "Application" #EAF3F8 {
+  interface IMediator <<Mediator>>
+  interface IQualityCommandService {
++ Handle(command)
+}
+  interface IQualityQueryService {
++ Handle(query)
+}
+  class QualityCommandService {
++ Handle(command): Result
+}
+  class QualityQueryService {
++ Handle(query): object
+}
+  class QualityContextFacade {
++ Summarize(productionRecordIds)
+}
+  interface IExternalProductionService <<ACL Port>> {
+    + ExistsProductionRecord(id)
+    + ExistsProductionBatch(id)
+    + FetchProductionRecord(id)
+    + FetchProductionRecords(batchId, from, to)
 
-package "Molinex.QualityYieldControl.Domain" as Domain {
+}
+  class ExternalProductionService <<ACL Adapter>> {
+    + ExistsProductionRecord(id)
+    + ExistsProductionBatch(id)
+    + FetchProductionRecord(id): ProductionRecordReference
+    + FetchProductionRecords(batchId, from, to)
+
+}
+}
+package "Domain" #E8F4D4 {
   class QualityAssessment <<Aggregate Root>> {
-    +Id : QualityAssessmentId
-    +ProductionRecordId : ProductionRecordId
-    +Measurements : IReadOnlyCollection<QualityMeasurement>
-    +AssessedAt : AssessmentDateTime
-    --
-    +RecordMeasurement(measurement : QualityMeasurement) : void
-    +HasValidPercentages() : bool
-  }
+    + Id: QualityAssessmentId
+    + ProductionRecordId: ProductionRecordId
+    + Measurements: QualityMeasurement[]
+    + AssessedAt: DateTime
+
+}
   class WasteRecord <<Aggregate Root>> {
-    +Id : WasteRecordId
-    +ProductionRecordId : ProductionRecordId
-    +Quantity : Weight
-    +BaseWeight : Weight
-    +Percentage : Percentage
-    +RecordedAt : WasteRecordDateTime
-    --
-    +CalculatePercentage() : Percentage
-  }
-  class QualityDeviation <<Aggregate Root>> {
-    +Id : QualityDeviationId
-    +Source : DeviationSource
-    +Measurement : QualityMeasurement
-    +DetectedAt : DetectionDateTime
-  }
+    + Id: WasteRecordId
+    + ProductionRecordId: ProductionRecordId
+    + Quantity: Weight
+    + BaseWeight: Weight
+    + RecordedAt: DateTime
 
-  class QualityAssessmentId <<Value Object>> {
-    +Value : long
-  }
-  class WasteRecordId <<Value Object>> {
-    +Value : long
-  }
-  class QualityDeviationId <<Value Object>> {
-    +Value : long
-  }
-  class ProductionRecordId <<Value Object>> {
-    +Value : long
-  }
-  class ProductionRecordReference <<Value Object>> {
-    +Id : ProductionRecordId
-    +ProductionBatchId : long
-    +ProcessedWeight : Weight
-    +StartedAt : DateTimeOffset
-  }
-  class AssessmentDateTime <<Value Object>> {
-    +Value : DateTimeOffset
-  }
-  class WasteRecordDateTime <<Value Object>> {
-    +Value : DateTimeOffset
-  }
-  class DetectionDateTime <<Value Object>> {
-    +Value : DateTimeOffset
-  }
-  class Percentage <<Value Object>> {
-    +Value : decimal
-    --
-    +IsValid() : bool
-  }
-  class QualityRange <<Value Object>> {
-    +Minimum : Percentage
-    +Maximum : Percentage
-    --
-    +Contains(value : Percentage) : bool
-  }
+}
   class QualityMeasurement <<Value Object>> {
-    +Indicator : QualityIndicator
-    +Value : Percentage
-    +ExpectedRange : QualityRange
-    --
-    +IsOutsideExpectedRange() : bool
-  }
-  class DeviationSource <<Value Object>> {
-    +SourceId : long
-    +SourceType : DeviationSourceType
-  }
-  class YieldIndicator <<Read Model>> {
-    +Name : string
-    +Value : Percentage
-  }
-  class QualityComparison <<Read Model>> {
-    +Current : Percentage
-    +Previous : Percentage
-  }
-  enum QualityIndicator <<Enumeration>> {
-    WholeGrainPercentage
-    BrokenGrainPercentage
-    YieldPercentage
-  }
-  enum DeviationSourceType <<Enumeration>> {
-    QualityAssessment
-    WasteRecord
-  }
+    + Indicator: QualityIndicator
+    + Value: Percentage
+    + ExpectedRange: QualityRange
 
+}
+  class QualityRange <<Value Object>> {
++ Minimum: Percentage
++ Maximum: Percentage
+}
+  class Percentage <<Value Object>> {
++ Value: decimal
+}
+  class ProductionRecordReference <<Read Model>> {
++ Id: long
++ BatchId: long
++ ProcessedWeight: Weight
+}
+  class YieldIndicatorsReport <<Read Model>> {
++ From: DateTime
++ To: DateTime
++ Indicators: YieldIndicator[]
+}
+  class RiceCompositionReport <<Read Model>> {
++ BatchId: long
++ Compositions: RiceComposition[]
+}
   interface IQualityAssessmentRepository <<Repository>>
   interface IWasteRecordRepository <<Repository>>
-  interface IQualityDeviationRepository <<Repository>>
-
-  class QualityAssessmentRecorded <<Domain Event>> {
-    +AssessmentId : QualityAssessmentId
-    +OccurredAt : DateTimeOffset
-  }
-  class WasteRecorded <<Domain Event>> {
-    +WasteRecordId : WasteRecordId
-    +OccurredAt : DateTimeOffset
-  }
-  class QualityDeviationIdentified <<Domain Event>> {
-    +DeviationId : QualityDeviationId
-    +OccurredAt : DateTimeOffset
-  }
 }
-
-package "Molinex.QualityYieldControl.Infrastructure.Persistence.EntityFrameworkCore" as Infrastructure {
-  class QualityAssessmentRepository <<EF Core Repository>>
-  class WasteRecordRepository <<EF Core Repository>>
-  class QualityDeviationRepository <<EF Core Repository>>
-  class ModelBuilderExtensions <<EF Core Configuration>> {
-    +{static} ApplyQualityYieldControlConfiguration(builder : ModelBuilder) : void
-  }
+package "Production Management (external BC)" #FFF4D6 {
+  interface IProductionContextFacade <<Published Facade>>
+  class ProductionRecordSummary <<Read Contract>>
 }
-
-package "Molinex.QualityYieldControl.Application.OutboundServices.Acl" as OutboundAcl {
-  interface IExternalProductionService <<ACL>> {
-    +ExistsProductionRecord(productionRecordId : ProductionRecordId, cancellationToken : CancellationToken) : Task<bool>
-    +ExistsProductionBatch(productionBatchId : long, cancellationToken : CancellationToken) : Task<bool>
-    +FetchProductionRecord(productionRecordId : ProductionRecordId, cancellationToken : CancellationToken) : Task<ProductionRecordReference?>
-    +FetchProductionRecords(productionBatchId : long?, from : DateTimeOffset?, to : DateTimeOffset?, cancellationToken : CancellationToken) : Task<IReadOnlyList<ProductionRecordReference>>
-  }
-}
-
-package "Molinex.QualityYieldControl.Application.Internal.OutboundServices.Acl" as InternalAcl {
-  class ExternalProductionService <<ACL>> {
-    -productionContextFacade : IProductionContextFacade
-    --
-    -{static} ToReference(summary : ProductionRecordSummary) : ProductionRecordReference
-  }
-}
-
-package "Molinex.ProductionManagement.Interfaces.Acl (provider, reference)" as ProductionAcl {
-  interface IProductionContextFacade <<Facade>> {
-    +ExistsProductionRecordById(productionRecordId : long, cancellationToken : CancellationToken) : Task<bool>
-    +ExistsProductionBatchById(productionBatchId : long, cancellationToken : CancellationToken) : Task<bool>
-    +FetchProductionRecordById(productionRecordId : long, cancellationToken : CancellationToken) : Task<ProductionRecordSummary?>
-    +FetchProductionRecords(productionBatchId : long?, from : DateTimeOffset?, to : DateTimeOffset?, cancellationToken : CancellationToken) : Task<IReadOnlyList<ProductionRecordSummary>>
-  }
-  class ProductionRecordSummary <<Read Contract>> {
-    +ProductionRecordId : long
-    +ProductionBatchId : long
-    +ProcessedWeightValue : decimal
-    +ProcessedWeightUnit : string
-    +StartedAt : DateTimeOffset
-  }
-}
-
-package "Molinex.Shared (reference)" as SharedReference {
-  abstract class AggregateRoot <<Shared Base Aggregate>>
-  interface IEntityId<T> <<Shared Identifier Contract>>
-  interface IEvent <<Shared Event Contract>>
-  interface IBaseRepository<TEntity> <<Shared Repository>>
-  abstract class BaseRepository<TEntity> <<Shared EF Core Repository>>
-  interface IUnitOfWork <<Shared Unit of Work>>
-  class Result<T> <<Shared Application Result>>
-  class Error <<Shared Value Object>>
-  class Weight <<Shared Value Object>>
-  enum MeasurementUnit <<Enumeration>> {
-    Kilogram
-    MetricTon
-  }
-}
-
-QualityAssessmentsController --> "1" IQualityCommandService : delegates commands to
-QualityAssessmentsController --> "1" IQualityQueryService : delegates queries to
-WasteRecordsController --> "1" IQualityCommandService : delegates commands to
-WasteRecordsController --> "1" IQualityQueryService : delegates queries to
-YieldIndicatorsController --> "1" IQualityQueryService : delegates queries to
-QualityAssessmentsController ..> RecordQualityAssessmentCommandFromResourceAssembler : uses
-QualityAssessmentsController ..> QualityAssessmentResourceFromEntityAssembler : uses
-WasteRecordsController ..> RecordWasteCommandFromResourceAssembler : uses
-WasteRecordsController ..> WasteRecordResourceFromEntityAssembler : uses
-YieldIndicatorsController ..> YieldIndicatorResourceFromEntityAssembler : uses
-YieldIndicatorsController ..> QualityComparisonResourceFromEntityAssembler : uses
-YieldIndicatorsController ..> QualityDeviationResourceFromEntityAssembler : uses
-
-RecordQualityAssessmentCommandFromResourceAssembler ..> CreateQualityAssessmentResource : reads
-RecordQualityAssessmentCommandFromResourceAssembler ..> RecordQualityAssessmentCommand : creates
-RecordWasteCommandFromResourceAssembler ..> CreateWasteRecordResource : reads
-RecordWasteCommandFromResourceAssembler ..> RecordWasteCommand : creates
-QualityAssessmentResourceFromEntityAssembler ..> QualityAssessment : reads
-QualityAssessmentResourceFromEntityAssembler ..> QualityAssessmentResource : creates
-WasteRecordResourceFromEntityAssembler ..> WasteRecord : reads
-WasteRecordResourceFromEntityAssembler ..> WasteRecordResource : creates
-YieldIndicatorResourceFromEntityAssembler ..> YieldIndicator : reads
-YieldIndicatorResourceFromEntityAssembler ..> YieldIndicatorResource : creates
-QualityComparisonResourceFromEntityAssembler ..> QualityComparison : reads
-QualityComparisonResourceFromEntityAssembler ..> QualityComparisonResource : creates
-QualityDeviationResourceFromEntityAssembler ..> QualityDeviation : reads
-QualityDeviationResourceFromEntityAssembler ..> QualityDeviationResource : creates
-CreateQualityAssessmentResource *-- "1..*" QualityMeasurementResource : contains
-QualityAssessmentResource *-- "1..*" QualityMeasurementResource : contains
-RecordQualityAssessmentCommand *-- "1..*" QualityMeasurementData : contains
-
+QualityAssessmentsController --> IMediator : commands
+WasteRecordsController --> IMediator : commands
+YieldIndicatorsController --> IQualityQueryService
+RiceCompositionController --> IQualityQueryService
+IMediator ..> IQualityCommandService : dispatches
 QualityCommandService ..|> IQualityCommandService
 QualityQueryService ..|> IQualityQueryService
-IQualityCommandService ..> RecordQualityAssessmentCommand : handles
-IQualityCommandService ..> RecordWasteCommand : handles
-IQualityCommandService ..> IdentifyQualityDeviationCommand : handles
-IQualityCommandService ..> Result : returns
-IQualityQueryService ..> GetQualityAssessmentByIdQuery : handles
-IQualityQueryService ..> GetYieldIndicatorsQuery : handles
-IQualityQueryService ..> CompareQualityIndicatorsQuery : handles
-IQualityQueryService ..> GetQualityDeviationsQuery : handles
-IQualityQueryService ..> YieldIndicator : returns
-IQualityQueryService ..> QualityComparison : returns
-QualityCommandService --> "1" IQualityAssessmentRepository : persists assessments through
-QualityCommandService --> "1" IWasteRecordRepository : persists waste records through
-QualityCommandService --> "1" IQualityDeviationRepository : persists deviations through
-QualityCommandService --> "1" IUnitOfWork : completes changes through
-QualityQueryService --> "1" IQualityAssessmentRepository : reads assessments through
-QualityQueryService --> "1" IWasteRecordRepository : reads waste records through
-QualityQueryService --> "1" IQualityDeviationRepository : reads deviations through
-
-QualityAssessment --|> AggregateRoot
-WasteRecord --|> AggregateRoot
-QualityDeviation --|> AggregateRoot
-QualityAssessmentId ..|> IEntityId
-WasteRecordId ..|> IEntityId
-QualityDeviationId ..|> IEntityId
-QualityAssessment *-- "1" QualityAssessmentId : identified by
-QualityAssessment *-- "1" ProductionRecordId : references by identity
-QualityAssessment *-- "1..*" QualityMeasurement : records
-QualityAssessment *-- "1" AssessmentDateTime : assessed at
-WasteRecord *-- "1" WasteRecordId : identified by
-WasteRecord *-- "1" ProductionRecordId : references by identity
-WasteRecord *-- "2" Weight : quantity and base weight
-WasteRecord *-- "1" Percentage : represents
-WasteRecord *-- "1" WasteRecordDateTime : recorded at
-QualityDeviation *-- "1" QualityDeviationId : identified by
-QualityDeviation *-- "1" DeviationSource : originates from
-QualityDeviation *-- "1" QualityMeasurement : observes
-QualityDeviation *-- "1" DetectionDateTime : detected at
-QualityMeasurement *-- "1" Percentage : measures
-QualityMeasurement *-- "1" QualityRange : expected within
-QualityMeasurement --> "1" QualityIndicator : evaluates
-QualityRange *-- "2" Percentage : bounded by
-DeviationSource --> "1" DeviationSourceType : typed as
-YieldIndicator *-- "1" Percentage : valued as
-QualityComparison *-- "2" Percentage : compares
-Weight --> "1" MeasurementUnit : measured in
-Result --> "1" Error : carries
-
-QualityAssessment ..> QualityAssessmentRecorded : raises
-WasteRecord ..> WasteRecorded : raises
-QualityDeviation ..> QualityDeviationIdentified : raises
-QualityAssessmentRecorded ..|> IEvent
-WasteRecorded ..|> IEvent
-QualityDeviationIdentified ..|> IEvent
-
-IQualityAssessmentRepository --|> IBaseRepository
-IWasteRecordRepository --|> IBaseRepository
-IQualityDeviationRepository --|> IBaseRepository
-QualityAssessmentRepository ..|> IQualityAssessmentRepository
-WasteRecordRepository ..|> IWasteRecordRepository
-QualityDeviationRepository ..|> IQualityDeviationRepository
-QualityAssessmentRepository --|> BaseRepository
-WasteRecordRepository --|> BaseRepository
-QualityDeviationRepository --|> BaseRepository
-ModelBuilderExtensions ..> QualityAssessment : maps
-ModelBuilderExtensions ..> WasteRecord : maps
-ModelBuilderExtensions ..> QualityDeviation : maps
-
-QualityCommandService --> "1" IExternalProductionService : verifies production records through
-QualityQueryService --> "1" IExternalProductionService : reads production references through
+QualityContextFacade ..|> IQualityContextFacade
+QualityCommandService --> IExternalProductionService
+QualityQueryService --> IExternalProductionService
 ExternalProductionService ..|> IExternalProductionService
-ExternalProductionService --> "1" IProductionContextFacade : calls
-ExternalProductionService ..> ProductionRecordSummary : reads
-ExternalProductionService ..> ProductionRecordReference : creates
-ExternalProductionService ..> ProductionRecordId : unwraps and creates
-IExternalProductionService ..> ProductionRecordReference : returns
-IProductionContextFacade ..> ProductionRecordSummary : returns
-ProductionRecordReference *-- "1" ProductionRecordId : identified by
-ProductionRecordReference *-- "1" Weight : processed weight
+ExternalProductionService --> IProductionContextFacade
+IProductionContextFacade ..> ProductionRecordSummary
+ExternalProductionService ..> ProductionRecordReference
+QualityAssessment *-- QualityMeasurement
+QualityMeasurement *-- Percentage
+QualityMeasurement *-- QualityRange
+QualityRange *-- Percentage
+QualityCommandService --> IQualityAssessmentRepository
+QualityCommandService --> IWasteRecordRepository
 @enduml

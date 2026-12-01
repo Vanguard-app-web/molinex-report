@@ -1,204 +1,111 @@
 @startuml
+title Production Management - Frontend Classes
 left to right direction
-
-package "Application" {
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 28
+skinparam ranksep 32
+hide empty members
+package "Presentation" #DCEEF8 {
+  class ProductionOverview <<Vue View>>
+  class RawMaterialReceptionList <<Vue View>>
+  class RawMaterialReceptionForm <<Vue View>>
+  class ProductionBatchList <<Vue View>>
+  class ProductionBatchForm <<Vue View>>
+  class ProductionRecordList <<Vue View>>
+  class ProductionRecordForm <<Vue View>>
+  class ProductionHistory <<Vue View>>
+}
+package "Application" #EAF3F8 {
   class useProductionStore <<Pinia Store>> {
-    +receptions : RawMaterialReception[]
-    +batches : ProductionBatch[]
-    +productionRecords : ProductionRecord[]
-    +errors : string[]
-    +receptionsLoaded : boolean
-    +batchesLoaded : boolean
-    +recordsLoaded : boolean
-    --
-    +fetchReceptions() : Promise<void>
-    +registerReception(reception : RawMaterialReception) : Promise<void>
-    +fetchBatches() : Promise<void>
-    +registerBatch(batch : ProductionBatch) : Promise<void>
-    +fetchProductionRecords() : Promise<void>
-    +registerProductionRecord(record : ProductionRecord) : Promise<void>
-    +updateProductionRecord(record : ProductionRecord) : Promise<void>
-  }
+    + receptions: RawMaterialReception[]
+    + batches: ProductionBatch[]
+    + productionRecords: ProductionRecord[]
+    + errors: OperationError[]
+    + fetchProductionData(force)
+    + registerReception(data)
+    + registerBatch(data)
+    + registerProductionRecord(data)
+    + updateProductionRecord(record)
+
 }
+}
+package "Domain" #E8F4D4 {
+  class RawMaterialReception <<Entity>> {
+    + id: RawMaterialReceptionId
+    + receivedAt: ReceptionDateTime
+    + supplier: Supplier
+    + origin: MaterialOrigin
+    + quantity: Weight
 
-package "Domain Model" {
-  class RawMaterialReception <<Aggregate Root>> {
-    -#id : RawMaterialReceptionId
-    -#receivedAt : ReceptionDateTime
-    -#supplier : Supplier
-    -#origin : MaterialOrigin
-    -#quantity : Weight
-    --
-    +id : RawMaterialReceptionId
-    +receivedAt : ReceptionDateTime
-    +supplier : Supplier
-    +origin : MaterialOrigin
-    +quantity : Weight
-    +record(receivedAt, supplier, origin, quantity) : RawMaterialReception
-  }
+}
+  class ProductionBatch <<Entity>> {
+    + id: ProductionBatchId
+    + code: BatchCode
+    + receptionId: RawMaterialReceptionId
+    + registeredAt: BatchRegistrationDateTime
 
-  class ProductionBatch <<Aggregate Root>> {
-    -#id : ProductionBatchId
-    -#code : BatchCode
-    -#receptionId : RawMaterialReceptionId
-    -#registeredAt : BatchRegistrationDateTime
-    --
-    +id : ProductionBatchId
-    +code : BatchCode
-    +receptionId : RawMaterialReceptionId
-    +registeredAt : BatchRegistrationDateTime
-    +register(code, receptionId, registeredAt) : ProductionBatch
-  }
+}
+  class ProductionRecord <<Entity>> {
+    + id: ProductionRecordId
+    + batchId: ProductionBatchId
+    + details: ProductionDetails
 
-  class ProductionRecord <<Aggregate Root>> {
-    -#id : ProductionRecordId
-    -#batchId : ProductionBatchId
-    -#details : ProductionDetails
-    --
-    +id : ProductionRecordId
-    +batchId : ProductionBatchId
-    +details : ProductionDetails
-    +record(batchId, details) : ProductionRecord
-    +updateDetails(details : ProductionDetails) : void
-  }
-
-  class RawMaterialReceptionId <<Value Object>> {
-    -#value : string
-  }
-  class ProductionBatchId <<Value Object>> {
-    -#value : string
-  }
-  class ProductionRecordId <<Value Object>> {
-    -#value : string
-  }
-  class ReceptionDateTime <<Value Object>> {
-    -#value : Date
-    +isNotInFuture() : boolean
-  }
-  class BatchRegistrationDateTime <<Value Object>> {
-    -#value : Date
-  }
-  class BatchCode <<Value Object>> {
-    -#value : string
-  }
-  class Supplier <<Value Object>> {
-    -#name : string
-  }
-  class MaterialOrigin <<Value Object>> {
-    -#description : string
-  }
-  class ProductionProcessName <<Value Object>> {
-    -#value : string
-  }
-  class ProductionPeriod <<Value Object>> {
-    -#startedAt : Date
-    -#finishedAt : Date?
-    +isChronologicallyValid() : boolean
-  }
+}
   class ProductionDetails <<Value Object>> {
-    -#processName : ProductionProcessName
-    -#processedWeight : Weight
-    -#period : ProductionPeriod
-    -#status : ProductionStatus
-  }
-  enum ProductionStatus <<Enumeration>> {
-    REGISTERED
-    IN_PROGRESS
-    COMPLETED
-  }
+    + processName: ProductionProcessName
+    + processedWeight: Weight
+    + period: ProductionPeriod
+    + status: ProductionStatus
+
 }
+  class Weight <<Value Object>> {
+    + value: number
+    + unit: MeasurementUnit
+    + toKilograms(): number
 
-package "Infrastructure" {
-  class ProductionApi <<HTTP Adapter>> {
-    -#rawMaterialReceptionsEndpoint : BaseEndpoint
-    -#productionBatchesEndpoint : BaseEndpoint
-    -#productionRecordsEndpoint : BaseEndpoint
-    --
-    +getReceptions() : Promise<RawMaterialReceptionResource[]>
-    +createReception(resource : RawMaterialReceptionResource) : Promise<RawMaterialReceptionResource>
-    +getBatches() : Promise<ProductionBatchResource[]>
-    +createBatch(resource : ProductionBatchResource) : Promise<ProductionBatchResource>
-    +getProductionRecords() : Promise<ProductionRecordResource[]>
-    +createProductionRecord(resource : ProductionRecordResource) : Promise<ProductionRecordResource>
-    +updateProductionRecord(resource : ProductionRecordResource) : Promise<ProductionRecordResource>
-  }
+}
+}
+package "Infrastructure" #F0E6FA {
+  class ProductionApi <<API Client>> {
+    + getReceptions()
+    + createReception(data)
+    + getBatches()
+    + createBatch(data)
+    + getProductionRecords()
+    + createProductionRecord(data)
+    + updateProductionRecord(resource)
 
+}
   class RawMaterialReceptionAssembler <<Assembler>> {
-    +{static} toEntity(resource : RawMaterialReceptionResource) : RawMaterialReception
-    +{static} toResource(entity : RawMaterialReception) : RawMaterialReceptionResource
-  }
++ toEntity(resource): RawMaterialReception
+}
   class ProductionBatchAssembler <<Assembler>> {
-    +{static} toEntity(resource : ProductionBatchResource) : ProductionBatch
-    +{static} toResource(entity : ProductionBatch) : ProductionBatchResource
-  }
++ toEntity(resource): ProductionBatch
+}
   class ProductionRecordAssembler <<Assembler>> {
-    +{static} toEntity(resource : ProductionRecordResource) : ProductionRecord
-    +{static} toResource(entity : ProductionRecord) : ProductionRecordResource
-  }
-
-  interface RawMaterialReceptionResource <<Resource>> <<(R,#FF7700)>> {
-    +id : string
-    +receivedAt : string
-    +supplier : string
-    +origin : string
-    +quantity : number
-    +unit : string
-  }
-  interface ProductionBatchResource <<Resource>> <<(R,#FF7700)>> {
-    +id : string
-    +code : string
-    +receptionId : string
-    +registeredAt : string
-  }
-  interface ProductionRecordResource <<Resource>> <<(R,#FF7700)>> {
-    +id : string
-    +batchId : string
-    +processName : string
-    +processedWeight : number
-    +unit : string
-    +startedAt : string
-    +finishedAt : string?
-    +status : string
-  }
++ toEntity(resource): ProductionRecord
 }
-
-package "Shared Kernel (reference)" {
-  class Weight <<Shared Value Object>>
-  class BaseApi <<Shared Infrastructure>>
-  class BaseEndpoint <<Shared Infrastructure>>
 }
-
-useProductionStore o-- "0..*" RawMaterialReception : holds
-useProductionStore o-- "0..*" ProductionBatch : holds
-useProductionStore o-- "0..*" ProductionRecord : holds
-useProductionStore ..> ProductionApi : uses
-useProductionStore ..> RawMaterialReceptionAssembler : maps through
-useProductionStore ..> ProductionBatchAssembler : maps through
-useProductionStore ..> ProductionRecordAssembler : maps through
-
-RawMaterialReception *-- RawMaterialReceptionId
-RawMaterialReception *-- ReceptionDateTime
-RawMaterialReception *-- Supplier
-RawMaterialReception *-- MaterialOrigin
+ProductionOverview --> useProductionStore
+RawMaterialReceptionList --> useProductionStore
+RawMaterialReceptionForm --> useProductionStore
+ProductionBatchList --> useProductionStore
+ProductionBatchForm --> useProductionStore
+ProductionRecordList --> useProductionStore
+ProductionRecordForm --> useProductionStore
+ProductionHistory --> useProductionStore
+useProductionStore --> ProductionApi
+useProductionStore o-- RawMaterialReception
+useProductionStore o-- ProductionBatch
+useProductionStore o-- ProductionRecord
 RawMaterialReception *-- Weight
-ProductionBatch *-- ProductionBatchId
-ProductionBatch *-- BatchCode
-ProductionBatch *-- RawMaterialReceptionId : references by identity
-ProductionBatch *-- BatchRegistrationDateTime
-ProductionRecord *-- ProductionRecordId
-ProductionRecord *-- ProductionBatchId : references by identity
 ProductionRecord *-- ProductionDetails
-ProductionDetails *-- ProductionProcessName
 ProductionDetails *-- Weight
-ProductionDetails *-- ProductionPeriod
-ProductionDetails --> ProductionStatus
-
-ProductionApi --|> BaseApi
-ProductionApi *-- BaseEndpoint : composes one per resource
-RawMaterialReceptionAssembler ..> RawMaterialReceptionResource : maps
-RawMaterialReceptionAssembler ..> RawMaterialReception : builds
-ProductionBatchAssembler ..> ProductionBatchResource : maps
-ProductionBatchAssembler ..> ProductionBatch : builds
-ProductionRecordAssembler ..> ProductionRecordResource : maps
-ProductionRecordAssembler ..> ProductionRecord : builds
+ProductionApi ..> RawMaterialReceptionAssembler
+ProductionApi ..> ProductionBatchAssembler
+ProductionApi ..> ProductionRecordAssembler
 @enduml

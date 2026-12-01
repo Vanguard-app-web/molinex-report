@@ -1,0 +1,54 @@
+@startuml
+title Commercial Engagement - Persistent Model
+left to right direction
+hide methods
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam packageStyle rectangle
+skinparam classAttributeIconSize 0
+skinparam ArrowColor #486581
+skinparam packageBorderColor #8296A8
+skinparam entityBorderColor #486581
+skinparam nodesep 35
+skinparam ranksep 45
+package "CommercialInquiry aggregate boundary" #F7FAFC {
+  entity "commercial_inquiries" as commercial_inquiries #DCEEF8 {
+    {field} id : bigint [PK, AI] [NN]
+    {field} full_name : varchar(2048) [NN]
+    {field} email : varchar(254) [NN]
+    {field} company_name : varchar(2048) [NN]
+    {field} message : varchar(2048) [NN]
+    {field} submitted_at : datetime(6) [NN]
+      {field} created_at : datetime(6)
+      {field} updated_at : datetime(6)
+  }
+}
+
+package "PlanPurchase aggregate boundary" #F7FAFC {
+  entity "plan_purchases" as plan_purchases #DCEEF8 {
+    {field} id : char(36) [PK] [NN]
+    {field} email : varchar(254) [NN]
+    {field} plan_code : varchar(30) [NN]
+    {field} state : varchar(30) [NN]
+    {field} token_hash : varchar(64) [NN]
+      {field} checkout_id : varchar(200)
+      {field} checkout_url : varchar(2048)
+      {field} subscription_id : varchar(200)
+      {field} mill_id : bigint [aggregate identity]
+      {field} active_until : datetime(6)
+      {field} last_payment_event_at : datetime(6)
+      {field} created_at : datetime(6)
+      {field} updated_at : datetime(6)
+    --
+    UQ (checkout_id)
+    IDX (subscription_id)
+    IDX (mill_id, state)
+  }
+}
+
+note bottom
+The public plan catalog is defined in code and is not a persisted table.
+mill_id links a completed purchase by identity without aggregate composition.
+end note
+@enduml

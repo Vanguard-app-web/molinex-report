@@ -1,349 +1,152 @@
 @startuml
+title Identity and Access Management - Backend Classes
 left to right direction
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 28
+skinparam ranksep 32
 hide empty members
-
-package "Molinex.IdentityAccessManagement.Interfaces.Rest" as Interfaces {
-  class AuthenticationController <<REST Controller>> {
-    -authenticationService : IAuthenticationService
-    --
-    +SignIn(resource : SignInResource, cancellationToken : CancellationToken) : Task<IActionResult>
-  }
-  class UsersController <<REST Controller>> {
-    -commandService : IUserCommandService
-    -queryService : IUserQueryService
-    --
-    +Create(resource : CreateUserResource, cancellationToken : CancellationToken) : Task<IActionResult>
-    +ChangeStatus(id : long, resource : ChangeAccountStatusResource, cancellationToken : CancellationToken) : Task<IActionResult>
-    +GetById(id : long, cancellationToken : CancellationToken) : Task<IActionResult>
-    +GetAll(cancellationToken : CancellationToken) : Task<IActionResult>
-  }
-
-  class SignInResource <<Request Resource>> <<(R,#FF7700)>> {
-    +Email : string
-    +Password : string
-  }
-  class CreateUserResource <<Request Resource>> <<(R,#FF7700)>> {
-    +Email : string
-    +Password : string
-    +FullName : string
-    +JobTitle : string
-    +PhoneNumber : string
-    +Role : string
-  }
-  class ChangeAccountStatusResource <<Request Resource>> <<(R,#FF7700)>> {
-    +Status : string
-  }
-  class AuthenticatedUserResource <<Response Resource>> <<(R,#FF7700)>> {
-    +AccessToken : string
-    +UserId : long
-    +Role : string
-    +Permissions : IReadOnlySet<string>
-  }
-  class UserResource <<Response Resource>> <<(R,#FF7700)>> {
-    +Id : long
-    +Email : string
-    +FullName : string
-    +Role : string
-    +Status : string
-  }
-
-  class SignInCommandFromResourceAssembler <<Assembler>> {
-    +{static} ToCommandFromResource(resource : SignInResource) : SignInCommand
-  }
-  class CreateUserCommandFromResourceAssembler <<Assembler>> {
-    +{static} ToCommandFromResource(resource : CreateUserResource) : CreateUserCommand
-  }
-  class ChangeAccountStatusCommandFromResourceAssembler <<Assembler>> {
-    +{static} ToCommandFromResource(userId : long, resource : ChangeAccountStatusResource) : ChangeAccountStatusCommand
-  }
-  class AuthenticatedUserResourceFromEntityAssembler <<Assembler>> {
-    +{static} ToResourceFromEntity(result : AuthenticationResult) : AuthenticatedUserResource
-  }
-  class UserResourceFromEntityAssembler <<Assembler>> {
-    +{static} ToResourceFromEntity(entity : User) : UserResource
-  }
+package "Interfaces" #DCEEF8 {
+  class TokensController <<REST Controller>> {
++ CreateToken(resource)
 }
+  class MembershipController <<REST Controller>> {
+    + SignIn(resource)
+    + SignOut()
+    + Profile()
+    + UpdateProfile(resource)
+    + List()
+    + Register(resource)
+    + AssignRole(id, resource)
 
-package "Molinex.IdentityAccessManagement.Application" as Application {
-  interface IAuthenticationService <<Command Service>> {
-    +Handle(command : SignInCommand, cancellationToken : CancellationToken) : Task<Result<AuthenticationResult>>
-  }
-  interface IUserCommandService <<Command Service>> {
-    +Handle(command : CreateUserCommand, cancellationToken : CancellationToken) : Task<Result<UserId>>
-    +Handle(command : ChangeAccountStatusCommand, cancellationToken : CancellationToken) : Task<Result<UserId>>
-  }
-  interface IUserQueryService <<Query Service>> {
-    +Handle(query : GetUserByIdQuery, cancellationToken : CancellationToken) : Task<User?>
-    +Handle(query : GetUsersQuery, cancellationToken : CancellationToken) : Task<IEnumerable<User>>
-  }
-  interface IHashingService <<Outbound Service>> {
-    +HashPassword(password : string) : PasswordHash
-    +VerifyPassword(password : string, passwordHash : PasswordHash) : bool
-  }
-  interface ITokenService <<Outbound Service>> {
-    +GenerateToken(principal : AuthenticatedPrincipal) : string
-    +ValidateToken(token : string) : Task<AuthenticatedPrincipal?>
-  }
-  class AuthenticationService <<Command Service>> {
-    -repository : IUserRepository
-    -hashingService : IHashingService
-    -tokenService : ITokenService
-  }
-  class UserCommandService <<Command Service>> {
-    -repository : IUserRepository
-    -uniqueEmailPolicy : UniqueEmailPolicy
-    -hashingService : IHashingService
-    -unitOfWork : IUnitOfWork
-  }
-  class UserQueryService <<Query Service>> {
-    -repository : IUserRepository
-  }
-  class AuthenticationResult <<Application Result>> {
-    +AccessToken : string
-    +Principal : AuthenticatedPrincipal
-  }
 }
-
-package "Molinex.IdentityAccessManagement.Domain.Model.Commands" as Commands {
-  class SignInCommand <<Command>> {
-    +Email : string
-    +Password : string
-  }
-  class CreateUserCommand <<Command>> {
-    +Email : string
-    +Password : string
-    +FullName : string
-    +JobTitle : string
-    +PhoneNumber : string
-    +Role : string
-  }
-  class ChangeAccountStatusCommand <<Command>> {
-    +UserId : long
-    +Status : string
-  }
+  class PaidRegistrationController <<REST Controller>> {
++ Register(resource)
 }
-
-package "Molinex.IdentityAccessManagement.Domain.Model.Queries" as Queries {
-  class GetUserByIdQuery <<Query>> {
-    +UserId : long
-  }
-  class GetUsersQuery <<Query>>
+  interface IIamContextFacade <<Published Facade>> {
++ AccountExists(email): boolean
 }
-
-package "Molinex.IdentityAccessManagement.Domain" as Domain {
+}
+package "Application" #EAF3F8 {
+  interface IMediator <<Mediator>>
+  interface IUserCommandService {
++ Handle(SignInCommand)
+}
+  interface IUserQueryService {
++ Handle(query)
+}
+  interface IMembershipCommandService {
++ Handle(command)
+}
+  class UserCommandService {
++ Handle(SignInCommand): Result<AuthenticatedUser>
+}
+  class UserQueryService {
++ Handle(query): User
+}
+  class MembershipCommandService {
++ Handle(RegisterMemberCommand)
++ Handle(UpdateMemberCommand)
++ Handle(AssignMemberRoleCommand)
+}
+  class PaidAdministratorCommandService {
++ Handle(RegisterPaidAdministratorCommand)
+}
+  class IamContextFacade {
++ AccountExists(email): boolean
+}
+  interface IPaidPurchaseService <<ACL Port>> {
++ Email(purchaseId, token)
++ Claim(purchaseId, token, millId)
+}
+  class PaidPurchaseService <<ACL Adapter>> {
++ Email(purchaseId, token)
++ Claim(purchaseId, token, millId)
+}
+  interface IHashingService <<Port>> {
++ Hash(value)
++ Verify(value, hash)
+}
+  interface ITokenService <<Port>> {
++ GenerateToken(user): string
+}
+}
+package "Domain" #E8F4D4 {
   class User <<Aggregate Root>> {
-    +Id : UserId
-    +Email : EmailAddress
-    +Credential : PasswordHash
-    +Profile : UserProfile
-    +Role : Role
-    +Status : AccountStatus
-    --
-    +{static} Register(email, credential, profile, role) : User
-    +AssignRole(role : Role) : void
-    +UpdateProfile(profile : UserProfile) : void
-    +Activate() : void
-    +Deactivate() : void
-    +Lock() : void
-    +ToPrincipal() : AuthenticatedPrincipal
-  }
-  class UserId <<Value Object>> {
-    +Value : long
-  }
+    + Id: UserId
+    + Email: EmailAddress
+    + FullName: string
+    + JobTitle: string
+    + PhoneNumber: string
+    + MillId: long
+    + Role: string
+    + Active: boolean
+    + TokenVersion: int
+    + AssignRole(role)
+    + UpdateProfile(fullName, jobTitle, phone)
+
+}
+  class RiceMill <<Aggregate Root>> {
++ Id: long
++ Name: string
++ Location: string
+}
   class EmailAddress <<Value Object>> {
-    +Value : string
-    --
-    +IsValid() : bool
-  }
-  class PasswordHash <<Value Object>> {
-    +Value : string
-  }
-  class UserProfile <<Value Object>> {
-    +FullName : FullName
-    +JobTitle : JobTitle
-    +PhoneNumber : PhoneNumber
-  }
-  class FullName <<Value Object>> {
-    +Value : string
-  }
-  class JobTitle <<Value Object>> {
-    +Value : string
-  }
-  class PhoneNumber <<Value Object>> {
-    +Value : string
-  }
-  class Role <<Value Object>> {
-    +Type : RoleType
-    +Permissions : IReadOnlySet<Permission>
-    --
-    +Allows(permission : Permission) : bool
-  }
-  enum RoleType <<Enumeration>> {
-    Administrator
-    MaintenanceTechnician
-    ProductionOperator
-  }
-  enum Permission <<Enumeration>> {
-    ManageUsers
-    ManageProduction
-    ManageMaintenance
-    ViewOperationalInformation
-    ViewReports
-  }
-  enum AccountStatus <<Enumeration>> {
-    Active
-    Inactive
-    Locked
-  }
-  class AuthenticatedPrincipal <<Published Language>> {
-    +Subject : long
-    +Role : string
-    +Permissions : IReadOnlySet<string>
-  }
-  class UniqueEmailPolicy <<Domain Service>> {
-    -repository : IUserRepository
-    --
-    +IsSatisfiedByAsync(email : EmailAddress, cancellationToken : CancellationToken) : Task<bool>
-  }
-  interface IUserRepository <<Repository>> {
-    +FindByEmailAsync(email : EmailAddress, cancellationToken : CancellationToken) : Task<User?>
-    +ExistsByEmailAsync(email : EmailAddress, cancellationToken : CancellationToken) : Task<bool>
-  }
-  class UserRegistered <<Domain Event>> {
-    +UserId : UserId
-    +OccurredAt : DateTimeOffset
-  }
-  class AccountStatusChanged <<Domain Event>> {
-    +UserId : UserId
-    +Status : AccountStatus
-    +OccurredAt : DateTimeOffset
-  }
++ Address: string
 }
-
-package "Molinex.IdentityAccessManagement.Infrastructure.Persistence.EntityFrameworkCore" as Infrastructure {
-  class UserRepository <<EF Core Repository>> {
-    +FindByEmailAsync(email : EmailAddress, cancellationToken : CancellationToken) : Task<User?>
-    +ExistsByEmailAsync(email : EmailAddress, cancellationToken : CancellationToken) : Task<bool>
-  }
-  class ModelBuilderExtensions <<EF Core Configuration>> {
-    +{static} ApplyIdentityAccessManagementConfiguration(builder : ModelBuilder) : void
-  }
+  class AuthenticatedUser <<Value Object>> {
++ User: User
++ Token: string
 }
-
-package "Molinex.IdentityAccessManagement.Infrastructure.Hashing.BCrypt" as Hashing {
-  class HashingService <<BCrypt Hashing Service>> {
-    +HashPassword(password : string) : PasswordHash
-    +VerifyPassword(password : string, passwordHash : PasswordHash) : bool
-  }
+  interface IUserRepository <<Repository>>
+  interface IRiceMillRepository <<Repository>>
 }
-
-package "Molinex.IdentityAccessManagement.Infrastructure.Tokens.Jwt" as Tokens {
-  class TokenService <<JWT Token Service>> {
-    -tokenSettings : TokenSettings
-    --
-    +GenerateToken(principal : AuthenticatedPrincipal) : string
-    +ValidateToken(token : string) : Task<AuthenticatedPrincipal?>
-  }
-  class TokenSettings <<Settings>> {
-    +Secret : string
-  }
+package "Commercial (external BC)" #FFF4D6 {
+  interface IPaidPurchaseFacade <<Published Facade>>
 }
-
-package "Molinex.IdentityAccessManagement.Infrastructure.Pipeline.Middleware" as Pipeline {
-  class RequestAuthorizationMiddleware <<Middleware>> {
-    -next : RequestDelegate
-    --
-    +InvokeAsync(context : HttpContext, userQueryService : IUserQueryService, tokenService : ITokenService) : Task
-  }
-  class AuthorizeAttribute <<Authorization Filter>> {
-    +OnAuthorization(context : AuthorizationFilterContext) : void
-  }
-  class AllowAnonymousAttribute <<Attribute>>
+package "Infrastructure" #F0E6FA {
+  class UserRepository {
++ Add(user)
++ FindByEmail(email)
++ FindByMill(millId)
 }
-
-package "Molinex.Shared (reference)" as SharedReference {
-  abstract class AggregateRoot <<Shared Base Aggregate>>
-  interface IEntityId<T> <<Shared Identifier Contract>>
-  interface IEvent <<Shared Event Contract>>
-  interface IBaseRepository<TEntity> <<Shared Repository>>
-  abstract class BaseRepository<TEntity> <<Shared EF Core Repository>>
-  interface IUnitOfWork <<Shared Unit of Work>>
-  class Result<T> <<Shared Application Result>>
-  class Error <<Shared Value Object>>
+  class RiceMillRepository {
++ Add(mill)
++ Find(id)
 }
-
-AuthenticationController --> "1" IAuthenticationService : delegates sign-in to
-UsersController --> "1" IUserCommandService : delegates commands to
-UsersController --> "1" IUserQueryService : delegates queries to
-AuthenticationController ..> SignInCommandFromResourceAssembler : uses
-AuthenticationController ..> AuthenticatedUserResourceFromEntityAssembler : uses
-UsersController ..> CreateUserCommandFromResourceAssembler : uses
-UsersController ..> ChangeAccountStatusCommandFromResourceAssembler : uses
-UsersController ..> UserResourceFromEntityAssembler : uses
-
-SignInCommandFromResourceAssembler ..> SignInResource : reads
-SignInCommandFromResourceAssembler ..> SignInCommand : creates
-CreateUserCommandFromResourceAssembler ..> CreateUserResource : reads
-CreateUserCommandFromResourceAssembler ..> CreateUserCommand : creates
-ChangeAccountStatusCommandFromResourceAssembler ..> ChangeAccountStatusResource : reads
-ChangeAccountStatusCommandFromResourceAssembler ..> ChangeAccountStatusCommand : creates
-AuthenticatedUserResourceFromEntityAssembler ..> AuthenticationResult : reads
-AuthenticatedUserResourceFromEntityAssembler ..> AuthenticatedUserResource : creates
-UserResourceFromEntityAssembler ..> User : reads
-UserResourceFromEntityAssembler ..> UserResource : creates
-
-AuthenticationService ..|> IAuthenticationService
+  class HashingService {
++ Hash(value)
++ Verify(value, hash)
+}
+  class TokenService {
++ GenerateToken(user): string
+}
+}
+TokensController --> IMediator : commands
+MembershipController --> IMediator : commands
+MembershipController --> IUserQueryService
+PaidRegistrationController --> IMediator : commands
+IMediator ..> IUserCommandService : dispatches
+IMediator ..> IMembershipCommandService : dispatches
+IMediator ..> PaidAdministratorCommandService : dispatches
 UserCommandService ..|> IUserCommandService
 UserQueryService ..|> IUserQueryService
-IAuthenticationService ..> SignInCommand : handles
-IAuthenticationService ..> AuthenticationResult : returns
-IAuthenticationService ..> Result : returns
-IUserCommandService ..> CreateUserCommand : handles
-IUserCommandService ..> ChangeAccountStatusCommand : handles
-IUserCommandService ..> Result : returns
-IUserQueryService ..> GetUserByIdQuery : handles
-IUserQueryService ..> GetUsersQuery : handles
-AuthenticationService --> "1" IUserRepository : finds users through
-AuthenticationService --> "1" IHashingService : verifies passwords through
-AuthenticationService --> "1" ITokenService : issues tokens through
-UserCommandService --> "1" IUserRepository : persists users through
-UserCommandService --> "1" UniqueEmailPolicy : validates emails with
-UserCommandService --> "1" IHashingService : hashes passwords through
-UserCommandService --> "1" IUnitOfWork : completes changes through
-UserQueryService --> "1" IUserRepository : reads users through
-AuthenticationResult *-- "1" AuthenticatedPrincipal : carries
-
-User --|> AggregateRoot
-UserId ..|> IEntityId
-User *-- "1" UserId : identified by
-User *-- "1" EmailAddress : signs in with
-User *-- "1" PasswordHash : protected by
-User *-- "1" UserProfile : described by
-User *-- "1" Role : authorized by
-User --> "1" AccountStatus : has
-UserProfile *-- "1" FullName : names
-UserProfile *-- "1" JobTitle : holds
-UserProfile *-- "1" PhoneNumber : reached at
-Role --> "1" RoleType : typed as
-Role --> "1..*" Permission : grants
-User ..> AuthenticatedPrincipal : publishes
-UniqueEmailPolicy --> "1" IUserRepository : checks emails through
-Result --> "1" Error : carries
-
-User ..> UserRegistered : raises
-User ..> AccountStatusChanged : raises
-UserRegistered ..|> IEvent
-AccountStatusChanged ..|> IEvent
-
-IUserRepository --|> IBaseRepository
+MembershipCommandService ..|> IMembershipCommandService
+IamContextFacade ..|> IIamContextFacade
+IamContextFacade --> IUserRepository
+PaidAdministratorCommandService --> IPaidPurchaseService
+PaidPurchaseService ..|> IPaidPurchaseService
+PaidPurchaseService --> IPaidPurchaseFacade
+UserCommandService --> IUserRepository
+MembershipCommandService --> IUserRepository
+PaidAdministratorCommandService --> IUserRepository
+PaidAdministratorCommandService --> IRiceMillRepository
 UserRepository ..|> IUserRepository
-UserRepository --|> BaseRepository
-ModelBuilderExtensions ..> User : maps
+RiceMillRepository ..|> IRiceMillRepository
 HashingService ..|> IHashingService
 TokenService ..|> ITokenService
-TokenService --> "1" TokenSettings : configured by
-RequestAuthorizationMiddleware ..> ITokenService : validates tokens through
-RequestAuthorizationMiddleware ..> IUserQueryService : loads the user through
-RequestAuthorizationMiddleware ..> AllowAnonymousAttribute : skips endpoints marked with
-AuthorizeAttribute ..> AllowAnonymousAttribute : skips endpoints marked with
+User *-- EmailAddress
 @enduml

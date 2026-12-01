@@ -1,278 +1,88 @@
 @startuml
+title Reporting and Analytics - Backend Classes
 left to right direction
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 28
+skinparam ranksep 32
 hide empty members
-
-package "Molinex.ReportingAnalytics.Interfaces.Rest" as Interfaces {
+package "Interfaces" #DCEEF8 {
   class ReportsController <<REST Controller>> {
-    -queryService : IReportingQueryService
-    --
-    +GetOperationalSummary(start : DateOnly, end : DateOnly, cancellationToken : CancellationToken) : Task<IActionResult>
-    +GetProductionReport(start : DateOnly, end : DateOnly, cancellationToken : CancellationToken) : Task<IActionResult>
-    +GetMaintenanceReport(start : DateOnly, end : DateOnly, cancellationToken : CancellationToken) : Task<IActionResult>
-    +GetOperationalTrend(indicator : string, start : DateOnly, end : DateOnly, cancellationToken : CancellationToken) : Task<IActionResult>
-  }
+    + Summary(from, to)
+    + Reports()
+    + Generate(resource)
 
-  class OperationalSummaryResource <<Response Resource>> <<(R,#FF7700)>> {
-    +Start : DateOnly
-    +End : DateOnly
-    +Metrics : IReadOnlyCollection<MetricResource>
-  }
-  class ReportResource <<Response Resource>> <<(R,#FF7700)>> {
-    +Start : DateOnly
-    +End : DateOnly
-    +Rows : IReadOnlyCollection<ReportRowResource>
-  }
-  class OperationalTrendResource <<Response Resource>> <<(R,#FF7700)>> {
-    +Indicator : string
-    +Points : IReadOnlyCollection<TrendPointResource>
-  }
-  class MetricResource <<Response Resource>> <<(R,#FF7700)>> {
-    +Name : string
-    +Value : decimal
-    +Unit : string
-  }
-  class ReportRowResource <<Response Resource>> <<(R,#FF7700)>> {
-    +Dimensions : IReadOnlyDictionary<string, string>
-    +Metrics : IReadOnlyCollection<MetricResource>
-  }
-  class TrendPointResource <<Response Resource>> <<(R,#FF7700)>> {
-    +RecordedAt : DateTimeOffset
-    +Value : decimal
-  }
-
-  class OperationalSummaryResourceFromEntityAssembler <<Assembler>> {
-    +{static} ToResourceFromEntity(entity : OperationalSummary) : OperationalSummaryResource
-  }
-  class ReportResourceFromEntityAssembler <<Assembler>> {
-    +{static} ToResourceFromEntity(entity : ProductionReport) : ReportResource
-    +{static} ToResourceFromEntity(entity : MaintenanceReport) : ReportResource
-  }
-  class OperationalTrendResourceFromEntityAssembler <<Assembler>> {
-    +{static} ToResourceFromEntity(entity : OperationalTrend) : OperationalTrendResource
-  }
 }
-
-package "Molinex.ReportingAnalytics.Application" as Application {
-  interface IReportingQueryService <<Query Service>> {
-    +Handle(query : GetOperationalSummaryQuery, cancellationToken : CancellationToken) : Task<OperationalSummary>
-    +Handle(query : GenerateProductionReportQuery, cancellationToken : CancellationToken) : Task<ProductionReport>
-    +Handle(query : GenerateMaintenanceReportQuery, cancellationToken : CancellationToken) : Task<MaintenanceReport>
-    +Handle(query : GetOperationalTrendQuery, cancellationToken : CancellationToken) : Task<OperationalTrend>
-  }
-  interface IReportingProjectionService <<Projection Service>> {
-    +Handle(publishedEvent : PublishedDomainEvent, cancellationToken : CancellationToken) : Task<Result<ProjectionMetricId>>
-  }
-  class ReportingQueryService <<Query Service>> {
-    -projectionRepository : IReportingProjectionRepository
-  }
-  class ReportingProjectionService <<Projection Service>> {
-    -projectionRepository : IReportingProjectionRepository
-    -unitOfWork : IUnitOfWork
-  }
-  class ReportingProjectionHandler <<Event Handler>> {
-    -projectionService : IReportingProjectionService
-    --
-    +Handle(publishedEvent : PublishedDomainEvent, cancellationToken : CancellationToken) : Task
-  }
 }
-
-package "Molinex.ReportingAnalytics.Domain.Model.Queries" as Queries {
-  class GetOperationalSummaryQuery <<Query>> {
-    +Start : DateOnly
-    +End : DateOnly
-  }
-  class GenerateProductionReportQuery <<Query>> {
-    +Start : DateOnly
-    +End : DateOnly
-  }
-  class GenerateMaintenanceReportQuery <<Query>> {
-    +Start : DateOnly
-    +End : DateOnly
-  }
-  class GetOperationalTrendQuery <<Query>> {
-    +Indicator : string
-    +Start : DateOnly
-    +End : DateOnly
-  }
+package "Application" #EAF3F8 {
+  interface IMediator <<Mediator>>
+  interface IReportCommandService {
++ Handle(GenerateReportCommand)
 }
-
-package "Molinex.ReportingAnalytics.Domain" as Domain {
-  class ProjectionMetricId <<Value Object>> {
-    +Value : long
-  }
-  class DateRange <<Value Object>> {
-    +Start : DateOnly
-    +End : DateOnly
-    --
-    +IsValid() : bool
-  }
-  class MetricName <<Value Object>> {
-    +Value : string
-  }
-  class MetricValue <<Value Object>> {
-    +Name : MetricName
-    +Value : decimal
-    +Unit : string
-    +MeasuredAt : DateTimeOffset
-  }
-  class ReportRow <<Value Object>> {
-    +Dimensions : IReadOnlyDictionary<string, string>
-    +Metrics : IReadOnlyCollection<MetricValue>
-  }
-  class TrendPoint <<Value Object>> {
-    +RecordedAt : DateTimeOffset
-    +Value : decimal
-  }
-  class OperationalSummary <<Read Model>> {
-    +Period : DateRange
-    +Metrics : IReadOnlyCollection<MetricValue>
-  }
-  class ProductionReport <<Read Model>> {
-    +Period : DateRange
-    +Rows : IReadOnlyCollection<ReportRow>
-  }
-  class MaintenanceReport <<Read Model>> {
-    +Period : DateRange
-    +Rows : IReadOnlyCollection<ReportRow>
-  }
-  class OperationalTrend <<Read Model>> {
-    +Indicator : MetricName
-    +Period : DateRange
-    +Points : IReadOnlyCollection<TrendPoint>
-  }
-  class PublishedDomainEvent <<Published Language>> {
-    +EventName : string
-    +SourceContext : string
-    +AggregateReference : long
-    +OccurredAt : DateTimeOffset
-    +PayloadVersion : int
-    +Payload : IReadOnlyDictionary<string, string>
-  }
-  class MetricProjection <<Projection Model>> {
-    +Id : ProjectionMetricId
-    +SourceContext : string
-    +SourceAggregateId : long
-    +Category : ReportCategory
-    +Metric : MetricValue
-    +Dimensions : IReadOnlyDictionary<string, string>
-  }
-  enum ReportCategory <<Enumeration>> {
-    Operational
-    Production
-    Quality
-    Maintenance
-  }
-  interface IReportingProjectionRepository <<Repository>> {
-    +FindMetricsAsync(period : DateRange, cancellationToken : CancellationToken) : Task<IEnumerable<MetricProjection>>
-    +FindByCategoryAsync(category : ReportCategory, period : DateRange, cancellationToken : CancellationToken) : Task<IEnumerable<MetricProjection>>
-    +FindTrendAsync(indicator : MetricName, period : DateRange, cancellationToken : CancellationToken) : Task<IEnumerable<MetricProjection>>
-  }
+  interface IReportQueryService {
++ Summary(from, to)
++ List()
 }
-
-package "Molinex.ReportingAnalytics.Infrastructure.Persistence.EntityFrameworkCore" as Infrastructure {
-  class ReportingProjectionRepository <<EF Core Repository>> {
-    +FindMetricsAsync(period : DateRange, cancellationToken : CancellationToken) : Task<IEnumerable<MetricProjection>>
-    +FindByCategoryAsync(category : ReportCategory, period : DateRange, cancellationToken : CancellationToken) : Task<IEnumerable<MetricProjection>>
-    +FindTrendAsync(indicator : MetricName, period : DateRange, cancellationToken : CancellationToken) : Task<IEnumerable<MetricProjection>>
-  }
-  class ModelBuilderExtensions <<EF Core Configuration>> {
-    +{static} ApplyReportingAnalyticsConfiguration(builder : ModelBuilder) : void
-  }
+  class ReportCommandService {
++ Handle(command): Result<GeneratedReport>
 }
-
-package "Molinex.ReportingAnalytics.Infrastructure.Messaging" as Messaging {
-  class DomainEventMessageHandler <<Event Handler>> {
-    -mediator : IMediator
-    --
-    +Handle(message : DomainEventMessage, cancellationToken : CancellationToken) : Task
-  }
-  class DomainEventMessage <<Integration Message>> {
-    +EventName : string
-    +SourceContext : string
-    +AggregateReference : long
-    +OccurredAt : DateTimeOffset
-    +PayloadVersion : int
-    +Payload : IReadOnlyDictionary<string, string>
-  }
-  class PublishedDomainEventAssembler <<ACL>> {
-    +{static} ToPublishedLanguage(message : DomainEventMessage) : PublishedDomainEvent
-  }
+  class ReportQueryService {
++ Summary(from, to): Result<ReportSummary>
++ List(): GeneratedReport[]
 }
-
-package "Molinex.Shared (reference)" as SharedReference {
-  interface IEntityId<T> <<Shared Identifier Contract>>
-  interface IEvent <<Shared Event Contract>>
-  interface IEventHandler<TEvent> <<Shared Event Handler Contract>>
-  interface IBaseRepository<TEntity> <<Shared Repository>>
-  abstract class BaseRepository<TEntity> <<Shared EF Core Repository>>
-  interface IUnitOfWork <<Shared Unit of Work>>
-  class Result<T> <<Shared Application Result>>
-  class Error <<Shared Value Object>>
+  interface IReportSources <<ACL Port>> {
++ Production(from, to)
++ Quality(recordIds)
 }
-
-package "Cortex.Mediator (reference)" as MediatorReference {
-  interface IMediator <<Cortex.Mediator Type>>
+  class ReportSources <<ACL Adapter>> {
++ Production(from, to)
++ Quality(recordIds)
 }
+  class ProductionPoint <<Read Model>> {
++ Id: long
++ Date: DateTime
++ Kilograms: decimal
+}
+  class QualityTotals <<Read Model>> {
++ Assessments: int
++ WasteKilograms: decimal
+}
+}
+package "Domain" #E8F4D4 {
+  class GeneratedReport <<Aggregate Root>> {
+    + Id: Guid
+    + From: DateTime
+    + To: DateTime
+    + SummaryJson: string
+    + IsValidPeriod(from, to): boolean
 
-ReportsController --> "1" IReportingQueryService : delegates queries to
-ReportsController ..> OperationalSummaryResourceFromEntityAssembler : uses
-ReportsController ..> ReportResourceFromEntityAssembler : uses
-ReportsController ..> OperationalTrendResourceFromEntityAssembler : uses
-OperationalSummaryResourceFromEntityAssembler ..> OperationalSummary : reads
-OperationalSummaryResourceFromEntityAssembler ..> OperationalSummaryResource : creates
-ReportResourceFromEntityAssembler ..> ProductionReport : reads
-ReportResourceFromEntityAssembler ..> MaintenanceReport : reads
-ReportResourceFromEntityAssembler ..> ReportResource : creates
-OperationalTrendResourceFromEntityAssembler ..> OperationalTrend : reads
-OperationalTrendResourceFromEntityAssembler ..> OperationalTrendResource : creates
-OperationalSummaryResource *-- "0..*" MetricResource : contains
-ReportResource *-- "0..*" ReportRowResource : contains
-ReportRowResource *-- "0..*" MetricResource : contains
-OperationalTrendResource *-- "0..*" TrendPointResource : contains
-
-ReportingQueryService ..|> IReportingQueryService
-ReportingProjectionService ..|> IReportingProjectionService
-ReportingProjectionHandler ..|> IEventHandler
-IReportingQueryService ..> GetOperationalSummaryQuery : handles
-IReportingQueryService ..> GenerateProductionReportQuery : handles
-IReportingQueryService ..> GenerateMaintenanceReportQuery : handles
-IReportingQueryService ..> GetOperationalTrendQuery : handles
-IReportingProjectionService ..> PublishedDomainEvent : projects
-IReportingProjectionService ..> Result : returns
-ReportingQueryService --> "1" IReportingProjectionRepository : reads projections through
-ReportingProjectionService --> "1" IReportingProjectionRepository : stores projections through
-ReportingProjectionService --> "1" IUnitOfWork : completes changes through
-ReportingProjectionHandler --> "1" IReportingProjectionService : delegates projections to
-ReportingProjectionHandler ..> PublishedDomainEvent : handles
-
-ProjectionMetricId ..|> IEntityId
-PublishedDomainEvent ..|> IEvent
-MetricProjection *-- "1" ProjectionMetricId : identified by
-MetricProjection *-- "1" MetricValue : stores
-MetricProjection --> "1" ReportCategory : classified as
-MetricValue *-- "1" MetricName : named
-OperationalSummary *-- "1" DateRange : covers
-OperationalSummary *-- "0..*" MetricValue : summarizes
-ProductionReport *-- "1" DateRange : covers
-ProductionReport *-- "0..*" ReportRow : lists
-MaintenanceReport *-- "1" DateRange : covers
-MaintenanceReport *-- "0..*" ReportRow : lists
-OperationalTrend *-- "1" MetricName : tracks
-OperationalTrend *-- "1" DateRange : covers
-OperationalTrend *-- "0..*" TrendPoint : plots
-ReportRow *-- "0..*" MetricValue : reports
-IReportingProjectionRepository ..> MetricProjection : stores and finds
-Result --> "1" Error : carries
-
-IReportingProjectionRepository --|> IBaseRepository
-ReportingProjectionRepository ..|> IReportingProjectionRepository
-ReportingProjectionRepository --|> BaseRepository
-ModelBuilderExtensions ..> MetricProjection : maps
-DomainEventMessageHandler ..|> IEventHandler
-DomainEventMessage ..|> IEvent
-DomainEventMessageHandler ..> DomainEventMessage : handles
-DomainEventMessageHandler ..> PublishedDomainEventAssembler : translates with
-DomainEventMessageHandler --> "1" IMediator : publishes the published language through
-PublishedDomainEventAssembler ..> DomainEventMessage : reads
-PublishedDomainEventAssembler ..> PublishedDomainEvent : creates
+}
+  interface IReportRepository <<Repository>>
+}
+package "External BC interfaces" #FFF4D6 {
+  interface IProductionContextFacade <<Published Facade>>
+  interface IQualityContextFacade <<Published Facade>>
+}
+package "Infrastructure" #F0E6FA {
+  class ReportRepository
+}
+ReportsController --> IMediator : commands
+ReportsController --> IReportQueryService
+IMediator ..> IReportCommandService : dispatches
+ReportCommandService ..|> IReportCommandService
+ReportQueryService ..|> IReportQueryService
+ReportCommandService --> IReportQueryService
+ReportQueryService --> IReportSources
+ReportSources ..|> IReportSources
+ReportSources --> IProductionContextFacade
+ReportSources --> IQualityContextFacade
+ReportSources ..> ProductionPoint
+ReportSources ..> QualityTotals
+ReportCommandService --> IReportRepository
+ReportQueryService --> IReportRepository
+ReportRepository ..|> IReportRepository
+IReportRepository ..> GeneratedReport
 @enduml
