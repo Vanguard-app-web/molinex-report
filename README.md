@@ -3483,13 +3483,15 @@ Durante TB1 se implementó la primera versión funcional de la Web Application c
 
 La Web Application versión `0.1.1` fue publicada en Azure Static Web Apps y el Mock Web Service versión `0.1.0` en Azure App Service. Las pruebas automatizadas finalizaron con 10 casos aprobados. Los Pull Requests y GitHub Insights evidencian la participación de los cinco integrantes y la integración del trabajo mediante GitFlow y Conventional Commits.
 
-Como recomendaciones para las siguientes entregas, el equipo identifica:
+Durante AV2, se implementó la primera versión de la API REST de Molinex con C# y ASP.NET Core para gestionar datos de producción, calidad, maquinaria y mantenimiento. La API se documentó con OpenAPI y Scalar, se desplegó en Azure App Service y se verificó la disponibilidad del servicio.
 
-- Sustituir progresivamente la API simulada por la RESTful API definitiva desarrollada con ASP.NET Core y documentada mediante Swagger/OpenAPI.
-- Incorporar la base de datos productiva y mantener la correspondencia entre los contratos de los endpoints, los agregados del dominio y los modelos de lectura del frontend.
-- Ampliar las pruebas automatizadas y de integración para cubrir los bounded contexts restantes y los flujos de gestión de identidad y acceso.
-- Mantener GitFlow, Conventional Commits, Pull Requests y versionado semántico para preservar la trazabilidad del trabajo colaborativo.
+Durante TB2, como parte de la entrega final del proyecto, se integró la Web Application con la API REST y se publicaron las versiones `4.0.0` de la Landing Page, `3.0.0` de la Web Application y `2.0.0` del backend. En el entorno desplegado se verificó el acceso con cuentas de administrador, operador y técnico, así como la consulta de indicadores operativos, inventario de maquinaria e historial de mantenimiento. También se verificó la consulta del catálogo público con los planes Básico, Profesional y Empresarial.
 
+Para la evolución de Molinex después de la entrega final, el equipo recomienda:
+
+- Ampliar las pruebas de extremo a extremo para verificar el registro de una intervención nueva, el reconocimiento de una alerta activa y la confirmación de una solicitud comercial.
+- Priorizar las mejoras identificadas en la evaluación heurística, como el filtro por periodo en recepciones, la explicación del cálculo del rendimiento y la claridad de las acciones comerciales en la Landing Page.
+- Evaluar el uso de Molinex en un piloto con molinos arroceros para medir la frecuencia de consulta de indicadores y las acciones registradas en respuesta a las alertas.
 <div style="page-break-after: always;"></div>
 
 # Bibliografía
