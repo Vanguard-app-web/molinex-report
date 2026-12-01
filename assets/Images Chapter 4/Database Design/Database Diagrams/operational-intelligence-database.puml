@@ -1,0 +1,54 @@
+@startuml
+title Operational Intelligence - Persistent Model
+left to right direction
+hide methods
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam packageStyle rectangle
+skinparam classAttributeIconSize 0
+skinparam ArrowColor #486581
+skinparam packageBorderColor #8296A8
+skinparam entityBorderColor #486581
+skinparam nodesep 35
+skinparam ranksep 45
+package "OperationalReading aggregate boundary" #F7FAFC {
+  entity "operational_readings" as operational_readings #DCEEF8 {
+    {field} id : bigint [PK, AI] [NN]
+    {field} mill_id : bigint [tenant identity] [NN]
+    {field} machine_id : bigint [aggregate identity] [NN]
+    {field} metric : varchar(40) [NN]
+    {field} value : decimal(18,4) [NN]
+    {field} unit : varchar(30) [NN]
+    {field} minimum : decimal(18,4) [NN]
+    {field} maximum : decimal(18,4) [NN]
+    {field} anomalous : tinyint(1) [NN]
+    {field} recorded_at : datetime(6) [NN]
+      {field} created_at : datetime(6)
+      {field} updated_at : datetime(6)
+    --
+    IDX (mill_id, recorded_at)
+  }
+}
+
+package "OperationalAlert aggregate boundary" #F7FAFC {
+  entity "operational_alerts" as operational_alerts #DCEEF8 {
+    {field} id : bigint [PK, AI] [NN]
+    {field} mill_id : bigint [tenant identity] [NN]
+    {field} reading_id : bigint [aggregate identity] [NN]
+    {field} machine_id : bigint [aggregate identity] [NN]
+    {field} message : varchar(500) [NN]
+    {field} status : varchar(30) [NN]
+    {field} notification_status : varchar(30) [NN]
+      {field} created_at : datetime(6)
+      {field} updated_at : datetime(6)
+    --
+    IDX (reading_id)
+    IDX (mill_id, notification_status)
+  }
+}
+
+note bottom
+reading_id and machine_id are identity references across aggregate boundaries.
+end note
+@enduml

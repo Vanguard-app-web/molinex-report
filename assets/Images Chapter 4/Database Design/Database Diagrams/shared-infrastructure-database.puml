@@ -1,0 +1,30 @@
+@startuml
+title Shared Infrastructure - Persistent Model
+left to right direction
+hide methods
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam packageStyle rectangle
+skinparam classAttributeIconSize 0
+skinparam ArrowColor #486581
+skinparam packageBorderColor #8296A8
+skinparam entityBorderColor #486581
+skinparam nodesep 35
+skinparam ranksep 45
+package "Integration event outbox" #F7FAFC {
+  entity "integration_outbox" as integration_outbox #DCEEF8 {
+    {field} id : char(36) [PK] [NN]
+    {field} type : varchar(200) [NN]
+    {field} payload : longtext [NN]
+    {field} occurred_at : datetime(6) [NN]
+      {field} processed_at : datetime(6)
+    --
+    IDX (processed_at)
+  }
+}
+
+note bottom
+The outbox is shared persistence infrastructure, not a domain aggregate.
+end note
+@enduml
