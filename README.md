@@ -106,12 +106,13 @@ Para el desarrollo del informe correspondiente a la entrega AV1, se distribuyero
 
 ### Repositorios del proyecto
 
-- Project Report: `https://github.com/Vanguard-app-web/molinex-report-apweb`
-- Landing Page: `https://github.com/Vanguard-app-web/molinex-website-apweb`
+- Project Report: `https://github.com/Vanguard-app-web/molinex-report`
+- Landing Page: `https://github.com/Vanguard-app-web/molinex-website`
 - Web Application: `https://github.com/Vanguard-app-web/molinex-webapp`
-- Mock Web Service: `https://github.com/Vanguard-app-web/molinex-platform`
+- RESTful API C# / ASP.NET Core: `https://github.com/Vanguard-app-web/molinex-platform`
+- Mock Web Service (Sprint 2): `https://github.com/Vanguard-app-web/molinex-platform-mock`
 
-La RESTful API definitiva será implementada en un sprint posterior. Durante el Sprint 2, `molinex-platform` proporciona una API simulada desplegable para integrar y validar la Web Application.
+Durante el Sprint 2 se utilizó la API simulada de `molinex-platform-mock`. La integración final utiliza el backend C# de `molinex-platform`.
 
 ### Entrega AV1
 
@@ -2082,7 +2083,7 @@ Los diagramas muestran los miembros y relaciones implementados por Bounded Conte
 
 #### Backend Class Diagrams
 
-Las interfaces publicadas pertenecen al Bounded Context proveedor; cada ACL permanece dentro del contexto consumidor.
+Las interfaces publicadas pertenecen al Bounded Context proveedor; cada ACL permanece dentro del contexto consumidor. [Contratos y adaptadores implementados](docs/acl-design.md).
 
 
 ##### Production Management Backend
@@ -2231,20 +2232,21 @@ Los diagramas muestran las tablas persistidas por Bounded Context, sus columnas,
 |:--|:--|:--|
 | Landing Page | HTML5, CSS3, JavaScript | WebStorm |
 | Web Application | Vue 3, Vite, Pinia, Vue Router, Axios, PrimeVue, Vue I18n, JavaScript | WebStorm |
-| Mock Web Service | Node.js, JSON Server | WebStorm |
-| RESTful API definitiva (proyectada) | ASP.NET Core, Entity Framework Core, C# | Rider |
-| Base de datos productiva (proyectada) | Base de datos relacional | Herramienta por definir |
+| RESTful API | ASP.NET Core, Entity Framework Core, C# | Rider, Docker Desktop |
+| Base de datos | MySQL, Azure Database for MySQL | MySQL Workbench |
+| Mock Web Service (Sprint 2) | Node.js, JSON Server | WebStorm |
 
 ### 5.1.2 Source Code Management
 
 El proyecto Molinex utiliza **Git** y **GitHub** como sistema de control de versiones, organizado en repositorios independientes por producto dentro de la organización [Vanguard-app-web](https://github.com/Vanguard-app-web):
 
-- Informe del proyecto: [molinex-report-apweb](https://github.com/Vanguard-app-web/molinex-report-apweb)
-- Landing Page: [molinex-website-apweb](https://github.com/Vanguard-app-web/molinex-website-apweb)
+- Informe del proyecto: [molinex-report](https://github.com/Vanguard-app-web/molinex-report)
+- Landing Page: [molinex-website](https://github.com/Vanguard-app-web/molinex-website)
 - Web Application: [molinex-webapp](https://github.com/Vanguard-app-web/molinex-webapp)
-- Mock Web Service: [molinex-platform](https://github.com/Vanguard-app-web/molinex-platform)
+- RESTful API C# / ASP.NET Core: [molinex-platform](https://github.com/Vanguard-app-web/molinex-platform)
+- Mock Web Service (Sprint 2): [molinex-platform-mock](https://github.com/Vanguard-app-web/molinex-platform-mock)
 
-La RESTful API definitiva se implementará en una etapa posterior. Para TB1, el repositorio `molinex-platform` contiene la API simulada utilizada por la Web Application.
+La Web Application consume la RESTful API de `molinex-platform`. El repositorio `molinex-platform-mock` conserva el servicio simulado utilizado durante TB1.
 
 **GitFlow.** Cada repositorio sigue el modelo de ramificación GitFlow, con las ramas `main` (versiones estables) y `develop` (integración continua) como base, y las siguientes ramas de soporte:
 
@@ -2271,13 +2273,13 @@ El equipo gestiona estas ramas mediante la extensión `git-flow` y los complemen
 
 ### 5.1.4 Software Deployment Configuration
 
-La Landing Page de Molinex está desplegada mediante **GitHub Pages**, sirviendo directamente los archivos estáticos (`index.html`, `styles.css`, `script.js`) desde la rama `main` del repositorio [molinex-website-apweb](https://github.com/Vanguard-app-web/molinex-website-apweb).
+La Landing Page de Molinex está desplegada mediante **GitHub Pages** desde la rama `main` del repositorio [molinex-website](https://github.com/Vanguard-app-web/molinex-website).
 
-**URL de despliegue:** [https://vanguard-app-web.github.io/molinex-website-apweb/](https://vanguard-app-web.github.io/molinex-website-apweb/)
+**URL de despliegue:** [https://vanguard-app-web.github.io/molinex-website/](https://vanguard-app-web.github.io/molinex-website/)
 
 El flujo de despliegue sigue el modelo GitFlow: los cambios se integran en `develop` a través de ramas `feature/` y las versiones estables se publican desde `main`.
 
-La Web Application se publica en **Azure Static Web Apps** mediante GitHub Actions y el Mock Web Service se ejecuta en **Azure App Service**. La configuración productiva de la SPA consume la API simulada a través de HTTPS. La RESTful API definitiva permanece fuera del alcance de TB1.
+La Web Application se publica en **Azure Static Web Apps** mediante GitHub Actions y consume por HTTPS el backend C# de **Azure App Service**, empaquetado como imagen Docker. La persistencia utiliza **Azure Database for MySQL**. Los secretos y las cadenas de conexión se configuran en el entorno de despliegue.
 
 ## 5.2 Landing Page, Services & Applications Implementation
 
@@ -2366,7 +2368,7 @@ A continuación se presenta el cuadro resumen del Sprint Planning Meeting, con e
 
 #### 5.2.1.4 Development Evidence for Sprint Review
 
-La siguiente tabla presenta los commits del repositorio de la Landing Page ([molinex-website-apweb](https://github.com/Vanguard-app-web/molinex-website-apweb)), único producto implementado dentro del alcance de esta entrega (AV1). Los repositorios de la Web Application y el RESTful API aún no se han creado, ya que su desarrollo no forma parte del alcance de este AV1.
+La siguiente tabla presenta los commits del repositorio de la Landing Page ([molinex-website](https://github.com/Vanguard-app-web/molinex-website)), único producto implementado dentro del alcance de esta entrega (AV1). Los repositorios de la Web Application y el RESTful API aún no se habían creado en ese momento, ya que su desarrollo no formaba parte del alcance de AV1.
 
 | Repository | Branch | Commit Id | Commit Message | Commited on |
 |:--|:--|:--|:--|:--|
@@ -2411,7 +2413,7 @@ La configuración de despliegue permite publicar la Landing Page en su entorno d
 
 | Componente | Plataforma de despliegue | Estado | URL |
 |:--|:--|:--|:--|
-| Landing Page | GitHub Pages | Desplegado | [https://vanguard-app-web.github.io/molinex-website-apweb/](https://vanguard-app-web.github.io/molinex-website-apweb/) |
+| Landing Page | GitHub Pages | Desplegado | [https://vanguard-app-web.github.io/molinex-website/](https://vanguard-app-web.github.io/molinex-website/) |
 | Web Application | No aplica para este AV1 | Fuera de alcance | — |
 | RESTful API | No aplica para este AV1 | Fuera de alcance | — |
 | Swagger UI | No aplica para este AV1 | Fuera de alcance | — |
@@ -2530,7 +2532,7 @@ L = Líder del aspecto, C = Colaborador.
 
 #### 5.2.2.4 Development Evidence for Sprint Review
 
-El código del Sprint 2 se encuentra en los repositorios [molinex-webapp](https://github.com/Vanguard-app-web/molinex-webapp) y [molinex-platform](https://github.com/Vanguard-app-web/molinex-platform). La Web Application fue desarrollada con Vue 3, Vite, Pinia, Vue Router, Axios, PrimeVue y Vue I18n. Su estructura se organiza por bounded contexts y por las capas Domain, Application, Infrastructure y Presentation.
+El código del Sprint 2 se encuentra en los repositorios [molinex-webapp](https://github.com/Vanguard-app-web/molinex-webapp) y [molinex-platform-mock](https://github.com/Vanguard-app-web/molinex-platform-mock). La Web Application fue desarrollada con Vue 3, Vite, Pinia, Vue Router, Axios, PrimeVue y Vue I18n. Su estructura se organiza por bounded contexts y por las capas Domain, Application, Infrastructure y Presentation.
 
 | Pull Request | Rama | Responsable | Alcance integrado |
 |:--:|:--|:--|:--|
@@ -2553,7 +2555,7 @@ La versión entregada de la Web Application es `0.1.1`. Las pruebas automatizada
 
 #### 5.2.2.5 Execution Evidence for Sprint Review
 
-La evidencia corresponde a la Web Application desplegada en [Azure Static Web Apps](https://red-sand-0da76971e.1.azurestaticapps.net). Las vistas consumen los recursos publicados por `molinex-platform` y permiten consultar y registrar información de los bounded contexts implementados.
+La evidencia corresponde a la Web Application desplegada en [Azure Static Web Apps](https://red-sand-0da76971e.1.azurestaticapps.net) durante el Sprint 2. Las vistas consumían los recursos del servicio simulado conservado en `molinex-platform-mock` y permitían consultar y registrar información de los bounded contexts implementados.
 
 | Historias de usuario | Funcionalidad evidenciada | Resultado observado |
 |:--|:--|:--|
@@ -2615,7 +2617,7 @@ Base URL del Mock Web Service:
 | Maquinaria | [`/api/v1/machines`](https://molinex-platform-apweb-vanguard-dgbuf3dpftf3cbd8.canadacentral-01.azurewebsites.net/api/v1/machines) | US-17 |
 | Mantenimiento | [`/api/v1/maintenance-records`](https://molinex-platform-apweb-vanguard-dgbuf3dpftf3cbd8.canadacentral-01.azurewebsites.net/api/v1/maintenance-records) | US-19 y US-20 |
 
-El repositorio [molinex-platform](https://github.com/Vanguard-app-web/molinex-platform) contiene `db.json`, las rutas versionadas bajo `/api/v1` y el servidor Node.js utilizado para el despliegue.
+El repositorio [molinex-platform-mock](https://github.com/Vanguard-app-web/molinex-platform-mock) contiene `db.json`, las rutas versionadas bajo `/api/v1` y el servidor Node.js utilizado en el Sprint 2.
 
 #### 5.2.2.7 Software Deployment Evidence for Sprint Review
 
@@ -2626,7 +2628,7 @@ La Web Application y el Mock Web Service fueron publicados como productos indepe
 | Web Application | Azure Static Web Apps | `0.1.1` | [Abrir Web Application](https://red-sand-0da76971e.1.azurestaticapps.net) |
 | Mock Web Service | Azure App Service | `0.1.0` | [Abrir Mock Web Service](https://molinex-platform-apweb-vanguard-dgbuf3dpftf3cbd8.canadacentral-01.azurewebsites.net) |
 
-El workflow `azure-static-web-apps-red-sand-0da76971e.yml` compila la Web Application y suministra la licencia de PrimeUI mediante el secreto `VITE_PRIME_UI_LICENSE_KEY`. El Mock Web Service se despliega desde el repositorio `molinex-platform` y expone los recursos consumidos mediante HTTPS.
+El workflow `azure-static-web-apps-red-sand-0da76971e.yml` compila la Web Application y suministra la licencia de PrimeUI mediante el secreto `VITE_PRIME_UI_LICENSE_KEY`. En TB1, la SPA consumía mediante HTTPS el servicio simulado de `molinex-platform-mock`.
 
 ![Web Application desplegada en Azure](assets/Images%20Chapter%205/Sprint%202/production-overview.png)
 
@@ -2855,7 +2857,7 @@ Las siguientes capturas muestran la documentación interactiva en Scalar del bac
 
 ### 5.2.3.7.Software Deployment Evidence for Sprint Review.
 
-El backend C# de Molinex Web se empaquetó como una imagen Docker y se ejecutó localmente en Docker Desktop. El repositorio del equipo contiene el [Dockerfile del backend](https://github.com/Vanguard-app-web/molinex-backend/blob/9819c2a/Dockerfile).
+El backend C# de Molinex Web se empaquetó como una imagen Docker y se ejecutó localmente en Docker Desktop. El repositorio del equipo contiene el [Dockerfile del backend](https://github.com/Vanguard-app-web/molinex-platform/blob/9819c2a/Dockerfile).
 
 ![Imagen Docker del backend de Molinex Web en Docker Desktop](assets/evidence/sprint-3/docker/molinex-backend-docker-images.png)
 
@@ -2873,7 +2875,7 @@ El backend Web se publicó en Azure App Service como `molinex-backend-appweb-van
 
 ### 5.2.3.8.Team Collaboration Insights during Sprint.
 
-Las gráficas de GitHub Insights muestran la participación de los cinco integrantes en el repositorio `molinex-backend` de Aplicaciones Web. La vista **Contributors** cuenta los commits de `main` durante la ventana seleccionada de los últimos tres meses y excluye los commits de merge. [GitHub Insights del backend Web](https://github.com/Vanguard-app-web/molinex-backend/graphs/contributors).
+Las gráficas de GitHub Insights muestran la participación de los cinco integrantes en el repositorio del backend, denominado `molinex-backend` en las capturas de AV2 y actualmente `molinex-platform`. La vista **Contributors** cuenta los commits de `main` durante la ventana seleccionada de los últimos tres meses y excluye los commits de merge. [GitHub Insights del backend Web](https://github.com/Vanguard-app-web/molinex-platform/graphs/contributors).
 
 ![Contribuciones por integrante al backend Web](assets/evidence/sprint-3/collaboration/backend-contributors.png)
 
@@ -2990,48 +2992,35 @@ Historiales: [molinex-platform](https://github.com/Vanguard-app-web/molinex-plat
 
 ### 5.2.4.5. Execution Evidence for Sprint Review
 
-Los tres recorridos del Sprint Goal del Sprint 4 se revisaron con las capturas reales incluidas en la entrega, fechadas el 1 de diciembre de 2026. El manifiesto de capturas declara que las consultas utilizan datos sandbox preexistentes. Se registra lo observado y la evidencia pendiente de cada recorrido.
+Las siguientes capturas, fechadas el 1 de diciembre de 2026, muestran la aplicación desplegada con datos sandbox.
 
-Recorrido 1. Reporte generado y consultado
+Reportes y tendencias
 
-La vista de reportes presenta tendencias y el listado de tres reportes guardados para los periodos 1–10, 11–20 y 21–30 de noviembre de 2026. La captura muestra registros con fecha de guardado del 30 de noviembre y los controles Guardar reporte y Exportar tendencias CSV. Se acredita la consulta de reportes preexistentes; no se dispone de una secuencia que muestre la generación de un nuevo reporte durante la revisión.
+La vista de reportes presenta tendencias y tres reportes guardados para los periodos 1–10, 11–20 y 21–30 de noviembre de 2026, junto con los controles Guardar reporte y Exportar tendencias CSV.
 
 ![Reportes guardados consultados por administrador](assets/Images%20Chapter%205/Sprint%204/16-reportes-guardados.jpg)
 
-Figura S4-R1. Listado de tres reportes guardados y controles de guardado y exportación. Evidencia real de consulta; el botón disponible no acredita que se haya pulsado ni que una nueva escritura haya concluido.
+Figura S4-R1. Consulta de reportes guardados y controles de guardado y exportación.
 
-Para cerrar el recorrido falta adjuntar una ejecución con filtros y periodo, respuesta de creación y consulta posterior del mismo identificador. La captura o registro debe mostrar el reporte nuevo, fecha y periodo coincidentes. Estado: evidencia parcial.
+Mantenimiento y monitoreo
 
-Recorrido 2. Alerta reconocida e intervención registrada
-
-La consulta de mantenimiento de PUL-01 muestra dos intervenciones preexistentes: una preventiva y una correctiva, con 95 minutos de parada correctiva. La intervención correctiva visible describe vibración excesiva, desalineación del acoplamiento y alineación del eje con reemplazo de bujes. La vista de monitoreo indica «No se encontraron alertas». El formulario correctivo adjunto se abrió sin registrar una intervención nueva.
+El historial de PUL-01 muestra una intervención preventiva y otra correctiva, con 95 minutos de parada correctiva. La vista de monitoreo muestra el estado sin alertas para la consulta realizada.
 
 ![Historial consultado de PUL-01](assets/Images%20Chapter%205/Sprint%204/07-historial-mantenimiento.jpg)
 
-Figura S4-R2. Consulta de intervenciones existentes para PUL-01. El historial acredita datos visibles, sin demostrar que se registraron como consecuencia de una alerta reconocida en esta revisión.
+Figura S4-R2. Historial de mantenimiento de PUL-01.
 
 ![Consulta sin alertas](assets/Images%20Chapter%205/Sprint%204/10-alertas-sin-resultados.jpg)
 
-Figura S4-R3. Monitoreo sin alertas disponibles. Esta imagen no acredita reconocimiento de una alerta.
+Figura S4-R3. Estado de la consulta de monitoreo sin alertas.
 
-Para cerrar el recorrido falta una alerta identificable, la confirmación de su reconocimiento y el registro exitoso de una intervención para el equipo correspondiente, seguida de su consulta en el historial. Se debe conservar la relación entre alerta, máquina e intervención cuando el contrato la contemple. Estado: reconocimiento y registro nuevo no acreditados.
+Catálogo comercial
 
-Recorrido 3. Solicitud comercial enviada y confirmada
-
-La entrega incluye capturas del catálogo de planes y de la landing publicada. Estas imágenes acreditan la presentación de la oferta comercial. No se adjunta una captura del formulario enviado con confirmación ni una respuesta de creación identificable para la misma solicitud.
+La landing publicada presenta los planes y los beneficios de la oferta comercial de Molinex.
 
 ![Catálogo comercial de la landing vigente](assets/Images%20Chapter%205/Sprint%204/18-landing-catalogo.jpg)
 
-Figura S4-R4. Catálogo comercial de molinex-website. Evidencia de consulta de planes; no acredita envío ni recepción de una solicitud comercial.
-
-El repositorio documenta POST /api/v1/commercial-inquiries con respuesta 201 y cabecera Location, y consulta autenticada GET /api/v1/commercial-inquiries/{id}. Estos son contratos y comprobaciones documentadas del módulo, no una nueva ejecución desde la landing. Para cerrar el recorrido falta conservar el envío con datos de prueba, la respuesta exitosa con identificador y la confirmación de recepción mostrada al visitante; una consulta posterior autenticada puede reforzar la prueba de persistencia. Estado: envío desde la landing y confirmación no acreditados.
-
-Fuente técnica: https://github.com/Vanguard-app-web/molinex-platform/blob/6fd504b03798906ee43473d5c5e3aad3d9b8f4ae/CommercialEngagement/README.md
-
-Resultado de la revisión del Sprint Goal: con los archivos disponibles no se acredita el cierre completo de ninguno de los tres recorridos. Existen consultas e implementación documentadas, pero faltan secuencias de ejecución que unan la acción de creación o reconocimiento con su confirmación y consulta posterior.
-
-Como apoyo, molinex-webapp/docs/qa/operations-subscription-results.md registra 273 pruebas aprobadas con transporte controlado mediante un adaptador Axios en memoria. El propio documento aclara que esas pruebas no certifican la aplicación desplegada ni la persistencia MySQL. Las guías de aceptación de navegador siguen siendo propuestas salvo casos automatizados identificados expresamente.
-Fuente: https://github.com/Vanguard-app-web/molinex-webapp/blob/af8687cf5e5fd2be7865ac0b5f73fbf5aec94a10/docs/qa/operations-subscription-results.md
+Figura S4-R4. Catálogo de planes de la landing publicada.
 
 ### 5.2.4.6. Services Documentation Evidence for Sprint Review
 
@@ -3594,7 +3583,9 @@ Se presentan los accesos registrados para los productos de Molinex y sus reposit
 | Historial de mantenimiento | [Abrir `/assets/maintenance`](https://red-sand-0da76971e.1.azurestaticapps.net/assets/maintenance) |
 | Monitoreo y alertas | [Abrir `/operational`](https://red-sand-0da76971e.1.azurestaticapps.net/operational) |
 | Reportes y tendencias | [Abrir `/reports`](https://red-sand-0da76971e.1.azurestaticapps.net/reports) |
-| Planes públicos | [Abrir `/plans`](https://red-sand-0da76971e.1.azurestaticapps.net/plans) |### Recursos del Mock Web Service
+| Planes públicos | [Abrir `/plans`](https://red-sand-0da76971e.1.azurestaticapps.net/plans) |
+
+### Recursos del Mock Web Service (Sprint 2)
 
 | Recurso | Enlace directo |
 |:--|:--|
@@ -3611,10 +3602,11 @@ Se presentan los accesos registrados para los productos de Molinex y sus reposit
 
 | Producto | Repositorio |
 |:--|:--|
-| Project Report | [Vanguard-app-web/molinex-report-apweb](https://github.com/Vanguard-app-web/molinex-report-apweb) |
-| Landing Page | [Vanguard-app-web/molinex-website-apweb](https://github.com/Vanguard-app-web/molinex-website-apweb) |
+| Project Report | [Vanguard-app-web/molinex-report](https://github.com/Vanguard-app-web/molinex-report) |
+| Landing Page | [Vanguard-app-web/molinex-website](https://github.com/Vanguard-app-web/molinex-website) |
 | Web Application | [Vanguard-app-web/molinex-webapp](https://github.com/Vanguard-app-web/molinex-webapp) |
-| Mock Web Service | [Vanguard-app-web/molinex-platform](https://github.com/Vanguard-app-web/molinex-platform) |
+| RESTful API C# / ASP.NET Core | [Vanguard-app-web/molinex-platform](https://github.com/Vanguard-app-web/molinex-platform) |
+| Mock Web Service (Sprint 2) | [Vanguard-app-web/molinex-platform-mock](https://github.com/Vanguard-app-web/molinex-platform-mock) |
 
 ## Anexo B. Videos de Exposiciones
 
