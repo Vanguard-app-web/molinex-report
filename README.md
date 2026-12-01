@@ -2740,6 +2740,25 @@ Las gráficas de GitHub Insights muestran la participación de los cinco integra
 **Figura.** Comparación de commits en la vista **Top committers**. La captura muestra 31 de `Giova2725`, 14 de `Fabricio1924`, 7 de `brayanjk22`, 5 de `saavedraantony-max` y 1 de `lulu22nhiri`.
 ## 5.2.4. Sprint 4
 ### 5.2.4.1. Sprint Planning 4
+
+En el Sprint 4, el equipo Vanguard priorizará el seguimiento de la producción y la maquinaria de los molinos arroceros. También facilitará que los visitantes comparen los planes de Molinex y soliciten información comercial.
+
+| Sprint # | Sprint 4 |
+|:--|:--|
+| **Sprint Planning Background** | |
+| **Date** | 2026-11-15  |
+| **Time** | 07:00 PM |
+| **Location** | Videollamada por Discord  |
+| **Prepared By** | Huerta Cardenas, Brayan Benjamin |
+| **Attendees (to planning meeting)** | Casalino Berrocal, Luisa Nhiriel / Huerta Cardenas, Brayan Benjamin / Jimenez Saavedra, Antony Alexander / Rivera Rupay, Fabricio Jose |
+| **Sprint 3 Review Summary** | Se publicó la primera versión de los servicios de Molinex, con operaciones de producción, calidad, maquinaria y mantenimiento. Quedó pendiente verificar el inicio de sesión y el envío de solicitudes comerciales desde la aplicación web. |
+| **Sprint 3 Retrospective Summary** | Como mejora propuesta, el equipo revisará los criterios de aceptación antes de iniciar cada historia y validará los recorridos completos de usuario antes de la revisión del sprint. |
+| **Sprint Goal & User Stories** | |
+| **Sprint 4 Goal** | **Nuestro enfoque es** que los administradores y técnicos de molinos arroceros puedan supervisar la producción y dar seguimiento al mantenimiento, y que los visitantes puedan identificar un plan de Molinex acorde con sus necesidades. <br><br> **Creemos que esto aporta** a los administradores una visión más clara del rendimiento del molino, a los técnicos información para priorizar intervenciones y a los visitantes criterios para elegir un plan y solicitar asesoría. <br><br> **Esto se confirmará cuando**, al cierre del Sprint 4, se completen **tres de tres recorridos**: (1) un administrador revisa el rendimiento del molino y genera un reporte de producción, (2) un técnico identifica una alerta de maquinaria, registra una intervención y la consulta en el historial, y (3) un visitante compara los planes y recibe la confirmación de su solicitud de información comercial. |
+| **Sprint 4 Velocity** | **19 Story Points estimados.** La estimación ajusta la capacidad planificada del Sprint 3, de 24 puntos para cinco integrantes, a un equipo de cuatro. |
+| **Sum of Story Points** | **59 Story Points** para las 18 historias registradas en el Sprint Backlog 4, según el Product Backlog (US-01, US-02, US-03, US-04, US-17, US-18, US-19, US-20, US-21, US-22, US-23, US-24, US-27, US-28, US-30, US-33, US-34 y US-36). El alcance registrado supera en 40 puntos la capacidad estimada. |
+
+
 ### 5.2.4.2. Aspect Leaders and Collaborators 
 ### 5.2.4.3. Sprint Backlog 4
   | Story Id | Story Title | Task Id | Task Title | Task Description | Estimation (Hours) | Assigned To | Status |
