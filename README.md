@@ -2760,6 +2760,21 @@ En el Sprint 4, el equipo Vanguard priorizará el seguimiento de la producción 
 
 
 ### 5.2.4.2. Aspect Leaders and Collaborators 
+
+
+La siguiente matriz muestra la distribución de responsabilidades para el Sprint 4 según las tareas del Sprint Backlog. **L** indica al líder del aspecto y **C** a quienes colaboran en su implementación o validación.
+
+| Team Member (Last Name, First Name) | GitHub Username | Acceso, roles y perfil (US-01 a US-04) | Maquinaria y mantenimiento (US-17 a US-21) | Variables operativas y alertas (US-22 a US-24) | Resumen, reportes y tendencias (US-27, US-28 y US-30) | Planes y solicitudes comerciales (US-33, US-34 y US-36) | Integración y entrega final |
+|:--|:--|:--:|:--:|:--:|:--:|:--:|:--:|
+| Casalino Berrocal, Luisa Nhiriel | `lulu22nhiri` | C | C | C | L | C | C |
+| Huerta Cardenas, Brayan Benjamin | `Brayanjk22` | L | C | L | C | C| C |
+| Jimenez Saavedra, Antony Alexander | `saavedraantony-max` | C | L | C | C | C | C |
+| Rivera Rupay, Fabricio Jose | `Fabricio1924` | C | C | C | C | L | L |
+
+Brayan lidera el acceso y la gestión de permisos, así como la consulta de variables operativas y alertas. Antony lidera el registro de maquinaria y el seguimiento de mantenimientos. Luisa lidera el resumen operativo, los reportes y las tendencias, y colabora en las solicitudes comerciales. Fabricio lidera la consulta y comparación de planes y coordina la integración, el despliegue y el cierre de la entrega. En la matriz, **—** indica que no se propone una participación directa en ese aspecto.
+```
+
+
 ### 5.2.4.3. Sprint Backlog 4
   | Story Id | Story Title | Task Id | Task Title | Task Description | Estimation (Hours) | Assigned To | Status |
   |:--|:--|:--|:--|:--|--:|:--|:--|
