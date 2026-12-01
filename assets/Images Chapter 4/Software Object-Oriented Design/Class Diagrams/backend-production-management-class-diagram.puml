@@ -1,452 +1,127 @@
 @startuml
+title Production Management - Backend Classes
 left to right direction
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 28
+skinparam ranksep 32
 hide empty members
-
-package "Molinex.ProductionManagement.Interfaces.Rest" as Interfaces {
+package "Interfaces" #DCEEF8 {
   class RawMaterialReceptionsController <<REST Controller>> {
-    -commandService : IProductionCommandService
-    -queryService : IProductionQueryService
-    --
-    +Create(resource : CreateRawMaterialReceptionResource, cancellationToken : CancellationToken) : Task<IActionResult>
-    +GetById(id : long, cancellationToken : CancellationToken) : Task<IActionResult>
-    +GetAll(cancellationToken : CancellationToken) : Task<IActionResult>
-  }
+    + CreateRawMaterialReception(resource)
+    + GetRawMaterialReceptions()
+    + GetRawMaterialReceptionById(id)
+
+}
   class ProductionBatchesController <<REST Controller>> {
-    -commandService : IProductionCommandService
-    -queryService : IProductionQueryService
-    --
-    +Create(resource : CreateProductionBatchResource, cancellationToken : CancellationToken) : Task<IActionResult>
-    +GetById(id : long, cancellationToken : CancellationToken) : Task<IActionResult>
-    +GetAvailable(cancellationToken : CancellationToken) : Task<IActionResult>
-  }
+    + CreateProductionBatch(resource)
+    + GetProductionBatches(receptionId)
+
+}
   class ProductionRecordsController <<REST Controller>> {
-    -commandService : IProductionCommandService
-    -queryService : IProductionQueryService
-    --
-    +Create(resource : CreateProductionRecordResource, cancellationToken : CancellationToken) : Task<IActionResult>
-    +Update(id : long, resource : UpdateProductionRecordResource, cancellationToken : CancellationToken) : Task<IActionResult>
-    +GetHistory(cancellationToken : CancellationToken) : Task<IActionResult>
-  }
+    + CreateProductionRecord(resource)
+    + UpdateProductionRecord(id, resource)
+    + GetProductionRecords(batchId, from, to)
 
-  class CreateRawMaterialReceptionResource <<Request Resource>> <<(R,#FF7700)>> {
-    +ReceivedAt : DateTimeOffset
-    +Supplier : string
-    +Origin : string
-    +Quantity : decimal
-    +Unit : string
-  }
-  class CreateProductionBatchResource <<Request Resource>> <<(R,#FF7700)>> {
-    +Code : string
-    +ReceptionId : long
-    +RegisteredAt : DateTimeOffset
-  }
-  class CreateProductionRecordResource <<Request Resource>> <<(R,#FF7700)>> {
-    +BatchId : long
-    +ProcessName : string
-    +ProcessedWeight : decimal
-    +Unit : string
-    +StartedAt : DateTimeOffset
-  }
-  class UpdateProductionRecordResource <<Request Resource>> <<(R,#FF7700)>> {
-    +ProcessName : string
-    +ProcessedWeight : decimal
-    +Unit : string
-    +StartedAt : DateTimeOffset
-    +FinishedAt : DateTimeOffset?
-    +Status : string
-  }
-  class RawMaterialReceptionResource <<Response Resource>> <<(R,#FF7700)>> {
-    +Id : long
-    +ReceivedAt : DateTimeOffset
-    +Supplier : string
-    +Origin : string
-    +Quantity : decimal
-    +Unit : string
-  }
-  class ProductionBatchResource <<Response Resource>> <<(R,#FF7700)>> {
-    +Id : long
-    +Code : string
-    +ReceptionId : long
-    +RegisteredAt : DateTimeOffset
-  }
-  class ProductionRecordResource <<Response Resource>> <<(R,#FF7700)>> {
-    +Id : long
-    +BatchId : long
-    +ProcessName : string
-    +ProcessedWeight : decimal
-    +Unit : string
-    +StartedAt : DateTimeOffset
-    +FinishedAt : DateTimeOffset?
-    +Status : string
-    +RecordedAt : DateTimeOffset
-  }
-
-  class RecordRawMaterialReceptionCommandFromResourceAssembler <<Assembler>> {
-    +{static} ToCommandFromResource(resource : CreateRawMaterialReceptionResource) : RecordRawMaterialReceptionCommand
-  }
-  class RegisterProductionBatchCommandFromResourceAssembler <<Assembler>> {
-    +{static} ToCommandFromResource(resource : CreateProductionBatchResource) : RegisterProductionBatchCommand
-  }
-  class RecordProductionInformationCommandFromResourceAssembler <<Assembler>> {
-    +{static} ToCommandFromResource(resource : CreateProductionRecordResource) : RecordProductionInformationCommand
-  }
-  class UpdateProductionInformationCommandFromResourceAssembler <<Assembler>> {
-    +{static} ToCommandFromResource(recordId : long, resource : UpdateProductionRecordResource) : UpdateProductionInformationCommand
-  }
-  class RawMaterialReceptionResourceFromEntityAssembler <<Assembler>> {
-    +{static} ToResourceFromEntity(entity : RawMaterialReception) : RawMaterialReceptionResource
-  }
-  class ProductionBatchResourceFromEntityAssembler <<Assembler>> {
-    +{static} ToResourceFromEntity(entity : ProductionBatch) : ProductionBatchResource
-  }
-  class ProductionRecordResourceFromEntityAssembler <<Assembler>> {
-    +{static} ToResourceFromEntity(entity : ProductionRecord) : ProductionRecordResource
-  }
 }
+  interface IProductionContextFacade <<Published Facade>> {
+    + FetchProductionRecords(batchId, from, to)
 
-package "Molinex.ProductionManagement.Application" as Application {
-  interface IProductionCommandService <<Command Service>> {
-    +Handle(command : RecordRawMaterialReceptionCommand, cancellationToken : CancellationToken) : Task<Result<RawMaterialReceptionId>>
-    +Handle(command : RegisterProductionBatchCommand, cancellationToken : CancellationToken) : Task<Result<ProductionBatchId>>
-    +Handle(command : RecordProductionInformationCommand, cancellationToken : CancellationToken) : Task<Result<ProductionRecordId>>
-    +Handle(command : UpdateProductionInformationCommand, cancellationToken : CancellationToken) : Task<Result<ProductionRecordId>>
-  }
-  interface IProductionQueryService <<Query Service>> {
-    +Handle(query : GetRawMaterialReceptionByIdQuery, cancellationToken : CancellationToken) : Task<RawMaterialReception?>
-    +Handle(query : GetAvailableProductionBatchesQuery, cancellationToken : CancellationToken) : Task<IEnumerable<ProductionBatch>>
-    +Handle(query : GetProductionHistoryQuery, cancellationToken : CancellationToken) : Task<IEnumerable<ProductionRecord>>
-    +Handle(query : GetProductionRecordByIdQuery, cancellationToken : CancellationToken) : Task<ProductionRecord?>
-    +Handle(query : GetProductionBatchByIdQuery, cancellationToken : CancellationToken) : Task<ProductionBatch?>
-    +Handle(query : GetProductionRecordsQuery, cancellationToken : CancellationToken) : Task<IEnumerable<ProductionRecord>>
-  }
-  class ProductionCommandService <<Command Service>> {
-    -receptionRepository : IRawMaterialReceptionRepository
-    -batchRepository : IProductionBatchRepository
-    -recordRepository : IProductionRecordRepository
-    -unitOfWork : IUnitOfWork
-  }
-  class ProductionQueryService <<Query Service>> {
-    -receptionRepository : IRawMaterialReceptionRepository
-    -batchRepository : IProductionBatchRepository
-    -recordRepository : IProductionRecordRepository
-  }
 }
-
-package "Molinex.ProductionManagement.Domain.Model.Commands" as Commands {
-  class RecordRawMaterialReceptionCommand <<Command>> {
-    +ReceivedAt : DateTimeOffset
-    +Supplier : string
-    +Origin : string
-    +Quantity : decimal
-    +Unit : string
-  }
-  class RegisterProductionBatchCommand <<Command>> {
-    +Code : string
-    +ReceptionId : long
-    +RegisteredAt : DateTimeOffset
-  }
-  class RecordProductionInformationCommand <<Command>> {
-    +BatchId : long
-    +ProcessName : string
-    +ProcessedWeight : decimal
-    +Unit : string
-    +StartedAt : DateTimeOffset
-  }
-  class UpdateProductionInformationCommand <<Command>> {
-    +RecordId : long
-    +ProcessName : string
-    +ProcessedWeight : decimal
-    +Unit : string
-    +StartedAt : DateTimeOffset
-    +FinishedAt : DateTimeOffset?
-    +Status : string
-  }
-}
-
-package "Molinex.ProductionManagement.Domain.Model.Queries" as Queries {
-  class GetRawMaterialReceptionByIdQuery <<Query>> {
-    +Id : long
-  }
-  class GetAvailableProductionBatchesQuery <<Query>>
-  class GetProductionHistoryQuery <<Query>>
-  class GetProductionRecordByIdQuery <<Query>> {
-    +Id : long
-  }
-  class GetProductionBatchByIdQuery <<Query>> {
-    +Id : long
-  }
-  class GetProductionRecordsQuery <<Query>> {
-    +BatchId : long?
-    +From : DateTimeOffset?
-    +To : DateTimeOffset?
-  }
-}
-
-package "Molinex.ProductionManagement.Domain" as Domain {
-  class RawMaterialReception <<Aggregate Root>> {
-    +Id : RawMaterialReceptionId
-    +ReceivedAt : ReceptionDateTime
-    +Supplier : Supplier
-    +Origin : MaterialOrigin
-    +Quantity : Weight
-    --
-    +{static} Record(receivedAt, supplier, origin, quantity) : RawMaterialReception
-  }
-  class ProductionBatch <<Aggregate Root>> {
-    +Id : ProductionBatchId
-    +Code : BatchCode
-    +ReceptionId : RawMaterialReceptionId
-    +RegisteredAt : BatchRegistrationDateTime
-    --
-    +{static} Register(code, receptionId, registeredAt) : ProductionBatch
-  }
-  class ProductionRecord <<Aggregate Root>> {
-    +Id : ProductionRecordId
-    +BatchId : ProductionBatchId
-    +Details : ProductionDetails
-    +RecordedAt : ProductionRecordDateTime
-    --
-    +{static} Record(batchId, details, recordedAt) : ProductionRecord
-    +UpdateDetails(details : ProductionDetails) : void
-  }
-
-  class RawMaterialReceptionId <<Value Object>> {
-    +Value : long
-  }
-  class ProductionBatchId <<Value Object>> {
-    +Value : long
-  }
-  class ProductionRecordId <<Value Object>> {
-    +Value : long
-  }
-  class ReceptionDateTime <<Value Object>> {
-    +Value : DateTimeOffset
-  }
-  class BatchRegistrationDateTime <<Value Object>> {
-    +Value : DateTimeOffset
-  }
-  class ProductionRecordDateTime <<Value Object>> {
-    +Value : DateTimeOffset
-  }
-  class BatchCode <<Value Object>> {
-    +Value : string
-  }
-  class Supplier <<Value Object>> {
-    +Name : string
-  }
-  class MaterialOrigin <<Value Object>> {
-    +Description : string
-  }
-  class ProductionProcessName <<Value Object>> {
-    +Value : string
-  }
-  class ProductionPeriod <<Value Object>> {
-    +StartedAt : DateTimeOffset
-    +FinishedAt : DateTimeOffset?
-    --
-    +IsChronologicallyValid() : bool
-  }
-  class ProductionDetails <<Value Object>> {
-    +ProcessName : ProductionProcessName
-    +ProcessedWeight : Weight
-    +Period : ProductionPeriod
-    +Status : ProductionStatus
-  }
-  enum ProductionStatus <<Enumeration>> {
-    Registered
-    InProgress
-    Completed
-  }
-
-  interface IRawMaterialReceptionRepository <<Repository>>
-  interface IProductionBatchRepository <<Repository>> {
-    +FindAvailableAsync(cancellationToken : CancellationToken) : Task<IEnumerable<ProductionBatch>>
-    +ExistsByCodeAsync(code : BatchCode, cancellationToken : CancellationToken) : Task<bool>
-  }
-  interface IProductionRecordRepository <<Repository>>
-
-  class RawMaterialReceptionRecorded <<Domain Event>> {
-    +ReceptionId : RawMaterialReceptionId
-    +OccurredAt : DateTimeOffset
-  }
-  class ProductionBatchRegistered <<Domain Event>> {
-    +BatchId : ProductionBatchId
-    +ReceptionId : RawMaterialReceptionId
-    +OccurredAt : DateTimeOffset
-  }
-  class ProductionInformationRecorded <<Domain Event>> {
-    +RecordId : ProductionRecordId
-    +BatchId : ProductionBatchId
-    +OccurredAt : DateTimeOffset
-  }
-  class ProductionInformationUpdated <<Domain Event>> {
-    +RecordId : ProductionRecordId
-    +OccurredAt : DateTimeOffset
-  }
-}
-
-package "Molinex.ProductionManagement.Infrastructure.Persistence.EntityFrameworkCore" as Infrastructure {
-  class RawMaterialReceptionRepository <<EF Core Repository>>
-  class ProductionBatchRepository <<EF Core Repository>> {
-    +FindAvailableAsync(cancellationToken : CancellationToken) : Task<IEnumerable<ProductionBatch>>
-    +ExistsByCodeAsync(code : BatchCode, cancellationToken : CancellationToken) : Task<bool>
-  }
-  class ProductionRecordRepository <<EF Core Repository>>
-  class ModelBuilderExtensions <<EF Core Configuration>> {
-    +{static} ApplyProductionManagementConfiguration(builder : ModelBuilder) : void
-  }
-}
-
-package "Molinex.ProductionManagement.Interfaces.Acl" as InterfacesAcl {
-  interface IProductionContextFacade <<Facade>> {
-    +ExistsProductionRecordById(productionRecordId : long, cancellationToken : CancellationToken) : Task<bool>
-    +ExistsProductionBatchById(productionBatchId : long, cancellationToken : CancellationToken) : Task<bool>
-    +FetchProductionRecordById(productionRecordId : long, cancellationToken : CancellationToken) : Task<ProductionRecordSummary?>
-    +FetchProductionRecords(productionBatchId : long?, from : DateTimeOffset?, to : DateTimeOffset?, cancellationToken : CancellationToken) : Task<IReadOnlyList<ProductionRecordSummary>>
-  }
   class ProductionRecordSummary <<Read Contract>> {
-    +ProductionRecordId : long
-    +ProductionBatchId : long
-    +ProcessedWeightValue : decimal
-    +ProcessedWeightUnit : string
-    +StartedAt : DateTimeOffset
-  }
+    + ProductionRecordId: long
+    + BatchId: long
+    + ProcessedWeightValue: decimal
+    + ProcessedWeightUnit: string
+    + StartedAt: DateTime
+
 }
-
-package "Molinex.ProductionManagement.Application.Acl" as ApplicationAcl {
-  class ProductionContextFacade <<Facade>> {
-    -queryService : IProductionQueryService
-    --
-    -{static} ToSummary(record : ProductionRecord) : ProductionRecordSummary
-  }
+  class ProductionBatchRegisteredIntegrationEvent <<Integration Event>>
 }
-
-package "Molinex.QualityYieldControl.Application.Internal.OutboundServices.Acl (consumer, reference)" as QualityConsumer {
-  class ExternalProductionService <<ACL>>
+package "Application" #EAF3F8 {
+  interface IMediator <<Mediator>>
+  interface IProductionCommandService {
++ Handle(command)
 }
-
-package "Molinex.Shared (reference)" as SharedReference {
-  abstract class AggregateRoot <<Shared Base Aggregate>>
-  interface IEntityId<T> <<Shared Identifier Contract>>
-  interface IEvent <<Shared Event Contract>>
-  interface IBaseRepository<TEntity> <<Shared Repository>>
-  abstract class BaseRepository<TEntity> <<Shared EF Core Repository>>
-  interface IUnitOfWork <<Shared Unit of Work>>
-  class Result<T> <<Shared Application Result>>
-  class Error <<Shared Value Object>>
-  class Weight <<Shared Value Object>>
-  enum MeasurementUnit <<Enumeration>> {
-    Kilogram
-    MetricTon
-  }
+  interface IProductionQueryService {
++ Handle(query)
 }
+  class ProductionCommandService {
++ Handle(command): Result
+}
+  class ProductionQueryService {
++ Handle(query): object
+}
+  class ProductionContextFacade {
++ FetchProductionRecords(batchId, from, to)
+}
+}
+package "Domain" #E8F4D4 {
+  class RawMaterialReception <<Aggregate Root>> {
+    + Id: RawMaterialReceptionId
+    + ReceivedAt: DateTime
+    + Supplier: Supplier
+    + Origin: MaterialOrigin
+    + Quantity: Weight
 
-RawMaterialReceptionsController --> "1" IProductionCommandService : delegates commands to
-RawMaterialReceptionsController --> "1" IProductionQueryService : delegates queries to
-ProductionBatchesController --> "1" IProductionCommandService : delegates commands to
-ProductionBatchesController --> "1" IProductionQueryService : delegates queries to
-ProductionRecordsController --> "1" IProductionCommandService : delegates commands to
-ProductionRecordsController --> "1" IProductionQueryService : delegates queries to
-RawMaterialReceptionsController ..> RecordRawMaterialReceptionCommandFromResourceAssembler : uses
-RawMaterialReceptionsController ..> RawMaterialReceptionResourceFromEntityAssembler : uses
-ProductionBatchesController ..> RegisterProductionBatchCommandFromResourceAssembler : uses
-ProductionBatchesController ..> ProductionBatchResourceFromEntityAssembler : uses
-ProductionRecordsController ..> RecordProductionInformationCommandFromResourceAssembler : uses
-ProductionRecordsController ..> UpdateProductionInformationCommandFromResourceAssembler : uses
-ProductionRecordsController ..> ProductionRecordResourceFromEntityAssembler : uses
+}
+  class ProductionBatch <<Aggregate Root>> {
+    + Id: ProductionBatchId
+    + Code: BatchCode
+    + ReceptionId: RawMaterialReceptionId
+    + RegisteredAt: DateTime
 
-RecordRawMaterialReceptionCommandFromResourceAssembler ..> CreateRawMaterialReceptionResource : reads
-RecordRawMaterialReceptionCommandFromResourceAssembler ..> RecordRawMaterialReceptionCommand : creates
-RegisterProductionBatchCommandFromResourceAssembler ..> CreateProductionBatchResource : reads
-RegisterProductionBatchCommandFromResourceAssembler ..> RegisterProductionBatchCommand : creates
-RecordProductionInformationCommandFromResourceAssembler ..> CreateProductionRecordResource : reads
-RecordProductionInformationCommandFromResourceAssembler ..> RecordProductionInformationCommand : creates
-UpdateProductionInformationCommandFromResourceAssembler ..> UpdateProductionRecordResource : reads
-UpdateProductionInformationCommandFromResourceAssembler ..> UpdateProductionInformationCommand : creates
-RawMaterialReceptionResourceFromEntityAssembler ..> RawMaterialReception : reads
-RawMaterialReceptionResourceFromEntityAssembler ..> RawMaterialReceptionResource : creates
-ProductionBatchResourceFromEntityAssembler ..> ProductionBatch : reads
-ProductionBatchResourceFromEntityAssembler ..> ProductionBatchResource : creates
-ProductionRecordResourceFromEntityAssembler ..> ProductionRecord : reads
-ProductionRecordResourceFromEntityAssembler ..> ProductionRecordResource : creates
+}
+  class ProductionRecord <<Aggregate Root>> {
+    + Id: ProductionRecordId
+    + BatchId: ProductionBatchId
+    + Details: ProductionDetails
+    + Update(details)
 
+}
+  class ProductionDetails <<Value Object>> {
+    + ProcessName: ProductionProcessName
+    + ProcessedWeight: Weight
+    + Period: ProductionPeriod
+    + Status: ProductionStatus
+
+}
+  class Weight <<Value Object>> {
++ Value: decimal
++ Unit: MeasurementUnit
+}
+  interface IRawMaterialReceptionRepository <<Repository>>
+  interface IProductionBatchRepository <<Repository>>
+  interface IProductionRecordRepository <<Repository>>
+}
+package "Infrastructure" #F0E6FA {
+  class RawMaterialReceptionRepository
+  class ProductionBatchRepository
+  class ProductionRecordRepository
+}
+RawMaterialReceptionsController --> IMediator : commands
+RawMaterialReceptionsController --> IProductionQueryService
+ProductionBatchesController --> IMediator : commands
+ProductionBatchesController --> IProductionQueryService
+ProductionRecordsController --> IMediator : commands
+ProductionRecordsController --> IProductionQueryService
+IMediator ..> IProductionCommandService : dispatches
 ProductionCommandService ..|> IProductionCommandService
 ProductionQueryService ..|> IProductionQueryService
-IProductionCommandService ..> RecordRawMaterialReceptionCommand : handles
-IProductionCommandService ..> RegisterProductionBatchCommand : handles
-IProductionCommandService ..> RecordProductionInformationCommand : handles
-IProductionCommandService ..> UpdateProductionInformationCommand : handles
-IProductionCommandService ..> Result : returns
-IProductionQueryService ..> GetRawMaterialReceptionByIdQuery : handles
-IProductionQueryService ..> GetAvailableProductionBatchesQuery : handles
-IProductionQueryService ..> GetProductionHistoryQuery : handles
-ProductionCommandService --> "1" IRawMaterialReceptionRepository : persists receptions through
-ProductionCommandService --> "1" IProductionBatchRepository : persists batches through
-ProductionCommandService --> "1" IProductionRecordRepository : persists records through
-ProductionCommandService --> "1" IUnitOfWork : completes changes through
-ProductionQueryService --> "1" IRawMaterialReceptionRepository : reads receptions through
-ProductionQueryService --> "1" IProductionBatchRepository : reads batches through
-ProductionQueryService --> "1" IProductionRecordRepository : reads records through
-
-RawMaterialReception --|> AggregateRoot
-ProductionBatch --|> AggregateRoot
-ProductionRecord --|> AggregateRoot
-RawMaterialReceptionId ..|> IEntityId
-ProductionBatchId ..|> IEntityId
-ProductionRecordId ..|> IEntityId
-RawMaterialReception *-- "1" RawMaterialReceptionId : identified by
-RawMaterialReception *-- "1" ReceptionDateTime : received at
-RawMaterialReception *-- "1" Supplier : supplied by
-RawMaterialReception *-- "1" MaterialOrigin : originates from
-RawMaterialReception *-- "1" Weight : quantifies
-ProductionBatch *-- "1" ProductionBatchId : identified by
-ProductionBatch *-- "1" RawMaterialReceptionId : references by identity
-ProductionBatch *-- "1" BatchCode : coded by
-ProductionBatch *-- "1" BatchRegistrationDateTime : registered at
-ProductionRecord *-- "1" ProductionRecordId : identified by
-ProductionRecord *-- "1" ProductionBatchId : references by identity
-ProductionRecord *-- "1" ProductionDetails : describes
-ProductionRecord *-- "1" ProductionRecordDateTime : recorded at
-ProductionDetails *-- "1" ProductionProcessName : names
-ProductionDetails *-- "1" Weight : processes
-ProductionDetails *-- "1" ProductionPeriod : spans
-ProductionDetails --> "1" ProductionStatus : has
-Weight --> "1" MeasurementUnit : measured in
-Result --> "1" Error : carries
-
-RawMaterialReception ..> RawMaterialReceptionRecorded : raises
-ProductionBatch ..> ProductionBatchRegistered : raises
-ProductionRecord ..> ProductionInformationRecorded : raises
-ProductionRecord ..> ProductionInformationUpdated : raises
-RawMaterialReceptionRecorded ..|> IEvent
-ProductionBatchRegistered ..|> IEvent
-ProductionInformationRecorded ..|> IEvent
-ProductionInformationUpdated ..|> IEvent
-
-IRawMaterialReceptionRepository --|> IBaseRepository
-IProductionBatchRepository --|> IBaseRepository
-IProductionRecordRepository --|> IBaseRepository
+ProductionContextFacade ..|> IProductionContextFacade
+ProductionContextFacade --> IProductionQueryService
+IProductionContextFacade ..> ProductionRecordSummary
+ProductionCommandService --> IRawMaterialReceptionRepository
+ProductionCommandService --> IProductionBatchRepository
+ProductionCommandService --> IProductionRecordRepository
 RawMaterialReceptionRepository ..|> IRawMaterialReceptionRepository
 ProductionBatchRepository ..|> IProductionBatchRepository
 ProductionRecordRepository ..|> IProductionRecordRepository
-RawMaterialReceptionRepository --|> BaseRepository
-ProductionBatchRepository --|> BaseRepository
-ProductionRecordRepository --|> BaseRepository
-ModelBuilderExtensions ..> RawMaterialReception : maps
-ModelBuilderExtensions ..> ProductionBatch : maps
-ModelBuilderExtensions ..> ProductionRecord : maps
-
-IProductionQueryService ..> GetProductionRecordByIdQuery : handles
-IProductionQueryService ..> GetProductionBatchByIdQuery : handles
-IProductionQueryService ..> GetProductionRecordsQuery : handles
-ProductionContextFacade ..|> IProductionContextFacade
-ProductionContextFacade --> "1" IProductionQueryService : delegates queries to
-ProductionContextFacade ..> GetProductionRecordByIdQuery : creates
-ProductionContextFacade ..> GetProductionBatchByIdQuery : creates
-ProductionContextFacade ..> GetProductionRecordsQuery : creates
-ProductionContextFacade ..> ProductionRecord : reads to translate
-ProductionContextFacade ..> ProductionRecordSummary : creates
-IProductionContextFacade ..> ProductionRecordSummary : returns
-ExternalProductionService ..> IProductionContextFacade : calls
-ExternalProductionService ..> ProductionRecordSummary : reads
+RawMaterialReception *-- Weight
+ProductionRecord *-- ProductionDetails
+ProductionDetails *-- Weight
+ProductionBatch ..> ProductionBatchRegisteredIntegrationEvent
 @enduml

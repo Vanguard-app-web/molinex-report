@@ -2010,24 +2010,7 @@ La vista general representa los siete módulos implementados y el Shared Kernel.
 
 ### 4.7.1 Class Diagrams
 
-El modelado se separa por producto de software y por límite funcional. Cada Bounded Context dispone de un diagrama para el frontend y otro para el backend, además de los diagramas del Shared Kernel.
-
-
-
-| Notación | Significado en el diseño |
-|:--|:--|
-| `<<Aggregate Root>>` | Único punto de entrada autorizado para modificar un Aggregate y proteger sus invariantes. |
-| `<<Entity>>` | Objeto con identidad subordinado al ciclo de vida de un Aggregate Root. |
-| `<<Value Object>>` | Objeto inmutable definido por sus valores y validaciones. |
-| `<<Repository>>` | Contrato de persistencia definido por el dominio para recuperar o guardar Aggregate Roots. |
-| `<<Pinia Store>>` | Estado y operaciones de aplicación expuestos por un Bounded Context del frontend. |
-| `<<Assembler>>` | Traduce entre Resources de la API y objetos del modelo. |
-| `<<Resource>>` | Estructura intercambiada mediante la API REST. |
-| `<<Domain Event>>` | Hecho ocurrido en el dominio que permite coordinar cambios fuera de un Aggregate. |
-| `<<Domain Service>>` | Comportamiento de dominio que no pertenece naturalmente a una sola Entity o Value Object. |
-| `<<Read Model>>` | Proyección optimizada para consulta que no modifica el modelo transaccional. |
-| `<<Published Language>>` | Contrato estable utilizado para intercambiar información sin compartir modelos internos. |
-| `<<Port>>` | Frontera que desacopla el dominio de una integración externa. |
+Los diagramas muestran las clases implementadas por Bounded Context en el frontend y el backend.
 
 #### Frontend Class Diagrams
 
@@ -2098,7 +2081,7 @@ El modelado se separa por producto de software y por límite funcional. Cada Bou
 
 #### Backend Class Diagrams
 
-Los diagramas de Production Management y Quality and Yield Control incluyen los paquetes ACL con los estereotipos `<<Facade>>`, `<<Read Contract>>` y `<<ACL>>`: `ExternalProductionService` realiza `IExternalProductionService`, depende únicamente de `IProductionContextFacade` y traduce `ProductionRecordSummary` a `ProductionRecordReference`. Los diagramas de Asset and Maintenance Management y Operational Intelligence muestran la integración equivalente en paquetes marcados como *planned*. En Reporting and Analytics, `PublishedDomainEventAssembler` lleva el mismo estereotipo `<<ACL>>` y traduce `DomainEventMessage` a `PublishedDomainEvent`.
+Las interfaces publicadas pertenecen al Bounded Context proveedor; cada ACL permanece dentro del contexto consumidor.
 
 
 ##### Production Management Backend
@@ -2157,13 +2140,13 @@ Los diagramas de Production Management y Quality and Yield Control incluyen los 
 
 **Figura: Identity and Access Management Backend Class Diagram. Fuente: elaboración propia en PlantUML.**
 
-##### Production-Quality Shared Kernel Backend
+##### Backend Shared Components
 
 <p align="center">
-  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend-production-quality-shared-kernel-class-diagram.svg" alt="Production-Quality Shared Kernel Backend Class Diagram" width="100%">
+  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend-shared-components-class-diagram.svg" alt="Backend Shared Components Class Diagram" width="100%">
 </p>
 
-**Figura: Production-Quality Shared Kernel Backend Class Diagram. Fuente: elaboración propia en PlantUML.**
+**Figura: Backend Shared Components Class Diagram. Fuente: elaboración propia en PlantUML.**
 
 ## 4.8 Database Design
 
