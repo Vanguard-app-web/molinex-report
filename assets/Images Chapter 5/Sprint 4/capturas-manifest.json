@@ -1,0 +1,284 @@
+{
+  "description": "Capturas reales del cierre de Sprint 4 de Aplicaciones Web. Las figuras de ejecución consultan datos sandbox preexistentes; los gráficos de Contributors corresponden a main y Last month, excluyendo merges.",
+  "figures": [
+    {
+      "figure": 1,
+      "path": "assets/Images Chapter 5/Sprint 4/02-produccion-administrador.jpg",
+      "caption": "Acceso administrador y resumen productivo: 7 recepciones, 7 lotes y 13 procesos.",
+      "source_url": "https://red-sand-0da76971e.1.azurestaticapps.net/production",
+      "sha256": "aa5125cfc48b0275adfdc15ec98a2681592426da6d1dc38b833d9f974b2d01b3",
+      "captured_on": "2026-12-01",
+      "project": "Vanguard-app-web"
+    },
+    {
+      "figure": 2,
+      "path": "assets/Images Chapter 5/Sprint 4/03-reportes-tendencias.jpg",
+      "caption": "Administrador: resumen y tendencias del periodo consultado, con 191800.5 kg procesados.",
+      "source_url": "https://red-sand-0da76971e.1.azurestaticapps.net/reports",
+      "sha256": "1e7eba307de128e9406aa3a4efad2d5b19ea1750acd9d81a409a0b6fa712a48e",
+      "captured_on": "2026-12-01",
+      "project": "Vanguard-app-web"
+    },
+    {
+      "figure": 3,
+      "path": "assets/Images Chapter 5/Sprint 4/16-reportes-guardados.jpg",
+      "caption": "Tres reportes preexistentes y opciones de guardado y exportación.",
+      "source_url": "https://red-sand-0da76971e.1.azurestaticapps.net/reports",
+      "sha256": "c166c77ea0e281a6eb724b58e088fe267cfde30e41ea0295317aa2c61cc5aa61",
+      "captured_on": "2026-12-01",
+      "project": "Vanguard-app-web"
+    },
+    {
+      "figure": 4,
+      "path": "assets/Images Chapter 5/Sprint 4/05-maquinaria-tecnico.jpg",
+      "caption": "Técnico autenticado: inventario de seis máquinas con distribución de estados.",
+      "source_url": "https://red-sand-0da76971e.1.azurestaticapps.net/assets/machinery",
+      "sha256": "fda2a818b8a7a80d42c0b87bd8a05d2232a88b1f2ae0e216fa25d30c09b69fbe",
+      "captured_on": "2026-12-01",
+      "project": "Vanguard-app-web"
+    },
+    {
+      "figure": 5,
+      "path": "assets/Images Chapter 5/Sprint 4/06-maquinaria-busqueda.jpg",
+      "caption": "Búsqueda de PUL-01: una pulidora requiere atención.",
+      "source_url": "https://red-sand-0da76971e.1.azurestaticapps.net/assets/machinery",
+      "sha256": "cdc132977781d96195ed4bd0fea01a8abb6322ac1ed9dff2265c609bbf06800c",
+      "captured_on": "2026-12-01",
+      "project": "Vanguard-app-web"
+    },
+    {
+      "figure": 6,
+      "path": "assets/Images Chapter 5/Sprint 4/07-historial-mantenimiento.jpg",
+      "caption": "Historial de PUL-01: un preventivo, un correctivo y 95 minutos de parada registrados.",
+      "source_url": "https://red-sand-0da76971e.1.azurestaticapps.net/assets/maintenance?machineId=4",
+      "sha256": "9bfe8216c7117659274737ff4d3c30f8bf45657675c98d9da26808fc8a6b5304",
+      "captured_on": "2026-12-01",
+      "project": "Vanguard-app-web"
+    },
+    {
+      "figure": 7,
+      "path": "assets/Images Chapter 5/Sprint 4/08-formulario-correctivo.jpg",
+      "caption": "Campos de registro correctivo. La apertura del formulario no acredita una creación exitosa.",
+      "source_url": "https://red-sand-0da76971e.1.azurestaticapps.net/assets/maintenance/corrective/new?machineId=4",
+      "sha256": "824f385e321942b201acfc904c111c5843d3b2ba96bcfc1b1ad6d5c44ecd4c2d",
+      "captured_on": "2026-12-01",
+      "project": "Vanguard-app-web"
+    },
+    {
+      "figure": 8,
+      "path": "assets/Images Chapter 5/Sprint 4/09-monitoreo-tecnico.jpg",
+      "caption": "Lecturas operativas del técnico; los límites son ilustrativos del entorno de demostración.",
+      "source_url": "https://red-sand-0da76971e.1.azurestaticapps.net/operational",
+      "sha256": "989050c2de1ce21328ee6d9a34d93d9ce987938d297ae46367bc7acc26a71b87",
+      "captured_on": "2026-12-01",
+      "project": "Vanguard-app-web"
+    },
+    {
+      "figure": 9,
+      "path": "assets/Images Chapter 5/Sprint 4/10-alertas-sin-resultados.jpg",
+      "caption": "Estado sin alertas activas. Este resultado no sustituye el caso de reconocimiento de alerta.",
+      "source_url": "https://red-sand-0da76971e.1.azurestaticapps.net/operational",
+      "sha256": "c97aef4060a9eed0d3450d458ac0ed7cbc1b557f6a52344effb81b782a3015ce",
+      "captured_on": "2026-12-01",
+      "project": "Vanguard-app-web"
+    },
+    {
+      "figure": 10,
+      "path": "assets/Images Chapter 5/Sprint 4/12-calidad-operador.jpg",
+      "caption": "Operador de producción: seis evaluaciones de calidad y promedios de composición y rendimiento.",
+      "source_url": "https://red-sand-0da76971e.1.azurestaticapps.net/quality",
+      "sha256": "a1ec8e8a964878afdddebf62d772c9162335a4a65e844051361ce3c0209cf32e",
+      "captured_on": "2026-12-01",
+      "project": "Vanguard-app-web"
+    },
+    {
+      "figure": 11,
+      "path": "assets/Images Chapter 5/Sprint 4/13-merma-operador.jpg",
+      "caption": "Operador de producción: seis registros de merma y filtros de consulta.",
+      "source_url": "https://red-sand-0da76971e.1.azurestaticapps.net/quality/waste",
+      "sha256": "4b73937bd9c1c81fa6c2bebfcb2a714cbdeb11c87ee40383a283e1da9e5e69e3",
+      "captured_on": "2026-12-01",
+      "project": "Vanguard-app-web"
+    },
+    {
+      "figure": 12,
+      "path": "assets/Images Chapter 5/Sprint 4/14-administracion-roles.jpg",
+      "caption": "Administrador: cinco usuarios del molino y sus roles.",
+      "source_url": "https://red-sand-0da76971e.1.azurestaticapps.net/users",
+      "sha256": "a3970465fd1715606524fccc33bfc9feb4e628a80b945339a267546af427ddf9",
+      "captured_on": "2026-12-01",
+      "project": "Vanguard-app-web"
+    },
+    {
+      "figure": 13,
+      "path": "assets/Images Chapter 5/Sprint 4/15-perfil-administrador.jpg",
+      "caption": "Perfil activo y permisos visibles del administrador, sin modificar datos.",
+      "source_url": "https://red-sand-0da76971e.1.azurestaticapps.net/profile",
+      "sha256": "fc89d6b31a5e7d20c6dde20a94567c25a3a3b4e8d9c886805528ad94e21c4030",
+      "captured_on": "2026-12-01",
+      "project": "Vanguard-app-web"
+    },
+    {
+      "figure": 14,
+      "path": "assets/Images Chapter 5/Sprint 4/01-planes-publicos.jpg",
+      "caption": "Catálogo público de la SPA con Básico, Profesional y Empresarial.",
+      "source_url": "https://red-sand-0da76971e.1.azurestaticapps.net/plans",
+      "sha256": "cba1c8cc52ac12cdf240efe2bc968ff57bae48df218bdd03b1a5c00e23077eaa",
+      "captured_on": "2026-12-01",
+      "project": "Vanguard-app-web"
+    },
+    {
+      "figure": 15,
+      "path": "assets/Images Chapter 5/Sprint 4/22-scalar-openapi.jpg",
+      "caption": "Scalar: documentación y grupos del contrato REST publicado.",
+      "source_url": "https://molinex-backend-appweb-vanguard-bkeyccezegcbc4ga.canadacentral-01.azurewebsites.net/scalar/v1",
+      "sha256": "954ccb20d5c3ee51081af8a534dafa5c701a5b5637a196b5ac3ac2596e67d10e",
+      "captured_on": "2026-12-01",
+      "project": "Vanguard-app-web"
+    },
+    {
+      "figure": 16,
+      "path": "assets/Images Chapter 5/Sprint 4/23-scalar-respuesta-planes-200.jpg",
+      "caption": "Interacción real en Scalar: GET de planes, 200 OK y cuerpo JSON de Básico.",
+      "source_url": "https://molinex-backend-appweb-vanguard-bkeyccezegcbc4ga.canadacentral-01.azurewebsites.net/scalar/v1",
+      "sha256": "0efc1c91132017db41c387a29f74991e9c50285d0ad070b1b13360c08795656e",
+      "captured_on": "2026-12-01",
+      "project": "Vanguard-app-web"
+    },
+    {
+      "figure": 17,
+      "path": "assets/Images Chapter 5/Sprint 4/17-landing-desplegada.jpg",
+      "caption": "Landing final en GitHub Pages, con acceso hacia la aplicación publicada.",
+      "source_url": "https://vanguard-app-web.github.io/molinex-website/",
+      "sha256": "e76429245f1f583a519872e1147e45abfcddfadc826afbc414cff278b5992817",
+      "captured_on": "2026-12-01",
+      "project": "Vanguard-app-web"
+    },
+    {
+      "figure": 18,
+      "path": "assets/Images Chapter 5/Sprint 4/18-landing-catalogo.jpg",
+      "caption": "Sección comercial de la landing, alimentada por el catálogo vigente.",
+      "source_url": "https://vanguard-app-web.github.io/molinex-website/#plans",
+      "sha256": "bf5a5f674451cf95dd0ef30e363ae87db5040a1ee34bcf2a7668907ce9d72e86",
+      "captured_on": "2026-12-01",
+      "project": "Vanguard-app-web"
+    },
+    {
+      "figure": 19,
+      "path": "assets/Images Chapter 5/Sprint 4/26-frontend-despliegue-exitoso.jpg",
+      "caption": "GitHub Actions: Azure Static Web Apps muestra Status Success para el merge final.",
+      "source_url": "https://github.com/Vanguard-app-web/molinex-webapp/actions/runs/46521373681",
+      "sha256": "3eaaa9859ca75023127fd70183e46cc299c3257374554350d1213819136f01fe",
+      "captured_on": "2026-12-01",
+      "project": "Vanguard-app-web"
+    },
+    {
+      "figure": 20,
+      "path": "assets/Images Chapter 5/Sprint 4/28-landing-publicacion-exitosa.jpg",
+      "caption": "GitHub Pages: build, reporte y deploy completados correctamente.",
+      "source_url": "https://github.com/Vanguard-app-web/molinex-website/actions/runs/46614964247",
+      "sha256": "a275bae4d9d130545fd40f3ac3cffbe0275b7b81c55a780272f2b37da3369b9c",
+      "captured_on": "2026-12-01",
+      "project": "Vanguard-app-web"
+    },
+    {
+      "figure": 21,
+      "path": "assets/Images Chapter 5/Sprint 4/39-landing-release-final.jpg",
+      "caption": "Release publicado de la landing. Se conserva la versión visible en GitHub.",
+      "source_url": "https://github.com/Vanguard-app-web/molinex-website/releases",
+      "sha256": "bb77b6d0ab578cda94b90bd617873d6f22fb74a7c7db28f64f21daace3ccc12b",
+      "captured_on": "2026-12-01",
+      "project": "Vanguard-app-web"
+    },
+    {
+      "figure": 22,
+      "path": "assets/Images Chapter 5/Sprint 4/40-frontend-release-final.jpg",
+      "caption": "Release publicado de la Web Application.",
+      "source_url": "https://github.com/Vanguard-app-web/molinex-webapp/releases",
+      "sha256": "b3ecfc3cc7775623b2f6c8bae3c5a82b10a3642f5906dbfe7593d3cd8a9d29ae",
+      "captured_on": "2026-12-01",
+      "project": "Vanguard-app-web"
+    },
+    {
+      "figure": 23,
+      "path": "assets/Images Chapter 5/Sprint 4/41-backend-release-final.jpg",
+      "caption": "Release publicado del backend C#.",
+      "source_url": "https://github.com/Vanguard-app-web/molinex-platform/releases",
+      "sha256": "5c77d9558651053b4dad07282cd71601edb732ac23748cf49ca7ee3d94463d24",
+      "captured_on": "2026-12-01",
+      "project": "Vanguard-app-web"
+    },
+    {
+      "figure": 24,
+      "path": "assets/Images Chapter 5/Sprint 4/31-frontend-contributors-mes.jpg",
+      "caption": "Frontend: rama main, filtro Last month y gráfica general.",
+      "source_url": "https://github.com/Vanguard-app-web/molinex-webapp/graphs/contributors?from=2026-10-31T05%3A00%3A00.000Z",
+      "sha256": "ad69c5db14f933262c2f3f12e1bd9ecb881681d821b7d6b154ecf5ad6ca865f3",
+      "captured_on": "2026-12-01",
+      "project": "Vanguard-app-web"
+    },
+    {
+      "figure": 25,
+      "path": "assets/Images Chapter 5/Sprint 4/32-frontend-contributors-cuatro.jpg",
+      "caption": "Frontend: contribuciones de Brayan, Luisa, Antony y Fabricio en el filtro mensual.",
+      "source_url": "https://github.com/Vanguard-app-web/molinex-webapp/graphs/contributors?from=2026-10-31T05%3A00%3A00.000Z",
+      "sha256": "9c3694fcd64fbf5f345ccc32e46707a046515e783b176d12a3eaae4e869c4b58",
+      "captured_on": "2026-12-01",
+      "project": "Vanguard-app-web"
+    },
+    {
+      "figure": 26,
+      "path": "assets/Images Chapter 5/Sprint 4/33-backend-contributors-mes.jpg",
+      "caption": "Backend: gráfica mensual de commits en main.",
+      "source_url": "https://github.com/Vanguard-app-web/molinex-platform/graphs/contributors?from=2026-10-31T05%3A00%3A00.000Z",
+      "sha256": "d46edf183be3d9b8034705bcee7851d133289b84dbbce1907b4239aa46e6d700",
+      "captured_on": "2026-12-01",
+      "project": "Vanguard-app-web"
+    },
+    {
+      "figure": 27,
+      "path": "assets/Images Chapter 5/Sprint 4/34-backend-contributors-parte1.jpg",
+      "caption": "Backend: primeras tarjetas individuales de contribución.",
+      "source_url": "https://github.com/Vanguard-app-web/molinex-platform/graphs/contributors?from=2026-10-31T05%3A00%3A00.000Z",
+      "sha256": "f53ca121515d474eb92cf026d55dbb97b020264ab2c8ba76f8dc39fccb142ded",
+      "captured_on": "2026-12-01",
+      "project": "Vanguard-app-web"
+    },
+    {
+      "figure": 28,
+      "path": "assets/Images Chapter 5/Sprint 4/35-backend-contributors-parte2.jpg",
+      "caption": "Backend: continuación de tarjetas; se conserva el aporte histórico de Giovanni.",
+      "source_url": "https://github.com/Vanguard-app-web/molinex-platform/graphs/contributors?from=2026-10-31T05%3A00%3A00.000Z",
+      "sha256": "06855927ea62ac049671af0a544f036f0d2189b392d2b7418a671ec4bedc23aa",
+      "captured_on": "2026-12-01",
+      "project": "Vanguard-app-web"
+    },
+    {
+      "figure": 29,
+      "path": "assets/Images Chapter 5/Sprint 4/36-landing-contributors-mes.jpg",
+      "caption": "Landing: gráfica mensual después del cierre de release.",
+      "source_url": "https://github.com/Vanguard-app-web/molinex-website/graphs/contributors?from=2026-10-31T05%3A00%3A00.000Z",
+      "sha256": "648d2e778e5e1ef27552c9056009f6e5c569af5a5f1cf6595b4c38969bc92208",
+      "captured_on": "2026-12-01",
+      "project": "Vanguard-app-web"
+    },
+    {
+      "figure": 30,
+      "path": "assets/Images Chapter 5/Sprint 4/37-landing-contributors-parte1.jpg",
+      "caption": "Landing: tarjetas individuales de los primeros contribuidores.",
+      "source_url": "https://github.com/Vanguard-app-web/molinex-website/graphs/contributors?from=2026-10-31T05%3A00%3A00.000Z",
+      "sha256": "c3b8d7c5fcc712a5edb96519d6b680869801348c7ea5ef4ebc309d1bac8665f4",
+      "captured_on": "2026-12-01",
+      "project": "Vanguard-app-web"
+    },
+    {
+      "figure": 31,
+      "path": "assets/Images Chapter 5/Sprint 4/38-landing-contributors-parte2.jpg",
+      "caption": "Landing: continuación, incluida la tarjeta de Brayan.",
+      "source_url": "https://github.com/Vanguard-app-web/molinex-website/graphs/contributors?from=2026-10-31T05%3A00%3A00.000Z",
+      "sha256": "4d9b8b7867e0805587f77e8d4363a8f364c108eae66c2f89845fe1f29597d8da",
+      "captured_on": "2026-12-01",
+      "project": "Vanguard-app-web"
+    }
+  ]
+}
