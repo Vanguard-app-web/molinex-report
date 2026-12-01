@@ -1,4 +1,4 @@
-workspace "Molinex Platform" "C4 model for the Molinex rice mill operational management platform." {
+workspace "Molinex Platform" "C4 model of the implemented Molinex web platform." {
 
     !identifiers hierarchical
     !impliedRelationships false
@@ -8,38 +8,34 @@ workspace "Molinex Platform" "C4 model for the Molinex rice mill operational man
             "structurizr.groupSeparator" "/"
         }
 
-        visitor = person "Visitor" "Explores the value proposition, capabilities and plans offered by Molinex."
-        administrator = person "Administrator" "Manages users and supervises production, quality, maintenance and operational indicators."
-        maintenanceTechnician = person "Maintenance Technician" "Registers machines and maintenance work, and reviews anomalies and alerts."
-        productionOperator = person "Production Operator" "Records raw material, batches, production, quality and waste information."
+        visitor = person "Visitor" "Reviews plans, submits an inquiry and starts a sandbox purchase."
+        administrator = person "Administrator" "Manages membership, subscriptions, reports and rice mill operations."
+        maintenanceTechnician = person "Maintenance Technician" "Manages machines, maintenance, readings and alerts."
+        productionOperator = person "Production Operator" "Records production, quality and waste information."
 
-        sensorGateway = softwareSystem "Rice Mill Sensor Gateway" "Collects rice mill telemetry and sends operational readings to Molinex." {
+        stripe = softwareSystem "Stripe Sandbox" "Hosts test checkout and sends signed payment and subscription webhooks." {
             tags "External System"
         }
-        notificationService = softwareSystem "Notification Delivery Service" "Delivers account and critical operational alert notifications." {
+        notificationEndpoint = softwareSystem "Notification Endpoint" "Receives explicitly simulated operational-alert notifications." {
             tags "External System"
         }
 
-        molinex = softwareSystem "Molinex Platform" "Centralizes rice mill production, quality, maintenance and operational intelligence information." {
-            landingPage = container "Landing Page" "Presents the Molinex value proposition, capabilities, benefits, plans and contact options." "HTML, CSS and JavaScript" {
+        molinex = softwareSystem "Molinex Platform" "Centralizes rice mill production, quality, maintenance, subscriptions and operational intelligence." {
+            landingPage = container "Landing Page" "Presents the value proposition, reads the live plan catalog, submits inquiries and redirects users to the web application." "HTML, CSS, JavaScript and Node.js" {
                 tags "Landing Page"
             }
-
-            webHost = container "Web Application" "Hosts and delivers the Molinex Single-Page Application to its users." "Azure Static Web Apps" {
+            webHost = container "Web Application Host" "Delivers the Vue single-page application." "Azure Static Web Apps" {
                 tags "Web Application"
             }
-
-            webApplication = container "Single-Page Application" "Provides role-based operational management and analytics through a responsive browser experience." "Vue.js, JavaScript and PrimeVue" {
+            webApplication = container "Single-Page Application" "Provides public purchase/onboarding and role-based operational workflows." "Vue 3, Vite, Pinia, PrimeVue and Axios" {
                 tags "SPA"
                 !include frontend-components.dsl
             }
-
-            apiApplication = container "RESTful API" "Implements the Molinex business capabilities as a modular monolith with isolated domain models." "C#, ASP.NET Core and Entity Framework Core" {
+            apiApplication = container "RESTful API" "Implements the bounded contexts as a tenant-aware modular monolith." "C# 14, ASP.NET Core, Cortex Mediator and Entity Framework Core" {
                 tags "Backend Application"
                 !include backend-components.dsl
             }
-
-            database = container "Relational Database" "Stores operational information while preserving logical ownership by backend module." "MySQL Server" {
+            database = container "Relational Database" "Persists each bounded context's tenant-owned data in one physical database." "MySQL 8.4 / Azure Database for MySQL" {
                 tags "Database"
             }
         }
@@ -101,14 +97,8 @@ workspace "Molinex Platform" "C4 model for the Molinex rice mill operational man
             element "Backend Context" {
                 background #B9DDF2
             }
-            element "Frontend Shared" {
-                background #F3D49A
-            }
             element "Shared Kernel" {
                 background #F3D49A
-            }
-            element "Read Side" {
-                background #CFE5A8
             }
             element "Frontend Presentation" {
                 background #DCEEF8
@@ -137,9 +127,6 @@ workspace "Molinex Platform" "C4 model for the Molinex rice mill operational man
             element "ACL" {
                 background #F7C9C4
                 stroke #B5544A
-            }
-            element "Planned" {
-                border dashed
             }
             element "External System" {
                 background #8C96A0

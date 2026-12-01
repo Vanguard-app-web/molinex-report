@@ -1832,7 +1832,7 @@ El panorama general resume los eventos del dominio, las consultas entre contexto
 
 ### 4.6.2 Software Architecture Context Diagram
 
-El diagrama de contexto presenta a Molinex como un único sistema de software, muestra los objetivos principales de sus actores e incorpora `Rice Mill Sensor Gateway` y `Notification Delivery Service` como integraciones externas planificadas. No expone decisiones internas de implementación.
+El diagrama de contexto presenta Molinex como un único sistema e incorpora las integraciones implementadas con Stripe Sandbox y el endpoint de notificaciones operativas.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Domain-Driven%20Software%20Architecture/C4%20Model/software-system-context.svg" alt="Software Architecture Context Diagram de Molinex" width="100%">
@@ -1842,7 +1842,7 @@ El diagrama de contexto presenta a Molinex como un único sistema de software, m
 
 ### 4.6.3 Software Architecture Container Diagrams
 
-El diagrama de contenedores proyecta la arquitectura final de Molinex. La Landing Page redirige a la Web Application alojada en Microsoft Azure y envía solicitudes comerciales a la RESTful API; la Web Application entrega la SPA desarrollada con Vue.js y PrimeVue, que consume la API en ASP.NET Core. La persistencia se modela como una base de datos relacional cuya selección entre MySQL y PostgreSQL permanece pendiente.
+El diagrama de contenedores refleja la Landing Page, la SPA en Azure Static Web Apps, la API modular en ASP.NET Core y la base MySQL utilizada por la solución.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Domain-Driven%20Software%20Architecture/C4%20Model/container-diagram.svg" alt="Software Architecture Container Diagram de Molinex" width="100%">
@@ -1856,7 +1856,7 @@ Los diagramas de componentes se organizan por producto de software y por límite
 
 #### Frontend Component Diagrams
 
-La vista general muestra los siete Bounded Contexts del frontend, el Shared Kernel y su acceso a la RESTful API. En cada vista detallada, Presentation enumera los componentes y vistas de Vue, Application presenta el store de Pinia, Domain agrupa el modelo e Infrastructure identifica el cliente HTTP y los assemblers. El Shared Kernel reúne en un solo límite la presentación común, la infraestructura HTTP reutilizable y los objetos de valor Weight y MeasurementUnit compartidos por Production Management y Quality and Yield Control.
+La vista general muestra los siete Bounded Contexts del frontend y sus componentes reales de presentación, estado, modelo e integración HTTP.
 
 ##### Frontend Component Overview
 
@@ -1932,9 +1932,7 @@ La vista general muestra los siete Bounded Contexts del frontend, el Shared Kern
 
 #### Backend Component Diagrams
 
-La vista general representa los siete módulos de los Bounded Contexts que conviven dentro de la RESTful API, el Shared Kernel, sus eventos en proceso y los sistemas externos planificados. Cada vista detallada separa Interfaces, Application, Domain e Infrastructure; Domain conserva un único componente Model, mientras Infrastructure describe la persistencia y los adaptadores previstos.
-
-Las integraciones entre Bounded Contexts se resuelven con el patrón Anti-Corruption Layer (ACL), resaltado en color en los diagramas. El contexto proveedor publica un único contrato en `Interfaces/Acl` (facade y contrato de lectura con valores primitivos) y lo implementa en `Application/Acl`; el contexto consumidor lo invoca desde un servicio saliente en `Application/Internal/OutboundServices/Acl`, que traduce la respuesta a su propio modelo. Así, ningún contexto accede a agregados, repositorios ni al `DbContext` de otro. Quality and Yield Control → Production Management es la integración vigente; Operational Intelligence → Asset and Maintenance Management se muestra con borde discontinuo por ser diseño planificado. Reporting and Analytics aplica una ACL basada en eventos: no llama a ningún facade, sino que su `PublishedDomainEventAssembler` traduce los eventos de dominio de los contextos operativos al lenguaje publicado `PublishedDomainEvent` antes de proyectarlos. Los demás contextos no requieren ACL porque solo comparten el Shared Kernel o referencias por identidad. Los contratos y nombres se detallan en [docs/acl-design.md](docs/acl-design.md).
+La vista general representa los siete módulos implementados y el Shared Kernel. Las vistas detalladas muestran Interfaces, Application, Domain, Infrastructure y las ACL en uso entre Commercial–IAM, Quality–Production, Operational–Assets y Reporting–Production/Quality.
 
 ##### Backend Component Overview
 
@@ -2000,13 +1998,13 @@ Las integraciones entre Bounded Contexts se resuelven con el patrón Anti-Corrup
 
 **Figura: Identity and Access Management Backend Component Diagram. Fuente: elaboración propia en Structurizr.**
 
-##### Production-Quality Shared Kernel Components
+##### Backend Shared Infrastructure Components
 
 <p align="center">
-  <img src="assets/Images%20Chapter%204/Domain-Driven%20Software%20Architecture/C4%20Model/backend-production-quality-shared-kernel-component-diagram.svg" alt="Production-Quality Shared Kernel Component Diagram" width="100%">
+  <img src="assets/Images%20Chapter%204/Domain-Driven%20Software%20Architecture/C4%20Model/backend-production-quality-shared-kernel-component-diagram.svg" alt="Backend Shared Infrastructure Component Diagram" width="100%">
 </p>
 
-**Figura: Production-Quality Shared Kernel Component Diagram. Fuente: elaboración propia en Structurizr.**
+**Figura: Backend Shared Infrastructure Component Diagram. Fuente: elaboración propia en Structurizr.**
 
 ## 4.7 Software Object-Oriented Design
 
