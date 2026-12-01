@@ -1,53 +1,51 @@
 @startuml
-
-package "Domain Model" {
+title Frontend Shared Components
+left to right direction
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 28
+skinparam ranksep 32
+hide empty members
+package "Presentation" #DCEEF8 {
+  class Layout <<Vue Component>>
+  class SideNavigation <<Vue Component>>
+  class TopBar <<Vue Component>>
+  class LanguageSwitcher <<Vue Component>>
+  class FormField <<Vue Component>>
+  class FeedbackMessage <<Vue Component>>
+  class EmptyState <<Vue Component>>
+}
+package "Domain" #E8F4D4 {
   class Weight <<Value Object>> {
-    -#value : number
-    -#unit : MeasurementUnit
-    --
-    +value : number
-    +unit : MeasurementUnit
-    +create(value : number, unit : MeasurementUnit) : Weight
-    +isPositive() : boolean
-    +isNonNegative() : boolean
-  }
+    + value: number
+    + unit: MeasurementUnit
+    + toKilograms(): number
 
-  enum MeasurementUnit <<Enumeration>> {
-    KILOGRAM
-    METRIC_TON
-  }
 }
-
-package "Infrastructure" {
-  abstract class BaseApi <<Base HTTP Adapter>> {
-    -#http : AxiosInstance
-    --
-    +http : AxiosInstance
-    #configureInterceptors() : void
-  }
-
-  class BaseEndpoint <<Base HTTP Endpoint>> {
-    -#http : AxiosInstance
-    -#endpointPath : string
-    --
-    +getAll() : Promise
-    +getById(id) : Promise
-    +create(resource) : Promise
-    +update(id, resource) : Promise
-    +delete(id) : Promise
-  }
-
-  class AuthenticationInterceptor <<HTTP Interceptor>> {
-    +onRequest(config : AxiosRequestConfig) : AxiosRequestConfig
-  }
-
-  class ApiErrorHandler <<Error Mapper>> {
-    +{static} toMessages(error : AxiosError) : string[]
-  }
+  enum MeasurementUnit
 }
+package "Infrastructure" #F0E6FA {
+  class BaseApi {
+    # http: AxiosInstance
+    + constructor(baseUrl)
 
-Weight --> "1" MeasurementUnit
-BaseApi ..> AuthenticationInterceptor : configures
-BaseApi ..> ApiErrorHandler : delegates failures to
-BaseEndpoint ..> BaseApi : receives configured HTTP client from
+}
+  class BaseEndpoint {
+    # api: BaseApi
+    # path: string
+
+}
+  class ApiErrorHandler {
++ handle(error): ApiError
+}
+}
+Layout *-- SideNavigation
+Layout *-- TopBar
+TopBar *-- LanguageSwitcher
+Weight --> MeasurementUnit
+BaseEndpoint --> BaseApi
+BaseApi --> ApiErrorHandler
 @enduml

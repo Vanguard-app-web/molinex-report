@@ -1,272 +1,152 @@
 @startuml
+title Commercial Engagement - Backend Classes
 left to right direction
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 28
+skinparam ranksep 32
 hide empty members
-
-package "Molinex.CommercialEngagement.Interfaces.Rest" as Interfaces {
+package "Interfaces" #DCEEF8 {
+  class PlanCatalogController <<REST Controller>> {
++ Plans()
++ Proposition()
+}
   class CommercialInquiriesController <<REST Controller>> {
-    -commandService : ICommercialCommandService
-    -queryService : ICommercialQueryService
-    --
-    +Submit(resource : SubmitCommercialInquiryResource, cancellationToken : CancellationToken) : Task<IActionResult>
-    +GetById(id : long, cancellationToken : CancellationToken) : Task<IActionResult>
-    +GetAll(status : string?, cancellationToken : CancellationToken) : Task<IActionResult>
-  }
-  class CommercialContentController <<REST Controller>> {
-    -queryService : ICommercialQueryService
-    --
-    +GetPlans(cancellationToken : CancellationToken) : Task<IActionResult>
-    +GetValueProposition(cancellationToken : CancellationToken) : Task<IActionResult>
-  }
-
-  class SubmitCommercialInquiryResource <<Request Resource>> <<(R,#FF7700)>> {
-    +FullName : string
-    +Email : string
-    +Phone : string?
-    +CompanyName : string
-    +Message : string
-  }
-  class CommercialInquiryResource <<Response Resource>> <<(R,#FF7700)>> {
-    +Id : long
-    +FullName : string
-    +Email : string
-    +Status : string
-    +SubmittedAt : DateTimeOffset
-  }
-  class PlanSummaryResource <<Response Resource>> <<(R,#FF7700)>> {
-    +Code : string
-    +Name : string
-    +PriceLabel : string
-    +Features : IReadOnlyCollection<string>
-  }
-  class ValuePropositionResource <<Response Resource>> <<(R,#FF7700)>> {
-    +Headline : string
-    +Description : string
-    +Benefits : IReadOnlyCollection<string>
-  }
-
-  class SubmitCommercialInquiryCommandFromResourceAssembler <<Assembler>> {
-    +{static} ToCommandFromResource(resource : SubmitCommercialInquiryResource) : SubmitCommercialInquiryCommand
-  }
-  class CommercialInquiryResourceFromEntityAssembler <<Assembler>> {
-    +{static} ToResourceFromEntity(entity : CommercialInquiry) : CommercialInquiryResource
-  }
-  class PlanSummaryResourceFromEntityAssembler <<Assembler>> {
-    +{static} ToResourceFromEntity(entity : PlanSummary) : PlanSummaryResource
-  }
-  class ValuePropositionResourceFromEntityAssembler <<Assembler>> {
-    +{static} ToResourceFromEntity(entity : ValueProposition) : ValuePropositionResource
-  }
++ CreateCommercialInquiry(resource)
++ GetCommercialInquiryById(id)
 }
-
-package "Molinex.CommercialEngagement.Application" as Application {
-  interface ICommercialCommandService <<Command Service>> {
-    +Handle(command : SubmitCommercialInquiryCommand, cancellationToken : CancellationToken) : Task<Result<CommercialInquiryId>>
-    +Handle(command : ChangeInquiryStatusCommand, cancellationToken : CancellationToken) : Task<Result<CommercialInquiryId>>
-  }
-  interface ICommercialQueryService <<Query Service>> {
-    +Handle(query : GetCommercialInquiryByIdQuery, cancellationToken : CancellationToken) : Task<CommercialInquiry?>
-    +Handle(query : GetCommercialInquiriesQuery, cancellationToken : CancellationToken) : Task<IEnumerable<CommercialInquiry>>
-    +Handle(query : GetPlanCatalogQuery, cancellationToken : CancellationToken) : Task<IEnumerable<PlanSummary>>
-    +Handle(query : GetValuePropositionQuery, cancellationToken : CancellationToken) : Task<ValueProposition>
-  }
-  interface ICommercialContentService <<Outbound Service>> {
-    +FindPlanCatalogAsync(cancellationToken : CancellationToken) : Task<IEnumerable<PlanSummary>>
-    +FindValuePropositionAsync(cancellationToken : CancellationToken) : Task<ValueProposition>
-  }
-  class CommercialCommandService <<Command Service>> {
-    -repository : ICommercialInquiryRepository
-    -unitOfWork : IUnitOfWork
-  }
-  class CommercialQueryService <<Query Service>> {
-    -repository : ICommercialInquiryRepository
-    -contentService : ICommercialContentService
-  }
+  class PurchasesController <<REST Controller>> {
++ Start(resource)
++ Status(id, token)
 }
-
-package "Molinex.CommercialEngagement.Domain.Model.Commands" as Commands {
-  class SubmitCommercialInquiryCommand <<Command>> {
-    +FullName : string
-    +Email : string
-    +Phone : string?
-    +CompanyName : string
-    +Message : string
-  }
-  class ChangeInquiryStatusCommand <<Command>> {
-    +InquiryId : long
-    +Status : string
-  }
+  class StripeWebhookController <<REST Controller>> {
++ HandleWebhook(payload, signature)
 }
-
-package "Molinex.CommercialEngagement.Domain.Model.Queries" as Queries {
-  class GetCommercialInquiryByIdQuery <<Query>> {
-    +InquiryId : long
-  }
-  class GetCommercialInquiriesQuery <<Query>> {
-    +Status : string?
-  }
-  class GetPlanCatalogQuery <<Query>>
-  class GetValuePropositionQuery <<Query>>
+  class SubscriptionController <<REST Controller>> {
++ Access()
 }
-
-package "Molinex.CommercialEngagement.Domain" as Domain {
+  interface IPaidPurchaseFacade <<Published Facade>> {
++ GetPurchaserEmail(purchaseId, token)
++ Claim(purchaseId, token, millId)
+}
+  interface ISubscriptionAccessFacade <<Published Facade>> {
++ GetAccess(millId)
+}
+}
+package "Application" #EAF3F8 {
+  interface IMediator <<Mediator>>
+  class CommercialCommandService {
++ Handle(SubmitCommercialInquiryCommand)
+}
+  class CommercialQueryService {
++ Handle(GetCommercialInquiryByIdQuery)
+}
+  class PlanPurchaseCommandService {
++ Handle(StartPlanPurchaseCommand)
++ Handle(ConfirmPlanPaymentCommand)
++ Handle(FailPlanPaymentCommand)
+}
+  class PlanPurchaseQueryService {
++ FindRecoverable(id, token)
+}
+  class PlanCatalogQueryService {
++ GetPlans(): PlanDefinition[]
+}
+  class PaidPurchaseFacade {
++ GetPurchaserEmail(purchaseId, token)
++ Claim(purchaseId, token, millId)
+}
+  class SubscriptionAccessFacade {
++ GetAccess(millId)
+}
+  interface IAccountLookup <<ACL Port>> {
++ Exists(email): boolean
+}
+  class IamAccountLookup <<ACL Adapter>> {
++ Exists(email): boolean
+}
+  interface ISubscriptionCheckout <<Port>> {
++ Create(email, plan)
++ Subscription(id)
+}
+}
+package "Domain" #E8F4D4 {
   class CommercialInquiry <<Aggregate Root>> {
-    +Id : CommercialInquiryId
-    +Contact : ContactInformation
-    +Message : InquiryMessage
-    +Status : InquiryStatus
-    +SubmittedAt : SubmissionDateTime
-    --
-    +{static} Submit(contact, message, submittedAt) : CommercialInquiry
-    +MarkAsContacted() : void
-    +Close() : void
-  }
-  class CommercialInquiryId <<Value Object>> {
-    +Value : long
-  }
-  class ContactInformation <<Value Object>> {
-    +FullName : FullName
-    +Email : EmailAddress
-    +Phone : PhoneNumber?
-    +CompanyName : CompanyName
-  }
-  class FullName <<Value Object>> {
-    +Value : string
-  }
-  class EmailAddress <<Value Object>> {
-    +Value : string
-    --
-    +IsValid() : bool
-  }
-  class PhoneNumber <<Value Object>> {
-    +Value : string
-    --
-    +IsValid() : bool
-  }
-  class CompanyName <<Value Object>> {
-    +Value : string
-  }
-  class InquiryMessage <<Value Object>> {
-    +Value : string
-    --
-    +IsBlank() : bool
-  }
-  class SubmissionDateTime <<Value Object>> {
-    +Value : DateTimeOffset
-  }
-  enum InquiryStatus <<Enumeration>> {
-    Submitted
-    Contacted
-    Closed
-  }
-  class PlanSummary <<Read Model>> {
-    +Code : string
-    +Name : string
-    +PriceLabel : string
-    +Features : IReadOnlyCollection<string>
-    +Conditions : IReadOnlyCollection<string>
-  }
-  class ValueProposition <<Read Model>> {
-    +Headline : string
-    +Description : string
-    +Benefits : IReadOnlyCollection<string>
-  }
-  interface ICommercialInquiryRepository <<Repository>> {
-    +FindByStatusAsync(status : InquiryStatus, cancellationToken : CancellationToken) : Task<IEnumerable<CommercialInquiry>>
-  }
-  class CommercialInquirySubmitted <<Domain Event>> {
-    +InquiryId : CommercialInquiryId
-    +OccurredAt : DateTimeOffset
-  }
-  class CommercialInquiryStatusChanged <<Domain Event>> {
-    +InquiryId : CommercialInquiryId
-    +Status : InquiryStatus
-    +OccurredAt : DateTimeOffset
-  }
+    + Id: CommercialInquiryId
+    + FullName: string
+    + CompanyName: string
+    + Email: ContactEmail
+    + Message: string
+    + SubmittedAt: DateTime
+
 }
+  class PlanPurchase <<Aggregate Root>> {
+    + Id: Guid
+    + Email: string
+    + PlanCode: string
+    + State: PurchaseState
+    + CheckoutId: string
+    + SubscriptionId: string
+    + MillId: long
+    + ActiveUntil: DateTime
+    + ConfirmPayment(checkout, subscription, until)
+    + FailCheckout(expired, occurredAt)
+    + ReconcileSubscription(status, until, occurredAt)
+    + Claim(millId)
 
-package "Molinex.CommercialEngagement.Infrastructure.Persistence.EntityFrameworkCore" as Infrastructure {
-  class CommercialInquiryRepository <<EF Core Repository>> {
-    +FindByStatusAsync(status : InquiryStatus, cancellationToken : CancellationToken) : Task<IEnumerable<CommercialInquiry>>
-  }
-  class ModelBuilderExtensions <<EF Core Configuration>> {
-    +{static} ApplyCommercialEngagementConfiguration(builder : ModelBuilder) : void
-  }
 }
-
-package "Molinex.CommercialEngagement.Infrastructure.Content.Configuration" as Content {
-  class CommercialContentService <<Configuration Content Service>> {
-    -configuration : IConfiguration
-    --
-    +FindPlanCatalogAsync(cancellationToken : CancellationToken) : Task<IEnumerable<PlanSummary>>
-    +FindValuePropositionAsync(cancellationToken : CancellationToken) : Task<ValueProposition>
-  }
+  enum PurchaseState
+  class PlanDefinition <<Value Object>> {
++ Id: string
++ Name: string
++ Amount: decimal
++ Currency: string
++ Features: string[]
 }
-
-package "Molinex.Shared (reference)" as SharedReference {
-  abstract class AggregateRoot <<Shared Base Aggregate>>
-  interface IEntityId<T> <<Shared Identifier Contract>>
-  interface IEvent <<Shared Event Contract>>
-  interface IBaseRepository<TEntity> <<Shared Repository>>
-  abstract class BaseRepository<TEntity> <<Shared EF Core Repository>>
-  interface IUnitOfWork <<Shared Unit of Work>>
-  class Result<T> <<Shared Application Result>>
-  class Error <<Shared Value Object>>
+  interface ICommercialInquiryRepository <<Repository>>
+  interface IPlanPurchaseRepository <<Repository>>
 }
-
-CommercialInquiriesController --> "1" ICommercialCommandService : delegates commands to
-CommercialInquiriesController --> "1" ICommercialQueryService : delegates queries to
-CommercialContentController --> "1" ICommercialQueryService : delegates queries to
-CommercialInquiriesController ..> SubmitCommercialInquiryCommandFromResourceAssembler : uses
-CommercialInquiriesController ..> CommercialInquiryResourceFromEntityAssembler : uses
-CommercialContentController ..> PlanSummaryResourceFromEntityAssembler : uses
-CommercialContentController ..> ValuePropositionResourceFromEntityAssembler : uses
-
-SubmitCommercialInquiryCommandFromResourceAssembler ..> SubmitCommercialInquiryResource : reads
-SubmitCommercialInquiryCommandFromResourceAssembler ..> SubmitCommercialInquiryCommand : creates
-CommercialInquiryResourceFromEntityAssembler ..> CommercialInquiry : reads
-CommercialInquiryResourceFromEntityAssembler ..> CommercialInquiryResource : creates
-PlanSummaryResourceFromEntityAssembler ..> PlanSummary : reads
-PlanSummaryResourceFromEntityAssembler ..> PlanSummaryResource : creates
-ValuePropositionResourceFromEntityAssembler ..> ValueProposition : reads
-ValuePropositionResourceFromEntityAssembler ..> ValuePropositionResource : creates
-
-CommercialCommandService ..|> ICommercialCommandService
-CommercialQueryService ..|> ICommercialQueryService
-ICommercialCommandService ..> SubmitCommercialInquiryCommand : handles
-ICommercialCommandService ..> ChangeInquiryStatusCommand : handles
-ICommercialCommandService ..> Result : returns
-ICommercialQueryService ..> GetCommercialInquiryByIdQuery : handles
-ICommercialQueryService ..> GetCommercialInquiriesQuery : handles
-ICommercialQueryService ..> GetPlanCatalogQuery : handles
-ICommercialQueryService ..> GetValuePropositionQuery : handles
-CommercialCommandService --> "1" ICommercialInquiryRepository : persists inquiries through
-CommercialCommandService --> "1" IUnitOfWork : completes changes through
-CommercialQueryService --> "1" ICommercialInquiryRepository : reads inquiries through
-CommercialQueryService --> "1" ICommercialContentService : reads public content through
-ICommercialContentService ..> PlanSummary : provides
-ICommercialContentService ..> ValueProposition : provides
-
-CommercialInquiry --|> AggregateRoot
-CommercialInquiryId ..|> IEntityId
-CommercialInquiry *-- "1" CommercialInquiryId : identified by
-CommercialInquiry *-- "1" ContactInformation : submitted by
-CommercialInquiry *-- "1" InquiryMessage : states
-CommercialInquiry *-- "1" SubmissionDateTime : submitted at
-CommercialInquiry --> "1" InquiryStatus : has
-ContactInformation *-- "1" FullName : names
-ContactInformation *-- "1" EmailAddress : reached at
-ContactInformation o-- "0..1" PhoneNumber : optionally reached at
-ContactInformation *-- "1" CompanyName : represents
-Result --> "1" Error : carries
-
-CommercialInquiry ..> CommercialInquirySubmitted : raises
-CommercialInquiry ..> CommercialInquiryStatusChanged : raises
-CommercialInquirySubmitted ..|> IEvent
-CommercialInquiryStatusChanged ..|> IEvent
-
-ICommercialInquiryRepository --|> IBaseRepository
+package "IAM (external BC)" #FFF4D6 {
+  interface IIamContextFacade <<Published Facade>>
+}
+package "Infrastructure" #F0E6FA {
+  class CommercialInquiryRepository {
++ Add(inquiry)
++ FindById(id)
+}
+  class PlanPurchaseRepository {
++ Add(purchase)
++ Find(id)
++ FindByCheckoutId(id)
+}
+  class StripeSandboxCheckout {
++ Create(email, plan)
++ Subscription(id)
+}
+}
+CommercialInquiriesController --> IMediator : commands
+CommercialInquiriesController --> CommercialQueryService
+PlanCatalogController --> PlanCatalogQueryService
+PurchasesController --> IMediator : commands
+PurchasesController --> PlanPurchaseQueryService
+StripeWebhookController --> IMediator : commands
+SubscriptionController --> ISubscriptionAccessFacade
+IMediator ..> CommercialCommandService : dispatches
+IMediator ..> PlanPurchaseCommandService : dispatches
+PaidPurchaseFacade ..|> IPaidPurchaseFacade
+SubscriptionAccessFacade ..|> ISubscriptionAccessFacade
+IamAccountLookup ..|> IAccountLookup
+IamAccountLookup --> IIamContextFacade
+PlanPurchaseCommandService --> IAccountLookup
+PlanPurchaseCommandService --> ISubscriptionCheckout
+StripeSandboxCheckout ..|> ISubscriptionCheckout
+PlanPurchaseCommandService --> IPlanPurchaseRepository
+CommercialCommandService --> ICommercialInquiryRepository
+PlanPurchase --> PurchaseState
+PlanCatalogQueryService ..> PlanDefinition
 CommercialInquiryRepository ..|> ICommercialInquiryRepository
-CommercialInquiryRepository --|> BaseRepository
-ModelBuilderExtensions ..> CommercialInquiry : maps
-CommercialContentService ..|> ICommercialContentService
+PlanPurchaseRepository ..|> IPlanPurchaseRepository
 @enduml
