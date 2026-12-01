@@ -1,46 +1,116 @@
 @startuml
-title Operational Intelligence - Frontend Classes
+title Operational Intelligence - Frontend Model
 left to right direction
+set namespaceSeparator none
+hide circle
+hide empty members
 skinparam classAttributeIconSize 0
 skinparam shadowing false
 skinparam packageStyle rectangle
 skinparam defaultFontName Arial
 skinparam defaultFontSize 12
-skinparam nodesep 28
-skinparam ranksep 32
-hide empty members
+skinparam nodesep 26
+skinparam ranksep 34
+' Members are extracted from source declarations; no method bodies or field initializers are included.
 package "Presentation" #DCEEF8 {
-  class OperationalOverview <<Vue View>> {
-    - machine: string
-    - metric: string
-    - value: number
-    + submitReading()
-    + acknowledgeAlert(id)
-
-}
+  ' operational-intelligence/presentation/operational-overview.vue
+  class "OperationalOverview" as F109 <<Vue SFC / script setup>> {
+    + {field} store : useOperationalStore
+    + {field} iam : useIamStore
+    + {field} machine : Ref<string, string>
+    + {field} metric : Ref<string, string>
+    + {field} value : Ref<number, number>
+    + {field} validation : Ref<string, string>
+    + {field} notice : Ref<string, string>
+    + {field} units : { TEMPERATURE: string; VIBRATION: string; CURRENT: string; }
+    + {field} manage : ComputedRef<any>
+    + machineName(id : any) : any
+    + label(group : any, value : any) : any
+    + save() : Promise<void>
+    + acknowledge(id : any) : Promise<void>
+  }
 }
 package "Application" #EAF3F8 {
-  class useOperationalStore <<Pinia Store>> {
-    + readings: object[]
-    + alerts: object[]
-    + machines: object[]
-    + busy: boolean
-    + refresh(): Promise<boolean>
-    + record(data): Promise<boolean>
-    + acknowledge(id): Promise<boolean>
-
-}
+  ' operational-intelligence/application/operational.store.js
+  class "useOperationalStore" as F107 <<Pinia setup store>> {
+    - {field} api : OperationalApi
+    + {field} readings : Ref<any[], any[]>
+    + {field} alerts : Ref<any[], any[]>
+    + {field} machines : Ref<any[], any[]>
+    + {field} loading : Ref<boolean, boolean>
+    + {field} saving : Ref<boolean, boolean>
+    + {field} acknowledging : Ref<any, any>
+    + {field} loaded : Ref<boolean, boolean>
+    + {field} error : Ref<string, string>
+    + {field} busy : ComputedRef<boolean>
+    - report(failure : any) : void
+    - loadSnapshot() : Promise<boolean>
+    + refresh() : Promise<boolean>
+    + record(data : any) : Promise<boolean>
+    + acknowledge(id : any) : Promise<boolean>
+  }
 }
 package "Infrastructure" #F0E6FA {
-  class OperationalApi <<API Client>> {
-    + readings()
-    + alerts()
-    + machines()
-    + record(data)
-    + acknowledge(id)
-
+  ' operational-intelligence/infrastructure/operational-api.js
+  class "OperationalApi" as F108 <<API Client>> {
+    + readings() : Promise<AxiosResponse<any, any, {}, any>>
+    + alerts() : Promise<AxiosResponse<any, any, {}, any>>
+    + machines() : Promise<AxiosResponse<any, any, {}, any>>
+    + record(data : any) : Promise<AxiosResponse<any, any, {}, any>>
+    + acknowledge(id : any) : Promise<AxiosResponse<any, {}, {}, any>>
+  }
 }
+package "Shared Components (external)" #FFF4D6 {
+  ' shared/infrastructure/base-api.js
+  class "BaseApi" as F177 <<API Client>> {
+    - {field} http : AxiosInstance
+    + constructor()
+    + {field} http : AxiosInstance {get}
+    - configureInterceptors() : void
+  }
 }
-OperationalOverview --> useOperationalStore
-useOperationalStore --> OperationalApi
+package "Identity and Access Management (external)" #FFF4D6 {
+  ' iam/application/iam.store.js
+  class "useIamStore" as F61 <<Pinia setup store>> {
+    + {field} currentSession : ShallowRef<any, any>
+    + {field} currentUser : ShallowRef<any, any>
+    + {field} users : ShallowRef<any[], any[]>
+    + {field} usersLoaded : Ref<boolean, boolean>
+    + {field} errors : Ref<{ operation: string; message: string; }[], { operation: string; message: string; }[]>
+    + {field} sessionEndReason : Ref<any, any>
+    + {field} roles : ComputedRef<Role[]>
+    + {field} permissions : ComputedRef<("MANAGE_USERS" | "MANAGE_PRODUCTION" | "MANAGE_MAINTENANCE" | "VIEW_OPERATIONAL_INFORMATION" | "VIEW_REPORTS")[]>
+    + {field} isAuthenticated : ComputedRef<any>
+    - {field} usersById : ComputedRef<Map<any, any>>
+    - {field} restoration : any
+    - addErrors(operation : any, messages : any) : void
+    + clearErrors(operation : any) : void
+    + hasErrors(operation : any) : boolean
+    + hasPermission(permission : string) : any
+    + userById(id : any) : any
+    - clearSession(reason? : any) : void
+    - replaceUser(user : any) : void
+    + restoreSession() : any
+    + signIn(command : SignInCommand) : Promise<AuthenticatedSession>
+    + signUp(command : SignUpCommand) : Promise<User>
+    + signOut() : Promise<void>
+    + fetchUsers() : Promise<void>
+    + registerUser(command : RegisterUserCommand) : Promise<User>
+    + assignRole(userId : UserId, role : Role) : Promise<User>
+    + updateProfile(userId : UserId, profile : UserProfile) : Promise<User>
+  }
+  ' iam/domain/model/permission.js
+  enum "Permission" as F72 <<JavaScript enum object>> {
+    MANAGE_USERS
+    MANAGE_PRODUCTION
+    MANAGE_MAINTENANCE
+    VIEW_OPERATIONAL_INFORMATION
+    VIEW_REPORTS
+  }
+}
+F107 ..> F108
+F108 --|> F177
+F109 ..> F107
+F109 ..> F61
+F109 ..> F72
 @enduml

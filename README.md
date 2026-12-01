@@ -2011,7 +2011,7 @@ La vista general representa los siete módulos implementados y el Shared Kernel.
 
 ### 4.7.1 Class Diagrams
 
-Los diagramas muestran las clases implementadas por Bounded Context en el frontend y el backend.
+Los diagramas muestran los miembros y relaciones implementados por Bounded Context. En Vue se representan los componentes, stores y módulos de funciones; `any` identifica valores cuyo tipo no está declarado ni se puede inferir del JavaScript.
 
 #### Frontend Class Diagrams
 
