@@ -1,152 +1,628 @@
 @startuml
 title Commercial Engagement - Backend Classes
 left to right direction
+set namespaceSeparator none
+hide circle
+hide empty members
 skinparam classAttributeIconSize 0
 skinparam shadowing false
 skinparam packageStyle rectangle
 skinparam defaultFontName Arial
 skinparam defaultFontSize 12
-skinparam nodesep 28
-skinparam ranksep 32
-hide empty members
+skinparam nodesep 26
+skinparam ranksep 34
+' Members are extracted from source declarations; no method bodies or field initializers are included.
 package "Interfaces" #DCEEF8 {
-  class PlanCatalogController <<REST Controller>> {
-+ Plans()
-+ Proposition()
-}
-  class CommercialInquiriesController <<REST Controller>> {
-+ CreateCommercialInquiry(resource)
-+ GetCommercialInquiryById(id)
-}
-  class PurchasesController <<REST Controller>> {
-+ Start(resource)
-+ Status(id, token)
-}
-  class StripeWebhookController <<REST Controller>> {
-+ HandleWebhook(payload, signature)
-}
-  class SubscriptionController <<REST Controller>> {
-+ Access()
-}
-  interface IPaidPurchaseFacade <<Published Facade>> {
-+ GetPurchaserEmail(purchaseId, token)
-+ Claim(purchaseId, token, millId)
-}
-  interface ISubscriptionAccessFacade <<Published Facade>> {
-+ GetAccess(millId)
-}
+  ' CommercialEngagement/Interfaces/Acl/IPaidPurchaseFacade.cs
+  interface "IPaidPurchaseFacade" as B91 <<Published Facade>> {
+    + GetPurchaserEmail(id : Guid, token : string, t : CancellationToken) : Task<string?>
+    + Claim(id : Guid, token : string, millId : long, t : CancellationToken) : Task
+  }
+  ' CommercialEngagement/Interfaces/Acl/ISubscriptionAccessFacade.cs
+  class "SubscriptionAccess" as B92 <<Read Contract>> {
+    + {field} State : string
+    + {field} PlanCode : string?
+    + {field} ActiveUntil : DateTime?
+    + {field} Features : string[]
+  }
+  ' CommercialEngagement/Interfaces/Acl/ISubscriptionAccessFacade.cs
+  interface "ISubscriptionAccessFacade" as B93 <<Published Facade>> {
+    + GetAccess(millId : long, t : CancellationToken) : Task<SubscriptionAccess>
+  }
+  ' CommercialEngagement/Interfaces/Rest/CommercialInquiriesController.cs
+  class "CommercialInquiriesController" as B94 <<REST Controller>> {
+    + CommercialInquiriesController(mediator : IMediator, queryService : ICommercialQueryService, problemDetailsFactory : ProblemDetailsFactory)
+    + CreateCommercialInquiry(resource : CreateCommercialInquiryResource, cancellationToken : CancellationToken, acceptLanguage : string? = null) : Task<IActionResult>
+    + GetCommercialInquiryById(id : long, cancellationToken : CancellationToken, acceptLanguage : string? = null) : Task<IActionResult>
+  }
+  ' CommercialEngagement/Interfaces/Rest/PlanCatalogController.cs
+  class "PlanCatalogController" as B95 <<REST Controller>> {
+    + PlanCatalogController(plans : IPlanCatalogQueryService)
+    + Plans(acceptLanguage : string? = null) : IActionResult
+    + Proposition(acceptLanguage : string? = null) : IActionResult
+  }
+  ' CommercialEngagement/Interfaces/Rest/PurchasesController.cs
+  class "PurchasesController" as B96 <<REST Controller>> {
+    + PurchasesController(mediator : IMediator, purchases : IPlanPurchaseQueryService, errors : Factory)
+    + Start(r : StartPurchaseResource, t : CancellationToken, acceptLanguage : string? = null) : Task<IActionResult>
+    + Status(id : Guid, token : string, t : CancellationToken, acceptLanguage : string? = null) : Task<IActionResult>
+  }
+  ' CommercialEngagement/Interfaces/Rest/StripeWebhookController.cs
+  class "StripeWebhookController" as B97 <<REST Controller>> {
+    + StripeWebhookController(stripe : ISubscriptionCheckout, mediator : IMediator)
+    + Handle(cancellationToken : CancellationToken, acceptLanguage : string? = null) : Task<IActionResult>
+    - ConfirmCheckout(dataObject : JsonElement, occurredAt : DateTime, cancellationToken : CancellationToken) : Task
+    - FailCheckout(dataObject : JsonElement, reason : CheckoutFailureReason, occurredAt : DateTime, cancellationToken : CancellationToken) : Task
+    - ReconcileSubscription(eventType : string, dataObject : JsonElement, occurredAt : DateTime, cancellationToken : CancellationToken) : Task
+    - {static} FindInvoiceSubscription(invoice : JsonElement) : string?
+    - {static} IsSandboxEvent(root : JsonElement) : bool
+    - {static} TryEventTime(root : JsonElement, out occurredAt : DateTime) : bool
+    - {static} TryObject(root : JsonElement, out dataObject : JsonElement) : bool
+    - {static} TryString(element : JsonElement, property : string, out value : string) : bool
+    - InvalidPayload() : BadRequestObjectResult
+  }
+  ' CommercialEngagement/Interfaces/Rest/SubscriptionController.cs
+  class "SubscriptionController" as B98 <<REST Controller>> {
+    + SubscriptionController(facade : ISubscriptionAccessFacade)
+    + Get(t : CancellationToken, acceptLanguage : string? = null) : Task<IActionResult>
+  }
+  ' CommercialEngagement/Interfaces/Rest/Resources/CommercialInquiryResources.cs
+  class "CreateCommercialInquiryResource" as B99 <<HTTP Resource>> {
+    + {field} FullName : string
+    + {field} CompanyName : string
+    + {field} Email : string
+    + {field} Message : string
+  }
+  ' CommercialEngagement/Interfaces/Rest/Resources/CommercialInquiryResources.cs
+  class "CommercialInquiryResource" as B100 <<HTTP Resource>> {
+    + {field} Id : long
+    + {field} FullName : string
+    + {field} CompanyName : string
+    + {field} Email : string
+    + {field} Message : string
+    + {field} SubmittedAt : DateTime
+  }
+  ' CommercialEngagement/Interfaces/Rest/Resources/CommercialResources.cs
+  class "PlanResource" as B101 <<HTTP Resource>> {
+    + {field} Id : string
+    + {field} Name : string
+    + {field} Description : string
+    + {field} PriceLabel : string
+    + {field} Amount : decimal
+    + {field} Currency : string
+    + {field} BillingPeriod : string
+    + {field} Features : string[]
+    + {field} FeatureAvailability : PlanFeatureResource[]
+  }
+  ' CommercialEngagement/Interfaces/Rest/Resources/CommercialResources.cs
+  class "PlanFeatureResource" as B102 <<HTTP Resource>> {
+    + {field} Code : string
+    + {field} Label : string
+    + {field} Included : bool
+  }
+  ' CommercialEngagement/Interfaces/Rest/Resources/CommercialResources.cs
+  class "ValuePropositionResource" as B103 <<HTTP Resource>> {
+    + {field} Headline : string
+    + {field} Benefits : string[]
+  }
+  ' CommercialEngagement/Interfaces/Rest/Resources/CommercialResources.cs
+  class "StartPurchaseResource" as B104 <<HTTP Resource>> {
+    + {field} Email : string
+    + {field} Plan : string
+  }
+  ' CommercialEngagement/Interfaces/Rest/Resources/CommercialResources.cs
+  class "StartedPurchaseResource" as B105 <<HTTP Resource>> {
+    + {field} Id : Guid
+    + {field} RecoveryToken : string
+    + {field} CheckoutUrl : string
+  }
+  ' CommercialEngagement/Interfaces/Rest/Resources/CommercialResources.cs
+  class "PurchaseStatusResource" as B106 <<HTTP Resource>> {
+    + {field} Id : Guid
+    + {field} Email : string
+    + {field} PlanCode : string
+    + {field} State : string
+    + {field} ActiveUntil : DateTime?
+    + {field} CheckoutUrl : string?
+  }
+  ' CommercialEngagement/Interfaces/Rest/Resources/CommercialResources.cs
+  class "SubscriptionResource" as B107 <<HTTP Resource>> {
+    + {field} State : string
+    + {field} PlanCode : string?
+    + {field} ActiveUntil : DateTime?
+    + {field} Features : string[]
+  }
+  ' CommercialEngagement/Interfaces/Rest/Transform/CommercialInquiryAssemblers.cs
+  class "SubmitCommercialInquiryCommandFromResourceAssembler" as B108 <<Assembler>> {
+    + {static} ToCommandFromResource(resource : CreateCommercialInquiryResource) : SubmitCommercialInquiryCommand
+  }
+  ' CommercialEngagement/Interfaces/Rest/Transform/CommercialInquiryAssemblers.cs
+  class "CommercialInquiryResourceFromEntityAssembler" as B109 <<Assembler>> {
+    + {static} ToResourceFromEntity(entity : CommercialInquiry) : CommercialInquiryResource
+  }
+  ' CommercialEngagement/Interfaces/Rest/Transform/CommercialResourceAssembler.cs
+  class "CommercialResourceAssembler" as B110 <<Assembler>> {
+    + {static} ToResource(plan : PlanDefinition) : PlanResource
+    + {static} ToResource(purchase : StartedPurchase) : StartedPurchaseResource
+    + {static} ToResource(purchase : PlanPurchase) : PurchaseStatusResource
+    + {static} ToResource(subscription : SubscriptionAccess) : SubscriptionResource
+  }
 }
 package "Application" #EAF3F8 {
-  interface IMediator <<Mediator>>
-  class CommercialCommandService {
-+ Handle(SubmitCommercialInquiryCommand)
-}
-  class CommercialQueryService {
-+ Handle(GetCommercialInquiryByIdQuery)
-}
-  class PlanPurchaseCommandService {
-+ Handle(StartPlanPurchaseCommand)
-+ Handle(ConfirmPlanPaymentCommand)
-+ Handle(FailPlanPaymentCommand)
-}
-  class PlanPurchaseQueryService {
-+ FindRecoverable(id, token)
-}
-  class PlanCatalogQueryService {
-+ GetPlans(): PlanDefinition[]
-}
-  class PaidPurchaseFacade {
-+ GetPurchaserEmail(purchaseId, token)
-+ Claim(purchaseId, token, millId)
-}
-  class SubscriptionAccessFacade {
-+ GetAccess(millId)
-}
-  interface IAccountLookup <<ACL Port>> {
-+ Exists(email): boolean
-}
-  class IamAccountLookup <<ACL Adapter>> {
-+ Exists(email): boolean
-}
-  interface ISubscriptionCheckout <<Port>> {
-+ Create(email, plan)
-+ Subscription(id)
-}
+  ' CommercialEngagement/Application/CommandServices/ICommercialCommandService.cs
+  interface "ICommercialCommandService" as B47 <<Application Service>> {
+    + Handle(command : SubmitCommercialInquiryCommand, cancellationToken : CancellationToken) : Task<Result<CommercialInquiry>>
+  }
+  ' CommercialEngagement/Application/CommandServices/IPlanPurchaseCommandService.cs
+  interface "IPlanPurchaseCommandService" as B48 <<Application Service>> {
+    + Handle(c : StartPlanPurchaseCommand, t : CancellationToken) : Task<Result<StartedPurchase>>
+    + Handle(c : ConfirmPlanPaymentCommand, t : CancellationToken) : Task<Result<bool>>
+    + Handle(c : FailPlanPaymentCommand, t : CancellationToken) : Task<Result<bool>>
+    + Handle(c : ReconcileSubscriptionCommand, t : CancellationToken) : Task<Result<bool>>
+  }
+  ' CommercialEngagement/Application/Internal/CommandServices/CommercialCommandService.cs
+  class "CommercialCommandService" as B49 <<Application Service>> {
+    + CommercialCommandService(inquiryRepository : ICommercialInquiryRepository, timeProvider : TimeProvider)
+    + Handle(command : SubmitCommercialInquiryCommand, cancellationToken : CancellationToken) : Task<Result<CommercialInquiry>>
+  }
+  ' CommercialEngagement/Application/Internal/CommandServices/PlanPurchaseCommandService.cs
+  class "PlanPurchaseCommandService" as B50 <<Application Service>> {
+    + PlanPurchaseCommandService(purchases : IPlanPurchaseRepository, checkout : ISubscriptionCheckout, accounts : IAccountLookup, currentMill : ICurrentMillContextAccessor? = null)
+    + Handle(command : StartPlanPurchaseCommand, cancellationToken : CancellationToken) : Task<Result<StartedPurchase>>
+    + Handle(command : ConfirmPlanPaymentCommand, cancellationToken : CancellationToken) : Task<Result<bool>>
+    + Handle(command : FailPlanPaymentCommand, cancellationToken : CancellationToken) : Task<Result<bool>>
+    + Handle(command : ReconcileSubscriptionCommand, cancellationToken : CancellationToken) : Task<Result<bool>>
+    - UsePurchaseMill(purchase : PlanPurchase) : void
+  }
+  ' CommercialEngagement/Application/Internal/EventHandlers/CommercialInquirySubmittedEventHandler.cs
+  class "CommercialInquirySubmittedEventHandler" as B51 {
+    + CommercialInquirySubmittedEventHandler(logger : ILogger<CommercialInquirySubmittedEventHandler>)
+    + Handle(domainEvent : CommercialInquirySubmittedEvent, cancellationToken : CancellationToken) : Task
+  }
+  ' CommercialEngagement/Application/Internal/OutboundServices/IamAccountLookup.cs
+  class "IamAccountLookup" as B52 <<ACL Adapter>> {
+    + IamAccountLookup(iam : IIamContextFacade)
+    + Exists(email : string, cancellationToken : CancellationToken) : Task<bool>
+  }
+  ' CommercialEngagement/Application/Internal/OutboundServices/ISubscriptionCheckout.cs
+  class "CheckoutResult" as B53 <<record>> {
+    + {field} Id : string
+    + {field} Url : string
+  }
+  ' CommercialEngagement/Application/Internal/OutboundServices/ISubscriptionCheckout.cs
+  class "SubscriptionSnapshot" as B54 <<record>> {
+    + {field} Id : string
+    + {field} Status : string
+    + {field} CurrentPeriodEnd : DateTime?
+  }
+  ' CommercialEngagement/Application/Internal/OutboundServices/ISubscriptionCheckout.cs
+  interface "ISubscriptionCheckout" as B55 <<Port>> {
+    + Create(purchaseId : Guid, email : string, plan : string, cancellationToken : CancellationToken) : Task<CheckoutResult>
+    + SubscriptionEnd(subscriptionId : string, cancellationToken : CancellationToken) : Task<DateTime>
+    + SubscriptionStatus(subscriptionId : string, cancellationToken : CancellationToken) : Task<SubscriptionSnapshot>
+    + Verify(body : string, signature : string) : bool
+  }
+  ' CommercialEngagement/Application/Internal/OutboundServices/PaidPurchaseFacade.cs
+  class "PaidPurchaseFacade" as B56 <<ACL Adapter>> {
+    + PaidPurchaseFacade(purchases : IPlanPurchaseRepository)
+    + GetPurchaserEmail(id : Guid, token : string, t : CancellationToken) : Task<string?>
+    + Claim(id : Guid, token : string, millId : long, t : CancellationToken) : Task
+  }
+  ' CommercialEngagement/Application/Internal/QueryServices/CommercialQueryService.cs
+  class "CommercialQueryService" as B57 <<Application Service>> {
+    + CommercialQueryService(inquiryRepository : ICommercialInquiryRepository)
+    + Handle(query : GetCommercialInquiryByIdQuery, cancellationToken : CancellationToken) : Task<CommercialInquiry?>
+  }
+  ' CommercialEngagement/Application/Internal/QueryServices/PlanCatalogQueryService.cs
+  class "PlanCatalogQueryService" as B58 <<Application Service>> {
+    + GetPlans() : IReadOnlyList<PlanDefinition>
+  }
+  ' CommercialEngagement/Application/Internal/QueryServices/PlanPurchaseQueryService.cs
+  class "PlanPurchaseQueryService" as B59 <<Application Service>> {
+    + PlanPurchaseQueryService(purchases : IPlanPurchaseRepository)
+    + FindRecoverable(id : Guid, recoveryToken : string, cancellationToken : CancellationToken) : Task<PlanPurchase?>
+  }
+  ' CommercialEngagement/Application/Internal/QueryServices/SubscriptionAccessFacade.cs
+  class "SubscriptionAccessFacade" as B60 <<Application Service>> {
+    + SubscriptionAccessFacade(purchases : IPlanPurchaseRepository)
+    + GetAccess(mill : long, t : CancellationToken) : Task<SubscriptionAccess>
+  }
+  ' CommercialEngagement/Application/OutboundServices/IAccountLookup.cs
+  interface "IAccountLookup" as B61 <<Port>> {
+    + Exists(email : string, cancellationToken : CancellationToken) : Task<bool>
+  }
+  ' CommercialEngagement/Application/QueryServices/ICommercialQueryService.cs
+  interface "ICommercialQueryService" as B62 <<Application Service>> {
+    + Handle(query : GetCommercialInquiryByIdQuery, cancellationToken : CancellationToken) : Task<CommercialInquiry?>
+  }
+  ' CommercialEngagement/Application/QueryServices/IPlanCatalogQueryService.cs
+  interface "IPlanCatalogQueryService" as B63 <<Application Service>> {
+    + GetPlans() : IReadOnlyList<PlanDefinition>
+  }
+  ' CommercialEngagement/Application/QueryServices/IPlanPurchaseQueryService.cs
+  interface "IPlanPurchaseQueryService" as B64 <<Application Service>> {
+    + FindRecoverable(id : Guid, recoveryToken : string, cancellationToken : CancellationToken) : Task<PlanPurchase?>
+  }
 }
 package "Domain" #E8F4D4 {
-  class CommercialInquiry <<Aggregate Root>> {
-    + Id: CommercialInquiryId
-    + FullName: string
-    + CompanyName: string
-    + Email: ContactEmail
-    + Message: string
-    + SubmittedAt: DateTime
-
-}
-  class PlanPurchase <<Aggregate Root>> {
-    + Id: Guid
-    + Email: string
-    + PlanCode: string
-    + State: PurchaseState
-    + CheckoutId: string
-    + SubscriptionId: string
-    + MillId: long
-    + ActiveUntil: DateTime
-    + ConfirmPayment(checkout, subscription, until)
-    + FailCheckout(expired, occurredAt)
-    + ReconcileSubscription(status, until, occurredAt)
-    + Claim(millId)
-
-}
-  enum PurchaseState
-  class PlanDefinition <<Value Object>> {
-+ Id: string
-+ Name: string
-+ Amount: decimal
-+ Currency: string
-+ Features: string[]
-}
-  interface ICommercialInquiryRepository <<Repository>>
-  interface IPlanPurchaseRepository <<Repository>>
-}
-package "IAM (external BC)" #FFF4D6 {
-  interface IIamContextFacade <<Published Facade>>
+  ' CommercialEngagement/Domain/Model/Aggregates/CommercialInquiry.cs
+  class "CommercialInquiry" as B65 <<Aggregate Root>> {
+    + {field} {static} MaxTextLength : int
+    + CommercialInquiry(command : SubmitCommercialInquiryCommand, utcNow : DateTime)
+    + {field} Id : CommercialInquiryId {get; private set;}
+    + {field} FullName : string {get; private set;}
+    + {field} CompanyName : string {get; private set;}
+    + {field} Email : ContactEmail {get; private set;}
+    + {field} Message : string {get; private set;}
+    + {field} SubmittedAt : DateTime {get; private set;}
+  }
+  ' CommercialEngagement/Domain/Model/Aggregates/PlanPurchase.cs
+  class "PlanPurchase" as B66 <<Aggregate Root>> {
+    + {field} Id : Guid {get; private set;}
+    + {field} Email : string {get; private set;}
+    + {field} PlanCode : string {get; private set;}
+    + {field} TokenHash : string {get; private set;}
+    + {field} State : PurchaseState {get; private set;}
+    + {field} CheckoutUrl : string? {get; private set;}
+    + {field} CheckoutId : string? {get; private set;}
+    + {field} SubscriptionId : string? {get; private set;}
+    + {field} MillId : long? {get; private set;}
+    + {field} ActiveUntil : DateTime? {get; private set;}
+    + {field} LastPaymentEventAt : DateTime? {get; private set;}
+    + PlanPurchase(email : string, plan : string, token : string, millId : long?)
+    + Owns(token : string) : bool
+    + AttachCheckout(id : string, url : string) : void
+    + ConfirmPayment(checkout : string, subscription : string, until : DateTime, occurredAt : DateTime? = null) : bool
+    + FailCheckout(expired : bool, occurredAt : DateTime) : bool
+    + ReconcileSubscription(status : string, until : DateTime?, occurredAt : DateTime) : bool
+    + Claim(mill : long) : void
+    + Suspend() : void
+    - IsStale(occurredAt : DateTime?) : bool
+    - Record(occurredAt : DateTime?) : void
+  }
+  ' CommercialEngagement/Domain/Model/Commands/PurchaseCommands.cs
+  class "StartPlanPurchaseCommand" as B67 <<Command>> {
+    + {field} Email : string
+    + {field} Plan : string
+    + {field} MillId : long?
+  }
+  ' CommercialEngagement/Domain/Model/Commands/PurchaseCommands.cs
+  class "StartedPurchase" as B68 <<record>> {
+    + {field} Id : Guid
+    + {field} RecoveryToken : string
+    + {field} CheckoutUrl : string
+  }
+  ' CommercialEngagement/Domain/Model/Commands/PurchaseCommands.cs
+  class "ConfirmPlanPaymentCommand" as B69 <<Command>> {
+    + {field} CheckoutId : string
+    + {field} SubscriptionId : string
+    + {field} OccurredAt : DateTime?
+  }
+  ' CommercialEngagement/Domain/Model/Commands/PurchaseCommands.cs
+  enum "CheckoutFailureReason" as B70 {
+    PaymentFailed
+    Expired
+  }
+  ' CommercialEngagement/Domain/Model/Commands/PurchaseCommands.cs
+  class "FailPlanPaymentCommand" as B71 <<Command>> {
+    + {field} CheckoutId : string
+    + {field} Reason : CheckoutFailureReason
+    + {field} OccurredAt : DateTime
+  }
+  ' CommercialEngagement/Domain/Model/Commands/PurchaseCommands.cs
+  class "ReconcileSubscriptionCommand" as B72 <<Command>> {
+    + {field} SubscriptionId : string
+    + {field} StatusHint : string?
+    + {field} OccurredAt : DateTime
+  }
+  ' CommercialEngagement/Domain/Model/Commands/SubmitCommercialInquiryCommand.cs
+  class "SubmitCommercialInquiryCommand" as B73 <<Command>> {
+    + {field} FullName : string
+    + {field} CompanyName : string
+    + {field} Email : string
+    + {field} Message : string
+  }
+  ' CommercialEngagement/Domain/Model/Events/CommercialInquirySubmittedEvent.cs
+  class "CommercialInquirySubmittedEvent" as B74 <<Event>> {
+    + {field} InquiryId : CommercialInquiryId
+    + {field} CompanyName : string
+  }
+  ' CommercialEngagement/Domain/Model/Events/PlanPurchaseEvents.cs
+  class "PlanPurchasePaid" as B75 <<Event>> {
+    + {field} PurchaseId : Guid
+    + {field} PlanCode : string
+  }
+  ' CommercialEngagement/Domain/Model/Events/PlanPurchaseEvents.cs
+  class "PlanPurchaseRegistered" as B76 <<Event>> {
+    + {field} PurchaseId : Guid
+    + {field} MillId : long
+  }
+  ' CommercialEngagement/Domain/Model/Queries/GetCommercialInquiryByIdQuery.cs
+  class "GetCommercialInquiryByIdQuery" as B77 <<Query>> {
+    + {field} Id : long
+  }
+  ' CommercialEngagement/Domain/Model/ValueObjects/CommercialInquiryId.cs
+  class "CommercialInquiryId" as B78 <<Value Object>> {
+    + {field} Value : long
+    + ToString() : string
+  }
+  ' CommercialEngagement/Domain/Model/ValueObjects/ContactEmail.cs
+  class "ContactEmail" as B79 <<Value Object>> {
+    + {field} {static} MaxLength : int
+    + ContactEmail(address : string?)
+    + {field} Address : string
+  }
+  ' CommercialEngagement/Domain/Model/ValueObjects/PlanDefinition.cs
+  class "PlanFeatureDefinition" as B80 <<Value Object>> {
+    + {field} Code : string
+    + {field} Label : string
+    + {field} Included : bool
+  }
+  ' CommercialEngagement/Domain/Model/ValueObjects/PlanDefinition.cs
+  class "PlanDefinition" as B81 <<Value Object>> {
+    + {field} Id : string
+    + {field} Name : string
+    + {field} Description : string
+    + {field} Amount : decimal
+    + {field} Currency : string
+    + {field} FeatureAvailability : PlanFeatureDefinition[]
+    + {field} PriceLabel : string
+    + {field} Features : string[]
+    - {static} Availability(includedCount : int) : PlanFeatureDefinition[]
+    + {field} {static} Catalog : PlanDefinition[]
+    + {static} Find(id : string) : PlanDefinition?
+  }
+  ' CommercialEngagement/Domain/Model/ValueObjects/PurchaseRecoveryToken.cs
+  class "PurchaseRecoveryToken" as B82 <<Value Object>> {
+    + {field} Hash : string
+    + PurchaseRecoveryToken(hash : string)
+    + {static} FromSecret(token : string) : PurchaseRecoveryToken
+    + Matches(token : string) : bool
+  }
+  ' CommercialEngagement/Domain/Model/ValueObjects/PurchaseState.cs
+  enum "PurchaseState" as B83 <<Value Object>> {
+    PendingPayment
+    Paid
+    Active
+    Suspended
+    PaymentFailed
+    Expired
+  }
+  ' CommercialEngagement/Domain/Model/ValueObjects/PurchaseState.cs
+  class "PurchaseStateCodes" as B84 <<Value Object>> {
+    + {static} ToCode(this state : PurchaseState) : string
+    + {static} FromCode(code : string) : PurchaseState
+  }
+  ' CommercialEngagement/Domain/Repositories/ICommercialInquiryRepository.cs
+  interface "ICommercialInquiryRepository" as B85 <<Repository>> {
+  }
+  ' CommercialEngagement/Domain/Repositories/IPlanPurchaseRepository.cs
+  interface "IPlanPurchaseRepository" as B86 <<Repository>> {
+    + Find(id : Guid, t : CancellationToken) : Task<PlanPurchase?>
+    + ByCheckout(id : string, t : CancellationToken) : Task<PlanPurchase?>
+    + Active(millId : long, t : CancellationToken) : Task<PlanPurchase?>
+    + BySubscription(id : string, t : CancellationToken) : Task<PlanPurchase?>
+    + Add(purchase : PlanPurchase, t : CancellationToken) : Task
+  }
 }
 package "Infrastructure" #F0E6FA {
-  class CommercialInquiryRepository {
-+ Add(inquiry)
-+ FindById(id)
+  ' CommercialEngagement/Infrastructure/Configuration/ServiceCollectionExtensions.cs
+  class "ServiceCollectionExtensions" as B87 {
+    + {static} AddCommercialEngagement(this services : IServiceCollection) : IServiceCollection
+  }
+  ' CommercialEngagement/Infrastructure/Payments/StripeSandboxCheckout.cs
+  class "StripeSandboxCheckout" as B88 {
+    + StripeSandboxCheckout(client : HttpClient, configuration : IConfiguration, timeProvider : TimeProvider)
+    - {field} {static} StripeApi : string
+    - {field} {static} SignatureTolerance : TimeSpan
+    + Create(purchaseId : Guid, email : string, planCode : string, cancellationToken : CancellationToken) : Task<CheckoutResult>
+    + SubscriptionEnd(subscriptionId : string, cancellationToken : CancellationToken) : Task<DateTime>
+    + SubscriptionStatus(subscriptionId : string, cancellationToken : CancellationToken) : Task<SubscriptionSnapshot>
+    + Verify(body : string, signature : string) : bool
+    - CreateRequest(method : HttpMethod, relativeUrl : string) : HttpRequestMessage
+    - {static} RequireTestMode(root : JsonElement) : void
+    - {static} RequiredString(root : JsonElement, property : string) : string
+    - {static} TryReadInt64(root : JsonElement, property : string) : long?
+    - {static} ReadNestedPeriodEnd(root : JsonElement) : long?
+  }
+  ' CommercialEngagement/Infrastructure/Persistence/EntityFrameworkCore/Repositories/CommercialInquiryRepository.cs
+  class "CommercialInquiryRepository" as B89 <<Repository>> {
+    + CommercialInquiryRepository(context : AppDbContext)
+  }
+  ' CommercialEngagement/Infrastructure/Persistence/EntityFrameworkCore/Repositories/PlanPurchaseRepository.cs
+  class "PlanPurchaseRepository" as B90 <<Repository>> {
+    + PlanPurchaseRepository(db : AppDbContext)
+    + Find(id : Guid, t : CancellationToken) : Task<PlanPurchase?>
+    + ByCheckout(id : string, t : CancellationToken) : Task<PlanPurchase?>
+    + Active(millId : long, t : CancellationToken) : Task<PlanPurchase?>
+    + BySubscription(id : string, t : CancellationToken) : Task<PlanPurchase?>
+    + Add(p : PlanPurchase, t : CancellationToken) : Task
+  }
 }
-  class PlanPurchaseRepository {
-+ Add(purchase)
-+ Find(id)
-+ FindByCheckoutId(id)
+package "Shared Components (external)" #FFF4D6 {
+  ' Shared/Application/Context/ICurrentMillContext.cs
+  interface "ICurrentMillContextAccessor" as B332 {
+    + Set(millId : long) : void
+    + Clear() : void
+  }
+  ' Shared/Application/Internal/EventHandlers/IEventHandler.cs
+  interface "IEventHandler<in TEvent>" as B333 {
+  }
+  ' Shared/Domain/Model/Aggregates/AuditableAggregateRoot.cs
+  class "AuditableAggregateRoot" as B338 <<Base Aggregate>> {
+    + {field} CreatedAt : DateTime?
+    + {field} UpdatedAt : DateTime?
+  }
+  ' Shared/Domain/Model/Events/IEvent.cs
+  interface "IEvent" as B341 <<Event>> {
+  }
+  ' Shared/Domain/Model/ValueObjects/IEntityId.cs
+  interface "IEntityId<out T>" as B343 <<Value Object>> {
+    + {field} Value : T
+  }
+  ' Shared/Domain/Repositories/IBaseRepository.cs
+  interface "IBaseRepository<TEntity>" as B347 <<Repository>> {
+    + AddAsync(entity : TEntity, cancellationToken : CancellationToken = default) : Task
+    + FindByIdAsync(id : long, cancellationToken : CancellationToken = default) : Task<TEntity?>
+    + FindByIdAsNoTrackingAsync(id : long, cancellationToken : CancellationToken = default) : Task<TEntity?>
+    + ExistsByIdAsync(id : long, cancellationToken : CancellationToken = default) : Task<bool>
+  }
+  ' Shared/Infrastructure/Persistence/EntityFrameworkCore/Repositories/BaseRepository.cs
+  class "BaseRepository<TEntity>" as B358 <<Repository>> {
+    + BaseRepository(context : AppDbContext)
+    # {field} Context : AppDbContext
+    - {field} KeyProperty : IProperty
+    + AddAsync(entity : TEntity, cancellationToken : CancellationToken = default) : Task
+    + FindByIdAsync(id : long, cancellationToken : CancellationToken = default) : Task<TEntity?>
+    + FindByIdAsNoTrackingAsync(id : long, cancellationToken : CancellationToken = default) : Task<TEntity?>
+    + ExistsByIdAsync(id : long, cancellationToken : CancellationToken = default) : Task<bool>
+    - BuildKeyEqualsPredicate(id : long) : Expression<Func<TEntity, bool>>
+  }
+  ' Shared/Infrastructure/Persistence/EntityFrameworkCore/Configuration/AppDbContext.cs
+  class "AppDbContext" as B352 {
+    + AppDbContext(options : DbContextOptions<AppDbContext>, currentMill : ICurrentMillContext? = null)
+    - {field} CurrentMillId : long
+    # OnConfiguring(builder : DbContextOptionsBuilder) : void
+    # OnModelCreating(builder : ModelBuilder) : void
+    + SaveChanges(acceptAllChangesOnSuccess : bool) : int
+    + SaveChangesAsync(acceptAllChangesOnSuccess : bool, cancellationToken : CancellationToken = default) : Task<int>
+    - ApplyMillIsolation(builder : ModelBuilder) : void
+    - ConfigureMillScoped<TEntity>(builder : ModelBuilder) : void
+    - EnforceMillIsolation() : void
+  }
 }
-  class StripeSandboxCheckout {
-+ Create(email, plan)
-+ Subscription(id)
+package "Identity and Access Management (external)" #FFF4D6 {
+  ' IdentityAndAccessManagement/Interfaces/Acl/IIamContextFacade.cs
+  interface "IIamContextFacade" as B152 <<Published Facade>> {
+    + AccountExists(email : string, cancellationToken : CancellationToken) : Task<bool>
+  }
 }
+package "Cortex.Mediator (external)" #FFF4D6 {
+  ' Cortex.Mediator (external library)
+  interface "IMediator" as FrameworkMediator <<Cortex.Mediator>> {
+  }
 }
-CommercialInquiriesController --> IMediator : commands
-CommercialInquiriesController --> CommercialQueryService
-PlanCatalogController --> PlanCatalogQueryService
-PurchasesController --> IMediator : commands
-PurchasesController --> PlanPurchaseQueryService
-StripeWebhookController --> IMediator : commands
-SubscriptionController --> ISubscriptionAccessFacade
-IMediator ..> CommercialCommandService : dispatches
-IMediator ..> PlanPurchaseCommandService : dispatches
-PaidPurchaseFacade ..|> IPaidPurchaseFacade
-SubscriptionAccessFacade ..|> ISubscriptionAccessFacade
-IamAccountLookup ..|> IAccountLookup
-IamAccountLookup --> IIamContextFacade
-PlanPurchaseCommandService --> IAccountLookup
-PlanPurchaseCommandService --> ISubscriptionCheckout
-StripeSandboxCheckout ..|> ISubscriptionCheckout
-PlanPurchaseCommandService --> IPlanPurchaseRepository
-CommercialCommandService --> ICommercialInquiryRepository
-PlanPurchase --> PurchaseState
-PlanCatalogQueryService ..> PlanDefinition
-CommercialInquiryRepository ..|> ICommercialInquiryRepository
-PlanPurchaseRepository ..|> IPlanPurchaseRepository
+B47 ..> B65
+B47 ..> B73
+B48 ..> B68
+B48 ..> B67
+B48 ..> B69
+B48 ..> B71
+B48 ..> B72
+B49 ..|> B47
+B49 ..> B73
+B49 ..> B65
+B49 ..> B85
+B50 ..|> B48
+B50 ..> B67
+B50 ..> B68
+B50 ..> B69
+B50 ..> B71
+B50 ..> B72
+B50 ..> B86
+B50 ..> B55
+B50 ..> B61
+B50 ..> B332
+B50 ..> B66
+B50 ..> B81
+B50 ..> B83
+B50 ..> B70
+B51 ..|> B333
+B51 ..> B74
+B52 ..|> B61
+B52 ..> B152
+B55 ..> B53
+B55 ..> B54
+B56 ..|> B91
+B56 ..> B86
+B56 ..> B83
+B57 ..|> B62
+B57 ..> B85
+B57 ..> B65
+B57 ..> B77
+B58 ..|> B63
+B58 ..> B81
+B59 ..|> B64
+B59 ..> B86
+B59 ..> B66
+B60 ..|> B93
+B60 ..> B86
+B60 ..> B92
+B62 ..> B65
+B62 ..> B77
+B63 ..> B81
+B64 ..> B66
+B65 --|> B338
+B65 ..> B73
+B65 ..> B78
+B65 ..> B79
+B65 ..> B74
+B66 --|> B338
+B66 ..> B83
+B66 ..> B82
+B66 ..> B75
+B66 ..> B76
+B67 ..> B68
+B71 ..> B70
+B73 ..> B65
+B74 ..|> B341
+B74 ..> B78
+B75 ..|> B341
+B76 ..|> B341
+B78 ..|> B343
+B81 ..> B80
+B84 ..> B83
+B85 ..|> B347
+B85 ..> B65
+B86 ..> B66
+B88 ..|> B55
+B88 ..> B53
+B88 ..> B54
+B88 ..> B81
+B89 --|> B358
+B89 ..|> B85
+B89 ..> B65
+B89 ..> B352
+B90 ..|> B86
+B90 ..> B352
+B90 ..> B66
+B90 ..> B83
+B93 ..> B92
+B94 ..> B62
+B94 ..> B99
+B94 ..> B108
+B94 ..> B109
+B94 ..> B77
+B95 ..> B63
+B95 ..> B110
+B95 ..> B103
+B96 ..> B64
+B96 ..> B104
+B96 ..> B110
+B97 ..> B55
+B97 ..> B70
+B97 ..> B69
+B97 ..> B71
+B97 ..> B72
+B98 ..> B93
+B98 ..> B110
+B101 ..> B102
+B108 ..> B73
+B108 ..> B99
+B109 ..> B100
+B109 ..> B65
+B110 ..> B101
+B110 ..> B81
+B110 ..> B105
+B110 ..> B68
+B110 ..> B106
+B110 ..> B66
+B110 ..> B107
+B110 ..> B92
+B110 ..> B102
+FrameworkMediator ..> B49 : dispatches
+FrameworkMediator ..> B50 : dispatches
+B94 ..> FrameworkMediator
+B96 ..> FrameworkMediator
+B97 ..> FrameworkMediator
 @enduml

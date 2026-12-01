@@ -1,110 +1,484 @@
 @startuml
-title Commercial Engagement - Frontend Classes
+title Commercial Engagement - Frontend Model
 left to right direction
+set namespaceSeparator none
+hide circle
+hide empty members
 skinparam classAttributeIconSize 0
 skinparam shadowing false
 skinparam packageStyle rectangle
 skinparam defaultFontName Arial
 skinparam defaultFontSize 12
-skinparam nodesep 28
-skinparam ranksep 32
-hide empty members
+skinparam nodesep 26
+skinparam ranksep 34
+' Members are extracted from source declarations; no method bodies or field initializers are included.
 package "Presentation" #DCEEF8 {
-  class PlanCatalog <<Vue View>>
-  class Purchase <<Vue View>>
-  class ValuePropositionView <<Vue View>>
-  class CommercialInquiryForm <<Vue View>>
+  ' commercial-engagement/presentation/views/commercial-inquiry-form.vue
+  class "CommercialInquiryForm" as F57 <<Vue SFC / script setup>> {
+    + {field} store : useCommercialStore
+    + {field} submitting : Ref<boolean, boolean>
+    + {field} errors : Ref<{ operation: string; message: string; }[], { operation: string; message: string; }[]>
+    + blankForm() : { fullName: string; email: string; phone: string; companyName: string; message: string; }
+    + {field} form : { fullName: string; email: string; phone: string; companyName: string; message: string; }
+    + {field} submitted : Ref<boolean, boolean>
+    + {field} confirmation : ShallowRef<any, any>
+    + {field} saveErrors : ComputedRef<{ operation: string; message: string; }[]>
+    + emailError() : string
+    + phoneError() : string
+    + {field} fieldErrors : ComputedRef<{ fullName: string; companyName: string; email: string; phone: string; message: string; }>
+    + errorOf(field : any) : any
+    + toDraft() : CommercialInquiry
+    + send() : Promise<void>
+    + sendAnother() : void
+  }
+  ' commercial-engagement/presentation/views/plan-catalog.vue
+  class "PlanCatalog" as F58 <<Vue SFC / script setup>> {
+    + {field} store : useCommercialStore
+    + {field} iam : useIamStore
+    + {field} subscription : useSubscriptionStore
+    + {field} employee : ComputedRef<boolean>
+    + {field} canCheckout : ComputedRef<boolean>
+    + {field} plans : ShallowRef<any[], any[]>
+    + {field} plansLoaded : Ref<boolean, boolean>
+    + {field} errors : Ref<{ operation: string; message: string; }[], { operation: string; message: string; }[]>
+    + {field} loadErrors : ComputedRef<{ operation: string; message: string; }[]>
+    + {field} loading : ComputedRef<boolean>
+  }
+  ' commercial-engagement/presentation/views/purchase.vue
+  class "Purchase" as F59 <<Vue SFC / script setup>> {
+    + {field} route : RouteLocationNormalizedLoadedGeneric
+    + {field} router : RouterClassic
+    + {field} store : usePurchaseStore
+    + {field} catalog : useCommercialStore
+    + {field} iam : useIamStore
+    + {field} subscription : useSubscriptionStore
+    + {field} email : Ref<any, any>
+    + {field} plan : Ref<string, string>
+    + {field} token : Ref<string, string>
+    + {field} purchaseId : Ref<any, any>
+    + {field} fullName : Ref<string, string>
+    + {field} password : Ref<string, string>
+    + {field} millName : Ref<string, string>
+    + {field} millLocation : Ref<string, string>
+    + {field} timer : any
+    + {field} disposed : boolean
+    + {field} returning : ComputedRef<boolean>
+    + {field} canPurchase : ComputedRef<any>
+    + {field} canCheckout : ComputedRef<boolean>
+    + {field} needsToken : ComputedRef<boolean>
+    + {field} currentPurchase : ComputedRef<any>
+    + {field} knownStates : string[]
+    + {field} stateLabel : ComputedRef<string>
+    + refresh() : Promise<void>
+    + downloadRecovery() : void
+    + register() : Promise<void>
+  }
+  ' commercial-engagement/presentation/views/value-proposition.vue
+  class "ValueProposition" as F60 <<Vue SFC / script setup>> {
+    + {field} store : useCommercialStore
+    + {field} valueProposition : ShallowRef<any, any>
+    + {field} valuePropositionLoaded : Ref<boolean, boolean>
+    + {field} errors : Ref<{ operation: string; message: string; }[], { operation: string; message: string; }[]>
+    + {field} loadErrors : ComputedRef<{ operation: string; message: string; }[]>
+    + {field} loading : ComputedRef<boolean>
+  }
 }
 package "Application" #EAF3F8 {
-  class useCommercialStore <<Pinia Store>> {
-    + plans: Plan[]
-    + valueProposition: ValueProposition
-    + fetchPlans()
-    + fetchValueProposition()
-    + submitInquiry(data)
-
-}
-  class usePurchaseStore <<Pinia Store>> {
-    + current: object
-    + start(email, plan)
-    + recover(id, token)
-    + checkPayment()
-
-}
-  class useSubscriptionStore <<Pinia Store>> {
-    + access: object
-    + refresh()
-
-}
+  ' commercial-engagement/application/commercial.store.js
+  class "useCommercialStore" as F29 <<Pinia setup store>> {
+    + {field} plans : ShallowRef<any[], any[]>
+    + {field} valueProposition : ShallowRef<any, any>
+    + {field} inquiry : ShallowRef<any, any>
+    + {field} plansLoaded : Ref<boolean, boolean>
+    + {field} valuePropositionLoaded : Ref<boolean, boolean>
+    + {field} submitting : Ref<boolean, boolean>
+    + {field} errors : Ref<{ operation: string; message: string; }[], { operation: string; message: string; }[]>
+    - addErrors(operation : any, messages : any) : void
+    + clearErrors(operation : any) : void
+    + hasErrors(operation : any) : boolean
+    + fetchPlans() : Promise<void>
+    + fetchValueProposition() : Promise<void>
+    + submitInquiry(draft : CommercialInquiry) : Promise<CommercialInquiry>
+    + resetInquiry() : void
+  }
+  ' commercial-engagement/application/purchase.store.js
+  class "usePurchaseStore" as F30 <<Pinia setup store>> {
+    - {field} api : PurchaseApi
+    + {field} purchase : Ref<any, any>
+    + {field} started : Ref<any, any>
+    + {field} error : Ref<string, string>
+    + {field} busy : Ref<boolean, boolean>
+    + {field} recoveryPersisted : Ref<boolean, boolean>
+    - {field} memoryRecovery : any
+    + saved() : any
+    - remember(value : any) : void
+    - forget() : void
+    - run(work : any) : Promise<any>
+    + start(email : any, plan : any) : Promise<any>
+    + refresh(id : any, token : any) : Promise<any>
+    + register({password, fullName, millName, millLocation} : { password: any; fullName: any; millName: any; millLocation: any; }) : Promise<any>
+  }
+  ' commercial-engagement/application/subscription.store.js
+  class "useSubscriptionStore" as F31 <<Pinia setup store>> {
+    - {field} api : SubscriptionApi
+    + {field} access : Ref<any, any>
+    + {field} owner : Ref<any, any>
+    + {field} loaded : Ref<boolean, boolean>
+    + {field} busy : Ref<boolean, boolean>
+    + {field} error : Ref<string, string>
+    + {field} active : ComputedRef<boolean>
+    - {field} checked : number
+    - {field} generation : number
+    - {field} loading : any
+    + clear() : void
+    + load(userId : any, force? : boolean) : any
+  }
 }
 package "Domain" #E8F4D4 {
-  class Plan <<Entity>> {
-    + id: PlanId
-    + name: PlanName
-    + priceLabel: PriceLabel
-    + features: string[]
-
-}
-  class ValueProposition <<Entity>> {
-    + headline: PropositionHeadline
-    + benefits: string[]
-
-}
-  class CommercialInquiry <<Entity>> {
-    + id: CommercialInquiryId
-    + contact: ContactInformation
-    + message: InquiryMessage
-    + submittedAt: SubmissionDateTime
-
-}
-  class ContactInformation <<Value Object>> {
-    + fullName: FullName
-    + email: EmailAddress
-    + phone: PhoneNumber
-    + companyName: CompanyName
-
-}
+  ' commercial-engagement/domain/model/commercial-inquiry-id.js
+  class "CommercialInquiryId" as F32 <<Value Object>> {
+    - {field} value : string
+    + constructor(value : string)
+    + {field} value : string {get}
+    + equals(other : CommercialInquiryId) : boolean
+    + toString() : string
+  }
+  ' commercial-engagement/domain/model/commercial-inquiry.entity.js
+  class "CommercialInquiry" as F33 <<Aggregate Root>> {
+    - {field} id : CommercialInquiryId
+    - {field} contact : ContactInformation
+    - {field} message : InquiryMessage
+    - {field} submittedAt : SubmissionDateTime
+    + constructor({id = null, contact, message, submittedAt = null} : { id?: CommercialInquiryId | null; contact: ContactInformation; message: InquiryMessage; submittedAt?: SubmissionDateTime | null; })
+    + {static} submit({contact, message} : { contact: ContactInformation; message: InquiryMessage; }) : CommercialInquiry
+    + {field} id : CommercialInquiryId {get}
+    + {field} contact : ContactInformation {get}
+    + {field} message : InquiryMessage {get}
+    + {field} submittedAt : SubmissionDateTime {get}
+    + {field} isStored : boolean {get}
+  }
+  ' commercial-engagement/domain/model/company-name.js
+  class "CompanyName" as F34 <<Value Object>> {
+    - {field} value : string
+    + constructor(value : string)
+    + {field} value : string {get}
+    + equals(other : CompanyName) : boolean
+    + toString() : string
+  }
+  ' commercial-engagement/domain/model/contact-information.js
+  class "ContactInformation" as F35 <<Value Object>> {
+    - {field} fullName : FullName
+    - {field} email : EmailAddress
+    - {field} phone : PhoneNumber
+    - {field} companyName : CompanyName
+    + constructor({fullName, email, phone = null, companyName} : { fullName: FullName; email: EmailAddress; phone?: PhoneNumber | null; companyName: CompanyName; })
+    + {field} fullName : FullName {get}
+    + {field} email : EmailAddress {get}
+    + {field} phone : PhoneNumber {get}
+    + {field} companyName : CompanyName {get}
+  }
+  ' commercial-engagement/domain/model/email-address.js
+  class "EmailAddress" as F36 <<Value Object>> {
+    - {field} {static} PATTERN : RegExp
+    - {field} value : string
+    + constructor(value : string)
+    + {static} isValid(value : unknown) : boolean
+    + {field} value : string {get}
+    + isValid() : boolean
+    + toString() : string
+  }
+  ' commercial-engagement/domain/model/full-name.js
+  class "FullName" as F37 <<Value Object>> {
+    - {field} value : string
+    + constructor(value : string)
+    + {field} value : string {get}
+    + equals(other : FullName) : boolean
+    + toString() : string
+  }
+  ' commercial-engagement/domain/model/inquiry-message.js
+  class "InquiryMessage" as F38 <<Value Object>> {
+    - {field} value : string
+    + constructor(value : string)
+    + {static} isBlank(value : unknown) : boolean
+    + {field} value : string {get}
+    + isBlank() : boolean
+    + toString() : string
+  }
+  ' commercial-engagement/domain/model/phone-number.js
+  class "PhoneNumber" as F39 <<Value Object>> {
+    - {field} {static} CHARACTERS : RegExp
+    - {field} value : string
+    + constructor(value : string)
+    + {static} isValid(value : unknown) : boolean
+    + {field} value : string {get}
+    + isValid() : boolean
+    + toString() : string
+  }
+  ' commercial-engagement/domain/model/plan-id.js
+  class "PlanId" as F40 <<Value Object>> {
+    - {field} value : string
+    + constructor(value : string)
+    + {field} value : string {get}
+    + equals(other : PlanId) : boolean
+    + toString() : string
+  }
+  ' commercial-engagement/domain/model/plan-name.js
+  class "PlanName" as F41 <<Value Object>> {
+    - {field} value : string
+    + constructor(value : string)
+    + {field} value : string {get}
+    + equals(other : PlanName) : boolean
+    + toString() : string
+  }
+  ' commercial-engagement/domain/model/plan.entity.js
+  class "Plan" as F42 <<Entity>> {
+    - {field} id : PlanId
+    - {field} name : PlanName
+    - {field} price : PriceLabel
+    - {field} description : string
+    - {field} features : readonly string[]
+    - {field} featureAvailability : readonly Readonly<{ code: string; label: string; included: boolean; }>[]
+    + constructor({id, name, price, description = '', features, featureAvailability = null} : { id: PlanId; name: PlanName; price: PriceLabel; description?: string; features: string[]; featureAvailability?: { code: string; label: string; included: boolean; }[]; })
+    + {field} id : PlanId {get}
+    + {field} name : PlanName {get}
+    + {field} price : PriceLabel {get}
+    + {field} description : string {get}
+    + {field} features : readonly string[] {get}
+    + {field} featureAvailability : readonly Readonly<{ code: string; label: string; included: boolean; }>[] {get}
+  }
+  ' commercial-engagement/domain/model/price-label.js
+  class "PriceLabel" as F43 <<Value Object>> {
+    - {field} value : string
+    + constructor(value : string)
+    + {field} value : string {get}
+    + equals(other : PriceLabel) : boolean
+    + toString() : string
+  }
+  ' commercial-engagement/domain/model/proposition-headline.js
+  class "PropositionHeadline" as F44 <<Value Object>> {
+    - {field} value : string
+    + constructor(value : string)
+    + {field} value : string {get}
+    + equals(other : PropositionHeadline) : boolean
+    + toString() : string
+  }
+  ' commercial-engagement/domain/model/submission-date-time.js
+  class "SubmissionDateTime" as F45 <<Value Object>> {
+    - {field} value : Date
+    + constructor(value : string | Date)
+    + {field} value : Date {get}
+  }
+  ' commercial-engagement/domain/model/subscription-access.js
+  class "subscription-access.js" as F46 <<Function module>> {
+    + featureForPath(path : any) : any
+    + allowsFeature(subscription : any, feature : any) : any
+  }
+  ' commercial-engagement/domain/model/value-proposition.entity.js
+  class "ValueProposition" as F47 <<Entity>> {
+    - {field} headline : PropositionHeadline
+    - {field} benefits : readonly string[]
+    + constructor({headline, benefits} : { headline: PropositionHeadline; benefits: string[]; })
+    + {field} headline : PropositionHeadline {get}
+    + {field} benefits : readonly string[] {get}
+  }
 }
 package "Infrastructure" #F0E6FA {
-  class CommercialApi <<API Client>> {
-    + getPlans()
-    + getValueProposition()
-    + submitInquiry(data)
-
+  ' commercial-engagement/infrastructure/assemblers/commercial-inquiry.assembler.js
+  interface "CommercialInquiryResource" as F48 <<JSDoc contract>> {
+    + {field} id? : string
+    + {field} fullName : string
+    + {field} email : string
+    + {field} phone? : string
+    + {field} companyName : string
+    + {field} message : string
+    + {field} submittedAt? : string
+  }
+  ' commercial-engagement/infrastructure/assemblers/commercial-inquiry.assembler.js
+  class "CommercialInquiryAssembler" as F49 <<Assembler>> {
+    + {static} toEntity(resource : CommercialInquiryResource) : CommercialInquiry
+    + {static} toResource(entity : CommercialInquiry) : CommercialInquiryResource
+  }
+  ' commercial-engagement/infrastructure/assemblers/plan.assembler.js
+  interface "PlanResource" as F50 <<JSDoc contract>> {
+    + {field} id : string
+    + {field} name : string
+    + {field} description? : string
+    + {field} priceLabel : string
+    + {field} features : string[]
+    + {field} featureAvailability? : {code: string, label: string, included: boolean}[]
+  }
+  ' commercial-engagement/infrastructure/assemblers/plan.assembler.js
+  class "PlanAssembler" as F51 <<Assembler>> {
+    + {static} toEntity(resource : PlanResource) : Plan
+    + {static} toEntities(response : AxiosResponse<any, any, any, any>) : Plan[]
+  }
+  ' commercial-engagement/infrastructure/assemblers/value-proposition.assembler.js
+  interface "ValuePropositionResource" as F52 <<JSDoc contract>> {
+    + {field} headline : string
+    + {field} benefits : string[]
+  }
+  ' commercial-engagement/infrastructure/assemblers/value-proposition.assembler.js
+  class "ValuePropositionAssembler" as F53 <<Assembler>> {
+    + {static} toEntity(resource : ValuePropositionResource) : ValueProposition
+  }
+  ' commercial-engagement/infrastructure/commercial-api.js
+  class "CommercialApi" as F54 <<API Client>> {
+    - {field} plansEndpoint : BaseEndpoint
+    - {field} valuePropositionEndpoint : BaseEndpoint
+    - {field} inquiriesEndpoint : BaseEndpoint
+    + constructor()
+    + getPlans() : Promise<AxiosResponse<any, any, {}, any>>
+    + getValueProposition() : Promise<AxiosResponse<any, any, {}, any>>
+    + createInquiry(resource : CommercialInquiryResource) : Promise<AxiosResponse<any, any, {}, any>>
+  }
+  ' commercial-engagement/infrastructure/purchase-api.js
+  class "PurchaseApi" as F55 <<API Client>> {
+    + start(data : any) : Promise<AxiosResponse<any, any, {}, any>>
+    + status(id : any, token : any) : Promise<AxiosResponse<any, any, {}, any>>
+    + register(data : any, token : any) : Promise<AxiosResponse<any, any, {}, any>>
+  }
+  ' commercial-engagement/infrastructure/subscription-api.js
+  class "SubscriptionApi" as F56 <<API Client>> {
+    + get() : Promise<AxiosResponse<any, any, {}, any>>
+  }
 }
-  class PurchaseApi <<API Client>> {
-    + start(data)
-    + status(id, token)
-    + register(data, token)
-
+package "Shared Components (external)" #FFF4D6 {
+  ' shared/infrastructure/api-error-handler.js
+  class "ApiErrorHandler" as F176 <<API Client>> {
+    + {static} toMessages(error : unknown) : string[]
+  }
+  ' shared/infrastructure/base-api.js
+  class "BaseApi" as F177 <<API Client>> {
+    - {field} http : AxiosInstance
+    + constructor()
+    + {field} http : AxiosInstance {get}
+    - configureInterceptors() : void
+  }
+  ' shared/infrastructure/base-endpoint.js
+  class "BaseEndpoint" as F178 <<API Client>> {
+    + constructor(baseApi : BaseApi, endpointPath : string)
+    + getAll() : Promise<AxiosResponse<any, any, {}, any>>
+    + getById(id : any) : Promise<AxiosResponse<any, any, {}, any>>
+    + create(resource : any) : Promise<AxiosResponse<any, any, {}, any>>
+    + update(id : any, resource : any) : Promise<AxiosResponse<any, any, {}, any>>
+    + delete(id : any) : Promise<AxiosResponse<any, any, {}, any>>
+  }
 }
-  class SubscriptionApi <<API Client>> {
-+ get()
+package "Identity and Access Management (external)" #FFF4D6 {
+  ' iam/application/iam.store.js
+  class "useIamStore" as F61 <<Pinia setup store>> {
+    + {field} currentSession : ShallowRef<any, any>
+    + {field} currentUser : ShallowRef<any, any>
+    + {field} users : ShallowRef<any[], any[]>
+    + {field} usersLoaded : Ref<boolean, boolean>
+    + {field} errors : Ref<{ operation: string; message: string; }[], { operation: string; message: string; }[]>
+    + {field} sessionEndReason : Ref<any, any>
+    + {field} roles : ComputedRef<Role[]>
+    + {field} permissions : ComputedRef<("MANAGE_USERS" | "MANAGE_PRODUCTION" | "MANAGE_MAINTENANCE" | "VIEW_OPERATIONAL_INFORMATION" | "VIEW_REPORTS")[]>
+    + {field} isAuthenticated : ComputedRef<any>
+    - {field} usersById : ComputedRef<Map<any, any>>
+    - {field} restoration : any
+    - addErrors(operation : any, messages : any) : void
+    + clearErrors(operation : any) : void
+    + hasErrors(operation : any) : boolean
+    + hasPermission(permission : string) : any
+    + userById(id : any) : any
+    - clearSession(reason? : any) : void
+    - replaceUser(user : any) : void
+    + restoreSession() : any
+    + signIn(command : SignInCommand) : Promise<AuthenticatedSession>
+    + signUp(command : SignUpCommand) : Promise<User>
+    + signOut() : Promise<void>
+    + fetchUsers() : Promise<void>
+    + registerUser(command : RegisterUserCommand) : Promise<User>
+    + assignRole(userId : UserId, role : Role) : Promise<User>
+    + updateProfile(userId : UserId, profile : UserProfile) : Promise<User>
+  }
+  ' iam/domain/model/permission.js
+  enum "Permission" as F72 <<JavaScript enum object>> {
+    MANAGE_USERS
+    MANAGE_PRODUCTION
+    MANAGE_MAINTENANCE
+    VIEW_OPERATIONAL_INFORMATION
+    VIEW_REPORTS
+  }
 }
-  class PlanAssembler <<Assembler>> {
-+ toEntity(resource): Plan
-}
-  class ValuePropositionAssembler <<Assembler>> {
-+ toEntity(resource): ValueProposition
-}
-  class CommercialInquiryAssembler <<Assembler>> {
-+ toEntity(resource): CommercialInquiry
-}
-}
-PlanCatalog --> useCommercialStore
-Purchase --> usePurchaseStore
-Purchase --> useCommercialStore
-Purchase --> useSubscriptionStore
-ValuePropositionView --> useCommercialStore
-CommercialInquiryForm --> useCommercialStore
-useCommercialStore --> CommercialApi
-usePurchaseStore --> PurchaseApi
-useSubscriptionStore --> SubscriptionApi
-useCommercialStore o-- Plan
-useCommercialStore o-- ValueProposition
-useCommercialStore o-- CommercialInquiry
-CommercialInquiry *-- ContactInformation
-CommercialApi ..> PlanAssembler
-CommercialApi ..> ValuePropositionAssembler
-CommercialApi ..> CommercialInquiryAssembler
+F29 ..> F54
+F29 ..> F51
+F29 ..> F53
+F29 ..> F49
+F29 ..> F176
+F30 ..> F55
+F30 ..> F176
+F31 ..> F56
+F31 ..> F46
+F31 ..> F176
+F33 ..> F32
+F33 ..> F35
+F33 ..> F38
+F33 ..> F45
+F35 ..> F37
+F35 ..> F36
+F35 ..> F39
+F35 ..> F34
+F42 ..> F40
+F42 ..> F41
+F42 ..> F43
+F47 ..> F44
+F48 ..> F33
+F48 ..> F32
+F48 ..> F35
+F48 ..> F37
+F48 ..> F36
+F48 ..> F39
+F48 ..> F34
+F48 ..> F38
+F48 ..> F45
+F49 ..> F48
+F49 ..> F33
+F49 ..> F32
+F49 ..> F35
+F49 ..> F37
+F49 ..> F36
+F49 ..> F39
+F49 ..> F34
+F49 ..> F38
+F49 ..> F45
+F50 ..> F42
+F50 ..> F40
+F50 ..> F41
+F50 ..> F43
+F51 ..> F50
+F51 ..> F42
+F51 ..> F40
+F51 ..> F41
+F51 ..> F43
+F52 ..> F47
+F52 ..> F44
+F53 ..> F52
+F53 ..> F47
+F53 ..> F44
+F54 ..> F48
+F54 --|> F177
+F54 ..> F178
+F55 --|> F177
+F56 --|> F177
+F57 ..> F29
+F57 ..> F33
+F57 ..> F35
+F57 ..> F37
+F57 ..> F36
+F57 ..> F39
+F57 ..> F34
+F57 ..> F38
+F58 ..> F29
+F58 ..> F61
+F58 ..> F72
+F58 ..> F31
+F59 ..> F30
+F59 ..> F31
+F59 ..> F29
+F59 ..> F61
+F59 ..> F72
+F60 ..> F29
 @enduml

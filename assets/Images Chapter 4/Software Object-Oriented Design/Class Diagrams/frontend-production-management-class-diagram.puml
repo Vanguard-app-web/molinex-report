@@ -1,111 +1,573 @@
 @startuml
-title Production Management - Frontend Classes
+title Production Management - Frontend Model
 left to right direction
+set namespaceSeparator none
+hide circle
+hide empty members
 skinparam classAttributeIconSize 0
 skinparam shadowing false
 skinparam packageStyle rectangle
 skinparam defaultFontName Arial
 skinparam defaultFontSize 12
-skinparam nodesep 28
-skinparam ranksep 32
-hide empty members
+skinparam nodesep 26
+skinparam ranksep 34
+' Members are extracted from source declarations; no method bodies or field initializers are included.
 package "Presentation" #DCEEF8 {
-  class ProductionOverview <<Vue View>>
-  class RawMaterialReceptionList <<Vue View>>
-  class RawMaterialReceptionForm <<Vue View>>
-  class ProductionBatchList <<Vue View>>
-  class ProductionBatchForm <<Vue View>>
-  class ProductionRecordList <<Vue View>>
-  class ProductionRecordForm <<Vue View>>
-  class ProductionHistory <<Vue View>>
+  ' production-management/presentation/components/production-process-flow.vue
+  class "ProductionProcessFlow" as F134 <<Vue SFC / script setup>> {
+    + {field} props.batch : ProductionBatch
+    + {field} props.records : ProductionRecord[]
+  }
+  ' production-management/presentation/components/production-status-tag.vue
+  class "ProductionStatusTag" as F135 <<Vue SFC / script setup>> {
+    + {field} props : { readonly status: string; }
+    + {field} appearance : { REGISTERED: { severity: string; icon: string; }; IN_PROGRESS: { severity: string; icon: string; }; COMPLETED: { severity: string; icon: string; }; }
+    + {field} style : ComputedRef<any>
+    + {field} props.status : string
+  }
+  ' production-management/presentation/components/production-traceability.vue
+  class "ProductionTraceability" as F136 <<Vue SFC / script setup>> {
+    + {field} props : { readonly [x: string]: any; }
+    + {field} sortedReceptions : ComputedRef<any[]>
+    + {field} batchesByReceptionId : ComputedRef<Map<any, any>>
+    + {field} unlinkedBatches : ComputedRef<any>
+    + {field} props.receptions : RawMaterialReception[]
+    + {field} props.batches : ProductionBatch[]
+    + {field} props.recordsByBatchId : Map<string, ProductionRecord[]>
+  }
+  ' production-management/presentation/views/production-batch-form.vue
+  class "ProductionBatchForm" as F137 <<Vue SFC / script setup>> {
+    + {field} route : RouteLocationNormalizedLoadedGeneric
+    + {field} router : RouterClassic
+    + {field} toast : ToastServiceMethods
+    + {field} store : useProductionStore
+    + {field} receptions : ShallowRef<any[], any[]>
+    + {field} errors : Ref<{ operation: string; message: string; }[], { operation: string; message: string; }[]>
+    + {field} receptionsLoaded : Ref<boolean, boolean>
+    + {field} form : { code: string; receptionId: any; registeredAt: Date; }
+    + {field} submitted : Ref<boolean, boolean>
+    + {field} saving : Ref<boolean, boolean>
+    + {field} saveErrors : ComputedRef<{ operation: string; message: string; }[]>
+    + {field} receptionOptions : ComputedRef<{ value: any; label: string; }[]>
+    + {field} selectedReception : ComputedRef<any>
+    + codeError() : string
+    + {field} fieldErrors : ComputedRef<{ code: string; receptionId: string; registeredAt: string; }>
+    + errorOf(field : any) : any
+    + save() : Promise<void>
+  }
+  ' production-management/presentation/views/production-batch-list.vue
+  class "ProductionBatchList" as F138 <<Vue SFC / script setup>> {
+    + {field} store : useProductionStore
+    + {field} batches : ShallowRef<any[], any[]>
+    + {field} errors : Ref<{ operation: string; message: string; }[], { operation: string; message: string; }[]>
+    + {field} batchesLoaded : Ref<boolean, boolean>
+    + {field} batchesCount : ComputedRef<number>
+    + {field} recordsByBatchId : ComputedRef<Map<any, any>>
+    + {field} search : Ref<string, string>
+    + {field} loadErrors : ComputedRef<{ operation: string; message: string; }[]>
+    + {field} todayKey : string
+    + {field} registeredToday : ComputedRef<number>
+    + {field} batchesInProcess : ComputedRef<number>
+    + {field} rows : ComputedRef<{ id: any; code: any; receptionId: any; origin: any; supplier: any; receivedQuantity: any; registeredAt: any; processes: any; }[]>
+    + {field} filteredRows : ComputedRef<{ id: any; code: any; receptionId: any; origin: any; supplier: any; receivedQuantity: any; registeredAt: any; processes: any; }[]>
+  }
+  ' production-management/presentation/views/production-history.vue
+  class "ProductionHistory" as F139 <<Vue SFC / script setup>> {
+    + {field} n : ComposerNumberFormatting<{ [x: string]: NumberFormat; }, string, RemoveIndexSignature<{ [x: string]: NumberFormatOptions; }>, never, never, never>
+    + {field} store : useProductionStore
+    + {field} batches : ShallowRef<any[], any[]>
+    + {field} productionRecords : ShallowRef<any[], any[]>
+    + {field} errors : Ref<{ operation: string; message: string; }[], { operation: string; message: string; }[]>
+    + {field} recordsLoaded : Ref<boolean, boolean>
+    + {field} dateFrom : Ref<any, any>
+    + {field} dateTo : Ref<any, any>
+    + {field} batchFilter : Ref<any, any>
+    + {field} statusFilter : Ref<any, any>
+    + {field} loadErrors : ComputedRef<{ operation: string; message: string; }[]>
+    + {field} batchOptions : ComputedRef<{ value: any; label: any; }[]>
+    + {field} statusOptions : ComputedRef<{ value: "REGISTERED" | "IN_PROGRESS" | "COMPLETED"; label: string; }[]>
+    + {field} fromKey : ComputedRef<string>
+    + {field} toKey : ComputedRef<string>
+    + {field} invalidPeriod : ComputedRef<boolean>
+    + {field} filteredRecords : ComputedRef<any[]>
+    + {field} historyByDay : ComputedRef<{ key: any; date: any; records: any; }[]>
+    + {field} processedKilograms : ComputedRef<any>
+    + {field} completedCount : ComputedRef<number>
+    + {field} batchCount : ComputedRef<number>
+    + clearFilters() : void
+  }
+  ' production-management/presentation/views/production-overview.vue
+  class "ProductionOverview" as F140 <<Vue SFC / script setup>> {
+    + {field} RECENT_ACTIVITY_LIMIT : 6
+    + {field} n : ComposerNumberFormatting<{ [x: string]: NumberFormat; }, string, RemoveIndexSignature<{ [x: string]: NumberFormatOptions; }>, never, never, never>
+    + {field} store : useProductionStore
+    + {field} receptions : ShallowRef<any[], any[]>
+    + {field} batches : ShallowRef<any[], any[]>
+    + {field} productionRecords : ShallowRef<any[], any[]>
+    + {field} errors : Ref<{ operation: string; message: string; }[], { operation: string; message: string; }[]>
+    + {field} receptionsLoaded : Ref<boolean, boolean>
+    + {field} batchesLoaded : Ref<boolean, boolean>
+    + {field} recordsLoaded : Ref<boolean, boolean>
+    + {field} receptionsCount : ComputedRef<number>
+    + {field} batchesCount : ComputedRef<number>
+    + {field} productionRecordsCount : ComputedRef<number>
+    + {field} recordsByBatchId : ComputedRef<Map<any, any>>
+    + {field} loaded : ComputedRef<boolean>
+    + {field} loadErrors : ComputedRef<{ operation: string; message: string; }[]>
+    + {field} todayKey : string
+    + {field} receivedToday : ComputedRef<number>
+    + {field} registeredToday : ComputedRef<number>
+    + {field} inProgress : ComputedRef<number>
+    + {field} linkedBatches : ComputedRef<number>
+    + {field} traceability : ComputedRef<number>
+    + {field} recentActivity : ComputedRef<{ key: string; icon: string; occurredAt: any; title: any; detail: string; }[]>
+  }
+  ' production-management/presentation/views/production-record-form.vue
+  class "ProductionRecordForm" as F141 <<Vue SFC / script setup>> {
+    + {field} route : RouteLocationNormalizedLoadedGeneric
+    + {field} router : RouterClassic
+    + {field} toast : ToastServiceMethods
+    + {field} store : useProductionStore
+    + {field} batches : ShallowRef<any[], any[]>
+    + {field} errors : Ref<{ operation: string; message: string; }[], { operation: string; message: string; }[]>
+    + {field} batchesLoaded : Ref<boolean, boolean>
+    + {field} recordsLoaded : Ref<boolean, boolean>
+    + {field} editing : ComputedRef<boolean>
+    + {field} operation : ComputedRef<"update-production-record" | "register-production-record">
+    + {field} existingRecord : ComputedRef<any>
+    + {field} recordNotFound : ComputedRef<boolean>
+    + {field} form : { batchId: any; processName: string; processedWeight: any; unit: "KILOGRAM"; startedAt: Date; finishedAt: any; status: "REGISTERED"; }
+    + {field} submitted : Ref<boolean, boolean>
+    + {field} saving : Ref<boolean, boolean>
+    + {field} saveErrors : ComputedRef<{ operation: string; message: string; }[]>
+    + {field} batchOptions : ComputedRef<{ value: any; label: any; }[]>
+    + {field} unitOptions : ComputedRef<{ value: "KILOGRAM" | "METRIC_TON"; label: string; }[]>
+    + {field} statusOptions : ComputedRef<{ value: "REGISTERED" | "IN_PROGRESS" | "COMPLETED"; label: string; }[]>
+    + finishError() : string
+    + {field} fieldErrors : ComputedRef<{ batchId: string; processName: string; processedWeight: string; startedAt: string; finishedAt: string; }>
+    + errorOf(field : any) : any
+    + save() : Promise<void>
+  }
+  ' production-management/presentation/views/production-record-list.vue
+  class "ProductionRecordList" as F142 <<Vue SFC / script setup>> {
+    + {field} route : RouteLocationNormalizedLoadedGeneric
+    + {field} router : RouterClassic
+    + {field} store : useProductionStore
+    + {field} batches : ShallowRef<any[], any[]>
+    + {field} productionRecords : ShallowRef<any[], any[]>
+    + {field} errors : Ref<{ operation: string; message: string; }[], { operation: string; message: string; }[]>
+    + {field} recordsLoaded : Ref<boolean, boolean>
+    + {field} batchFilter : Ref<string, string>
+    + {field} statusFilter : Ref<any, any>
+    + {field} loadErrors : ComputedRef<{ operation: string; message: string; }[]>
+    + {field} batchOptions : ComputedRef<{ value: any; label: any; }[]>
+    + {field} statusOptions : ComputedRef<{ value: "REGISTERED" | "IN_PROGRESS" | "COMPLETED"; label: string; }[]>
+    + {field} rows : ComputedRef<{ id: any; batchCode: any; processName: any; processedWeight: any; processedKilograms: any; startedAt: any; finishedAt: any; status: any; }[]>
+    + clearFilters() : void
+  }
+  ' production-management/presentation/views/raw-material-reception-form.vue
+  class "RawMaterialReceptionForm" as F143 <<Vue SFC / script setup>> {
+    + {field} router : RouterClassic
+    + {field} toast : ToastServiceMethods
+    + {field} store : useProductionStore
+    + {field} errors : Ref<{ operation: string; message: string; }[], { operation: string; message: string; }[]>
+    + {field} form : { receivedAt: Date; supplier: string; origin: string; quantity: any; unit: "KILOGRAM"; }
+    + {field} submitted : Ref<boolean, boolean>
+    + {field} saving : Ref<boolean, boolean>
+    + {field} unitOptions : ComputedRef<{ value: "KILOGRAM" | "METRIC_TON"; label: string; }[]>
+    + {field} saveErrors : ComputedRef<{ operation: string; message: string; }[]>
+    + {field} fieldErrors : ComputedRef<{ receivedAt: string; supplier: string; origin: string; quantity: string; }>
+    + errorOf(field : any) : any
+    + save() : Promise<void>
+  }
+  ' production-management/presentation/views/raw-material-reception-list.vue
+  class "RawMaterialReceptionList" as F144 <<Vue SFC / script setup>> {
+    + {field} store : useProductionStore
+    + {field} receptions : ShallowRef<any[], any[]>
+    + {field} batches : ShallowRef<any[], any[]>
+    + {field} errors : Ref<{ operation: string; message: string; }[], { operation: string; message: string; }[]>
+    + {field} receptionsLoaded : Ref<boolean, boolean>
+    + {field} receptionsCount : ComputedRef<number>
+    + {field} search : Ref<string, string>
+    + {field} loadErrors : ComputedRef<{ operation: string; message: string; }[]>
+    + {field} todayKey : string
+    + {field} receivedToday : ComputedRef<number>
+    + {field} supplierCount : ComputedRef<number>
+    + {field} rows : ComputedRef<{ id: any; receivedAt: any; supplier: any; origin: any; quantity: any; quantityInKilograms: any; batches: any; }[]>
+    + {field} filteredRows : ComputedRef<{ id: any; receivedAt: any; supplier: any; origin: any; quantity: any; quantityInKilograms: any; batches: any; }[]>
+  }
 }
 package "Application" #EAF3F8 {
-  class useProductionStore <<Pinia Store>> {
-    + receptions: RawMaterialReception[]
-    + batches: ProductionBatch[]
-    + productionRecords: ProductionRecord[]
-    + errors: OperationError[]
-    + fetchProductionData(force)
-    + registerReception(data)
-    + registerBatch(data)
-    + registerProductionRecord(data)
-    + updateProductionRecord(record)
-
-}
+  ' production-management/application/production.store.js
+  class "useProductionStore" as F110 <<Pinia setup store>> {
+    + {field} receptions : ShallowRef<any[], any[]>
+    + {field} batches : ShallowRef<any[], any[]>
+    + {field} productionRecords : ShallowRef<any[], any[]>
+    + {field} errors : Ref<{ operation: string; message: string; }[], { operation: string; message: string; }[]>
+    + {field} receptionsLoaded : Ref<boolean, boolean>
+    + {field} batchesLoaded : Ref<boolean, boolean>
+    + {field} recordsLoaded : Ref<boolean, boolean>
+    + {field} receptionsCount : ComputedRef<number>
+    + {field} batchesCount : ComputedRef<number>
+    + {field} productionRecordsCount : ComputedRef<number>
+    - {field} receptionsById : ComputedRef<Map<any, any>>
+    - {field} batchesById : ComputedRef<Map<any, any>>
+    + {field} recordsByBatchId : ComputedRef<Map<any, any>>
+    - addErrors(operation : any, messages : any) : void
+    + clearErrors(operation : any) : void
+    + hasErrors(operation : any) : boolean
+    + receptionById(id : any) : any
+    + batchById(id : any) : any
+    + productionRecordById(id : any) : any
+    + isBatchCodeTaken(code : BatchCode) : boolean
+    + fetchReceptions() : Promise<void>
+    + fetchBatches() : Promise<void>
+    + fetchProductionRecords() : Promise<void>
+    + fetchProductionData() : Promise<[void, void, void]>
+    + registerReception(reception : RawMaterialReception) : Promise<RawMaterialReception>
+    + registerBatch(batch : ProductionBatch) : Promise<ProductionBatch>
+    + registerProductionRecord(record : ProductionRecord) : Promise<ProductionRecord>
+    + updateProductionRecord(record : ProductionRecord) : Promise<ProductionRecord>
+  }
 }
 package "Domain" #E8F4D4 {
-  class RawMaterialReception <<Entity>> {
-    + id: RawMaterialReceptionId
-    + receivedAt: ReceptionDateTime
-    + supplier: Supplier
-    + origin: MaterialOrigin
-    + quantity: Weight
-
-}
-  class ProductionBatch <<Entity>> {
-    + id: ProductionBatchId
-    + code: BatchCode
-    + receptionId: RawMaterialReceptionId
-    + registeredAt: BatchRegistrationDateTime
-
-}
-  class ProductionRecord <<Entity>> {
-    + id: ProductionRecordId
-    + batchId: ProductionBatchId
-    + details: ProductionDetails
-
-}
-  class ProductionDetails <<Value Object>> {
-    + processName: ProductionProcessName
-    + processedWeight: Weight
-    + period: ProductionPeriod
-    + status: ProductionStatus
-
-}
-  class Weight <<Value Object>> {
-    + value: number
-    + unit: MeasurementUnit
-    + toKilograms(): number
-
-}
+  ' production-management/domain/model/batch-code.js
+  class "BatchCode" as F111 <<Value Object>> {
+    + {field} {static} MAX_LENGTH : number
+    - {field} value : string
+    + constructor(value : string)
+    + {field} value : string {get}
+    + equals(other : BatchCode) : boolean
+    + toString() : string
+  }
+  ' production-management/domain/model/batch-registration-date-time.js
+  class "BatchRegistrationDateTime" as F112 <<Value Object>> {
+    - {field} value : Date
+    + constructor(value : string | Date)
+    + {field} value : Date {get}
+  }
+  ' production-management/domain/model/material-origin.js
+  class "MaterialOrigin" as F113 <<Value Object>> {
+    + {field} {static} MAX_LENGTH : number
+    - {field} description : string
+    + constructor(description : string)
+    + {field} description : string {get}
+    + toString() : string
+  }
+  ' production-management/domain/model/production-batch-id.js
+  class "ProductionBatchId" as F114 <<Value Object>> {
+    - {field} value : string
+    + constructor(value : string | number)
+    + {field} value : string {get}
+    + equals(other : ProductionBatchId) : boolean
+    + toString() : string
+  }
+  ' production-management/domain/model/production-batch.entity.js
+  class "ProductionBatch" as F115 <<Aggregate Root>> {
+    - {field} id : ProductionBatchId
+    - {field} code : BatchCode
+    - {field} receptionId : RawMaterialReceptionId
+    - {field} registeredAt : BatchRegistrationDateTime
+    + constructor({id = null, code, receptionId, registeredAt} : { id?: ProductionBatchId | null; code: BatchCode; receptionId: RawMaterialReceptionId; registeredAt: BatchRegistrationDateTime; })
+    + {static} register({code, receptionId, registeredAt} : { code: BatchCode; receptionId: RawMaterialReceptionId; registeredAt: BatchRegistrationDateTime; }) : ProductionBatch
+    + {field} id : ProductionBatchId {get}
+    + {field} code : BatchCode {get}
+    + {field} receptionId : RawMaterialReceptionId {get}
+    + {field} registeredAt : BatchRegistrationDateTime {get}
+  }
+  ' production-management/domain/model/production-details.js
+  class "ProductionDetails" as F116 <<Value Object>> {
+    - {field} processName : ProductionProcessName
+    - {field} processedWeight : Weight
+    - {field} period : ProductionPeriod
+    - {field} status : string
+    + constructor({processName, processedWeight, period, status} : { processName: ProductionProcessName; processedWeight: Weight; period: ProductionPeriod; status: string; })
+    + {field} processName : ProductionProcessName {get}
+    + {field} processedWeight : Weight {get}
+    + {field} period : ProductionPeriod {get}
+    + {field} status : string {get}
+  }
+  ' production-management/domain/model/production-period.js
+  class "ProductionPeriod" as F117 <<Value Object>> {
+    - {field} startedAt : Date
+    - {field} finishedAt : Date
+    + constructor(startedAt : Date, finishedAt? : Date)
+    + {field} startedAt : Date {get}
+    + {field} finishedAt : Date {get}
+    + isChronologicallyValid() : boolean
+  }
+  ' production-management/domain/model/production-process-name.js
+  class "ProductionProcessName" as F118 <<Value Object>> {
+    + {field} {static} MAX_LENGTH : number
+    - {field} value : string
+    + constructor(value : string)
+    + {field} value : string {get}
+    + toString() : string
+  }
+  ' production-management/domain/model/production-record-id.js
+  class "ProductionRecordId" as F119 <<Value Object>> {
+    - {field} value : string
+    + constructor(value : string | number)
+    + {field} value : string {get}
+    + equals(other : ProductionRecordId) : boolean
+    + toString() : string
+  }
+  ' production-management/domain/model/production-record.entity.js
+  class "ProductionRecord" as F120 <<Aggregate Root>> {
+    - {field} id : ProductionRecordId
+    - {field} batchId : ProductionBatchId
+    - {field} details : ProductionDetails
+    + constructor({id = null, batchId, details} : { id?: ProductionRecordId | null; batchId: ProductionBatchId; details: ProductionDetails; })
+    + {static} record({batchId, details} : { batchId: ProductionBatchId; details: ProductionDetails; }) : ProductionRecord
+    + {field} id : ProductionRecordId {get}
+    + {field} batchId : ProductionBatchId {get}
+    + {field} details : ProductionDetails {get}
+    + updateDetails(details : ProductionDetails) : ProductionRecord
+  }
+  ' production-management/domain/model/production-status.js
+  enum "ProductionStatus" as F121 <<JavaScript enum object>> {
+    REGISTERED
+    IN_PROGRESS
+    COMPLETED
+  }
+  ' production-management/domain/model/production-status.js
+  class "production-status.js" as F122 <<Function module>> {
+    + isProductionStatus(value : unknown) : boolean
+  }
+  ' production-management/domain/model/raw-material-reception-id.js
+  class "RawMaterialReceptionId" as F123 <<Value Object>> {
+    - {field} value : string
+    + constructor(value : string | number)
+    + {field} value : string {get}
+    + equals(other : RawMaterialReceptionId) : boolean
+    + toString() : string
+  }
+  ' production-management/domain/model/raw-material-reception.entity.js
+  class "RawMaterialReception" as F124 <<Aggregate Root>> {
+    - {field} id : RawMaterialReceptionId
+    - {field} receivedAt : ReceptionDateTime
+    - {field} supplier : Supplier
+    - {field} origin : MaterialOrigin
+    - {field} quantity : Weight
+    + constructor({id = null, receivedAt, supplier, origin, quantity} : { id?: RawMaterialReceptionId | null; receivedAt: ReceptionDateTime; supplier: Supplier; origin: MaterialOrigin; quantity: Weight; })
+    + {static} record({receivedAt, supplier, origin, quantity} : { receivedAt: ReceptionDateTime; supplier: Supplier; origin: MaterialOrigin; quantity: Weight; }) : RawMaterialReception
+    + {field} id : RawMaterialReceptionId {get}
+    + {field} receivedAt : ReceptionDateTime {get}
+    + {field} supplier : Supplier {get}
+    + {field} origin : MaterialOrigin {get}
+    + {field} quantity : Weight {get}
+  }
+  ' production-management/domain/model/reception-date-time.js
+  class "ReceptionDateTime" as F125 <<Value Object>> {
+    - {field} value : Date
+    + constructor(value : string | Date)
+    + {field} value : Date {get}
+    + isNotInFuture(now? : Date) : boolean
+  }
+  ' production-management/domain/model/supplier.js
+  class "Supplier" as F126 <<Value Object>> {
+    + {field} {static} MAX_LENGTH : number
+    - {field} name : string
+    + constructor(name : string)
+    + {field} name : string {get}
+    + toString() : string
+  }
 }
 package "Infrastructure" #F0E6FA {
-  class ProductionApi <<API Client>> {
-    + getReceptions()
-    + createReception(data)
-    + getBatches()
-    + createBatch(data)
-    + getProductionRecords()
-    + createProductionRecord(data)
-    + updateProductionRecord(resource)
-
+  ' production-management/infrastructure/assemblers/production-batch.assembler.js
+  interface "ProductionBatchResource" as F127 <<JSDoc contract>> {
+    + {field} id? : string
+    + {field} code : string
+    + {field} receptionId : string
+    + {field} registeredAt : string
+  }
+  ' production-management/infrastructure/assemblers/production-batch.assembler.js
+  class "ProductionBatchAssembler" as F128 <<Assembler>> {
+    + {static} toEntityFromResource(resource : ProductionBatchResource) : ProductionBatch
+    + {static} toResourceFromEntity(entity : ProductionBatch) : ProductionBatchResource
+    + {static} toEntitiesFromResponse(response : AxiosResponse<any, any, any, any>) : ProductionBatch[]
+  }
+  ' production-management/infrastructure/assemblers/production-record.assembler.js
+  interface "ProductionRecordResource" as F129 <<JSDoc contract>> {
+    + {field} id? : string
+    + {field} batchId : string
+    + {field} processName : string
+    + {field} processedWeight : number
+    + {field} unit : string
+    + {field} startedAt : string
+    + {field} finishedAt : string|null
+    + {field} status : string
+  }
+  ' production-management/infrastructure/assemblers/production-record.assembler.js
+  class "ProductionRecordAssembler" as F130 <<Assembler>> {
+    + {static} toEntityFromResource(resource : ProductionRecordResource) : ProductionRecord
+    + {static} toResourceFromEntity(entity : ProductionRecord) : ProductionRecordResource
+    + {static} toEntitiesFromResponse(response : AxiosResponse<any, any, any, any>) : ProductionRecord[]
+  }
+  ' production-management/infrastructure/assemblers/raw-material-reception.assembler.js
+  interface "RawMaterialReceptionResource" as F131 <<JSDoc contract>> {
+    + {field} id? : string
+    + {field} receivedAt : string
+    + {field} supplier : string
+    + {field} origin : string
+    + {field} quantity : number
+    + {field} unit : string
+  }
+  ' production-management/infrastructure/assemblers/raw-material-reception.assembler.js
+  class "RawMaterialReceptionAssembler" as F132 <<Assembler>> {
+    + {static} toEntityFromResource(resource : RawMaterialReceptionResource) : RawMaterialReception
+    + {static} toResourceFromEntity(entity : RawMaterialReception) : RawMaterialReceptionResource
+    + {static} toEntitiesFromResponse(response : AxiosResponse<any, any, any, any>) : RawMaterialReception[]
+  }
+  ' production-management/infrastructure/production-api.js
+  class "ProductionApi" as F133 <<API Client>> {
+    - {field} rawMaterialReceptionsEndpoint : BaseEndpoint
+    - {field} productionBatchesEndpoint : BaseEndpoint
+    - {field} productionRecordsEndpoint : BaseEndpoint
+    + constructor()
+    + getReceptions() : Promise<AxiosResponse<any, any, {}, any>>
+    + createReception(resource : any) : Promise<AxiosResponse<any, any, {}, any>>
+    + getBatches() : Promise<AxiosResponse<any, any, {}, any>>
+    + createBatch(resource : any) : Promise<AxiosResponse<any, any, {}, any>>
+    + getProductionRecords() : Promise<AxiosResponse<any, any, {}, any>>
+    + createProductionRecord(resource : any) : Promise<AxiosResponse<any, any, {}, any>>
+    + updateProductionRecord(resource : any) : Promise<AxiosResponse<any, any, {}, any>>
+  }
 }
-  class RawMaterialReceptionAssembler <<Assembler>> {
-+ toEntity(resource): RawMaterialReception
+package "Shared Components (external)" #FFF4D6 {
+  ' shared/infrastructure/api-error-handler.js
+  class "ApiErrorHandler" as F176 <<API Client>> {
+    + {static} toMessages(error : unknown) : string[]
+  }
+  ' shared/domain/model/weight.js
+  class "Weight" as F175 <<Value Object>> {
+    - {field} value : number
+    - {field} unit : string
+    + constructor(value : number, unit : string)
+    + {static} create(value : number, unit : string) : Weight
+    + {field} value : number {get}
+    + {field} unit : string {get}
+    + isPositive() : boolean
+    + isNonNegative() : boolean
+    + toKilograms() : number
+    + exceeds(other : Weight) : boolean
+  }
+  ' shared/infrastructure/base-api.js
+  class "BaseApi" as F177 <<API Client>> {
+    - {field} http : AxiosInstance
+    + constructor()
+    + {field} http : AxiosInstance {get}
+    - configureInterceptors() : void
+  }
+  ' shared/infrastructure/base-endpoint.js
+  class "BaseEndpoint" as F178 <<API Client>> {
+    + constructor(baseApi : BaseApi, endpointPath : string)
+    + getAll() : Promise<AxiosResponse<any, any, {}, any>>
+    + getById(id : any) : Promise<AxiosResponse<any, any, {}, any>>
+    + create(resource : any) : Promise<AxiosResponse<any, any, {}, any>>
+    + update(id : any, resource : any) : Promise<AxiosResponse<any, any, {}, any>>
+    + delete(id : any) : Promise<AxiosResponse<any, any, {}, any>>
+  }
+  ' shared/domain/model/measurement-unit.js
+  enum "MeasurementUnit" as F173 <<JavaScript enum object>> {
+    KILOGRAM
+    METRIC_TON
+  }
 }
-  class ProductionBatchAssembler <<Assembler>> {
-+ toEntity(resource): ProductionBatch
-}
-  class ProductionRecordAssembler <<Assembler>> {
-+ toEntity(resource): ProductionRecord
-}
-}
-ProductionOverview --> useProductionStore
-RawMaterialReceptionList --> useProductionStore
-RawMaterialReceptionForm --> useProductionStore
-ProductionBatchList --> useProductionStore
-ProductionBatchForm --> useProductionStore
-ProductionRecordList --> useProductionStore
-ProductionRecordForm --> useProductionStore
-ProductionHistory --> useProductionStore
-useProductionStore --> ProductionApi
-useProductionStore o-- RawMaterialReception
-useProductionStore o-- ProductionBatch
-useProductionStore o-- ProductionRecord
-RawMaterialReception *-- Weight
-ProductionRecord *-- ProductionDetails
-ProductionDetails *-- Weight
-ProductionApi ..> RawMaterialReceptionAssembler
-ProductionApi ..> ProductionBatchAssembler
-ProductionApi ..> ProductionRecordAssembler
+F110 ..> F133
+F110 ..> F132
+F110 ..> F128
+F110 ..> F130
+F110 ..> F176
+F115 ..> F114
+F115 ..> F111
+F115 ..> F123
+F115 ..> F112
+F116 ..> F175
+F116 ..> F118
+F116 ..> F117
+F116 ..> F122
+F120 ..> F119
+F120 ..> F114
+F120 ..> F116
+F124 ..> F175
+F124 ..> F123
+F124 ..> F125
+F124 ..> F126
+F124 ..> F113
+F127 ..> F115
+F127 ..> F114
+F127 ..> F111
+F127 ..> F123
+F127 ..> F112
+F128 ..> F127
+F128 ..> F115
+F128 ..> F114
+F128 ..> F111
+F128 ..> F123
+F128 ..> F112
+F129 ..> F120
+F129 ..> F119
+F129 ..> F114
+F129 ..> F116
+F129 ..> F118
+F129 ..> F117
+F129 ..> F175
+F130 ..> F129
+F130 ..> F120
+F130 ..> F119
+F130 ..> F114
+F130 ..> F116
+F130 ..> F118
+F130 ..> F117
+F130 ..> F175
+F131 ..> F124
+F131 ..> F123
+F131 ..> F125
+F131 ..> F126
+F131 ..> F113
+F131 ..> F175
+F132 ..> F131
+F132 ..> F124
+F132 ..> F123
+F132 ..> F125
+F132 ..> F126
+F132 ..> F113
+F132 ..> F175
+F133 --|> F177
+F133 ..> F178
+F134 ..> F135
+F135 ..> F121
+F136 ..> F134
+F137 ..> F110
+F137 ..> F115
+F137 ..> F111
+F137 ..> F123
+F137 ..> F112
+F138 ..> F110
+F139 ..> F110
+F139 ..> F121
+F139 ..> F135
+F140 ..> F110
+F140 ..> F121
+F140 ..> F136
+F141 ..> F110
+F141 ..> F120
+F141 ..> F114
+F141 ..> F116
+F141 ..> F118
+F141 ..> F117
+F141 ..> F121
+F141 ..> F175
+F141 ..> F173
+F142 ..> F110
+F142 ..> F135
+F143 ..> F110
+F143 ..> F124
+F143 ..> F125
+F143 ..> F126
+F143 ..> F113
+F143 ..> F175
+F143 ..> F173
+F144 ..> F110
 @enduml
