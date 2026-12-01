@@ -2739,9 +2739,58 @@ Los aspectos del Sprint 3 son los Web Services (producción y calidad; mantenimi
 | — | Trabajo transversal AV2 | T-S3-VID-02 | Publicar About-the-Team | Registrar sesiones reales, narración y testimonios de los cinco miembros sobre actividades, outcomes y competencias; publicar en Stream y YouTube. | 4 | Todo el equipo | Done |
 | — | Trabajo transversal AV2 | T-S3-REP-01 | Consolidar evidencias y documentación AV2 | Actualizar informe, registro de versiones, colaboración, Student Outcome, conclusiones, bibliografía, anexos y materiales de exposición. | 6 | Todo el equipo | Done |![Sprint Backlog 3.png](assets/Images%20Chapter%205/Sprint%20Backlog%203.png)
 
+
 Link:https://trello.com/invite/b/6aa9c4fdfc659047df591de0/ATTI907effe44c9315a41519954d192d71f48A54EF45/molinex
 
 ### 5.2.3.4.Development Evidence for Sprint Review.
+
+Durante el Sprint 3 se desarrolló la primera versión del backend definitivo de Molinex en C# y ASP.NET Core, con persistencia mediante Entity Framework Core y MySQL. El desarrollo comprendió los módulos de producción, calidad y rendimiento, maquinaria y mantenimiento, identidad y acceso, y solicitudes comerciales. El repositorio del backend definitivo es molinex-platform; molinex-platform-mock corresponde al servicio simulado utilizado como antecedente durante la integración inicial.
+
+La Web Application se mantiene en molinex-webapp y utiliza Vue 3. La Landing Page corresponde a molinex-website y el informe a molinex-report. Estas denominaciones se emplean para identificar los productos vigentes y evitar confundir el backend C# con el mock de JSON Server.
+
+La siguiente tabla presenta commits verificables del historial del backend alcanzable desde develop. Las fechas corresponden a Lima (UTC-5). Se identifica la rama desde la que se consultó el historial; no se atribuyen nombres de ramas feature que no hayan sido reconstruidos.
+
+| Repository | Branch / historial consultado | Commit Id | Commit Message | Commit Message Body | Committed on (Date) |
+| --- | --- | --- | --- | --- | --- |
+| molinex-platform | develop (historial alcanzable) | 2d5402e | feat(production): incorpora el módulo de producción | Consultar el objeto de commit para el detalle completo. | 15/11/2026 04:44:12 |
+| molinex-platform | develop (historial alcanzable) | 7854cb8 | feat(quality): add quality assessments, waste records, yield metrics, and rice composition | Consultar el objeto de commit para el detalle completo. | 15/11/2026 05:05:32 |
+| molinex-platform | develop (historial alcanzable) | b6ba501 | feat(maintenance): add machine and intervention domain models | Consultar el objeto de commit para el detalle completo. | 15/11/2026 05:35:09 |
+| molinex-platform | develop (historial alcanzable) | 2efc8b5 | feat(maintenance): expose machine status and maintenance history APIs | Consultar el objeto de commit para el detalle completo. | 15/11/2026 05:35:11 |
+| molinex-platform | develop (historial alcanzable) | 584bba4 | feat(iam): implement JWT issuance and validation | Consultar el objeto de commit para el detalle completo. | 15/11/2026 05:51:32 |
+| molinex-platform | develop (historial alcanzable) | 3d91474 | feat(iam): expose the token issuance endpoint | Consultar el objeto de commit para el detalle completo. | 15/11/2026 05:52:46 |
+| molinex-platform | develop (historial alcanzable) | 25cfc3c | feat(commercial): expose commercial inquiry endpoints. | Consultar el objeto de commit para el detalle completo. | 15/11/2026 06:18:29 |
+| molinex-platform | develop (historial alcanzable) | 03ec624 | feat(api): compose backend modules | Consultar el objeto de commit para el detalle completo. | 15/11/2026 06:44:48 |
+| molinex-platform | develop (historial alcanzable) | 9819c2a | feat(docker): add multi-stage backend image | Consultar el objeto de commit para el detalle completo. | 15/11/2026 07:29:49 |
+| molinex-platform | develop (historial alcanzable) | f3a526a | chore(release): prepare version 1.0.0 | Consultar el objeto de commit para el detalle completo. | 15/11/2026 08:28:46 |
+
+Fuente del historial: https://github.com/Vanguard-app-web/molinex-platform/commits/develop/
+Para consultar cada cambio: https://github.com/Vanguard-app-web/molinex-platform/commit/ seguido del identificador del commit.
+
+En el frontend se identifican, además, los commits 2e797c2 (configuración de rutas de IAM y Commercial Engagement), 0e20087 (pruebas de identidad, comercial y control de acceso) y c5c3f8d (documentación de acceso y conexión local). Los tres están fechados el 15/11/2026 a las 08:22:08 de Lima. Su presencia demuestra cambios en el código y la documentación; no acredita por sí sola una ejecución integrada contra el backend publicado. En particular, c5c3f8d conserva una referencia a conexión mock, por lo que no debe citarse como prueba de integración definitiva.
+
+Fuente: https://github.com/Vanguard-app-web/molinex-webapp/commits/develop/
+
+Trazabilidad del desarrollo:
+
+| Alcance | Implementación registrada | Evidencia y límite |
+| --- | --- | --- |
+| TS-01 — Producción | Módulo de producción y composición del host de la API. | Commits 2d5402e y 03ec624; contrato OpenAPI incluido en el ZIP. |
+| TS-02, US-12 y US-13 — Calidad e indicadores | Evaluaciones, merma, rendimiento y composición del arroz. | Commit 7854cb8; documentación de operaciones en Scalar. |
+| TS-03, US-18 y US-21 — Maquinaria y mantenimiento | Modelos de máquina e intervención, estado e historial. | Commits b6ba501 y 2efc8b5; documentación de maquinaria. |
+| US-02 — Inicio de sesión | Emisión y validación JWT y endpoint de tokens. | Commits 584bba4 y 3d91474. No equivalen a una captura del acceso desde la SPA. |
+| US-36 — Solicitud comercial | Endpoint de solicitudes comerciales y recursos asociados. | Commit 25cfc3c. La confirmación visible del formulario requiere evidencia de ejecución propia. |
+| Integración y entrega | Registro conjunto de módulos, imagen Docker y preparación de versión. | Commits 03ec624, 9819c2a y f3a526a; evidencias de despliegue en 5.2.3.7. |
+
+![Documentación del backend del Sprint 3](assets/evidence/sprint-3/scalar/01-scalar-vista-general.png)
+
+Figura S3-D1. Documentación de la API de Molinex disponible en el ZIP, con grupos de operaciones y autenticación Bearer. Corresponde al material del Sprint 3; una pantalla de documentación describe el contrato y no demuestra que todas las operaciones hayan sido ejecutadas correctamente.
+
+![Contrato de registro de maquinaria](assets/evidence/sprint-3/scalar/05-scalar-registro-maquinaria.png)
+
+Figura S3-D2. Documentación de la operación de registro de maquinaria. Complementa los commits de Asset and Maintenance Management y permite identificar los datos del recurso y las respuestas previstas.
+
+El desarrollo queda sustentado por el historial de cambios y los artefactos documentales adjuntos. La evidencia de ejecución y persistencia debe consultarse por separado en 5.2.3.5 y 5.2.3.6. Los estados del backlog no sustituyen la comprobación de los escenarios de aceptación.
+
 ### 5.2.3.5.Execution Evidence for Sprint Review.
 La revisión utiliza las capturas de la Web Application incluidas en la entrega. Los archivos disponibles se encuentran en la carpeta `Sprint 2`; se presentan como antecedentes funcionales para contrastar las historias del Sprint 3, conservando su procedencia. No constituyen una nueva ejecución de pruebas ni acreditan que el frontend consuma la API definitiva en ASP.NET Core.
 
@@ -2912,9 +2961,11 @@ Brayan lidera el acceso y la gestión de permisos, así como la consulta de vari
   | — | Integración y cierre de entrega final | T-S4-DEP-01 | Preparar versionado y registrar los despliegues de Web Application y REST API | Contexto: Trabajo transversal de integración, validación y documentación. Preparar versionado y registrar los despliegues de Web Application y REST API. Separar las responsabilidades de dominio, aplicación, infraestructura y presentación según corresponda; conservar trazabilidad del resultado. | 4 | Rivera Rupay, Fabricio Jose | Done |
   | — | Integración y cierre de entrega final | T-S4-DOC-01 | Consolidar el informe de cierre con capturas, trazabilidad y enlaces del Sprint 4 | Contexto: Trabajo transversal de integración, validación y documentación. Consolidar el informe de cierre con capturas, trazabilidad y enlaces del Sprint 4. Separar las responsabilidades de dominio, aplicación, infraestructura y presentación según corresponda; conservar trazabilidad del resultado. | 6 | Gallegos De La Cruz, Giovanni Marcelo | Done |
 
+
 Link:https://trello.com/invite/b/6aa9c4fdfc659047df591de0/ATTI907effe44c9315a41519954d192d71f48A54EF45/molinex
 
 ![Sprint Backlog 4.png](assets/Images%20Chapter%205/Sprint%204/Sprint%20Backlog%204.png)
+
 
 ### 5.2.4.4. Development Evidence for Sprint Review
 
@@ -2939,67 +2990,48 @@ Historiales: [molinex-platform](https://github.com/Vanguard-app-web/molinex-plat
 
 ### 5.2.4.5. Execution Evidence for Sprint Review
 
-Se verificó el acceso y la consulta de información en la aplicación desplegada con cuentas sandbox de administrador, operador y técnico de mantenimiento. Las capturas muestran datos preexistentes; el formulario correctivo se abrió sin registrar una intervención nueva. La vista de alertas no presenta alertas activas, por lo que no demuestra el recorrido completo de reconocimiento.
+Los tres recorridos del Sprint Goal del Sprint 4 se revisaron con las capturas reales incluidas en la entrega, fechadas el 1 de diciembre de 2026. El manifiesto de capturas declara que las consultas utilizan datos sandbox preexistentes. Se registra lo observado y la evidencia pendiente de cada recorrido.
 
-Fecha de las capturas: **1 de diciembre de 2026**.
+Recorrido 1. Reporte generado y consultado
 
-![Sprint 4, figura 1: Acceso administrador y resumen productivo: 7 recepciones, 7 lotes y 13 procesos.](assets/Images%20Chapter%205/Sprint%204/02-produccion-administrador.jpg)
+La vista de reportes presenta tendencias y el listado de tres reportes guardados para los periodos 1–10, 11–20 y 21–30 de noviembre de 2026. La captura muestra registros con fecha de guardado del 30 de noviembre y los controles Guardar reporte y Exportar tendencias CSV. Se acredita la consulta de reportes preexistentes; no se dispone de una secuencia que muestre la generación de un nuevo reporte durante la revisión.
 
-**Figura 1.** Acceso administrador y resumen productivo: 7 recepciones, 7 lotes y 13 procesos. [Fuente en línea](https://red-sand-0da76971e.1.azurestaticapps.net/production).
+![Reportes guardados consultados por administrador](assets/Images%20Chapter%205/Sprint%204/16-reportes-guardados.jpg)
 
-![Sprint 4, figura 2: Administrador: resumen y tendencias del periodo consultado, con 191800.5 kg procesados.](assets/Images%20Chapter%205/Sprint%204/03-reportes-tendencias.jpg)
+Figura S4-R1. Listado de tres reportes guardados y controles de guardado y exportación. Evidencia real de consulta; el botón disponible no acredita que se haya pulsado ni que una nueva escritura haya concluido.
 
-**Figura 2.** Administrador: resumen y tendencias del periodo consultado, con 191800.5 kg procesados. [Fuente en línea](https://red-sand-0da76971e.1.azurestaticapps.net/reports).
+Para cerrar el recorrido falta adjuntar una ejecución con filtros y periodo, respuesta de creación y consulta posterior del mismo identificador. La captura o registro debe mostrar el reporte nuevo, fecha y periodo coincidentes. Estado: evidencia parcial.
 
-![Sprint 4, figura 3: Tres reportes preexistentes y opciones de guardado y exportación.](assets/Images%20Chapter%205/Sprint%204/16-reportes-guardados.jpg)
+Recorrido 2. Alerta reconocida e intervención registrada
 
-**Figura 3.** Tres reportes preexistentes y opciones de guardado y exportación. [Fuente en línea](https://red-sand-0da76971e.1.azurestaticapps.net/reports).
+La consulta de mantenimiento de PUL-01 muestra dos intervenciones preexistentes: una preventiva y una correctiva, con 95 minutos de parada correctiva. La intervención correctiva visible describe vibración excesiva, desalineación del acoplamiento y alineación del eje con reemplazo de bujes. La vista de monitoreo indica «No se encontraron alertas». El formulario correctivo adjunto se abrió sin registrar una intervención nueva.
 
-![Sprint 4, figura 4: Técnico autenticado: inventario de seis máquinas con distribución de estados.](assets/Images%20Chapter%205/Sprint%204/05-maquinaria-tecnico.jpg)
+![Historial consultado de PUL-01](assets/Images%20Chapter%205/Sprint%204/07-historial-mantenimiento.jpg)
 
-**Figura 4.** Técnico autenticado: inventario de seis máquinas con distribución de estados. [Fuente en línea](https://red-sand-0da76971e.1.azurestaticapps.net/assets/machinery).
+Figura S4-R2. Consulta de intervenciones existentes para PUL-01. El historial acredita datos visibles, sin demostrar que se registraron como consecuencia de una alerta reconocida en esta revisión.
 
-![Sprint 4, figura 5: Búsqueda de PUL-01: una pulidora requiere atención.](assets/Images%20Chapter%205/Sprint%204/06-maquinaria-busqueda.jpg)
+![Consulta sin alertas](assets/Images%20Chapter%205/Sprint%204/10-alertas-sin-resultados.jpg)
 
-**Figura 5.** Búsqueda de PUL-01: una pulidora requiere atención. [Fuente en línea](https://red-sand-0da76971e.1.azurestaticapps.net/assets/machinery).
+Figura S4-R3. Monitoreo sin alertas disponibles. Esta imagen no acredita reconocimiento de una alerta.
 
-![Sprint 4, figura 6: Historial de PUL-01: un preventivo, un correctivo y 95 minutos de parada registrados.](assets/Images%20Chapter%205/Sprint%204/07-historial-mantenimiento.jpg)
+Para cerrar el recorrido falta una alerta identificable, la confirmación de su reconocimiento y el registro exitoso de una intervención para el equipo correspondiente, seguida de su consulta en el historial. Se debe conservar la relación entre alerta, máquina e intervención cuando el contrato la contemple. Estado: reconocimiento y registro nuevo no acreditados.
 
-**Figura 6.** Historial de PUL-01: un preventivo, un correctivo y 95 minutos de parada registrados. [Fuente en línea](https://red-sand-0da76971e.1.azurestaticapps.net/assets/maintenance?machineId=4).
+Recorrido 3. Solicitud comercial enviada y confirmada
 
-![Sprint 4, figura 7: Campos de registro correctivo. La apertura del formulario no acredita una creación exitosa.](assets/Images%20Chapter%205/Sprint%204/08-formulario-correctivo.jpg)
+La entrega incluye capturas del catálogo de planes y de la landing publicada. Estas imágenes acreditan la presentación de la oferta comercial. No se adjunta una captura del formulario enviado con confirmación ni una respuesta de creación identificable para la misma solicitud.
 
-**Figura 7.** Campos de registro correctivo. La apertura del formulario no acredita una creación exitosa. [Fuente en línea](https://red-sand-0da76971e.1.azurestaticapps.net/assets/maintenance/corrective/new?machineId=4).
+![Catálogo comercial de la landing vigente](assets/Images%20Chapter%205/Sprint%204/18-landing-catalogo.jpg)
 
-![Sprint 4, figura 8: Lecturas operativas del técnico; los límites son ilustrativos del entorno de demostración.](assets/Images%20Chapter%205/Sprint%204/09-monitoreo-tecnico.jpg)
+Figura S4-R4. Catálogo comercial de molinex-website. Evidencia de consulta de planes; no acredita envío ni recepción de una solicitud comercial.
 
-**Figura 8.** Lecturas operativas del técnico; los límites son ilustrativos del entorno de demostración. [Fuente en línea](https://red-sand-0da76971e.1.azurestaticapps.net/operational).
+El repositorio documenta POST /api/v1/commercial-inquiries con respuesta 201 y cabecera Location, y consulta autenticada GET /api/v1/commercial-inquiries/{id}. Estos son contratos y comprobaciones documentadas del módulo, no una nueva ejecución desde la landing. Para cerrar el recorrido falta conservar el envío con datos de prueba, la respuesta exitosa con identificador y la confirmación de recepción mostrada al visitante; una consulta posterior autenticada puede reforzar la prueba de persistencia. Estado: envío desde la landing y confirmación no acreditados.
 
-![Sprint 4, figura 9: Estado sin alertas activas. Este resultado no sustituye el caso de reconocimiento de alerta.](assets/Images%20Chapter%205/Sprint%204/10-alertas-sin-resultados.jpg)
+Fuente técnica: https://github.com/Vanguard-app-web/molinex-platform/blob/6fd504b03798906ee43473d5c5e3aad3d9b8f4ae/CommercialEngagement/README.md
 
-**Figura 9.** Estado sin alertas activas. Este resultado no sustituye el caso de reconocimiento de alerta. [Fuente en línea](https://red-sand-0da76971e.1.azurestaticapps.net/operational).
+Resultado de la revisión del Sprint Goal: con los archivos disponibles no se acredita el cierre completo de ninguno de los tres recorridos. Existen consultas e implementación documentadas, pero faltan secuencias de ejecución que unan la acción de creación o reconocimiento con su confirmación y consulta posterior.
 
-![Sprint 4, figura 10: Operador de producción: seis evaluaciones de calidad y promedios de composición y rendimiento.](assets/Images%20Chapter%205/Sprint%204/12-calidad-operador.jpg)
-
-**Figura 10.** Operador de producción: seis evaluaciones de calidad y promedios de composición y rendimiento. [Fuente en línea](https://red-sand-0da76971e.1.azurestaticapps.net/quality).
-
-![Sprint 4, figura 11: Operador de producción: seis registros de merma y filtros de consulta.](assets/Images%20Chapter%205/Sprint%204/13-merma-operador.jpg)
-
-**Figura 11.** Operador de producción: seis registros de merma y filtros de consulta. [Fuente en línea](https://red-sand-0da76971e.1.azurestaticapps.net/quality/waste).
-
-![Sprint 4, figura 12: Administrador: cinco usuarios del molino y sus roles.](assets/Images%20Chapter%205/Sprint%204/14-administracion-roles.jpg)
-
-**Figura 12.** Administrador: cinco usuarios del molino y sus roles. [Fuente en línea](https://red-sand-0da76971e.1.azurestaticapps.net/users).
-
-![Sprint 4, figura 13: Perfil activo y permisos visibles del administrador, sin modificar datos.](assets/Images%20Chapter%205/Sprint%204/15-perfil-administrador.jpg)
-
-**Figura 13.** Perfil activo y permisos visibles del administrador, sin modificar datos. [Fuente en línea](https://red-sand-0da76971e.1.azurestaticapps.net/profile).
-
-![Sprint 4, figura 14: Catálogo público de la SPA con Básico, Profesional y Empresarial.](assets/Images%20Chapter%205/Sprint%204/01-planes-publicos.jpg)
-
-**Figura 14.** Catálogo público de la SPA con Básico, Profesional y Empresarial. [Fuente en línea](https://red-sand-0da76971e.1.azurestaticapps.net/plans).
-
-[Registro de procedencia y verificación de las capturas](assets/Images%20Chapter%205/Sprint%204/capturas-manifest.json).
+Como apoyo, molinex-webapp/docs/qa/operations-subscription-results.md registra 273 pruebas aprobadas con transporte controlado mediante un adaptador Axios en memoria. El propio documento aclara que esas pruebas no certifican la aplicación desplegada ni la persistencia MySQL. Las guías de aceptación de navegador siguen siendo propuestas salvo casos automatizados identificados expresamente.
+Fuente: https://github.com/Vanguard-app-web/molinex-webapp/blob/af8687cf5e5fd2be7865ac0b5f73fbf5aec94a10/docs/qa/operations-subscription-results.md
 
 ### 5.2.4.6. Services Documentation Evidence for Sprint Review
 
@@ -3534,25 +3566,35 @@ Vue.js. (s.f.). *Vue.js Guide*. https://vuejs.org/guide/introduction.html
 
 ### Productos desplegados
 
-| Producto | Enlace |
-|:--|:--|
-| Landing Page | [Abrir Landing Page](https://vanguard-app-web.github.io/molinex-website-apweb/) |
-| Web Application | [Abrir Web Application](https://red-sand-0da76971e.1.azurestaticapps.net) |
-| Mock Web Service | [Abrir Mock Web Service](https://molinex-platform-apweb-vanguard-dgbuf3dpftf3cbd8.canadacentral-01.azurewebsites.net/) |
+| Producto | Acceso publicado registrado en el informe | Repositorio |
+| --- | --- | --- |
+| Landing Page | [Abrir Landing Page](https://vanguard-app-web.github.io/molinex-website/) | [molinex-website](https://github.com/Vanguard-app-web/molinex-website) |
+| Web Application Vue 3 | [Abrir Web Application](https://red-sand-0da76971e.1.azurestaticapps.net/) | [molinex-webapp](https://github.com/Vanguard-app-web/molinex-webapp) |
+| Backend definitivo C# / ASP.NET Core | [Abrir Backend](https://molinex-backend-appweb-vanguard-bkeyccezegcbc4ga.canadacentral-01.azurewebsites.net) | [molinex-platform](https://github.com/Vanguard-app-web/molinex-platform) |
+| Informe del proyecto | [Abrir informe](https://github.com/Vanguard-app-web/molinex-report/blob/develop/README.md) | [molinex-report](https://github.com/Vanguard-app-web/molinex-report) |
+
+Documentación del backend definitivo:
+
+- [Scalar](https://molinex-backend-appweb-vanguard-bkeyccezegcbc4ga.canadacentral-01.azurewebsites.net/scalar/v1)
+- [Exportación OpenAPI configurada por el host actual](https://molinex-backend-appweb-vanguard-bkeyccezegcbc4ga.canadacentral-01.azurewebsites.net/openapi/v1.json)
+- [Salud del servicio](https://molinex-backend-appweb-vanguard-bkeyccezegcbc4ga.canadacentral-01.azurewebsites.net/health)
+
+La configuración actual de Program.cs utiliza AddOpenApi, MapOpenApi y MapScalarApiReference. La ruta /swagger/v1/swagger.json citada para el backend anterior no debe asumirse como ruta del contrato final. Los enlaces Azure se conservan como destinos registrados en la entrega; no se pudo confirmar su disponibilidad actual durante esta revisión.
+[Fuente del host](https://github.com/Vanguard-app-web/molinex-platform/blob/6fd504b03798906ee43473d5c5e3aad3d9b8f4ae/Program.cs)
+
 
 ### Vistas principales de la Web Application
 
 | Vista | Enlace directo |
 |:--|:--|
 | Operaciones de producción | [Abrir `/production`](https://red-sand-0da76971e.1.azurestaticapps.net/production) |
-| Recepciones de materia prima | [Abrir `/production/receptions`](https://red-sand-0da76971e.1.azurestaticapps.net/production/receptions) |
-| Lotes de producción | [Abrir `/production/batches`](https://red-sand-0da76971e.1.azurestaticapps.net/production/batches) |
-| Procesos productivos | [Abrir `/production/records`](https://red-sand-0da76971e.1.azurestaticapps.net/production/records) |
-| Historial de producción | [Abrir `/production/history`](https://red-sand-0da76971e.1.azurestaticapps.net/production/history) |
 | Resultados de calidad | [Abrir `/quality`](https://red-sand-0da76971e.1.azurestaticapps.net/quality) |
 | Registros de merma | [Abrir `/quality/waste`](https://red-sand-0da76971e.1.azurestaticapps.net/quality/waste) |
 | Inventario de maquinaria | [Abrir `/assets/machinery`](https://red-sand-0da76971e.1.azurestaticapps.net/assets/machinery) |
 | Historial de mantenimiento | [Abrir `/assets/maintenance`](https://red-sand-0da76971e.1.azurestaticapps.net/assets/maintenance) |
+| Monitoreo y alertas | [Abrir `/operational`](https://red-sand-0da76971e.1.azurestaticapps.net/operational) |
+| Reportes y tendencias | [Abrir `/reports`](https://red-sand-0da76971e.1.azurestaticapps.net/reports) |
+| Planes públicos | [Abrir `/plans`](https://red-sand-0da76971e.1.azurestaticapps.net/plans) |
 
 ### Recursos del Mock Web Service
 
@@ -3584,3 +3626,14 @@ Vue.js. (s.f.). *Vue.js Guide*. https://vuejs.org/guide/introduction.html
 | AV1 | Video de demostración de la Landing Page | [Ver video](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202420031_upc_edu_pe/IQBG3ToqxvMbR7DzQq0B5yLIAU1bxtjN3nuWse2Z3NQ_Ik8?e=exijmP) |
 | AV1 | Video del prototipo en Figma | [Ver video](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202420031_upc_edu_pe/IQAuKZpedDkkTr19h5yiaO6hAbRvnrzfZpqPXLHV-w8nY5E?e=2iIVyT) |
 | TB1 | Video de exposición y demostración | [Ver video](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202423883_upc_edu_pe/IQDzs8rzIXmAT5CmAadE7oyvAZIinlAtknqZdx4s19rWHL0?e=4bjecK) |
+| TB2 | Video de exposición  ||
+## Anexo E. Contratos OpenAPI
+
+La documentación del backend definitivo C# / ASP.NET Core corresponde al repositorio molinex-platform. Este anexo reúne enlaces de apoyo a las secciones 5.2.3.6 y 5.2.4.6, Services Documentation Evidence for Sprint Review.
+
+| Entrega | Documento | Enlace |
+|:--|:--|:--|
+| Sprint 3 | Contrato OpenAPI anterior incluido en la entrega | [Ver contrato del Sprint 3](https://github.com/Vanguard-app-web/molinex-report/blob/develop/assets/evidence/sprint-3/molinex-web-openapi.json) |
+| Sprint 4 | Extracto del contrato público de planes y solicitudes comerciales | [Ver extracto público](https://github.com/Vanguard-app-web/molinex-website/blob/096bacb6ce74bba3551494231cd3b12f70674f1f/docs/evidence/public-contract.json) |
+| Sprint 4 | Documentación interactiva del backend | [Abrir Scalar](https://molinex-backend-appweb-vanguard-bkeyccezegcbc4ga.canadacentral-01.azurewebsites.net/scalar/v1) |
+| Sprint 4 | Ruta de exportación OpenAPI configurada en el backend | [Abrir exportación OpenAPI](https://molinex-backend-appweb-vanguard-bkeyccezegcbc4ga.canadacentral-01.azurewebsites.net/openapi/v1.json) |
