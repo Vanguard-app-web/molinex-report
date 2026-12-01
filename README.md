@@ -2823,9 +2823,162 @@ Link:https://trello.com/invite/b/6aa9c4fdfc659047df591de0/ATTI907effe44c9315a415
 
 ### 5.2.4.4. Development Evidence for Sprint Review
 ### 5.2.4.5. Execution Evidence for Sprint Review
+
+Se verificó el acceso y la consulta de información en la aplicación desplegada con cuentas sandbox de administrador, operador y técnico de mantenimiento. Las capturas muestran datos preexistentes; el formulario correctivo se abrió sin registrar una intervención nueva. La vista de alertas no presenta alertas activas, por lo que no demuestra el recorrido completo de reconocimiento.
+
+Fecha de las capturas: **1 de diciembre de 2026**.
+
+![Sprint 4, figura 1: Acceso administrador y resumen productivo: 7 recepciones, 7 lotes y 13 procesos.](assets/Images%20Chapter%205/Sprint%204/02-produccion-administrador.jpg)
+
+**Figura 1.** Acceso administrador y resumen productivo: 7 recepciones, 7 lotes y 13 procesos. [Fuente en línea](https://red-sand-0da76971e.1.azurestaticapps.net/production).
+
+![Sprint 4, figura 2: Administrador: resumen y tendencias del periodo consultado, con 191800.5 kg procesados.](assets/Images%20Chapter%205/Sprint%204/03-reportes-tendencias.jpg)
+
+**Figura 2.** Administrador: resumen y tendencias del periodo consultado, con 191800.5 kg procesados. [Fuente en línea](https://red-sand-0da76971e.1.azurestaticapps.net/reports).
+
+![Sprint 4, figura 3: Tres reportes preexistentes y opciones de guardado y exportación.](assets/Images%20Chapter%205/Sprint%204/16-reportes-guardados.jpg)
+
+**Figura 3.** Tres reportes preexistentes y opciones de guardado y exportación. [Fuente en línea](https://red-sand-0da76971e.1.azurestaticapps.net/reports).
+
+![Sprint 4, figura 4: Técnico autenticado: inventario de seis máquinas con distribución de estados.](assets/Images%20Chapter%205/Sprint%204/05-maquinaria-tecnico.jpg)
+
+**Figura 4.** Técnico autenticado: inventario de seis máquinas con distribución de estados. [Fuente en línea](https://red-sand-0da76971e.1.azurestaticapps.net/assets/machinery).
+
+![Sprint 4, figura 5: Búsqueda de PUL-01: una pulidora requiere atención.](assets/Images%20Chapter%205/Sprint%204/06-maquinaria-busqueda.jpg)
+
+**Figura 5.** Búsqueda de PUL-01: una pulidora requiere atención. [Fuente en línea](https://red-sand-0da76971e.1.azurestaticapps.net/assets/machinery).
+
+![Sprint 4, figura 6: Historial de PUL-01: un preventivo, un correctivo y 95 minutos de parada registrados.](assets/Images%20Chapter%205/Sprint%204/07-historial-mantenimiento.jpg)
+
+**Figura 6.** Historial de PUL-01: un preventivo, un correctivo y 95 minutos de parada registrados. [Fuente en línea](https://red-sand-0da76971e.1.azurestaticapps.net/assets/maintenance?machineId=4).
+
+![Sprint 4, figura 7: Campos de registro correctivo. La apertura del formulario no acredita una creación exitosa.](assets/Images%20Chapter%205/Sprint%204/08-formulario-correctivo.jpg)
+
+**Figura 7.** Campos de registro correctivo. La apertura del formulario no acredita una creación exitosa. [Fuente en línea](https://red-sand-0da76971e.1.azurestaticapps.net/assets/maintenance/corrective/new?machineId=4).
+
+![Sprint 4, figura 8: Lecturas operativas del técnico; los límites son ilustrativos del entorno de demostración.](assets/Images%20Chapter%205/Sprint%204/09-monitoreo-tecnico.jpg)
+
+**Figura 8.** Lecturas operativas del técnico; los límites son ilustrativos del entorno de demostración. [Fuente en línea](https://red-sand-0da76971e.1.azurestaticapps.net/operational).
+
+![Sprint 4, figura 9: Estado sin alertas activas. Este resultado no sustituye el caso de reconocimiento de alerta.](assets/Images%20Chapter%205/Sprint%204/10-alertas-sin-resultados.jpg)
+
+**Figura 9.** Estado sin alertas activas. Este resultado no sustituye el caso de reconocimiento de alerta. [Fuente en línea](https://red-sand-0da76971e.1.azurestaticapps.net/operational).
+
+![Sprint 4, figura 10: Operador de producción: seis evaluaciones de calidad y promedios de composición y rendimiento.](assets/Images%20Chapter%205/Sprint%204/12-calidad-operador.jpg)
+
+**Figura 10.** Operador de producción: seis evaluaciones de calidad y promedios de composición y rendimiento. [Fuente en línea](https://red-sand-0da76971e.1.azurestaticapps.net/quality).
+
+![Sprint 4, figura 11: Operador de producción: seis registros de merma y filtros de consulta.](assets/Images%20Chapter%205/Sprint%204/13-merma-operador.jpg)
+
+**Figura 11.** Operador de producción: seis registros de merma y filtros de consulta. [Fuente en línea](https://red-sand-0da76971e.1.azurestaticapps.net/quality/waste).
+
+![Sprint 4, figura 12: Administrador: cinco usuarios del molino y sus roles.](assets/Images%20Chapter%205/Sprint%204/14-administracion-roles.jpg)
+
+**Figura 12.** Administrador: cinco usuarios del molino y sus roles. [Fuente en línea](https://red-sand-0da76971e.1.azurestaticapps.net/users).
+
+![Sprint 4, figura 13: Perfil activo y permisos visibles del administrador, sin modificar datos.](assets/Images%20Chapter%205/Sprint%204/15-perfil-administrador.jpg)
+
+**Figura 13.** Perfil activo y permisos visibles del administrador, sin modificar datos. [Fuente en línea](https://red-sand-0da76971e.1.azurestaticapps.net/profile).
+
+![Sprint 4, figura 14: Catálogo público de la SPA con Básico, Profesional y Empresarial.](assets/Images%20Chapter%205/Sprint%204/01-planes-publicos.jpg)
+
+**Figura 14.** Catálogo público de la SPA con Básico, Profesional y Empresarial. [Fuente en línea](https://red-sand-0da76971e.1.azurestaticapps.net/plans).
+
+[Registro de procedencia y verificación de las capturas](assets/Images%20Chapter%205/Sprint%204/capturas-manifest.json).
+
 ### 5.2.4.6. Services Documentation Evidence for Sprint Review
+
+La API publicada dispone de documentación OpenAPI y Scalar. Se ejecutó la consulta pública de planes y se obtuvo 200 OK con el catálogo real. La documentación y las respuestas visibles se conservan en las siguientes capturas.
+
+Fecha de las capturas: **1 de diciembre de 2026**.
+
+[Documentación desplegada](https://molinex-backend-appweb-vanguard-bkeyccezegcbc4ga.canadacentral-01.azurewebsites.net/scalar/v1).
+
+![Sprint 4, figura 15: Scalar: documentación y grupos del contrato REST publicado.](assets/Images%20Chapter%205/Sprint%204/22-scalar-openapi.jpg)
+
+**Figura 15.** Scalar: documentación y grupos del contrato REST publicado. [Fuente en línea](https://molinex-backend-appweb-vanguard-bkeyccezegcbc4ga.canadacentral-01.azurewebsites.net/scalar/v1).
+
+![Sprint 4, figura 16: Interacción real en Scalar: GET de planes, 200 OK y cuerpo JSON de Básico.](assets/Images%20Chapter%205/Sprint%204/23-scalar-respuesta-planes-200.jpg)
+
+**Figura 16.** Interacción real en Scalar: GET de planes, 200 OK y cuerpo JSON de Básico. [Fuente en línea](https://molinex-backend-appweb-vanguard-bkeyccezegcbc4ga.canadacentral-01.azurewebsites.net/scalar/v1).
+
+[Registro de procedencia y verificación de las capturas](assets/Images%20Chapter%205/Sprint%204/capturas-manifest.json).
+
 ### 5.2.4.7. Software Deployment Evidence for Sprint Review
+
+Se conservan evidencias actuales de la landing en GitHub Pages, del despliegue de la Web Application en Azure Static Web Apps y de los releases finales de landing v4.0.0, frontend v3.0.0 y backend v2.0.0. Las capturas acreditan el estado visible en la fecha de consulta.
+
+Fecha de las capturas: **1 de diciembre de 2026**.
+
+![Sprint 4, figura 17: Landing final en GitHub Pages, con acceso hacia la aplicación publicada.](assets/Images%20Chapter%205/Sprint%204/17-landing-desplegada.jpg)
+
+**Figura 17.** Landing final en GitHub Pages, con acceso hacia la aplicación publicada. [Fuente en línea](https://vanguard-app-web.github.io/molinex-website/).
+
+![Sprint 4, figura 18: Sección comercial de la landing, alimentada por el catálogo vigente.](assets/Images%20Chapter%205/Sprint%204/18-landing-catalogo.jpg)
+
+**Figura 18.** Sección comercial de la landing, alimentada por el catálogo vigente. [Fuente en línea](https://vanguard-app-web.github.io/molinex-website/#plans).
+
+![Sprint 4, figura 19: GitHub Actions: Azure Static Web Apps muestra Status Success para el merge final.](assets/Images%20Chapter%205/Sprint%204/26-frontend-despliegue-exitoso.jpg)
+
+**Figura 19.** GitHub Actions: Azure Static Web Apps muestra Status Success para el merge final. [Fuente en línea](https://github.com/Vanguard-app-web/molinex-webapp/actions/runs/46521373681).
+
+![Sprint 4, figura 20: GitHub Pages: build, reporte y deploy completados correctamente.](assets/Images%20Chapter%205/Sprint%204/28-landing-publicacion-exitosa.jpg)
+
+**Figura 20.** GitHub Pages: build, reporte y deploy completados correctamente. [Fuente en línea](https://github.com/Vanguard-app-web/molinex-website/actions/runs/46614964247).
+
+![Sprint 4, figura 21: Release publicado de la landing. Se conserva la versión visible en GitHub.](assets/Images%20Chapter%205/Sprint%204/39-landing-release-final.jpg)
+
+**Figura 21.** Release publicado de la landing. Se conserva la versión visible en GitHub. [Fuente en línea](https://github.com/Vanguard-app-web/molinex-website/releases).
+
+![Sprint 4, figura 22: Release publicado de la Web Application.](assets/Images%20Chapter%205/Sprint%204/40-frontend-release-final.jpg)
+
+**Figura 22.** Release publicado de la Web Application. [Fuente en línea](https://github.com/Vanguard-app-web/molinex-webapp/releases).
+
+![Sprint 4, figura 23: Release publicado del backend C#.](assets/Images%20Chapter%205/Sprint%204/41-backend-release-final.jpg)
+
+**Figura 23.** Release publicado del backend C#. [Fuente en línea](https://github.com/Vanguard-app-web/molinex-platform/releases).
+
+[Registro de procedencia y verificación de las capturas](assets/Images%20Chapter%205/Sprint%204/capturas-manifest.json).
+
 ### 5.2.4.8. Team Collaboration Insights during Sprint
+
+Las siguientes capturas de Contributors se obtuvieron después del cierre de releases, sobre main y con el periodo Last month. GitHub excluye merges en esta vista. Sus conteos corresponden al filtro mostrado y no se presentan como un total exclusivo del Sprint 4. Se conservan las contribuciones históricas de todos los autores visibles.
+
+Fecha de las capturas: **1 de diciembre de 2026**.
+
+![Sprint 4, figura 24: Frontend: rama main, filtro Last month y gráfica general.](assets/Images%20Chapter%205/Sprint%204/31-frontend-contributors-mes.jpg)
+
+**Figura 24.** Frontend: rama main, filtro Last month y gráfica general. [Fuente en línea](https://github.com/Vanguard-app-web/molinex-webapp/graphs/contributors?from=2026-10-31T05%3A00%3A00.000Z).
+
+![Sprint 4, figura 25: Frontend: contribuciones de Brayan, Luisa, Antony y Fabricio en el filtro mensual.](assets/Images%20Chapter%205/Sprint%204/32-frontend-contributors-cuatro.jpg)
+
+**Figura 25.** Frontend: contribuciones de Brayan, Luisa, Antony y Fabricio en el filtro mensual. [Fuente en línea](https://github.com/Vanguard-app-web/molinex-webapp/graphs/contributors?from=2026-10-31T05%3A00%3A00.000Z).
+
+![Sprint 4, figura 26: Backend: gráfica mensual de commits en main.](assets/Images%20Chapter%205/Sprint%204/33-backend-contributors-mes.jpg)
+
+**Figura 26.** Backend: gráfica mensual de commits en main. [Fuente en línea](https://github.com/Vanguard-app-web/molinex-platform/graphs/contributors?from=2026-10-31T05%3A00%3A00.000Z).
+
+![Sprint 4, figura 27: Backend: primeras tarjetas individuales de contribución.](assets/Images%20Chapter%205/Sprint%204/34-backend-contributors-parte1.jpg)
+
+**Figura 27.** Backend: primeras tarjetas individuales de contribución. [Fuente en línea](https://github.com/Vanguard-app-web/molinex-platform/graphs/contributors?from=2026-10-31T05%3A00%3A00.000Z).
+
+![Sprint 4, figura 28: Backend: continuación de tarjetas; se conserva el aporte histórico de Giovanni.](assets/Images%20Chapter%205/Sprint%204/35-backend-contributors-parte2.jpg)
+
+**Figura 28.** Backend: continuación de tarjetas; se conserva el aporte histórico de Giovanni. [Fuente en línea](https://github.com/Vanguard-app-web/molinex-platform/graphs/contributors?from=2026-10-31T05%3A00%3A00.000Z).
+
+![Sprint 4, figura 29: Landing: gráfica mensual después del cierre de release.](assets/Images%20Chapter%205/Sprint%204/36-landing-contributors-mes.jpg)
+
+**Figura 29.** Landing: gráfica mensual después del cierre de release. [Fuente en línea](https://github.com/Vanguard-app-web/molinex-website/graphs/contributors?from=2026-10-31T05%3A00%3A00.000Z).
+
+![Sprint 4, figura 30: Landing: tarjetas individuales de los primeros contribuidores.](assets/Images%20Chapter%205/Sprint%204/37-landing-contributors-parte1.jpg)
+
+**Figura 30.** Landing: tarjetas individuales de los primeros contribuidores. [Fuente en línea](https://github.com/Vanguard-app-web/molinex-website/graphs/contributors?from=2026-10-31T05%3A00%3A00.000Z).
+
+![Sprint 4, figura 31: Landing: continuación, incluida la tarjeta de Brayan.](assets/Images%20Chapter%205/Sprint%204/38-landing-contributors-parte2.jpg)
+
+**Figura 31.** Landing: continuación, incluida la tarjeta de Brayan. [Fuente en línea](https://github.com/Vanguard-app-web/molinex-website/graphs/contributors?from=2026-10-31T05%3A00%3A00.000Z).
+
+[Registro de procedencia y verificación de las capturas](assets/Images%20Chapter%205/Sprint%204/capturas-manifest.json).
 
 ## 5.3 Validation Interviews
 ### 5.3.1 Diseño de Entrevistas
