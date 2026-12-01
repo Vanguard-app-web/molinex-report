@@ -1,0 +1,57 @@
+@startuml
+left to right direction
+hide circle
+hide methods
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #486581
+skinparam nodesep 40
+skinparam ranksep 65
+skinparam classBorderColor #486581
+skinparam packageBorderColor #8296A8
+title Molinex - Operational Intelligence\nDatabase Diagram
+package "Operational Intelligence - MySQL" #F7FAFC {
+  entity "operational_readings" as operational_readings <<EF Core table>> #DCEEF8 {
+    {field} * id : bigint <<PK, AI>>
+    {field} * mill_id : bigint
+    {field} * machine_id : bigint
+    {field} * metric : varchar(40)
+    {field} * value : decimal(18,4)
+    {field} * unit : varchar(30)
+    {field} * minimum : decimal(18,4)
+    {field} * maximum : decimal(18,4)
+    {field} * anomalous : tinyint(1)
+    {field} * recorded_at : datetime(6)
+    {field} created_at : datetime(6)
+    {field} updated_at : datetime(6)
+    --
+    IDX (mill_id, recorded_at)
+  }
+  entity "operational_alerts" as operational_alerts <<EF Core table>> #DCEEF8 {
+    {field} * id : bigint <<PK, AI>>
+    {field} * mill_id : bigint
+    {field} * reading_id : bigint <<FK>>
+    {field} * machine_id : bigint
+    {field} * message : varchar(500)
+    {field} * status : varchar(30)
+    {field} * notification_status : varchar(30)
+    {field} created_at : datetime(6)
+    {field} updated_at : datetime(6)
+    --
+    IDX (reading_id)
+    IDX (mill_id, notification_status)
+  }
+}
+operational_readings ||--o{ operational_alerts : reading_id
+legend bottom
+|= Notation |= Meaning |
+| * | NOT NULL |
+| PK / FK | Primary key / foreign key |
+| AI / UQ / IDX | Auto increment / unique index / index |
+| Relationship lines | Physical foreign keys |
+endlegend
+@enduml

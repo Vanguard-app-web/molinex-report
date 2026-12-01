@@ -1,203 +1,607 @@
 @startuml
+title Identity and Access Management - Frontend Model
 left to right direction
-
-package "Application" {
-  class useIamStore <<Pinia Store>> {
-    +currentSession : AuthenticatedSession?
-    +users : User[]
-    +roles : Role[]
-    +permissions : Permission[]
-    +usersLoaded : boolean
-    +errors : string[]
-    +signIn(command : SignInCommand) : Promise<void>
-    +signUp(command : SignUpCommand) : Promise<void>
-    +signOut() : void
-    +fetchUsers() : Promise<void>
-    +assignRole(userId : UserId, role : Role) : Promise<void>
-    +updateProfile(userId : UserId, profile : UserProfile) : Promise<void>
+set namespaceSeparator none
+hide circle
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 26
+skinparam ranksep 34
+' Members are extracted from source declarations; no method bodies or field initializers are included.
+package "Presentation" #DCEEF8 {
+  ' iam/presentation/components/account-status-tag.vue
+  class "AccountStatusTag" as F95 <<Vue SFC / script setup>> {
+    + {field} props : { readonly status: string; }
+    + {field} appearance : { ACTIVE: { severity: string; icon: string; }; INACTIVE: { severity: string; icon: string; }; LOCKED: { severity: string; icon: string; }; }
+    + {field} style : ComputedRef<any>
+    + {field} props.status : string
   }
-  class SignInCommand <<Command>> {
-    +email : string
-    +password : string
+  ' iam/presentation/components/authentication-section.vue
+  class "AuthenticationSection" as F96 <<Vue SFC / script setup>> {
+    + {field} store : useIamStore
+    + {field} signingOut : Ref<boolean, boolean>
+    + {field} user : ComputedRef<any>
+    + {field} displayName : ComputedRef<any>
+    + signOut() : Promise<void>
   }
-  class SignUpCommand <<Command>> {
-    +email : string
-    +password : string
-    +fullName : string
+  ' iam/presentation/components/permission-list.vue
+  class "PermissionList" as F97 <<Vue SFC / script setup>> {
+    + {field} props.permissions : Array<any>
+    + {field} props.labelledBy : string
+  }
+  ' iam/presentation/components/role-tag.vue
+  class "RoleTag" as F98 <<Vue SFC / script setup>> {
+    + {field} props : { readonly role: string; }
+    + {field} appearance : { ADMINISTRATOR: { severity: string; icon: string; }; MAINTENANCE_TECHNICIAN: { severity: string; icon: string; }; PRODUCTION_OPERATOR: { severity: string; icon: string; }; }
+    + {field} style : ComputedRef<any>
+    + {field} props.role : string
+  }
+  ' iam/presentation/composables/use-access-control.js
+  class "use-access-control.js" as F99 <<Function module>> {
+    + useAccessControl() : { session: ComputedRef<any>; can: (permission: string) => any; canOffer: (location: RouteLocationRaw) => any; }
+  }
+  ' iam/presentation/composables/use-session-end-redirect.js
+  class "use-session-end-redirect.js" as F100 <<Function module>> {
+    + useSessionEndRedirect() : void
+  }
+  ' iam/presentation/views/access-denied.vue
+  class "AccessDenied" as F101 <<Vue SFC / script setup>> {
+    + {field} route : RouteLocationNormalizedLoadedGeneric
+    + {field} store : useIamStore
+    + {field} attemptedPath : string
+  }
+  ' iam/presentation/views/profile-view.vue
+  class "ProfileView" as F102 <<Vue SFC / script setup>> {
+    + {field} toast : ToastServiceMethods
+    + {field} store : useIamStore
+    + {field} currentUser : ShallowRef<any, any>
+    + {field} errors : Ref<{ operation: string; message: string; }[], { operation: string; message: string; }[]>
+    + {field} form : { fullName: string; jobTitle: string; phoneNumber: string; }
+    + {field} submitted : Ref<boolean, boolean>
+    + {field} saving : Ref<boolean, boolean>
+    + {field} saveErrors : ComputedRef<{ operation: string; message: string; }[]>
+    + phoneError() : string
+    + {field} fieldErrors : ComputedRef<{ fullName: string; jobTitle: string; phoneNumber: string; }>
+    + errorOf(field : any) : any
+    + fillFrom(user : any) : void
+    + save() : Promise<void>
+  }
+  ' iam/presentation/views/role-assignment-form.vue
+  class "RoleAssignmentForm" as F103 <<Vue SFC / script setup>> {
+    + {field} route : RouteLocationNormalizedLoadedGeneric
+    + {field} router : RouterClassic
+    + {field} toast : ToastServiceMethods
+    + {field} store : useIamStore
+    + {field} errors : Ref<{ operation: string; message: string; }[], { operation: string; message: string; }[]>
+    + {field} usersLoaded : Ref<boolean, boolean>
+    + {field} selectedType : Ref<any, any>
+    + {field} saving : Ref<boolean, boolean>
+    + {field} user : ComputedRef<any>
+    + {field} loadErrors : ComputedRef<{ operation: string; message: string; }[]>
+    + {field} saveErrors : ComputedRef<{ operation: string; message: string; }[]>
+    + {field} loading : ComputedRef<boolean>
+    + {field} missing : ComputedRef<boolean>
+    + {field} roleOptions : ComputedRef<{ value: "ADMINISTRATOR" | "MAINTENANCE_TECHNICIAN" | "PRODUCTION_OPERATOR"; label: string; }[]>
+    + {field} selectedRole : ComputedRef<Role>
+    + {field} unchanged : ComputedRef<boolean>
+    + save() : Promise<void>
+  }
+  ' iam/presentation/views/sign-in-form.vue
+  class "SignInForm" as F104 <<Vue SFC / script setup>> {
+    + {field} route : RouteLocationNormalizedLoadedGeneric
+    + {field} router : RouterClassic
+    + {field} toast : ToastServiceMethods
+    + {field} store : useIamStore
+    + {field} errors : Ref<{ operation: string; message: string; }[], { operation: string; message: string; }[]>
+    + {field} form : { email: string; password: string; }
+    + {field} submitted : Ref<boolean, boolean>
+    + {field} signingIn : Ref<boolean, boolean>
+    + {field} reason : ComputedRef<string | string[]>
+    + {field} signInErrors : ComputedRef<{ operation: string; message: string; }[]>
+    + {field} fieldErrors : ComputedRef<{ email: string; password: string; }>
+    + errorOf(field : any) : any
+    + signIn() : Promise<void>
+  }
+  ' iam/presentation/views/user-form.vue
+  class "UserForm" as F105 <<Vue SFC / script setup>> {
+    + {field} props : { readonly mode: string; }
+    + {field} route : RouteLocationNormalizedLoadedGeneric
+    + {field} router : RouterClassic
+    + {field} toast : ToastServiceMethods
+    + {field} store : useIamStore
+    + {field} errors : Ref<{ operation: string; message: string; }[], { operation: string; message: string; }[]>
+    + {field} usersLoaded : Ref<boolean, boolean>
+    + {field} isSignUp : boolean
+    + {field} isEdit : boolean
+    + {field} operation : "update-profile" | "sign-up" | "register-user"
+    + {field} form : { email: string; password: string; fullName: string; jobTitle: string; phoneNumber: string; role: "PRODUCTION_OPERATOR"; }
+    + {field} submitted : Ref<boolean, boolean>
+    + {field} saving : Ref<boolean, boolean>
+    + {field} userToEdit : ComputedRef<any>
+    + {field} saveErrors : ComputedRef<{ operation: string; message: string; }[]>
+    + {field} loadErrors : ComputedRef<{ operation: string; message: string; }[]>
+    + {field} roleOptions : ComputedRef<{ value: "ADMINISTRATOR" | "MAINTENANCE_TECHNICIAN" | "PRODUCTION_OPERATOR"; label: string; }[]>
+    + {field} selectedRole : ComputedRef<Role>
+    + {field} loadingUser : ComputedRef<boolean>
+    + {field} userMissing : ComputedRef<boolean>
+    + passwordError() : string
+    + phoneError() : string
+    + emailError() : string
+    + {field} fieldErrors : ComputedRef<{ jobTitle?: string; phoneNumber?: string; fullName: string; email?: string; password?: string; }>
+    + errorOf(field : any) : any
+    + fillFrom(user : any) : void
+    + save() : Promise<void>
+    + {field} props.mode : string
+  }
+  ' iam/presentation/views/user-list.vue
+  class "UserList" as F106 <<Vue SFC / script setup>> {
+    + {field} store : useIamStore
+    + {field} users : ShallowRef<any[], any[]>
+    + {field} errors : Ref<{ operation: string; message: string; }[], { operation: string; message: string; }[]>
+    + {field} usersLoaded : Ref<boolean, boolean>
+    + {field} search : Ref<string, string>
+    + {field} loadErrors : ComputedRef<{ operation: string; message: string; }[]>
+    + {field} rows : ComputedRef<{ id: any; fullName: any; email: any; jobTitle: any; role: any; status: any; }[]>
+    + {field} filteredRows : ComputedRef<{ id: any; fullName: any; email: any; jobTitle: any; role: any; status: any; }[]>
+    + {field} activeCount : ComputedRef<number>
   }
 }
-
-package "Domain Model" {
-  class User <<Aggregate Root>> {
-    -#id : UserId
-    -#email : EmailAddress
-    -#profile : UserProfile
-    -#role : Role
-    -#status : AccountStatus
-    +id : UserId
-    +email : EmailAddress
-    +profile : UserProfile
-    +role : Role
-    +status : AccountStatus
-    +assignRole(role : Role) : void
-    +updateProfile(profile : UserProfile) : void
+package "Application" #EAF3F8 {
+  ' iam/application/iam.store.js
+  class "useIamStore" as F61 <<Pinia setup store>> {
+    + {field} currentSession : ShallowRef<any, any>
+    + {field} currentUser : ShallowRef<any, any>
+    + {field} users : ShallowRef<any[], any[]>
+    + {field} usersLoaded : Ref<boolean, boolean>
+    + {field} errors : Ref<{ operation: string; message: string; }[], { operation: string; message: string; }[]>
+    + {field} sessionEndReason : Ref<any, any>
+    + {field} roles : ComputedRef<Role[]>
+    + {field} permissions : ComputedRef<("MANAGE_USERS" | "MANAGE_PRODUCTION" | "MANAGE_MAINTENANCE" | "VIEW_OPERATIONAL_INFORMATION" | "VIEW_REPORTS")[]>
+    + {field} isAuthenticated : ComputedRef<any>
+    - {field} usersById : ComputedRef<Map<any, any>>
+    - {field} restoration : any
+    - addErrors(operation : any, messages : any) : void
+    + clearErrors(operation : any) : void
+    + hasErrors(operation : any) : boolean
+    + hasPermission(permission : string) : any
+    + userById(id : any) : any
+    - clearSession(reason? : any) : void
+    - replaceUser(user : any) : void
+    + restoreSession() : any
+    + signIn(command : SignInCommand) : Promise<AuthenticatedSession>
+    + signUp(command : SignUpCommand) : Promise<User>
+    + signOut() : Promise<void>
+    + fetchUsers() : Promise<void>
+    + registerUser(command : RegisterUserCommand) : Promise<User>
+    + assignRole(userId : UserId, role : Role) : Promise<User>
+    + updateProfile(userId : UserId, profile : UserProfile) : Promise<User>
   }
-  class UserId <<Value Object>> {
-    -#value : string
+  ' iam/application/register-user.command.js
+  class "RegisterUserCommand" as F62 {
+    + constructor({email, password, fullName, jobTitle = '', phoneNumber = '', role} : { email: string; password: string; fullName: string; jobTitle?: string; phoneNumber?: string; role: string; })
   }
-  class EmailAddress <<Value Object>> {
-    -#value : string
-    +isValid() : boolean
+  ' iam/application/sign-in.command.js
+  class "SignInCommand" as F63 {
+    + constructor({email, password} : { email: string; password: string; })
   }
-  class FullName <<Value Object>> {
-    -#value : string
+  ' iam/application/sign-up.command.js
+  class "SignUpCommand" as F64 {
+    + constructor({email, password, fullName} : { email: string; password: string; fullName: string; })
   }
-  class JobTitle <<Value Object>> {
-    -#value : string
+}
+package "Domain" #E8F4D4 {
+  ' iam/domain/model/access-token.js
+  class "AccessToken" as F65 <<Value Object>> {
+    - {field} value : string
+    + constructor(value : string)
+    + {field} value : string {get}
+    + toString() : string
+    + toJSON() : string
   }
-  class PhoneNumber <<Value Object>> {
-    -#value : string
+  ' iam/domain/model/account-status.js
+  enum "AccountStatus" as F66 <<JavaScript enum object>> {
+    ACTIVE
+    INACTIVE
+    LOCKED
   }
-  class UserProfile <<Value Object>> {
-    -#fullName : FullName
-    -#jobTitle : JobTitle
-    -#phoneNumber : PhoneNumber
+  ' iam/domain/model/account-status.js
+  class "account-status.js" as F67 <<Function module>> {
+    + isAccountStatus(value : unknown) : boolean
   }
-  class Role <<Value Object>> {
-    -#type : RoleType
-    -#permissions : Permission[]
-    +allows(permission : Permission) : boolean
+  ' iam/domain/model/authenticated-session.js
+  class "AuthenticatedSession" as F68 <<Value Object>> {
+    - {field} userId : UserId
+    - {field} token : AccessToken
+    - {field} role : Role
+    + constructor({userId, token, role} : { userId: UserId; token: AccessToken; role: Role; })
+    + {field} userId : UserId {get}
+    + {field} token : AccessToken {get}
+    + {field} role : Role {get}
+    + isAuthenticated() : boolean
+    + allows(permission : string) : boolean
+    + withRole(role : Role) : AuthenticatedSession
   }
-  class AuthenticatedSession <<Value Object>> {
-    -#userId : UserId
-    -#token : AccessToken
-    -#role : Role
-    +isAuthenticated() : boolean
+  ' iam/domain/model/email-address.js
+  class "EmailAddress" as F69 <<Value Object>> {
+    + {field} {static} MAX_LENGTH : number
+    - {field} {static} PATTERN : RegExp
+    - {field} value : string
+    + constructor(value : string)
+    + {static} isValid(value : unknown) : boolean
+    + {field} value : string {get}
+    + isValid() : boolean
+    + equals(other : EmailAddress) : boolean
+    + toString() : string
   }
-  class AccessToken <<Value Object>> {
-    -#value : string
+  ' iam/domain/model/full-name.js
+  class "FullName" as F70 <<Value Object>> {
+    + {field} {static} MAX_LENGTH : number
+    - {field} value : string
+    + constructor(value : string)
+    + {field} value : string {get}
+    + toString() : string
   }
-  enum RoleType <<Enumeration>> {
-    ADMINISTRATOR
-    MAINTENANCE_TECHNICIAN
-    PRODUCTION_OPERATOR
+  ' iam/domain/model/job-title.js
+  class "JobTitle" as F71 <<Value Object>> {
+    + {field} {static} MAX_LENGTH : number
+    - {field} value : string
+    + constructor(value? : string)
+    + {field} value : string {get}
+    + isEmpty() : boolean
+    + toString() : string
   }
-  enum Permission <<Enumeration>> {
+  ' iam/domain/model/permission.js
+  enum "Permission" as F72 <<JavaScript enum object>> {
     MANAGE_USERS
     MANAGE_PRODUCTION
     MANAGE_MAINTENANCE
     VIEW_OPERATIONAL_INFORMATION
     VIEW_REPORTS
   }
-  enum AccountStatus <<Enumeration>> {
-    ACTIVE
-    INACTIVE
-    LOCKED
+  ' iam/domain/model/permission.js
+  class "permission.js" as F73 <<Function module>> {
+    + isPermission(value : unknown) : boolean
+  }
+  ' iam/domain/model/phone-number.js
+  class "PhoneNumber" as F74 <<Value Object>> {
+    - {field} {static} CHARACTERS : RegExp
+    - {field} value : string
+    + constructor(value? : string)
+    + {static} isValid(value : unknown) : boolean
+    + {field} value : string {get}
+    + isEmpty() : boolean
+    + toString() : string
+  }
+  ' iam/domain/model/role-permissions.js
+  class "rolePermissions" as F75 <<JavaScript object>> {
+    + {field} [RoleType.ADMINISTRATOR] : readonly ("MANAGE_USERS" | "VIEW_OPERATIONAL_INFORMATION" | "VIEW_REPORTS")[]
+    + {field} [RoleType.MAINTENANCE_TECHNICIAN] : readonly ("MANAGE_MAINTENANCE" | "VIEW_OPERATIONAL_INFORMATION")[]
+    + {field} [RoleType.PRODUCTION_OPERATOR] : readonly ("MANAGE_PRODUCTION" | "VIEW_OPERATIONAL_INFORMATION")[]
+  }
+  ' iam/domain/model/role-type.js
+  enum "RoleType" as F76 <<JavaScript enum object>> {
+    ADMINISTRATOR
+    MAINTENANCE_TECHNICIAN
+    PRODUCTION_OPERATOR
+  }
+  ' iam/domain/model/role-type.js
+  class "role-type.js" as F77 <<Function module>> {
+    + isRoleType(value : unknown) : boolean
+  }
+  ' iam/domain/model/role.js
+  class "Role" as F78 <<Value Object>> {
+    - {field} type : string
+    - {field} permissions : readonly string[]
+    + constructor(type : string, permissions : string[])
+    + {static} of(type : string) : Role
+    + {static} fromResource(type : string, permissions : string[]) : Role
+    + {field} type : string {get}
+    + {field} permissions : readonly string[] {get}
+    + allows(permission : string) : boolean
+    + equals(other : Role) : boolean
+  }
+  ' iam/domain/model/user-id.js
+  class "UserId" as F79 <<Value Object>> {
+    - {field} value : string
+    + constructor(value : string | number)
+    + {field} value : string {get}
+    + equals(other : UserId) : boolean
+    + toString() : string
+  }
+  ' iam/domain/model/user-profile.js
+  class "UserProfile" as F80 <<Value Object>> {
+    - {field} fullName : FullName
+    - {field} jobTitle : JobTitle
+    - {field} phoneNumber : PhoneNumber
+    + constructor({fullName, jobTitle = new JobTitle(), phoneNumber = new PhoneNumber()} : { fullName: FullName; jobTitle?: JobTitle; phoneNumber?: PhoneNumber; })
+    + {field} fullName : FullName {get}
+    + {field} jobTitle : JobTitle {get}
+    + {field} phoneNumber : PhoneNumber {get}
+  }
+  ' iam/domain/model/user.entity.js
+  class "User" as F81 <<Aggregate Root>> {
+    - {field} id : UserId
+    - {field} email : EmailAddress
+    - {field} profile : UserProfile
+    - {field} role : Role
+    - {field} status : string
+    + constructor({id, email, profile, role, status} : { id: UserId; email: EmailAddress; profile: UserProfile; role: Role; status: string; })
+    + {field} id : UserId {get}
+    + {field} email : EmailAddress {get}
+    + {field} profile : UserProfile {get}
+    + {field} role : Role {get}
+    + {field} status : string {get}
+    + assignRole(role : Role) : void
+    + updateProfile(profile : UserProfile) : void
   }
 }
-
-package "Infrastructure" {
-  class IamApi <<HTTP Adapter>> {
-    -#signInEndpoint : BaseEndpoint
-    -#signUpEndpoint : BaseEndpoint
-    -#usersEndpoint : BaseEndpoint
-    -#profileEndpoint : BaseEndpoint
-    +signIn(request : SignInRequest) : Promise<SignInResource>
-    +signUp(request : SignUpRequest) : Promise<UserResource>
-    +getUsers() : Promise<UserResource[]>
-    +updateProfile(resource : UserResource) : Promise<UserResource>
+package "Infrastructure" #F0E6FA {
+  ' iam/infrastructure/access-rules.js
+  class "access-rules.js" as F82 <<Function module>> {
+    + canActivate(meta : Record<string, unknown>, session : AuthenticatedSession) : boolean
+    + protectModuleRoutes(moduleRoutes : RouteRecordRaw[], managePermission : string) : object
+    + landingRoute(session : AuthenticatedSession) : string | RouteLocationAsRelativeGeneric | RouteLocationAsPathGeneric
+    + safeRedirectPath(value : unknown) : string
   }
-  class SignInAssembler <<Assembler>> {
-    +{static} toRequest(command : SignInCommand) : SignInRequest
-    +{static} toSession(resource : SignInResource) : AuthenticatedSession
+  ' iam/infrastructure/assemblers/sign-in.assembler.js
+  interface "SignInRequest" as F83 <<JSDoc contract>> {
+    + {field} email : string
+    + {field} password : string
   }
-  class SignUpAssembler <<Assembler>> {
-    +{static} toRequest(command : SignUpCommand) : SignUpRequest
-    +{static} toEntity(resource : UserResource) : User
+  ' iam/infrastructure/assemblers/sign-in.assembler.js
+  interface "SignInResource" as F84 <<JSDoc contract>> {
+    + {field} userId : string
+    + {field} token : string
+    + {field} role : string
+    + {field} permissions : string[]
   }
-  class UserAssembler <<Assembler>> {
-    +{static} toEntity(resource : UserResource) : User
-    +{static} toResource(entity : User) : UserResource
-    +{static} toEntities(response) : User[]
+  ' iam/infrastructure/assemblers/sign-in.assembler.js
+  class "SignInAssembler" as F85 <<Assembler>> {
+    + {static} toRequest(command : SignInCommand) : SignInRequest
+    + {static} toSession(resource : SignInResource) : AuthenticatedSession
   }
-  interface SignInRequest <<Resource>> <<(R,#FF7700)>> {
-    +email : string
-    +password : string
+  ' iam/infrastructure/assemblers/sign-up.assembler.js
+  interface "SignUpRequest" as F86 <<JSDoc contract>> {
+    + {field} email : string
+    + {field} password : string
+    + {field} fullName : string
   }
-  interface SignUpRequest <<Resource>> <<(R,#FF7700)>> {
-    +email : string
-    +password : string
-    +fullName : string
+  ' iam/infrastructure/assemblers/sign-up.assembler.js
+  class "SignUpAssembler" as F87 <<Assembler>> {
+    + {static} toRequest(command : SignUpCommand) : SignUpRequest
+    + {static} toEntity(resource : UserResource) : User
   }
-  interface SignInResource <<Resource>> <<(R,#FF7700)>> {
-    +userId : string
-    +token : string
-    +role : string
-    +permissions : string[]
+  ' iam/infrastructure/assemblers/user.assembler.js
+  interface "UserResource" as F88 <<JSDoc contract>> {
+    + {field} id : string
+    + {field} email : string
+    + {field} fullName : string
+    + {field} jobTitle : string
+    + {field} phoneNumber : string
+    + {field} role : string
+    + {field} permissions : string[]
+    + {field} status : string
   }
-  interface UserResource <<Resource>> <<(R,#FF7700)>> {
-    +id : string
-    +email : string
-    +fullName : string
-    +jobTitle : string
-    +phoneNumber : string
-    +role : string
-    +permissions : string[]
-    +status : string
+  ' iam/infrastructure/assemblers/user.assembler.js
+  interface "RegisterUserRequest" as F89 <<JSDoc contract>> {
+    + {field} email : string
+    + {field} password : string
+    + {field} fullName : string
+    + {field} jobTitle : string
+    + {field} phoneNumber : string
+    + {field} role : string
   }
-  class TokenStorage <<Storage Adapter>> {
-    +save(token : AccessToken) : void
-    +get() : AccessToken?
-    +clear() : void
+  ' iam/infrastructure/assemblers/user.assembler.js
+  class "UserAssembler" as F90 <<Assembler>> {
+    + {static} toEntity(resource : UserResource) : User
+    + {static} toResource(entity : User) : UserResource
+    + {static} toEntities(response : AxiosResponse<any, any, any, any>) : User[]
+    + {static} toRegisterRequest(command : RegisterUserCommand) : RegisterUserRequest
   }
-  class authenticationGuard <<Router Guard>> {
-    +canActivate() : boolean
+  ' iam/infrastructure/authentication.guard.js
+  class "authentication.guard.js" as F91 <<Function module>> {
+    + authenticationGuard(to : RouteLocationNormalizedGeneric) : Promise<string | true | RouteLocationAsRelativeGeneric | RouteLocationAsPathGeneric>
   }
-  class iamInterceptor <<HTTP Interceptor>> {
-    +onRequest(config) : object
+  ' iam/infrastructure/iam-api.js
+  class "IamApi" as F92 <<API Client>> {
+    - {field} signInEndpoint : BaseEndpoint
+    - {field} signUpEndpoint : BaseEndpoint
+    - {field} signOutEndpoint : BaseEndpoint
+    - {field} usersEndpoint : BaseEndpoint
+    - {field} profileEndpoint : BaseEndpoint
+    + constructor()
+    + signIn(request : SignInRequest) : Promise<AxiosResponse<any, any, {}, any>>
+    + signUp(request : SignUpRequest) : Promise<AxiosResponse<any, any, {}, any>>
+    + signOut() : Promise<AxiosResponse<any, any, {}, any>>
+    + getUsers() : Promise<AxiosResponse<any, any, {}, any>>
+    + createUser(request : object) : Promise<AxiosResponse<any, any, {}, any>>
+    + updateUser(id : string, resource : UserResource) : Promise<AxiosResponse<any, any, {}, any>>
+    + assignRole(id : string, role : string) : Promise<AxiosResponse<any, { role: string; }, {}, any>>
+    + getProfile() : Promise<AxiosResponse<any, any, {}, any>>
+    + updateProfile(resource : UserResource) : Promise<AxiosResponse<any, UserResource, {}, any>>
+  }
+  ' iam/infrastructure/iam-interceptor.js
+  class "iamInterceptor" as F93 <<JavaScript object>> {
+    + {field} onRequest : (config: InternalAxiosRequestConfig) => InternalAxiosRequestConfig<any, any>
+    + {field} onResponseError : (error: AxiosError) => void
+    + {field} setUnauthorizedListener : (listener: (() => void) | null) => void
+  }
+  ' iam/infrastructure/token-storage.js
+  class "TokenStorage" as F94 {
+    - {field} memoryToken : null
+    + save(token : AccessToken) : void
+    + get() : AccessToken
+    + clear() : void
   }
 }
-
-package "Shared Kernel (reference)" {
-  class BaseApi <<Shared Infrastructure>>
-  class BaseEndpoint <<Shared Infrastructure>>
+package "Shared Components (external)" #FFF4D6 {
+  ' shared/infrastructure/api-error-handler.js
+  class "ApiErrorHandler" as F176 <<API Client>> {
+    + {static} toMessages(error : unknown) : string[]
+  }
+  ' shared/infrastructure/base-api.js
+  class "BaseApi" as F177 <<API Client>> {
+    - {field} http : AxiosInstance
+    + constructor()
+    + {field} http : AxiosInstance {get}
+    - configureInterceptors() : void
+  }
+  ' shared/infrastructure/base-endpoint.js
+  class "BaseEndpoint" as F178 <<API Client>> {
+    + constructor(baseApi : BaseApi, endpointPath : string)
+    + getAll() : Promise<AxiosResponse<any, any, {}, any>>
+    + getById(id : any) : Promise<AxiosResponse<any, any, {}, any>>
+    + create(resource : any) : Promise<AxiosResponse<any, any, {}, any>>
+    + update(id : any, resource : any) : Promise<AxiosResponse<any, any, {}, any>>
+    + delete(id : any) : Promise<AxiosResponse<any, any, {}, any>>
+  }
 }
-
-useIamStore o-- User
-useIamStore o-- AuthenticatedSession
-useIamStore ..> IamApi
-useIamStore ..> SignInAssembler
-useIamStore ..> SignUpAssembler
-useIamStore ..> UserAssembler
-useIamStore ..> TokenStorage
-useIamStore ..> SignInCommand : handles
-useIamStore ..> SignUpCommand : handles
-SignInAssembler ..> SignInCommand : uses
-SignInAssembler ..> SignInRequest : creates
-SignInAssembler ..> SignInResource : uses
-SignInAssembler ..> AuthenticatedSession : creates
-SignUpAssembler ..> SignUpCommand : uses
-SignUpAssembler ..> SignUpRequest : creates
-SignUpAssembler ..> UserResource : uses
-SignUpAssembler ..> User : creates
-UserAssembler ..> UserResource : maps
-UserAssembler ..> User : maps
-User *-- UserId
-User *-- EmailAddress
-User *-- UserProfile
-User *-- Role
-User --> AccountStatus
-UserProfile *-- FullName
-UserProfile *-- JobTitle
-UserProfile *-- PhoneNumber
-Role *-- RoleType
-Role *-- Permission
-AuthenticatedSession *-- UserId : references by identity
-AuthenticatedSession *-- AccessToken
-AuthenticatedSession *-- Role
-IamApi --|> BaseApi
-IamApi *-- BaseEndpoint
-authenticationGuard ..> useIamStore
-iamInterceptor ..> TokenStorage
+package "Commercial Engagement (external)" #FFF4D6 {
+  ' commercial-engagement/application/subscription.store.js
+  class "useSubscriptionStore" as F31 <<Pinia setup store>> {
+    - {field} api : SubscriptionApi
+    + {field} access : Ref<any, any>
+    + {field} owner : Ref<any, any>
+    + {field} loaded : Ref<boolean, boolean>
+    + {field} busy : Ref<boolean, boolean>
+    + {field} error : Ref<string, string>
+    + {field} active : ComputedRef<boolean>
+    - {field} checked : number
+    - {field} generation : number
+    - {field} loading : any
+    + clear() : void
+    + load(userId : any, force? : boolean) : any
+  }
+  ' commercial-engagement/domain/model/subscription-access.js
+  class "subscription-access.js" as F46 <<Function module>> {
+    + featureForPath(path : any) : any
+    + allowsFeature(subscription : any, feature : any) : any
+  }
+}
+F61 ..> F92
+F61 ..> F85
+F61 ..> F87
+F61 ..> F90
+F61 ..> F93
+F61 ..> F68
+F61 ..> F81
+F61 ..> F78
+F61 ..> F176
+F68 ..> F79
+F68 ..> F65
+F68 ..> F78
+F75 ..> F76
+F75 ..> F72
+F78 ..> F77
+F78 ..> F73
+F78 ..> F75
+F80 ..> F70
+F80 ..> F71
+F80 ..> F74
+F81 ..> F79
+F81 ..> F69
+F81 ..> F80
+F81 ..> F78
+F81 ..> F67
+F82 ..> F72
+F82 ..> F76
+F83 ..> F68
+F83 ..> F65
+F83 ..> F78
+F83 ..> F79
+F84 ..> F68
+F84 ..> F65
+F84 ..> F78
+F84 ..> F79
+F85 ..> F83
+F85 ..> F84
+F85 ..> F68
+F85 ..> F65
+F85 ..> F78
+F85 ..> F79
+F86 ..> F90
+F87 ..> F86
+F87 ..> F88
+F87 ..> F90
+F88 ..> F81
+F88 ..> F79
+F88 ..> F69
+F88 ..> F70
+F88 ..> F71
+F88 ..> F74
+F88 ..> F80
+F88 ..> F78
+F89 ..> F81
+F89 ..> F79
+F89 ..> F69
+F89 ..> F70
+F89 ..> F71
+F89 ..> F74
+F89 ..> F80
+F89 ..> F78
+F90 ..> F88
+F90 ..> F89
+F90 ..> F81
+F90 ..> F79
+F90 ..> F69
+F90 ..> F70
+F90 ..> F71
+F90 ..> F74
+F90 ..> F80
+F90 ..> F78
+F91 ..> F61
+F91 ..> F82
+F91 ..> F31
+F91 ..> F46
+F92 ..> F83
+F92 ..> F86
+F92 ..> F88
+F92 --|> F177
+F92 ..> F178
+F94 ..> F65
+F95 ..> F66
+F96 ..> F61
+F96 ..> F98
+F98 ..> F76
+F99 ..> F61
+F99 ..> F82
+F99 ..> F31
+F99 ..> F46
+F100 ..> F61
+F101 ..> F61
+F102 ..> F61
+F102 ..> F70
+F102 ..> F71
+F102 ..> F74
+F102 ..> F80
+F102 ..> F97
+F102 ..> F98
+F102 ..> F95
+F103 ..> F61
+F103 ..> F78
+F103 ..> F97
+F103 ..> F98
+F103 ..> F95
+F104 ..> F61
+F104 ..> F63
+F104 ..> F69
+F105 ..> F61
+F105 ..> F64
+F105 ..> F62
+F105 ..> F69
+F105 ..> F70
+F105 ..> F71
+F105 ..> F74
+F105 ..> F80
+F105 ..> F78
+F105 ..> F76
+F105 ..> F97
+F106 ..> F61
+F106 ..> F66
+F106 ..> F98
+F106 ..> F95
 @enduml
-

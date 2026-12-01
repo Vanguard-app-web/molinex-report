@@ -1,142 +1,65 @@
 @startuml
+title Reporting and Analytics - Frontend Model
 left to right direction
-
-package "Application" {
-  class useReportingStore <<Pinia Store>> {
-    +summary : OperationalSummary?
-    +productionRows : ReportRow[]
-    +maintenanceRows : ReportRow[]
-    +trend : OperationalTrend?
-    +period : DateRange?
-    +errors : string[]
-    +fetchSummary(period : DateRange) : Promise<void>
-    +fetchProductionReport(period : DateRange) : Promise<void>
-    +fetchMaintenanceReport(period : DateRange) : Promise<void>
-    +fetchTrend(indicator : MetricName, period : DateRange) : Promise<void>
+set namespaceSeparator none
+hide circle
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 26
+skinparam ranksep 34
+' Members are extracted from source declarations; no method bodies or field initializers are included.
+package "Presentation" #DCEEF8 {
+  ' reporting-and-analytics/presentation/report-overview.vue
+  class "ReportOverview" as F172 <<Vue SFC / script setup>> {
+    + {field} store : useReportStore
+    + {field} filters : Ref<any, any>
+    + {field} today : Date
+    + {field} firstDay : Date
+    + {field} from : Ref<string, string>
+    + {field} to : Ref<string, string>
+    + {field} trendMaximum : ComputedRef<any>
+    + period() : string[]
+    + refresh() : Promise<void>
+    + generate() : Promise<void>
+    + download() : void
   }
 }
-
-package "Domain Model" {
-  class DateRange <<Value Object>> {
-    -#start : Date
-    -#end : Date
-    +isValid() : boolean
-  }
-  class MetricName <<Value Object>> {
-    -#value : string
-  }
-  class MetricAmount <<Value Object>> {
-    -#value : number
-  }
-  class UnitSymbol <<Value Object>> {
-    -#value : string
-  }
-  class MetricValue <<Value Object>> {
-    -#name : MetricName
-    -#value : MetricAmount
-    -#unit : UnitSymbol
-    -#measuredAt : Date
-  }
-  class ReportDimension <<Value Object>> {
-    -#name : string
-    -#value : string
-  }
-  class ReportRow <<Value Object>> {
-    -#dimensions : ReportDimension[]
-    -#metrics : MetricValue[]
-  }
-  class TrendPoint <<Value Object>> {
-    -#recordedAt : Date
-    -#value : MetricAmount
-  }
-  class OperationalSummary <<Read Model>> {
-    +period : DateRange
-    +metrics : MetricValue[]
-  }
-  class ProductionReport <<Read Model>> {
-    +period : DateRange
-    +rows : ReportRow[]
-  }
-  class MaintenanceReport <<Read Model>> {
-    +period : DateRange
-    +rows : ReportRow[]
-  }
-  class OperationalTrend <<Read Model>> {
-    +indicator : MetricName
-    +period : DateRange
-    +points : TrendPoint[]
+package "Application" #EAF3F8 {
+  ' reporting-and-analytics/application/report.store.js
+  class "useReportStore" as F170 <<Pinia setup store>> {
+    - {field} api : ReportApi
+    + {field} summary : Ref<any, any>
+    + {field} reports : Ref<any[], any[]>
+    + {field} busy : Ref<boolean, boolean>
+    + {field} error : Ref<string, string>
+    - run(work : any) : Promise<void>
+    - load(from : any, to : any) : Promise<void>
+    + refresh(from : any, to : any) : Promise<void>
+    + generate(from : any, to : any) : Promise<void>
   }
 }
-
-package "Infrastructure" {
-  class ReportingApi <<HTTP Adapter>> {
-    -#summaryEndpoint : BaseEndpoint
-    -#reportsEndpoint : BaseEndpoint
-    -#trendsEndpoint : BaseEndpoint
-    +getSummary(period : DateRange) : Promise<OperationalSummaryResource>
-    +getProductionReport(period : DateRange) : Promise<ReportResource>
-    +getMaintenanceReport(period : DateRange) : Promise<ReportResource>
-    +getTrend(indicator : MetricName, period : DateRange) : Promise<OperationalTrendResource>
-  }
-  class OperationalSummaryAssembler <<Assembler>> {
-    +{static} toModel(resource : OperationalSummaryResource) : OperationalSummary
-  }
-  class ReportAssembler <<Assembler>> {
-    +{static} toProductionReport(resource : ReportResource) : ProductionReport
-    +{static} toMaintenanceReport(resource : ReportResource) : MaintenanceReport
-  }
-  class OperationalTrendAssembler <<Assembler>> {
-    +{static} toModel(resource : OperationalTrendResource) : OperationalTrend
-  }
-  interface OperationalSummaryResource <<Resource>> <<(R,#FF7700)>> {
-    +start : string
-    +end : string
-    +metrics : object[]
-  }
-  interface ReportResource <<Resource>> <<(R,#FF7700)>> {
-    +start : string
-    +end : string
-    +rows : object[]
-  }
-  interface OperationalTrendResource <<Resource>> <<(R,#FF7700)>> {
-    +indicator : string
-    +start : string
-    +end : string
-    +points : object[]
+package "Infrastructure" #F0E6FA {
+  ' reporting-and-analytics/infrastructure/report-api.js
+  class "ReportApi" as F171 <<API Client>> {
+    + summary(from : any, to : any) : Promise<AxiosResponse<any, any, {}, { from: any; to: any; }>>
+    + list() : Promise<AxiosResponse<any, any, {}, any>>
+    + generate(from : any, to : any) : Promise<AxiosResponse<any, { from: any; to: any; }, {}, any>>
   }
 }
-
-package "Shared Kernel (reference)" {
-  class BaseApi <<Shared Infrastructure>>
-  class BaseEndpoint <<Shared Infrastructure>>
+package "Shared Components (external)" #FFF4D6 {
+  ' shared/infrastructure/base-api.js
+  class "BaseApi" as F177 <<API Client>> {
+    - {field} http : AxiosInstance
+    + constructor()
+    + {field} http : AxiosInstance {get}
+    - configureInterceptors() : void
+  }
 }
-
-useReportingStore o-- OperationalSummary
-useReportingStore o-- ReportRow
-useReportingStore o-- OperationalTrend
-useReportingStore ..> ReportingApi
-OperationalSummary *-- DateRange
-OperationalSummary *-- MetricValue
-ProductionReport *-- DateRange
-ProductionReport *-- ReportRow
-MaintenanceReport *-- DateRange
-MaintenanceReport *-- ReportRow
-OperationalTrend *-- MetricName
-OperationalTrend *-- DateRange
-OperationalTrend *-- TrendPoint
-MetricValue *-- MetricName
-MetricValue *-- MetricAmount
-MetricValue *-- UnitSymbol
-ReportRow *-- ReportDimension
-ReportRow *-- MetricValue
-ReportingApi --|> BaseApi
-ReportingApi *-- BaseEndpoint
-OperationalSummaryAssembler ..> OperationalSummaryResource
-OperationalSummaryAssembler ..> OperationalSummary : builds
-ReportAssembler ..> ReportResource
-ReportAssembler ..> ProductionReport : builds
-ReportAssembler ..> MaintenanceReport : builds
-OperationalTrendAssembler ..> OperationalTrendResource
-OperationalTrendAssembler ..> OperationalTrend : builds
+F170 ..> F171
+F171 --|> F177
+F172 ..> F170
 @enduml
-

@@ -1,0 +1,49 @@
+@startuml
+left to right direction
+hide circle
+hide methods
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #486581
+skinparam nodesep 40
+skinparam ranksep 65
+skinparam classBorderColor #486581
+skinparam packageBorderColor #8296A8
+title Molinex - Identity and Access Management\nDatabase Diagram
+package "Identity and Access Management - MySQL" #F7FAFC {
+  entity "rice_mills" as rice_mills <<EF Core table>> #DCEEF8 {
+    {field} * id : bigint <<PK>>
+    {field} * name : varchar(150)
+    {field} * location : varchar(200)
+    {field} created_at : datetime(6)
+    {field} updated_at : datetime(6)
+  }
+  entity "users" as users <<EF Core table>> #DCEEF8 {
+    {field} * id : bigint <<PK, AI>>
+    {field} * mill_id : bigint
+    {field} * email : varchar(254)
+    {field} * password_hash : varchar(100)
+    {field} * full_name : varchar(150)
+    {field} * job_title : varchar(100)
+    {field} * phone_number : varchar(30)
+    {field} * role : varchar(50)
+    {field} * active : tinyint(1)
+    {field} * token_version : int
+    {field} created_at : datetime(6)
+    {field} updated_at : datetime(6)
+    --
+    UQ (email)
+  }
+}
+legend bottom
+|= Notation |= Meaning |
+| * | NOT NULL |
+| PK / FK | Primary key / foreign key |
+| AI / UQ / IDX | Auto increment / unique index / index |
+| Relationship lines | Physical foreign keys |
+endlegend
+@enduml

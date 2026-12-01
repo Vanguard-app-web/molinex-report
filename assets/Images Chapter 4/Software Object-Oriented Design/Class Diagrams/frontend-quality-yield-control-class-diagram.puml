@@ -1,210 +1,427 @@
 @startuml
+title Quality and Yield Control - Frontend Model
 left to right direction
-
-package "Application" {
-  class useQualityStore <<Pinia Store>> {
-    +assessments : QualityAssessment[]
-    +wasteRecords : WasteRecord[]
-    +indicators : YieldIndicator[]
-    +composition : RiceComposition?
-    +comparisons : QualityComparison[]
-    +deviations : QualityDeviation[]
-    +errors : string[]
-    +fetchQualityData() : Promise<void>
-    +recordAssessment(assessment : QualityAssessment) : Promise<void>
-    +recordWaste(record : WasteRecord) : Promise<void>
-    +fetchIndicators() : Promise<void>
-    +fetchComparisons() : Promise<void>
+set namespaceSeparator none
+hide circle
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 26
+skinparam ranksep 34
+' Members are extracted from source declarations; no method bodies or field initializers are included.
+package "Presentation" #DCEEF8 {
+  ' quality-yield-control/presentation/components/production-process-select.vue
+  class "ProductionProcessSelect" as F165 <<Vue SFC / script setup>> {
+    + {field} props : { readonly [x: string]: any; }
+    + {field} model : ModelRef<string, string, string, string>
+    + {field} options : ComputedRef<{ value: any; label: string; }[]>
+    + {field} props.processes : ProductionRecordReference[]
+    + {field} props.batchOf : Function
+    + {field} props.labelId : string
+    + {field} props.invalid : boolean
+    + {field} props.loading : boolean
+  }
+  ' quality-yield-control/presentation/views/quality-assessment-form.vue
+  class "QualityAssessmentForm" as F166 <<Vue SFC / script setup>> {
+    + {field} route : RouteLocationNormalizedLoadedGeneric
+    + {field} router : RouterClassic
+    + {field} toast : ToastServiceMethods
+    + {field} store : useQualityStore
+    + {field} productionRecords : ShallowRef<any[], any[]>
+    + {field} errors : Ref<{ operation: string; message: string; }[], { operation: string; message: string; }[]>
+    + {field} referencesLoaded : Ref<boolean, boolean>
+    + {field} form : { productionRecordId: any; wholeGrain: any; brokenGrain: any; yieldValue: any; assessedAt: Date; }
+    + {field} submitted : Ref<boolean, boolean>
+    + {field} saving : Ref<boolean, boolean>
+    + {field} saveErrors : ComputedRef<{ operation: string; message: string; }[]>
+    + {field} selectedProcess : ComputedRef<ProductionRecordReference>
+    + compositionError() : string
+    + {field} fieldErrors : ComputedRef<{ productionRecordId: string; wholeGrain: string; brokenGrain: string; yieldValue: string; assessedAt: string; }>
+    + errorOf(field : any) : any
+    + measurement(indicator : any, value : any) : QualityMeasurement
+    + save() : Promise<void>
+  }
+  ' quality-yield-control/presentation/views/quality-assessment-list.vue
+  class "QualityAssessmentList" as F167 <<Vue SFC / script setup>> {
+    + {field} store : useQualityStore
+    + {field} assessments : ShallowRef<any[], any[]>
+    + {field} errors : Ref<{ operation: string; message: string; }[], { operation: string; message: string; }[]>
+    + {field} assessmentsLoaded : Ref<boolean, boolean>
+    + {field} assessmentsCount : ComputedRef<number>
+    + {field} averageWholeGrain : ComputedRef<number>
+    + {field} averageBrokenGrain : ComputedRef<number>
+    + {field} averageYield : ComputedRef<number>
+    + {field} loadErrors : ComputedRef<{ operation: string; message: string; }[]>
+    + {field} rows : ComputedRef<{ id: any; assessedAt: any; processName: string; batchCode: string; wholeGrain: any; brokenGrain: any; yieldValue: any; }[]>
+  }
+  ' quality-yield-control/presentation/views/waste-record-form.vue
+  class "WasteRecordForm" as F168 <<Vue SFC / script setup>> {
+    + {field} route : RouteLocationNormalizedLoadedGeneric
+    + {field} router : RouterClassic
+    + {field} toast : ToastServiceMethods
+    + {field} store : useQualityStore
+    + {field} productionRecords : ShallowRef<any[], any[]>
+    + {field} errors : Ref<{ operation: string; message: string; }[], { operation: string; message: string; }[]>
+    + {field} referencesLoaded : Ref<boolean, boolean>
+    + {field} form : { productionRecordId: any; quantity: any; unit: "KILOGRAM"; recordedAt: Date; }
+    + {field} submitted : Ref<boolean, boolean>
+    + {field} saving : Ref<boolean, boolean>
+    + {field} saveErrors : ComputedRef<{ operation: string; message: string; }[]>
+    + {field} unitOptions : ComputedRef<{ value: "KILOGRAM" | "METRIC_TON"; label: string; }[]>
+    + {field} selectedProcess : ComputedRef<ProductionRecordReference>
+    + {field} wasteWeight : ComputedRef<Weight>
+    + {field} exceedsProcessedWeight : ComputedRef<boolean>
+    + {field} previewPercentage : ComputedRef<number>
+    + {field} fieldErrors : ComputedRef<{ productionRecordId: string; quantity: string; recordedAt: string; }>
+    + errorOf(field : any) : any
+    + save() : Promise<void>
+  }
+  ' quality-yield-control/presentation/views/waste-record-list.vue
+  class "WasteRecordList" as F169 <<Vue SFC / script setup>> {
+    + {field} n : ComposerNumberFormatting<{ [x: string]: NumberFormat; }, string, RemoveIndexSignature<{ [x: string]: NumberFormatOptions; }>, never, never, never>
+    + {field} store : useQualityStore
+    + {field} wasteRecords : ShallowRef<any[], any[]>
+    + {field} productionBatches : ShallowRef<any[], any[]>
+    + {field} errors : Ref<{ operation: string; message: string; }[], { operation: string; message: string; }[]>
+    + {field} wasteRecordsLoaded : Ref<boolean, boolean>
+    + {field} wasteRecordsCount : ComputedRef<number>
+    + {field} batchFilter : Ref<any, any>
+    + {field} dateFrom : Ref<any, any>
+    + {field} dateTo : Ref<any, any>
+    + {field} loadErrors : ComputedRef<{ operation: string; message: string; }[]>
+    + {field} batchOptions : ComputedRef<{ value: any; label: any; }[]>
+    + {field} fromKey : ComputedRef<string>
+    + {field} toKey : ComputedRef<string>
+    + {field} invalidPeriod : ComputedRef<boolean>
+    + {field} rows : ComputedRef<{ id: any; recordedAt: any; batchId: string; batchCode: string; processName: string; quantity: any; quantityInKilograms: any; percentage: any; }[]>
+    + {field} totalKilograms : ComputedRef<number>
+    + {field} averagePercentage : ComputedRef<number>
+    + clearFilters() : void
   }
 }
-
-package "Domain Model" {
-  class QualityAssessment <<Aggregate Root>> {
-    -#id : QualityAssessmentId
-    -#productionRecordId : ProductionRecordId
-    -#measurements : QualityMeasurement[]
-    -#assessedAt : AssessmentDateTime
-    +recordMeasurement(measurement : QualityMeasurement) : void
-    +hasValidPercentages() : boolean
+package "Application" #EAF3F8 {
+  ' quality-yield-control/application/quality.store.js
+  class "useQualityStore" as F145 <<Pinia setup store>> {
+    + {field} assessments : ShallowRef<any[], any[]>
+    + {field} wasteRecords : ShallowRef<any[], any[]>
+    + {field} productionRecords : ShallowRef<any[], any[]>
+    + {field} productionBatches : ShallowRef<any[], any[]>
+    + {field} errors : Ref<{ operation: string; message: string; }[], { operation: string; message: string; }[]>
+    + {field} assessmentsLoaded : Ref<boolean, boolean>
+    + {field} wasteRecordsLoaded : Ref<boolean, boolean>
+    + {field} referencesLoaded : Ref<boolean, boolean>
+    + {field} assessmentsCount : ComputedRef<number>
+    + {field} wasteRecordsCount : ComputedRef<number>
+    - {field} productionRecordsById : ComputedRef<Map<any, any>>
+    - {field} productionBatchesById : ComputedRef<Map<any, any>>
+    + {field} averageWholeGrain : ComputedRef<number>
+    + {field} averageBrokenGrain : ComputedRef<number>
+    + {field} averageYield : ComputedRef<number>
+    - averageOf(indicator : any) : number
+    - addErrors(operation : any, messages : any) : void
+    + clearErrors(operation : any) : void
+    + hasErrors(operation : any) : boolean
+    + productionRecordById(id : any) : ProductionRecordReference
+    + productionBatchById(id : any) : ProductionBatchReference
+    + fetchAssessments() : Promise<void>
+    + fetchWasteRecords() : Promise<void>
+    + fetchProductionReferences() : Promise<void>
+    + fetchQualityData() : Promise<[void, void, void]>
+    + recordAssessment(assessment : QualityAssessment) : Promise<QualityAssessment>
+    + recordWaste(wasteRecord : WasteRecord) : Promise<WasteRecord>
   }
-  class WasteRecord <<Aggregate Root>> {
-    -#id : WasteRecordId
-    -#productionRecordId : ProductionRecordId
-    -#quantity : Weight
-    -#baseWeight : Weight?
-    -#percentage : Percentage?
-    +calculatePercentage() : Percentage?
+}
+package "Domain" #E8F4D4 {
+  ' quality-yield-control/domain/model/assessment-date-time.js
+  class "AssessmentDateTime" as F146 <<Value Object>> {
+    - {field} value : Date
+    + constructor(value : string | Date)
+    + {field} value : Date {get}
   }
-  class QualityDeviation <<Aggregate Root>> {
-    -#id : QualityDeviationId
-    -#source : DeviationSource
-    -#measurement : QualityMeasurement
-    -#detectedAt : DetectionDateTime
+  ' quality-yield-control/domain/model/percentage.js
+  class "Percentage" as F147 <<Value Object>> {
+    + {field} {static} MINIMUM : number
+    + {field} {static} MAXIMUM : number
+    - {field} value : number
+    + constructor(value : number)
+    + {static} isValid(value : unknown) : boolean
+    + {field} value : number {get}
   }
-  class QualityAssessmentId <<Value Object>> {
-    -#value : string
+  ' quality-yield-control/domain/model/production-batch-reference.js
+  class "ProductionBatchReference" as F148 <<Domain Model>> {
+    - {field} id : string
+    - {field} code : string
+    + constructor({id, code} : { id: string; code: string; })
+    + {field} id : string {get}
+    + {field} code : string {get}
   }
-  class WasteRecordId <<Value Object>> {
-    -#value : string
+  ' quality-yield-control/domain/model/production-record-id.js
+  class "ProductionRecordId" as F149 <<Value Object>> {
+    - {field} value : string
+    + constructor(value : string | number)
+    + {field} value : string {get}
+    + equals(other : ProductionRecordId) : boolean
+    + toString() : string
   }
-  class QualityDeviationId <<Value Object>> {
-    -#value : string
+  ' quality-yield-control/domain/model/production-record-reference.js
+  class "ProductionRecordReference" as F150 <<Domain Model>> {
+    - {field} id : ProductionRecordId
+    - {field} batchId : string
+    - {field} processName : string
+    - {field} processedWeight : Weight
+    - {field} startedAt : Date
+    + constructor({id, batchId, processName, processedWeight, startedAt} : { id: ProductionRecordId; batchId: string; processName: string; processedWeight: Weight; startedAt: Date; })
+    + {field} id : ProductionRecordId {get}
+    + {field} batchId : string {get}
+    + {field} processName : string {get}
+    + {field} processedWeight : Weight {get}
+    + {field} startedAt : Date {get}
   }
-  class ProductionRecordId <<Value Object>> {
-    -#value : string
+  ' quality-yield-control/domain/model/quality-assessment-id.js
+  class "QualityAssessmentId" as F151 <<Value Object>> {
+    - {field} value : string
+    + constructor(value : string | number)
+    + {field} value : string {get}
+    + equals(other : QualityAssessmentId) : boolean
+    + toString() : string
   }
-  class AssessmentDateTime <<Value Object>> {
-    -#value : Date
+  ' quality-yield-control/domain/model/quality-assessment.entity.js
+  class "QualityAssessment" as F152 <<Aggregate Root>> {
+    - {field} id : QualityAssessmentId
+    - {field} productionRecordId : ProductionRecordId
+    - {field} measurements : readonly QualityMeasurement[]
+    - {field} assessedAt : AssessmentDateTime
+    + constructor({id = null, productionRecordId, measurements, assessedAt} : { id?: QualityAssessmentId | null; productionRecordId: ProductionRecordId; measurements: QualityMeasurement[]; assessedAt: AssessmentDateTime; })
+    + {static} record({productionRecordId, measurements, assessedAt} : { productionRecordId: ProductionRecordId; measurements: QualityMeasurement[]; assessedAt: AssessmentDateTime; }) : QualityAssessment
+    + {field} id : QualityAssessmentId {get}
+    + {field} productionRecordId : ProductionRecordId {get}
+    + {field} measurements : readonly QualityMeasurement[] {get}
+    + {field} assessedAt : AssessmentDateTime {get}
+    + measurementValue(indicator : string) : number
+    + hasValidPercentages() : boolean
   }
-  class DetectionDateTime <<Value Object>> {
-    -#value : Date
-  }
-  class Percentage <<Value Object>> {
-    -#value : number
-    +isValid() : boolean
-  }
-  class QualityRange <<Value Object>> {
-    -#minimum : Percentage
-    -#maximum : Percentage
-    +contains(value : Percentage) : boolean
-  }
-  class QualityMeasurement <<Value Object>> {
-    -#indicator : QualityIndicator
-    -#value : Percentage
-    -#expectedRange : QualityRange
-    +isOutsideExpectedRange() : boolean
-  }
-  class DeviationSource <<Value Object>> {
-    -#sourceId : string
-    -#sourceType : DeviationSourceType
-  }
-  class YieldIndicator <<Read Model>> {
-    +name : string
-    +value : Percentage
-  }
-  class RiceComposition <<Read Model>> {
-    +wholeGrain : Percentage
-    +brokenGrain : Percentage
-  }
-  class QualityComparison <<Read Model>> {
-    +current : Percentage
-    +previous : Percentage
-  }
-  enum QualityIndicator <<Enumeration>> {
+  ' quality-yield-control/domain/model/quality-indicator.js
+  enum "QualityIndicator" as F153 <<JavaScript enum object>> {
     WHOLE_GRAIN_PERCENTAGE
     BROKEN_GRAIN_PERCENTAGE
     YIELD_PERCENTAGE
   }
-  enum DeviationSourceType <<Enumeration>> {
-    QUALITY_ASSESSMENT
-    WASTE_RECORD
+  ' quality-yield-control/domain/model/quality-indicator.js
+  class "quality-indicator.js" as F154 <<Function module>> {
+    + isQualityIndicator(value : unknown) : boolean
+  }
+  ' quality-yield-control/domain/model/quality-measurement.js
+  class "QualityMeasurement" as F155 <<Value Object>> {
+    - {field} indicator : string
+    - {field} value : Percentage
+    - {field} expectedRange : QualityRange
+    + constructor(indicator : string, value : Percentage, expectedRange : QualityRange)
+    + {field} indicator : string {get}
+    + {field} value : Percentage {get}
+    + {field} expectedRange : QualityRange {get}
+    + isOutsideExpectedRange() : boolean
+  }
+  ' quality-yield-control/domain/model/quality-range.js
+  class "QualityRange" as F156 <<Value Object>> {
+    - {field} minimum : Percentage
+    - {field} maximum : Percentage
+    + constructor(minimum : Percentage, maximum : Percentage)
+    + {static} fullScale() : QualityRange
+    + {field} minimum : Percentage {get}
+    + {field} maximum : Percentage {get}
+    + contains(value : Percentage) : boolean
+  }
+  ' quality-yield-control/domain/model/waste-record-id.js
+  class "WasteRecordId" as F157 <<Value Object>> {
+    - {field} value : string
+    + constructor(value : string | number)
+    + {field} value : string {get}
+    + equals(other : WasteRecordId) : boolean
+    + toString() : string
+  }
+  ' quality-yield-control/domain/model/waste-record.entity.js
+  class "WasteRecord" as F158 <<Aggregate Root>> {
+    - {field} id : WasteRecordId
+    - {field} productionRecordId : ProductionRecordId
+    - {field} quantity : Weight
+    - {field} baseWeight : Weight
+    - {field} percentage : Percentage
+    - {field} recordedAt : Date
+    + constructor({id = null, productionRecordId, quantity, baseWeight = null, recordedAt} : { id?: WasteRecordId | null; productionRecordId: ProductionRecordId; quantity: Weight; baseWeight?: Weight | null; recordedAt: Date; })
+    + {static} record({productionRecordId, quantity, baseWeight = null, recordedAt} : { productionRecordId: ProductionRecordId; quantity: Weight; baseWeight?: Weight | null; recordedAt: Date; }) : WasteRecord
+    + {field} id : WasteRecordId {get}
+    + {field} productionRecordId : ProductionRecordId {get}
+    + {field} quantity : Weight {get}
+    + {field} baseWeight : Weight {get}
+    + {field} percentage : Percentage {get}
+    + {field} recordedAt : Date {get}
+    + calculatePercentage() : Percentage
   }
 }
-
-package "Infrastructure" {
-  class QualityApi <<HTTP Adapter>> {
-    -#assessmentsEndpoint : BaseEndpoint
-    -#wasteEndpoint : BaseEndpoint
-    -#indicatorsEndpoint : BaseEndpoint
-    -#comparisonsEndpoint : BaseEndpoint
-    -#deviationsEndpoint : BaseEndpoint
-    +getAssessments() : Promise<QualityAssessmentResource[]>
-    +createAssessment(resource : QualityAssessmentResource) : Promise<QualityAssessmentResource>
-    +getWasteRecords() : Promise<WasteRecordResource[]>
-    +createWasteRecord(resource : WasteRecordResource) : Promise<WasteRecordResource>
-    +getIndicators() : Promise<YieldIndicatorResource[]>
-    +getComparisons() : Promise<QualityComparisonResource[]>
-    +getDeviations() : Promise<QualityDeviationResource[]>
+package "Infrastructure" #F0E6FA {
+  ' quality-yield-control/infrastructure/assemblers/production-reference.assembler.js
+  class "ProductionReferenceAssembler" as F159 <<Assembler>> {
+    + {static} toRecordModelFromResource(resource : { id: string; batchId: string; processName: string; processedWeight: number; unit: string; startedAt: string; }) : ProductionRecordReference
+    + {static} toBatchModelFromResource(resource : { id: string; code: string; }) : ProductionBatchReference
+    + {static} toRecordModelsFromResponse(response : AxiosResponse<any, any, any, any>) : ProductionRecordReference[]
+    + {static} toBatchModelsFromResponse(response : AxiosResponse<any, any, any, any>) : ProductionBatchReference[]
   }
-  class QualityAssessmentAssembler <<Assembler>> {
-    +{static} toEntity(resource : QualityAssessmentResource) : QualityAssessment
-    +{static} toResource(entity : QualityAssessment) : QualityAssessmentResource
+  ' quality-yield-control/infrastructure/assemblers/quality-assessment.assembler.js
+  interface "QualityAssessmentResource" as F160 <<JSDoc contract>> {
+    + {field} id? : string
+    + {field} productionRecordId : string
+    + {field} measurements : {indicator: string, value: number, expectedMinimum: number, expectedMaximum: number}[]
+    + {field} assessedAt : string
   }
-  class WasteRecordAssembler <<Assembler>> {
-    +{static} toEntity(resource : WasteRecordResource) : WasteRecord
-    +{static} toResource(entity : WasteRecord) : WasteRecordResource
+  ' quality-yield-control/infrastructure/assemblers/quality-assessment.assembler.js
+  class "QualityAssessmentAssembler" as F161 <<Assembler>> {
+    + {static} toEntityFromResource(resource : QualityAssessmentResource) : QualityAssessment
+    + {static} toResourceFromEntity(entity : QualityAssessment) : QualityAssessmentResource
+    + {static} toEntitiesFromResponse(response : AxiosResponse<any, any, any, any>) : QualityAssessment[]
   }
-  class YieldIndicatorAssembler <<Assembler>> {
-    +{static} toModel(resource : YieldIndicatorResource) : YieldIndicator
+  ' quality-yield-control/infrastructure/assemblers/waste-record.assembler.js
+  interface "WasteRecordResource" as F162 <<JSDoc contract>> {
+    + {field} id? : string
+    + {field} productionRecordId : string
+    + {field} quantityValue : number
+    + {field} quantityUnit : string
+    + {field} baseWeightValue : number|null
+    + {field} baseWeightUnit : string|null
+    + {field} percentage : number|null
+    + {field} recordedAt : string
   }
-  class QualityComparisonAssembler <<Assembler>> {
-    +{static} toModel(resource : QualityComparisonResource) : QualityComparison
+  ' quality-yield-control/infrastructure/assemblers/waste-record.assembler.js
+  class "WasteRecordAssembler" as F163 <<Assembler>> {
+    + {static} toEntityFromResource(resource : WasteRecordResource) : WasteRecord
+    + {static} toResourceFromEntity(entity : WasteRecord) : WasteRecordResource
+    + {static} toEntitiesFromResponse(response : AxiosResponse<any, any, any, any>) : WasteRecord[]
   }
-  class QualityDeviationAssembler <<Assembler>> {
-    +{static} toEntity(resource : QualityDeviationResource) : QualityDeviation
-  }
-  interface QualityAssessmentResource <<Resource>> <<(R,#FF7700)>> {
-    +id : string
-    +productionRecordId : string
-    +measurements : object[]
-    +assessedAt : string
-  }
-  interface WasteRecordResource <<Resource>> <<(R,#FF7700)>> {
-    +id : string
-    +productionRecordId : string
-    +quantityValue : number
-    +quantityUnit : string
-    +baseWeightValue : number?
-    +percentage : number?
-  }
-  interface YieldIndicatorResource <<Resource>> <<(R,#FF7700)>> {
-    +name : string
-    +value : number
-  }
-  interface QualityComparisonResource <<Resource>> <<(R,#FF7700)>> {
-    +current : number
-    +previous : number
-  }
-  interface QualityDeviationResource <<Resource>> <<(R,#FF7700)>> {
-    +id : string
-    +sourceId : string
-    +sourceType : string
-    +indicator : string
-    +observedValue : number
+  ' quality-yield-control/infrastructure/quality-api.js
+  class "QualityApi" as F164 <<API Client>> {
+    - {field} assessmentsEndpoint : BaseEndpoint
+    - {field} wasteEndpoint : BaseEndpoint
+    - {field} productionRecordsEndpoint : BaseEndpoint
+    - {field} productionBatchesEndpoint : BaseEndpoint
+    + constructor()
+    + getAssessments() : Promise<AxiosResponse<any, any, {}, any>>
+    + createAssessment(resource : any) : Promise<AxiosResponse<any, any, {}, any>>
+    + getWasteRecords() : Promise<AxiosResponse<any, any, {}, any>>
+    + createWasteRecord(resource : any) : Promise<AxiosResponse<any, any, {}, any>>
+    + getProductionRecordReferences() : Promise<AxiosResponse<any, any, {}, any>>
+    + getProductionBatchReferences() : Promise<AxiosResponse<any, any, {}, any>>
   }
 }
-
-package "Shared Kernel (reference)" {
-  class Weight <<Shared Value Object>>
-  class BaseApi <<Shared Infrastructure>>
-  class BaseEndpoint <<Shared Infrastructure>>
+package "Shared Components (external)" #FFF4D6 {
+  ' shared/infrastructure/api-error-handler.js
+  class "ApiErrorHandler" as F176 <<API Client>> {
+    + {static} toMessages(error : unknown) : string[]
+  }
+  ' shared/domain/model/weight.js
+  class "Weight" as F175 <<Value Object>> {
+    - {field} value : number
+    - {field} unit : string
+    + constructor(value : number, unit : string)
+    + {static} create(value : number, unit : string) : Weight
+    + {field} value : number {get}
+    + {field} unit : string {get}
+    + isPositive() : boolean
+    + isNonNegative() : boolean
+    + toKilograms() : number
+    + exceeds(other : Weight) : boolean
+  }
+  ' shared/infrastructure/base-api.js
+  class "BaseApi" as F177 <<API Client>> {
+    - {field} http : AxiosInstance
+    + constructor()
+    + {field} http : AxiosInstance {get}
+    - configureInterceptors() : void
+  }
+  ' shared/infrastructure/base-endpoint.js
+  class "BaseEndpoint" as F178 <<API Client>> {
+    + constructor(baseApi : BaseApi, endpointPath : string)
+    + getAll() : Promise<AxiosResponse<any, any, {}, any>>
+    + getById(id : any) : Promise<AxiosResponse<any, any, {}, any>>
+    + create(resource : any) : Promise<AxiosResponse<any, any, {}, any>>
+    + update(id : any, resource : any) : Promise<AxiosResponse<any, any, {}, any>>
+    + delete(id : any) : Promise<AxiosResponse<any, any, {}, any>>
+  }
+  ' shared/domain/model/measurement-unit.js
+  enum "MeasurementUnit" as F173 <<JavaScript enum object>> {
+    KILOGRAM
+    METRIC_TON
+  }
 }
-
-useQualityStore o-- QualityAssessment
-useQualityStore o-- WasteRecord
-useQualityStore o-- YieldIndicator
-useQualityStore o-- RiceComposition
-useQualityStore o-- QualityComparison
-useQualityStore o-- QualityDeviation
-useQualityStore ..> QualityApi
-QualityAssessment *-- QualityAssessmentId
-QualityAssessment *-- ProductionRecordId : references by identity
-QualityAssessment *-- QualityMeasurement
-QualityAssessment *-- AssessmentDateTime
-WasteRecord *-- WasteRecordId
-WasteRecord *-- ProductionRecordId : references by identity
-WasteRecord *-- Weight
-WasteRecord o-- Percentage
-QualityDeviation *-- QualityDeviationId
-QualityDeviation *-- DeviationSource
-QualityDeviation *-- QualityMeasurement
-QualityDeviation *-- DetectionDateTime
-QualityMeasurement *-- Percentage
-QualityMeasurement *-- QualityRange
-QualityMeasurement --> QualityIndicator
-QualityRange *-- Percentage
-DeviationSource --> DeviationSourceType
-QualityApi --|> BaseApi
-QualityApi *-- BaseEndpoint
-QualityAssessmentAssembler ..> QualityAssessmentResource
-QualityAssessmentAssembler ..> QualityAssessment : maps
-WasteRecordAssembler ..> WasteRecordResource
-WasteRecordAssembler ..> WasteRecord : maps
-YieldIndicatorAssembler ..> YieldIndicatorResource
-YieldIndicatorAssembler ..> YieldIndicator : builds
-QualityComparisonAssembler ..> QualityComparisonResource
-QualityComparisonAssembler ..> QualityComparison : builds
-QualityDeviationAssembler ..> QualityDeviationResource
-QualityDeviationAssembler ..> QualityDeviation : builds
+F145 ..> F164
+F145 ..> F161
+F145 ..> F163
+F145 ..> F159
+F145 ..> F153
+F145 ..> F176
+F150 ..> F175
+F150 ..> F149
+F152 ..> F151
+F152 ..> F149
+F152 ..> F155
+F152 ..> F146
+F152 ..> F153
+F152 ..> F147
+F155 ..> F147
+F155 ..> F156
+F155 ..> F154
+F156 ..> F147
+F158 ..> F175
+F158 ..> F157
+F158 ..> F149
+F158 ..> F147
+F159 ..> F150
+F159 ..> F148
+F159 ..> F149
+F159 ..> F175
+F160 ..> F152
+F160 ..> F151
+F160 ..> F149
+F160 ..> F155
+F160 ..> F156
+F160 ..> F147
+F160 ..> F146
+F161 ..> F160
+F161 ..> F152
+F161 ..> F151
+F161 ..> F149
+F161 ..> F155
+F161 ..> F156
+F161 ..> F147
+F161 ..> F146
+F162 ..> F158
+F162 ..> F157
+F162 ..> F149
+F162 ..> F175
+F163 ..> F162
+F163 ..> F158
+F163 ..> F157
+F163 ..> F149
+F163 ..> F175
+F164 --|> F177
+F164 ..> F178
+F166 ..> F145
+F166 ..> F152
+F166 ..> F155
+F166 ..> F153
+F166 ..> F156
+F166 ..> F147
+F166 ..> F149
+F166 ..> F146
+F166 ..> F165
+F167 ..> F145
+F167 ..> F153
+F168 ..> F145
+F168 ..> F158
+F168 ..> F149
+F168 ..> F175
+F168 ..> F173
+F168 ..> F165
+F169 ..> F145
 @enduml
-

@@ -1,158 +1,425 @@
 @startuml
+title Asset and Maintenance Management - Frontend Model
 left to right direction
-
-package "Application" {
-  class useMaintenanceStore <<Pinia Store>> {
-    +machines : Machine[]
-    +maintenanceRecords : MaintenanceRecord[]
-    +errors : string[]
-    +machinesLoaded : boolean
-    +historyLoaded : boolean
-    +fetchMachines() : Promise<void>
-    +registerMachine(machine : Machine) : Promise<void>
-    +updateMachine(machine : Machine) : Promise<void>
-    +fetchMaintenanceHistory(machineId : MachineId?) : Promise<void>
-    +recordMaintenance(record : MaintenanceRecord) : Promise<void>
+set namespaceSeparator none
+hide circle
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 26
+skinparam ranksep 34
+' Members are extracted from source declarations; no method bodies or field initializers are included.
+package "Presentation" #DCEEF8 {
+  ' asset-maintenance-management/presentation/components/machine-status-tag.vue
+  class "MachineStatusTag" as F23 <<Vue SFC / script setup>> {
+    + {field} props : { readonly status: string; }
+    + {field} appearance : { OPERATIONAL: { severity: string; icon: string; }; REQUIRES_ATTENTION: { severity: string; icon: string; }; UNDER_MAINTENANCE: { severity: string; icon: string; }; OUT_OF_SERVICE: { severity: string; icon: string; }; }
+    + {field} style : ComputedRef<any>
+    + {field} props.status : string
+  }
+  ' asset-maintenance-management/presentation/components/maintenance-type-tag.vue
+  class "MaintenanceTypeTag" as F24 <<Vue SFC / script setup>> {
+    + {field} props.type : string
+  }
+  ' asset-maintenance-management/presentation/views/machine-form.vue
+  class "MachineForm" as F25 <<Vue SFC / script setup>> {
+    + {field} router : RouterClassic
+    + {field} toast : ToastServiceMethods
+    + {field} store : useMaintenanceStore
+    + {field} errors : Ref<{ operation: string; message: string; }[], { operation: string; message: string; }[]>
+    + {field} form : { code: string; name: string; model: string; status: "OPERATIONAL"; statusChangedAt: Date; }
+    + {field} submitted : Ref<boolean, boolean>
+    + {field} saving : Ref<boolean, boolean>
+    + {field} saveErrors : ComputedRef<{ operation: string; message: string; }[]>
+    + {field} statusOptions : ComputedRef<{ value: "OPERATIONAL" | "REQUIRES_ATTENTION" | "UNDER_MAINTENANCE" | "OUT_OF_SERVICE"; label: string; }[]>
+    + codeError() : string
+    + {field} fieldErrors : ComputedRef<{ code: string; name: string; model: string; status: string; statusChangedAt: string; }>
+    + errorOf(field : any) : any
+    + save() : Promise<void>
+  }
+  ' asset-maintenance-management/presentation/views/machine-list.vue
+  class "MachineList" as F26 <<Vue SFC / script setup>> {
+    + {field} store : useMaintenanceStore
+    + {field} machines : ShallowRef<any[], any[]>
+    + {field} errors : Ref<{ operation: string; message: string; }[], { operation: string; message: string; }[]>
+    + {field} machinesLoaded : Ref<boolean, boolean>
+    + {field} search : Ref<string, string>
+    + {field} loadErrors : ComputedRef<{ operation: string; message: string; }[]>
+    + {field} filteredMachines : ComputedRef<any[]>
+  }
+  ' asset-maintenance-management/presentation/views/maintenance-history.vue
+  class "MaintenanceHistory" as F27 <<Vue SFC / script setup>> {
+    + {field} n : ComposerNumberFormatting<{ [x: string]: NumberFormat; }, string, RemoveIndexSignature<{ [x: string]: NumberFormatOptions; }>, never, never, never>
+    + {field} route : RouteLocationNormalizedLoadedGeneric
+    + {field} router : RouterClassic
+    + {field} store : useMaintenanceStore
+    + {field} machines : ShallowRef<any[], any[]>
+    + {field} maintenanceRecords : ShallowRef<any[], any[]>
+    + {field} errors : Ref<{ operation: string; message: string; }[], { operation: string; message: string; }[]>
+    + {field} historyLoaded : Ref<boolean, boolean>
+    + {field} machineFilter : Ref<string, string>
+    + {field} typeFilter : Ref<any, any>
+    + {field} loadErrors : ComputedRef<{ operation: string; message: string; }[]>
+    + {field} selectedMachine : ComputedRef<any>
+    + {field} machineOptions : ComputedRef<{ value: any; label: string; }[]>
+    + {field} typeOptions : ComputedRef<{ value: "PREVENTIVE" | "CORRECTIVE"; label: string; }[]>
+    + {field} records : ComputedRef<any[]>
+    + {field} preventiveCount : ComputedRef<number>
+    + {field} correctiveCount : ComputedRef<number>
+    + {field} downtimeMinutes : ComputedRef<any>
+    + {field} newRecordQuery : ComputedRef<{ machineId: string; } | { machineId?: undefined; }>
+  }
+  ' asset-maintenance-management/presentation/views/maintenance-record-form.vue
+  class "MaintenanceRecordForm" as F28 <<Vue SFC / script setup>> {
+    + {field} props : { readonly type: string; }
+    + {field} route : RouteLocationNormalizedLoadedGeneric
+    + {field} router : RouterClassic
+    + {field} toast : ToastServiceMethods
+    + {field} store : useMaintenanceStore
+    + {field} machines : ShallowRef<any[], any[]>
+    + {field} errors : Ref<{ operation: string; message: string; }[], { operation: string; message: string; }[]>
+    + {field} machinesLoaded : Ref<boolean, boolean>
+    + {field} corrective : ComputedRef<boolean>
+    + {field} form : { machineId: any; performedAt: Date; responsible: string; description: string; failure: string; cause: string; actionTaken: string; downtimeMinutes: any; anomalyId: string; }
+    + {field} submitted : Ref<boolean, boolean>
+    + {field} saving : Ref<boolean, boolean>
+    + {field} saveErrors : ComputedRef<{ operation: string; message: string; }[]>
+    + {field} selectedMachine : ComputedRef<any>
+    + {field} machineOptions : ComputedRef<{ value: any; label: string; }[]>
+    + {field} fieldErrors : ComputedRef<object | object>
+    + errorOf(field : any) : any
+    + buildRecord() : MaintenanceRecord
+    + save() : Promise<void>
+    + {field} props.type : string
   }
 }
-
-package "Domain Model" {
-  class Machine <<Aggregate Root>> {
-    -#id : MachineId
-    -#code : MachineCode
-    -#name : MachineName
-    -#model : MachineModel
-    -#status : MachineStatus
-    -#statusChangedAt : StatusChangeDateTime
-    +id : MachineId
-    +code : MachineCode
-    +name : MachineName
-    +model : MachineModel
-    +status : MachineStatus
-    +changeStatus(status, changedAt) : void
+package "Application" #EAF3F8 {
+  ' asset-maintenance-management/application/maintenance.store.js
+  class "useMaintenanceStore" as F0 <<Pinia setup store>> {
+    + {field} machines : ShallowRef<any[], any[]>
+    + {field} maintenanceRecords : ShallowRef<any[], any[]>
+    + {field} errors : Ref<{ operation: string; message: string; }[], { operation: string; message: string; }[]>
+    + {field} machinesLoaded : Ref<boolean, boolean>
+    + {field} historyLoaded : Ref<boolean, boolean>
+    + {field} machinesCount : ComputedRef<number>
+    - {field} machinesById : ComputedRef<Map<any, any>>
+    - addErrors(operation : any, messages : any) : void
+    + clearErrors(operation : any) : void
+    + hasErrors(operation : any) : boolean
+    + machineById(id : any) : any
+    + isMachineCodeTaken(code : MachineCode) : boolean
+    + countByStatus(status : string) : number
+    + fetchMachines() : Promise<void>
+    + fetchMaintenanceHistory() : Promise<void>
+    + fetchMaintenanceData() : Promise<[void, void]>
+    + registerMachine(machine : Machine) : Promise<Machine>
+    + recordMaintenance(record : MaintenanceRecord) : Promise<MaintenanceRecord>
   }
-  class MaintenanceRecord <<Aggregate Root>> {
-    -#id : MaintenanceRecordId
-    -#machineId : MachineId
-    -#type : MaintenanceType
-    -#performedAt : MaintenanceDateTime
-    -#description : MaintenanceDescription
-    -#responsible : TechnicianReference
-    -#anomalyReference : AnomalyReference?
-    +recordPreventive(...) : MaintenanceRecord
-    +recordCorrective(...) : MaintenanceRecord
+}
+package "Domain" #E8F4D4 {
+  ' asset-maintenance-management/domain/model/anomaly-reference.js
+  class "AnomalyReference" as F1 <<Value Object>> {
+    + {field} {static} MAX_LENGTH : number
+    - {field} anomalyId : string
+    + constructor(anomalyId : string)
+    + {field} anomalyId : string {get}
   }
-  class MachineId <<Value Object>> {
-    -#value : string
+  ' asset-maintenance-management/domain/model/corrective-maintenance-details.js
+  class "CorrectiveMaintenanceDetails" as F2 <<Value Object>> {
+    + {field} {static} FAILURE_MAX_LENGTH : number
+    + {field} {static} CAUSE_MAX_LENGTH : number
+    + {field} {static} ACTION_MAX_LENGTH : number
+    - {field} failure : string
+    - {field} cause : string
+    - {field} actionTaken : string
+    - {field} downtimeMinutes : number
+    + constructor({failure, cause, actionTaken, downtimeMinutes} : { failure: string; cause: string; actionTaken: string; downtimeMinutes: number; })
+    - {static} requiredText(value : any, maxLength : any, label : any) : string
+    + {field} failure : string {get}
+    + {field} cause : string {get}
+    + {field} actionTaken : string {get}
+    + {field} downtimeMinutes : number {get}
   }
-  class MaintenanceRecordId <<Value Object>> {
-    -#value : string
+  ' asset-maintenance-management/domain/model/machine-code.js
+  class "MachineCode" as F3 <<Value Object>> {
+    + {field} {static} MAX_LENGTH : number
+    - {field} value : string
+    + constructor(value : string)
+    + {field} value : string {get}
+    + equals(other : MachineCode) : boolean
+    + toString() : string
   }
-  class MachineCode <<Value Object>> {
-    -#value : string
+  ' asset-maintenance-management/domain/model/machine-id.js
+  class "MachineId" as F4 <<Value Object>> {
+    - {field} value : string
+    + constructor(value : string | number)
+    + {field} value : string {get}
+    + equals(other : MachineId) : boolean
+    + toString() : string
   }
-  class MachineName <<Value Object>> {
-    -#value : string
+  ' asset-maintenance-management/domain/model/machine-model.js
+  class "MachineModel" as F5 <<Value Object>> {
+    + {field} {static} MAX_LENGTH : number
+    - {field} value : string
+    + constructor(value : string)
+    + {field} value : string {get}
+    + toString() : string
   }
-  class MachineModel <<Value Object>> {
-    -#value : string
+  ' asset-maintenance-management/domain/model/machine-name.js
+  class "MachineName" as F6 <<Value Object>> {
+    + {field} {static} MAX_LENGTH : number
+    - {field} value : string
+    + constructor(value : string)
+    + {field} value : string {get}
+    + toString() : string
   }
-  class StatusChangeDateTime <<Value Object>> {
-    -#value : Date
-  }
-  class MaintenanceDateTime <<Value Object>> {
-    -#value : Date
-  }
-  class MaintenanceDescription <<Value Object>> {
-    -#value : string
-    +isBlank() : boolean
-  }
-  class TechnicianReference <<Value Object>> {
-    -#principalId : string
-    -#displayName : string
-  }
-  class AnomalyReference <<Value Object>> {
-    -#anomalyId : string
-  }
-  enum MachineStatus <<Enumeration>> {
+  ' asset-maintenance-management/domain/model/machine-status.js
+  enum "MachineStatus" as F7 <<JavaScript enum object>> {
     OPERATIONAL
     REQUIRES_ATTENTION
     UNDER_MAINTENANCE
     OUT_OF_SERVICE
   }
-  enum MaintenanceType <<Enumeration>> {
+  ' asset-maintenance-management/domain/model/machine-status.js
+  class "machine-status.js" as F8 <<Function module>> {
+    + isMachineStatus(value : unknown) : boolean
+  }
+  ' asset-maintenance-management/domain/model/machine.entity.js
+  class "Machine" as F9 <<Aggregate Root>> {
+    - {field} id : MachineId
+    - {field} code : MachineCode
+    - {field} name : MachineName
+    - {field} model : MachineModel
+    - {field} status : string
+    - {field} statusChangedAt : StatusChangeDateTime
+    + constructor({id = null, code, name, model, status, statusChangedAt} : { id?: MachineId | null; code: MachineCode; name: MachineName; model: MachineModel; status: string; statusChangedAt: StatusChangeDateTime; })
+    + {static} register({code, name, model, status, statusChangedAt} : { code: MachineCode; name: MachineName; model: MachineModel; status: string; statusChangedAt: StatusChangeDateTime; }) : Machine
+    + {field} id : MachineId {get}
+    + {field} code : MachineCode {get}
+    + {field} name : MachineName {get}
+    + {field} model : MachineModel {get}
+    + {field} status : string {get}
+    + {field} statusChangedAt : StatusChangeDateTime {get}
+  }
+  ' asset-maintenance-management/domain/model/maintenance-date-time.js
+  class "MaintenanceDateTime" as F10 <<Value Object>> {
+    - {field} value : Date
+    + constructor(value : string | Date)
+    + {field} value : Date {get}
+  }
+  ' asset-maintenance-management/domain/model/maintenance-description.js
+  class "MaintenanceDescription" as F11 <<Value Object>> {
+    + {field} {static} MAX_LENGTH : number
+    - {field} value : string
+    + constructor(value : string)
+    + {field} value : string {get}
+    + toString() : string
+  }
+  ' asset-maintenance-management/domain/model/maintenance-record-id.js
+  class "MaintenanceRecordId" as F12 <<Value Object>> {
+    - {field} value : string
+    + constructor(value : string | number)
+    + {field} value : string {get}
+    + equals(other : MaintenanceRecordId) : boolean
+    + toString() : string
+  }
+  ' asset-maintenance-management/domain/model/maintenance-record.entity.js
+  class "MaintenanceRecord" as F13 <<Aggregate Root>> {
+    - {field} id : MaintenanceRecordId
+    - {field} machineId : MachineId
+    - {field} type : string
+    - {field} performedAt : MaintenanceDateTime
+    - {field} description : MaintenanceDescription
+    - {field} responsible : TechnicianReference
+    - {field} anomalyReference : AnomalyReference
+    - {field} correctiveDetails : CorrectiveMaintenanceDetails
+    + constructor({id = null, machineId, type, performedAt, description, responsible, anomalyReference = null, correctiveDetails = null} : object)
+    + {static} recordPreventive({machineId, performedAt, description, responsible} : { machineId: MachineId; performedAt: MaintenanceDateTime; description: MaintenanceDescription; responsible: TechnicianReference; }) : MaintenanceRecord
+    + {static} recordCorrective({machineId, performedAt, responsible, correctiveDetails, anomalyReference = null} : object) : MaintenanceRecord
+    + {field} id : MaintenanceRecordId {get}
+    + {field} machineId : MachineId {get}
+    + {field} type : string {get}
+    + {field} performedAt : MaintenanceDateTime {get}
+    + {field} description : MaintenanceDescription {get}
+    + {field} responsible : TechnicianReference {get}
+    + {field} anomalyReference : AnomalyReference {get}
+    + {field} correctiveDetails : CorrectiveMaintenanceDetails {get}
+    + isCorrective() : boolean
+  }
+  ' asset-maintenance-management/domain/model/maintenance-type.js
+  enum "MaintenanceType" as F14 <<JavaScript enum object>> {
     PREVENTIVE
     CORRECTIVE
   }
-}
-
-package "Infrastructure" {
-  class MaintenanceApi <<HTTP Adapter>> {
-    -#machinesEndpoint : BaseEndpoint
-    -#maintenanceRecordsEndpoint : BaseEndpoint
-    +getMachines() : Promise<MachineResource[]>
-    +createMachine(resource : MachineResource) : Promise<MachineResource>
-    +updateMachine(resource : MachineResource) : Promise<MachineResource>
-    +getMaintenanceRecords() : Promise<MaintenanceRecordResource[]>
-    +createMaintenanceRecord(resource : MaintenanceRecordResource) : Promise<MaintenanceRecordResource>
+  ' asset-maintenance-management/domain/model/maintenance-type.js
+  class "maintenance-type.js" as F15 <<Function module>> {
+    + isMaintenanceType(value : unknown) : boolean
   }
-  class MachineAssembler <<Assembler>> {
-    +{static} toEntity(resource : MachineResource) : Machine
-    +{static} toResource(entity : Machine) : MachineResource
-    +{static} toEntities(response) : Machine[]
+  ' asset-maintenance-management/domain/model/status-change-date-time.js
+  class "StatusChangeDateTime" as F16 <<Value Object>> {
+    - {field} value : Date
+    + constructor(value : string | Date)
+    + {field} value : Date {get}
   }
-  class MaintenanceRecordAssembler <<Assembler>> {
-    +{static} toEntity(resource : MaintenanceRecordResource) : MaintenanceRecord
-    +{static} toResource(entity : MaintenanceRecord) : MaintenanceRecordResource
-  }
-  interface MachineResource <<Resource>> <<(R,#FF7700)>> {
-    +id : string
-    +code : string
-    +name : string
-    +model : string
-    +status : string
-    +statusChangedAt : string
-  }
-  interface MaintenanceRecordResource <<Resource>> <<(R,#FF7700)>> {
-    +id : string
-    +machineId : string
-    +type : string
-    +performedAt : string
-    +description : string
-    +technicianId : string
-    +technicianName : string
-    +anomalyId : string?
+  ' asset-maintenance-management/domain/model/technician-reference.js
+  class "TechnicianReference" as F17 <<Value Object>> {
+    + {field} {static} MAX_LENGTH : number
+    - {field} principalId : string
+    - {field} displayName : string
+    + constructor(displayName : string, principalId? : string)
+    + {field} principalId : string {get}
+    + {field} displayName : string {get}
   }
 }
-
-package "Shared Kernel (reference)" {
-  class BaseApi <<Shared Infrastructure>>
-  class BaseEndpoint <<Shared Infrastructure>>
+package "Infrastructure" #F0E6FA {
+  ' asset-maintenance-management/infrastructure/assemblers/machine.assembler.js
+  interface "MachineResource" as F18 <<JSDoc contract>> {
+    + {field} id? : string
+    + {field} code : string
+    + {field} name : string
+    + {field} model : string
+    + {field} status : string
+    + {field} statusChangedAt : string
+  }
+  ' asset-maintenance-management/infrastructure/assemblers/machine.assembler.js
+  class "MachineAssembler" as F19 <<Assembler>> {
+    + {static} toEntityFromResource(resource : MachineResource) : Machine
+    + {static} toResourceFromEntity(entity : Machine) : MachineResource
+    + {static} toEntitiesFromResponse(response : AxiosResponse<any, any, any, any>) : Machine[]
+  }
+  ' asset-maintenance-management/infrastructure/assemblers/maintenance-record.assembler.js
+  interface "MaintenanceRecordResource" as F20 <<JSDoc contract>> {
+    + {field} id? : string
+    + {field} machineId : string
+    + {field} type : string
+    + {field} performedAt : string
+    + {field} description : string
+    + {field} technicianId : string|null
+    + {field} technicianName : string
+    + {field} anomalyId : string|null
+    + {field} failure : string|null
+    + {field} cause : string|null
+    + {field} actionTaken : string|null
+    + {field} downtimeMinutes : number|null
+  }
+  ' asset-maintenance-management/infrastructure/assemblers/maintenance-record.assembler.js
+  class "MaintenanceRecordAssembler" as F21 <<Assembler>> {
+    + {static} toEntityFromResource(resource : MaintenanceRecordResource) : MaintenanceRecord
+    + {static} toResourceFromEntity(entity : MaintenanceRecord) : MaintenanceRecordResource
+    + {static} toEntitiesFromResponse(response : AxiosResponse<any, any, any, any>) : MaintenanceRecord[]
+  }
+  ' asset-maintenance-management/infrastructure/maintenance-api.js
+  class "MaintenanceApi" as F22 <<API Client>> {
+    - {field} machinesEndpoint : BaseEndpoint
+    - {field} maintenanceRecordsEndpoint : BaseEndpoint
+    + constructor()
+    + getMachines() : Promise<AxiosResponse<any, any, {}, any>>
+    + createMachine(resource : any) : Promise<AxiosResponse<any, any, {}, any>>
+    + getMaintenanceRecords() : Promise<AxiosResponse<any, any, {}, any>>
+    + createMaintenanceRecord(resource : any) : Promise<AxiosResponse<any, any, {}, any>>
+  }
 }
-
-useMaintenanceStore o-- Machine
-useMaintenanceStore o-- MaintenanceRecord
-useMaintenanceStore ..> MaintenanceApi
-useMaintenanceStore ..> MachineAssembler
-useMaintenanceStore ..> MaintenanceRecordAssembler
-Machine *-- MachineId
-Machine *-- MachineCode
-Machine *-- MachineName
-Machine *-- MachineModel
-Machine --> MachineStatus
-Machine *-- StatusChangeDateTime
-MaintenanceRecord *-- MaintenanceRecordId
-MaintenanceRecord *-- MachineId : references by identity
-MaintenanceRecord --> MaintenanceType
-MaintenanceRecord *-- MaintenanceDateTime
-MaintenanceRecord *-- MaintenanceDescription
-MaintenanceRecord *-- TechnicianReference
-MaintenanceRecord o-- AnomalyReference
-MaintenanceApi --|> BaseApi
-MaintenanceApi *-- BaseEndpoint
-MachineAssembler ..> MachineResource
-MachineAssembler ..> Machine : builds
-MaintenanceRecordAssembler ..> MaintenanceRecordResource
-MaintenanceRecordAssembler ..> MaintenanceRecord : builds
+package "Shared Components (external)" #FFF4D6 {
+  ' shared/infrastructure/api-error-handler.js
+  class "ApiErrorHandler" as F176 <<API Client>> {
+    + {static} toMessages(error : unknown) : string[]
+  }
+  ' shared/infrastructure/base-api.js
+  class "BaseApi" as F177 <<API Client>> {
+    - {field} http : AxiosInstance
+    + constructor()
+    + {field} http : AxiosInstance {get}
+    - configureInterceptors() : void
+  }
+  ' shared/infrastructure/base-endpoint.js
+  class "BaseEndpoint" as F178 <<API Client>> {
+    + constructor(baseApi : BaseApi, endpointPath : string)
+    + getAll() : Promise<AxiosResponse<any, any, {}, any>>
+    + getById(id : any) : Promise<AxiosResponse<any, any, {}, any>>
+    + create(resource : any) : Promise<AxiosResponse<any, any, {}, any>>
+    + update(id : any, resource : any) : Promise<AxiosResponse<any, any, {}, any>>
+    + delete(id : any) : Promise<AxiosResponse<any, any, {}, any>>
+  }
+}
+F0 ..> F22
+F0 ..> F19
+F0 ..> F21
+F0 ..> F176
+F9 ..> F4
+F9 ..> F3
+F9 ..> F6
+F9 ..> F5
+F9 ..> F8
+F9 ..> F16
+F13 ..> F12
+F13 ..> F4
+F13 ..> F14
+F13 ..> F15
+F13 ..> F10
+F13 ..> F11
+F13 ..> F17
+F13 ..> F1
+F13 ..> F2
+F18 ..> F9
+F18 ..> F4
+F18 ..> F3
+F18 ..> F6
+F18 ..> F5
+F18 ..> F16
+F19 ..> F18
+F19 ..> F9
+F19 ..> F4
+F19 ..> F3
+F19 ..> F6
+F19 ..> F5
+F19 ..> F16
+F20 ..> F13
+F20 ..> F12
+F20 ..> F4
+F20 ..> F14
+F20 ..> F10
+F20 ..> F11
+F20 ..> F17
+F20 ..> F1
+F20 ..> F2
+F21 ..> F20
+F21 ..> F13
+F21 ..> F12
+F21 ..> F4
+F21 ..> F14
+F21 ..> F10
+F21 ..> F11
+F21 ..> F17
+F21 ..> F1
+F21 ..> F2
+F22 --|> F177
+F22 ..> F178
+F23 ..> F7
+F24 ..> F14
+F25 ..> F0
+F25 ..> F9
+F25 ..> F3
+F25 ..> F6
+F25 ..> F5
+F25 ..> F7
+F25 ..> F16
+F26 ..> F0
+F26 ..> F7
+F26 ..> F23
+F27 ..> F0
+F27 ..> F14
+F27 ..> F24
+F28 ..> F0
+F28 ..> F13
+F28 ..> F14
+F28 ..> F4
+F28 ..> F10
+F28 ..> F11
+F28 ..> F17
+F28 ..> F1
+F28 ..> F2
+F28 ..> F23
 @enduml
-

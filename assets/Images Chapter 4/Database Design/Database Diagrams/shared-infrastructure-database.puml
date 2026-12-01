@@ -1,0 +1,35 @@
+@startuml
+left to right direction
+hide circle
+hide methods
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #486581
+skinparam nodesep 40
+skinparam ranksep 65
+skinparam classBorderColor #486581
+skinparam packageBorderColor #8296A8
+title Molinex - Shared Infrastructure\nDatabase Diagram
+package "Shared Infrastructure - MySQL" #F7FAFC {
+  entity "integration_outbox" as integration_outbox <<EF Core table>> #DCEEF8 {
+    {field} * id : char(36) <<PK>>
+    {field} * type : varchar(200)
+    {field} * payload : longtext
+    {field} * occurred_at : datetime(6)
+    {field} processed_at : datetime(6)
+    --
+    IDX (processed_at)
+  }
+}
+legend bottom
+|= Notation |= Meaning |
+| * | NOT NULL |
+| PK / FK | Primary key / foreign key |
+| AI / UQ / IDX | Auto increment / unique index / index |
+| Relationship lines | Physical foreign keys |
+endlegend
+@enduml

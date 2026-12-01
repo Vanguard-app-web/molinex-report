@@ -1,401 +1,257 @@
 @startuml
+title Operational Intelligence - Backend Classes
 left to right direction
+set namespaceSeparator none
+hide circle
 hide empty members
-
-package "Molinex.OperationalIntelligence.Interfaces.Rest" as Interfaces {
-  class OperationalReadingsController <<Integration Controller>> {
-    -commandService : IIntelligenceCommandService
-    -queryService : IIntelligenceQueryService
-    --
-    +Ingest(resource : SensorReadingResource, cancellationToken : CancellationToken) : Task<IActionResult>
-    +GetHistory(cancellationToken : CancellationToken) : Task<IActionResult>
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 26
+skinparam ranksep 34
+' Members are extracted from source declarations; no method bodies or field initializers are included.
+package "Interfaces" #DCEEF8 {
+  ' OperationalIntelligence/Interfaces/Rest/OperationalController.cs
+  class "OperationalController" as B184 <<REST Controller>> {
+    + OperationalController(mediator : IMediator, queries : IOperationalQueryService, errors : Factory)
+    - RequireMaintenanceRole() : IActionResult?
+    + Readings(cancellationToken : CancellationToken, acceptLanguage : string? = null) : Task<IActionResult>
+    + Record(resource : ReadingResource, cancellationToken : CancellationToken, acceptLanguage : string? = null) : Task<IActionResult>
+    + Alerts(cancellationToken : CancellationToken, acceptLanguage : string? = null) : Task<IActionResult>
+    + Acknowledge(id : long, cancellationToken : CancellationToken, acceptLanguage : string? = null) : Task<IActionResult>
   }
-  class AnomaliesController <<REST Controller>> {
-    -commandService : IIntelligenceCommandService
-    -queryService : IIntelligenceQueryService
-    --
-    +GetAll(cancellationToken : CancellationToken) : Task<IActionResult>
-    +Acknowledge(id : long, cancellationToken : CancellationToken) : Task<IActionResult>
+  ' OperationalIntelligence/Interfaces/Rest/Resources/OperationalResources.cs
+  class "ReadingResource" as B185 <<HTTP Resource>> {
+    + {field} MachineId : long
+    + {field} Metric : string
+    + {field} Unit : string
+    + {field} Value : decimal
+    + {field} RecordedAt : DateTime
   }
-  class AlertsController <<REST Controller>> {
-    -commandService : IIntelligenceCommandService
-    -queryService : IIntelligenceQueryService
-    --
-    +GetAll(cancellationToken : CancellationToken) : Task<IActionResult>
-    +Acknowledge(id : long, cancellationToken : CancellationToken) : Task<IActionResult>
-    +Close(id : long, cancellationToken : CancellationToken) : Task<IActionResult>
+  ' OperationalIntelligence/Interfaces/Rest/Resources/OperationalResources.cs
+  class "OperationalReadingResource" as B186 <<HTTP Resource>> {
+    + {field} Id : long
+    + {field} MachineId : long
+    + {field} Metric : string
+    + {field} Unit : string
+    + {field} Value : decimal
+    + {field} RecordedAt : DateTime
+    + {field} Anomalous : bool
+    + {field} Minimum : decimal
+    + {field} Maximum : decimal
+    + {field} Illustrative : bool
   }
-
-  class SensorReadingResource <<Request Resource>> <<(R,#FF7700)>> {
-    +MachineId : long
-    +VariableName : string
-    +Value : decimal
-    +UnitSymbol : string
-    +RecordedAt : DateTimeOffset
+  ' OperationalIntelligence/Interfaces/Rest/Resources/OperationalResources.cs
+  class "OperationalAlertResource" as B187 <<HTTP Resource>> {
+    + {field} Id : long
+    + {field} ReadingId : long
+    + {field} MachineId : long
+    + {field} Message : string
+    + {field} Status : string
+    + {field} NotificationStatus : string
   }
-  class OperationalReadingResource <<Response Resource>> <<(R,#FF7700)>> {
-    +Id : long
-    +MachineId : long
-    +VariableName : string
-    +Value : decimal
-    +UnitSymbol : string
-    +RecordedAt : DateTimeOffset
-  }
-  class AnomalyResource <<Response Resource>> <<(R,#FF7700)>> {
-    +Id : long
-    +ReadingId : long
-    +VariableName : string
-    +Value : decimal
-    +UnitSymbol : string
-    +Status : string
-    +DetectedAt : DateTimeOffset
-  }
-  class AlertResource <<Response Resource>> <<(R,#FF7700)>> {
-    +Id : long
-    +AnomalyId : long
-    +Priority : string
-    +Status : string
-    +GeneratedAt : DateTimeOffset
-  }
-
-  class RegisterOperationalReadingCommandFromResourceAssembler <<Assembler>> {
-    +{static} ToCommandFromResource(resource : SensorReadingResource) : RegisterOperationalReadingCommand
-  }
-  class OperationalReadingResourceFromEntityAssembler <<Assembler>> {
-    +{static} ToResourceFromEntity(entity : OperationalReading) : OperationalReadingResource
-  }
-  class AnomalyResourceFromEntityAssembler <<Assembler>> {
-    +{static} ToResourceFromEntity(entity : OperationalAnomaly) : AnomalyResource
-  }
-  class AlertResourceFromEntityAssembler <<Assembler>> {
-    +{static} ToResourceFromEntity(entity : Alert) : AlertResource
+  ' OperationalIntelligence/Interfaces/Rest/Transform/OperationalResourceAssembler.cs
+  class "OperationalResourceAssembler" as B188 <<Assembler>> {
+    + {static} ToResource(reading : OperationalReading) : OperationalReadingResource
+    + {static} ToResource(alert : OperationalAlert) : OperationalAlertResource
   }
 }
-
-package "Molinex.OperationalIntelligence.Application" as Application {
-  interface IIntelligenceCommandService <<Command Service>> {
-    +Handle(command : RegisterOperationalReadingCommand, cancellationToken : CancellationToken) : Task<Result<OperationalReadingId>>
-    +Handle(command : AcknowledgeAnomalyCommand, cancellationToken : CancellationToken) : Task<Result<OperationalAnomalyId>>
-    +Handle(command : AttendAlertCommand, cancellationToken : CancellationToken) : Task<Result<AlertId>>
+package "Application" #EAF3F8 {
+  ' OperationalIntelligence/Application/CommandServices/IOperationalCommandService.cs
+  interface "IOperationalCommandService" as B167 <<Application Service>> {
+    + Handle(command : RecordOperationalReadingCommand, cancellationToken : CancellationToken) : Task<Result<OperationalReading>>
+    + Handle(command : AcknowledgeAlertCommand, cancellationToken : CancellationToken) : Task<Result<OperationalAlert>>
   }
-  interface IIntelligenceQueryService <<Query Service>> {
-    +Handle(query : GetOperationalReadingsQuery, cancellationToken : CancellationToken) : Task<IEnumerable<OperationalReading>>
-    +Handle(query : GetOperationalAnomaliesQuery, cancellationToken : CancellationToken) : Task<IEnumerable<OperationalAnomaly>>
-    +Handle(query : GetAlertsQuery, cancellationToken : CancellationToken) : Task<IEnumerable<Alert>>
-    +Handle(query : GetMaintenanceRecommendationsQuery, cancellationToken : CancellationToken) : Task<IEnumerable<MaintenanceRecommendation>>
+  ' OperationalIntelligence/Application/Internal/CommandServices/OperationalCommandService.cs
+  class "OperationalCommandService" as B168 <<Application Service>> {
+    + OperationalCommandService(repository : IOperationalRepository, assets : IAssetLookup, configuration : IConfiguration)
+    + Handle(command : RecordOperationalReadingCommand, cancellationToken : CancellationToken) : Task<Result<OperationalReading>>
+    + Handle(command : AcknowledgeAlertCommand, cancellationToken : CancellationToken) : Task<Result<OperationalAlert>>
   }
-  interface INotificationPort <<Port>> {
-    +SendOperationalAlertAsync(alert : Alert, cancellationToken : CancellationToken) : Task
+  ' OperationalIntelligence/Application/Internal/OutboundServices/AssetLookup.cs
+  class "AssetLookup" as B169 <<ACL Adapter>> {
+    + AssetLookup(facade : IAssetContextFacade)
+    + Exists(id : long, cancellationToken : CancellationToken) : Task<bool>
   }
-  class IntelligenceCommandService <<Command Service>> {
-    -readingRepository : IOperationalReadingRepository
-    -anomalyRepository : IOperationalAnomalyRepository
-    -alertRepository : IAlertRepository
-    -notificationPort : INotificationPort
-    -detectionService : AnomalyDetectionService
-    -externalMachineService : IExternalMachineService
-    -unitOfWork : IUnitOfWork
+  ' OperationalIntelligence/Application/Internal/QueryServices/OperationalQueryService.cs
+  class "OperationalQueryService" as B170 <<Application Service>> {
+    + OperationalQueryService(repository : IOperationalRepository)
+    + Readings(cancellationToken : CancellationToken) : Task<IReadOnlyList<OperationalReading>>
+    + Alerts(cancellationToken : CancellationToken) : Task<IReadOnlyList<OperationalAlert>>
   }
-  class IntelligenceQueryService <<Query Service>> {
-    -readingRepository : IOperationalReadingRepository
-    -anomalyRepository : IOperationalAnomalyRepository
-    -alertRepository : IAlertRepository
+  ' OperationalIntelligence/Application/OutboundServices/IAssetLookup.cs
+  interface "IAssetLookup" as B171 <<Port>> {
+    + Exists(id : long, cancellationToken : CancellationToken) : Task<bool>
   }
-}
-
-package "Molinex.OperationalIntelligence.Domain.Model.Commands" as Commands {
-  class RegisterOperationalReadingCommand <<Command>> {
-    +MachineId : long
-    +VariableName : string
-    +Value : decimal
-    +UnitSymbol : string
-    +RecordedAt : DateTimeOffset
+  ' OperationalIntelligence/Application/OutboundServices/IOperationalNotificationAdapter.cs
+  interface "IOperationalNotificationAdapter" as B172 <<Port>> {
+    + Send(id : long, millId : long, message : string, cancellationToken : CancellationToken) : Task<bool>
   }
-  class AcknowledgeAnomalyCommand <<Command>> {
-    +AnomalyId : long
-  }
-  class AttendAlertCommand <<Command>> {
-    +AlertId : long
-    +Action : string
+  ' OperationalIntelligence/Application/QueryServices/IOperationalQueryService.cs
+  interface "IOperationalQueryService" as B173 <<Application Service>> {
+    + Readings(cancellationToken : CancellationToken) : Task<IReadOnlyList<OperationalReading>>
+    + Alerts(cancellationToken : CancellationToken) : Task<IReadOnlyList<OperationalAlert>>
   }
 }
-
-package "Molinex.OperationalIntelligence.Domain.Model.Queries" as Queries {
-  class GetOperationalReadingsQuery <<Query>>
-  class GetOperationalAnomaliesQuery <<Query>>
-  class GetAlertsQuery <<Query>>
-  class GetMaintenanceRecommendationsQuery <<Query>>
-}
-
-package "Molinex.OperationalIntelligence.Domain" as Domain {
-  class OperationalReading <<Aggregate Root>> {
-    +Id : OperationalReadingId
-    +MachineId : MachineId
-    +Measurement : OperationalMeasurement
-    +RecordedAt : ReadingDateTime
-    --
-    +{static} Record(machineId, measurement, recordedAt) : OperationalReading
+package "Domain" #E8F4D4 {
+  ' OperationalIntelligence/Domain/Model/Aggregates/OperationalAlert.cs
+  class "OperationalAlert" as B174 <<Aggregate Root>> {
+    + OperationalAlert(reading : OperationalReading)
+    + {field} Id : long {get; private set;}
+    + {field} ReadingId : long {get; private set;}
+    + {field} MachineId : long {get; private set;}
+    + {field} Message : string {get; private set;}
+    + {field} Status : string {get; private set;}
+    + {field} NotificationStatus : string {get; private set;}
+    + {field} Reading : OperationalReading {get; private set;}
+    + Acknowledge() : void
+    + Delivered() : void
   }
-  class OperationalAnomaly <<Aggregate Root>> {
-    +Id : OperationalAnomalyId
-    +ReadingId : OperationalReadingId
-    +Measurement : OperationalMeasurement
-    +Criterion : EvaluationCriterion
-    +DetectedAt : DetectionDateTime
-    +Status : AnomalyStatus
-    --
-    +Acknowledge() : void
-    +Resolve() : void
+  ' OperationalIntelligence/Domain/Model/Aggregates/OperationalReading.cs
+  class "OperationalReading" as B175 <<Aggregate Root>> {
+    + OperationalReading(machineId : long, metric : string, unit : string, value : decimal, recordedAt : DateTime, range : IllustrativeRange)
+    + {field} Id : long {get; private set;}
+    + {field} MachineId : long {get; private set;}
+    + {field} Metric : string {get; private set;}
+    + {field} Unit : string {get; private set;}
+    + {field} Value : decimal {get; private set;}
+    + {field} RecordedAt : DateTime {get; private set;}
+    + {field} Anomalous : bool {get; private set;}
+    + {field} Minimum : decimal {get; private set;}
+    + {field} Maximum : decimal {get; private set;}
   }
-  class Alert <<Aggregate Root>> {
-    +Id : AlertId
-    +AnomalyId : OperationalAnomalyId
-    +Priority : AlertPriority
-    +Status : AlertStatus
-    +GeneratedAt : AlertGenerationDateTime
-    --
-    +Acknowledge() : void
-    +Close() : void
+  ' OperationalIntelligence/Domain/Model/Commands/OperationalCommands.cs
+  class "RecordOperationalReadingCommand" as B176 <<Command>> {
+    + {field} MachineId : long
+    + {field} Metric : string
+    + {field} Unit : string
+    + {field} Value : decimal
+    + {field} RecordedAt : DateTime
   }
-
-  class OperationalReadingId <<Value Object>> {
-    +Value : long
+  ' OperationalIntelligence/Domain/Model/Commands/OperationalCommands.cs
+  class "AcknowledgeAlertCommand" as B177 <<Command>> {
+    + {field} Id : long
   }
-  class OperationalAnomalyId <<Value Object>> {
-    +Value : long
+  ' OperationalIntelligence/Domain/Model/Events/OperationalReadingRecordedEvent.cs
+  class "OperationalReadingRecordedEvent" as B178 <<Event>> {
+    + {field} ReadingId : long
+    + {field} MachineId : long
+    + {field} Anomalous : bool
   }
-  class AlertId <<Value Object>> {
-    +Value : long
+  ' OperationalIntelligence/Domain/Model/ValueObjects/IllustrativeRange.cs
+  class "IllustrativeRange" as B179 <<Value Object>> {
+    + IllustrativeRange(minimum : decimal, maximum : decimal)
+    + {field} Minimum : decimal
+    + {field} Maximum : decimal
+    + Contains(value : decimal) : bool
   }
-  class MachineId <<Value Object>> {
-    +Value : long
-  }
-  class VariableName <<Value Object>> {
-    +Value : string
-  }
-  class MeasurementValue <<Value Object>> {
-    +Value : decimal
-  }
-  class UnitSymbol <<Value Object>> {
-    +Value : string
-  }
-  class ReadingDateTime <<Value Object>> {
-    +Value : DateTimeOffset
-  }
-  class DetectionDateTime <<Value Object>> {
-    +Value : DateTimeOffset
-  }
-  class AlertGenerationDateTime <<Value Object>> {
-    +Value : DateTimeOffset
-  }
-  class OperationalMeasurement <<Value Object>> {
-    +Variable : VariableName
-    +Value : MeasurementValue
-    +Unit : UnitSymbol
-  }
-  class EvaluationCriterion <<Value Object>> {
-    +Minimum : MeasurementValue
-    +Maximum : MeasurementValue
-    --
-    +IsViolatedBy(value : MeasurementValue) : bool
-  }
-  class MaintenanceRecommendation <<Read Model>> {
-    +MachineId : MachineId
-    +AnomalyId : OperationalAnomalyId
-    +SuggestedAction : string
-    +Priority : AlertPriority
-  }
-  enum AnomalyStatus <<Enumeration>> {
-    Detected
-    Acknowledged
-    Resolved
-  }
-  enum AlertPriority <<Enumeration>> {
-    Low
-    Medium
-    High
-    Critical
-  }
-  enum AlertStatus <<Enumeration>> {
-    Open
-    Acknowledged
-    Closed
-  }
-  class AnomalyDetectionService <<Domain Service>> {
-    +Detect(reading : OperationalReading, criterion : EvaluationCriterion) : OperationalAnomaly?
-  }
-
-  interface IOperationalReadingRepository <<Repository>>
-  interface IOperationalAnomalyRepository <<Repository>>
-  interface IAlertRepository <<Repository>>
-
-  class OperationalReadingRecorded <<Domain Event>> {
-    +ReadingId : OperationalReadingId
-    +OccurredAt : DateTimeOffset
-  }
-  class OperationalAnomalyDetected <<Domain Event>> {
-    +AnomalyId : OperationalAnomalyId
-    +OccurredAt : DateTimeOffset
-  }
-  class OperationalAlertGenerated <<Domain Event>> {
-    +AlertId : AlertId
-    +OccurredAt : DateTimeOffset
+  ' OperationalIntelligence/Domain/Repositories/IOperationalRepository.cs
+  interface "IOperationalRepository" as B180 <<Repository>> {
+    + Add(reading : OperationalReading, alert : OperationalAlert?, cancellationToken : CancellationToken) : Task
+    + Readings(cancellationToken : CancellationToken) : Task<IReadOnlyList<OperationalReading>>
+    + Alerts(cancellationToken : CancellationToken) : Task<IReadOnlyList<OperationalAlert>>
+    + Alert(id : long, cancellationToken : CancellationToken) : Task<OperationalAlert?>
   }
 }
-
-package "Molinex.OperationalIntelligence.Infrastructure.Persistence.EntityFrameworkCore" as Infrastructure {
-  class OperationalReadingRepository <<EF Core Repository>>
-  class OperationalAnomalyRepository <<EF Core Repository>>
-  class AlertRepository <<EF Core Repository>>
-  class ModelBuilderExtensions <<EF Core Configuration>> {
-    +{static} ApplyOperationalIntelligenceConfiguration(builder : ModelBuilder) : void
+package "Infrastructure" #F0E6FA {
+  ' OperationalIntelligence/Infrastructure/Notifications/AlertNotificationWorker.cs
+  class "AlertNotificationWorker" as B181 {
+    + AlertNotificationWorker(scopes : IServiceScopeFactory, logger : ILogger<AlertNotificationWorker>)
+    # ExecuteAsync(stoppingToken : CancellationToken) : Task
+    - Deliver(cancellationToken : CancellationToken) : Task
+  }
+  ' OperationalIntelligence/Infrastructure/Notifications/HttpOperationalNotificationAdapter.cs
+  class "HttpOperationalNotificationAdapter" as B182 {
+    + HttpOperationalNotificationAdapter(client : HttpClient, configuration : IConfiguration)
+    + Send(id : long, millId : long, message : string, cancellationToken : CancellationToken) : Task<bool>
+  }
+  ' OperationalIntelligence/Infrastructure/Persistence/OperationalRepository.cs
+  class "OperationalRepository" as B183 {
+    + OperationalRepository(db : AppDbContext)
+    - RequireTenantConfiguration() : void
+    + Add(reading : OperationalReading, alert : OperationalAlert?, cancellationToken : CancellationToken) : Task
+    + Readings(cancellationToken : CancellationToken) : Task<IReadOnlyList<OperationalReading>>
+    + Alerts(cancellationToken : CancellationToken) : Task<IReadOnlyList<OperationalAlert>>
+    + Alert(id : long, cancellationToken : CancellationToken) : Task<OperationalAlert?>
   }
 }
-
-package "Molinex.OperationalIntelligence.Infrastructure.Integration" as Integration {
-  class SensorGatewayAdapter <<Telemetry Adapter>> {
-    +ToCommand(resource : SensorReadingResource) : RegisterOperationalReadingCommand
-  }
-  class NotificationDeliveryAdapter <<Notification Adapter>> {
-    -httpClient : HttpClient
-    --
-    +SendOperationalAlertAsync(alert : Alert, cancellationToken : CancellationToken) : Task
+package "Asset and Maintenance Management (external)" #FFF4D6 {
+  ' AssetAndMaintenanceManagement/Interfaces/Acl/IAssetContextFacade.cs
+  interface "IAssetContextFacade" as B35 <<Published Facade>> {
+    + MachineExists(id : long, cancellationToken : CancellationToken) : Task<bool>
   }
 }
-
-package "Molinex.OperationalIntelligence.Application.OutboundServices.Acl (planned)" as OutboundAcl {
-  interface IExternalMachineService <<ACL>> {
-    +ExistsMachine(machineId : MachineId, cancellationToken : CancellationToken) : Task<bool>
-    +IsMachineOperational(machineId : MachineId, cancellationToken : CancellationToken) : Task<bool>
+package "Shared Components (external)" #FFF4D6 {
+  ' Shared/Domain/Model/Aggregates/AuditableAggregateRoot.cs
+  class "AuditableAggregateRoot" as B338 <<Base Aggregate>> {
+    + {field} CreatedAt : DateTime?
+    + {field} UpdatedAt : DateTime?
+  }
+  ' Shared/Domain/Model/Events/IEvent.cs
+  interface "IEvent" as B341 <<Event>> {
+  }
+  ' Shared/Infrastructure/Persistence/EntityFrameworkCore/Configuration/AppDbContext.cs
+  class "AppDbContext" as B352 {
+    + AppDbContext(options : DbContextOptions<AppDbContext>, currentMill : ICurrentMillContext? = null)
+    - {field} CurrentMillId : long
+    # OnConfiguring(builder : DbContextOptionsBuilder) : void
+    # OnModelCreating(builder : ModelBuilder) : void
+    + SaveChanges(acceptAllChangesOnSuccess : bool) : int
+    + SaveChangesAsync(acceptAllChangesOnSuccess : bool, cancellationToken : CancellationToken = default) : Task<int>
+    - ApplyMillIsolation(builder : ModelBuilder) : void
+    - ConfigureMillScoped<TEntity>(builder : ModelBuilder) : void
+    - EnforceMillIsolation() : void
   }
 }
-
-package "Molinex.OperationalIntelligence.Application.Internal.OutboundServices.Acl (planned)" as InternalAcl {
-  class ExternalMachineService <<ACL>> {
-    -assetMaintenanceContextFacade : IAssetMaintenanceContextFacade
+package "Cortex.Mediator (external)" #FFF4D6 {
+  ' Cortex.Mediator (external library)
+  interface "IMediator" as FrameworkMediator <<Cortex.Mediator>> {
   }
 }
-
-package "Molinex.AssetMaintenanceManagement.Interfaces.Acl (planned provider, reference)" as MaintenanceAcl {
-  interface IAssetMaintenanceContextFacade <<Facade>> {
-    +ExistsMachineById(machineId : long, cancellationToken : CancellationToken) : Task<bool>
-    +FetchMachineStatusById(machineId : long, cancellationToken : CancellationToken) : Task<string>
-  }
-}
-
-package "Molinex.Shared (reference)" as SharedReference {
-  abstract class AggregateRoot <<Shared Base Aggregate>>
-  interface IEntityId<T> <<Shared Identifier Contract>>
-  interface IEvent <<Shared Event Contract>>
-  interface IBaseRepository<TEntity> <<Shared Repository>>
-  abstract class BaseRepository<TEntity> <<Shared EF Core Repository>>
-  interface IUnitOfWork <<Shared Unit of Work>>
-  class Result<T> <<Shared Application Result>>
-  class Error <<Shared Value Object>>
-}
-
-OperationalReadingsController --> "1" IIntelligenceCommandService : delegates commands to
-OperationalReadingsController --> "1" IIntelligenceQueryService : delegates queries to
-AnomaliesController --> "1" IIntelligenceCommandService : delegates commands to
-AnomaliesController --> "1" IIntelligenceQueryService : delegates queries to
-AlertsController --> "1" IIntelligenceCommandService : delegates commands to
-AlertsController --> "1" IIntelligenceQueryService : delegates queries to
-OperationalReadingsController ..> RegisterOperationalReadingCommandFromResourceAssembler : uses
-OperationalReadingsController ..> OperationalReadingResourceFromEntityAssembler : uses
-AnomaliesController ..> AnomalyResourceFromEntityAssembler : uses
-AnomaliesController ..> AcknowledgeAnomalyCommand : creates
-AlertsController ..> AlertResourceFromEntityAssembler : uses
-AlertsController ..> AttendAlertCommand : creates
-
-RegisterOperationalReadingCommandFromResourceAssembler ..> SensorReadingResource : reads
-RegisterOperationalReadingCommandFromResourceAssembler ..> RegisterOperationalReadingCommand : creates
-OperationalReadingResourceFromEntityAssembler ..> OperationalReading : reads
-OperationalReadingResourceFromEntityAssembler ..> OperationalReadingResource : creates
-AnomalyResourceFromEntityAssembler ..> OperationalAnomaly : reads
-AnomalyResourceFromEntityAssembler ..> AnomalyResource : creates
-AlertResourceFromEntityAssembler ..> Alert : reads
-AlertResourceFromEntityAssembler ..> AlertResource : creates
-
-IntelligenceCommandService ..|> IIntelligenceCommandService
-IntelligenceQueryService ..|> IIntelligenceQueryService
-IIntelligenceCommandService ..> RegisterOperationalReadingCommand : handles
-IIntelligenceCommandService ..> AcknowledgeAnomalyCommand : handles
-IIntelligenceCommandService ..> AttendAlertCommand : handles
-IIntelligenceCommandService ..> Result : returns
-IIntelligenceQueryService ..> GetOperationalReadingsQuery : handles
-IIntelligenceQueryService ..> GetOperationalAnomaliesQuery : handles
-IIntelligenceQueryService ..> GetAlertsQuery : handles
-IIntelligenceQueryService ..> GetMaintenanceRecommendationsQuery : handles
-IIntelligenceQueryService ..> MaintenanceRecommendation : returns
-IntelligenceCommandService --> "1" IOperationalReadingRepository : persists readings through
-IntelligenceCommandService --> "1" IOperationalAnomalyRepository : persists anomalies through
-IntelligenceCommandService --> "1" IAlertRepository : persists alerts through
-IntelligenceCommandService --> "1" INotificationPort : notifies alerts through
-IntelligenceCommandService --> "1" AnomalyDetectionService : detects anomalies with
-IntelligenceCommandService --> "1" IUnitOfWork : completes changes through
-IntelligenceQueryService --> "1" IOperationalReadingRepository : reads readings through
-IntelligenceQueryService --> "1" IOperationalAnomalyRepository : reads anomalies through
-IntelligenceQueryService --> "1" IAlertRepository : reads alerts through
-INotificationPort ..> Alert : delivers
-
-OperationalReading --|> AggregateRoot
-OperationalAnomaly --|> AggregateRoot
-Alert --|> AggregateRoot
-OperationalReadingId ..|> IEntityId
-OperationalAnomalyId ..|> IEntityId
-AlertId ..|> IEntityId
-OperationalReading *-- "1" OperationalReadingId : identified by
-OperationalReading *-- "1" MachineId : references by identity
-OperationalReading *-- "1" OperationalMeasurement : measures
-OperationalReading *-- "1" ReadingDateTime : recorded at
-OperationalMeasurement *-- "1" VariableName : names
-OperationalMeasurement *-- "1" MeasurementValue : valued as
-OperationalMeasurement *-- "1" UnitSymbol : expressed in
-OperationalAnomaly *-- "1" OperationalAnomalyId : identified by
-OperationalAnomaly *-- "1" OperationalReadingId : references by identity
-OperationalAnomaly *-- "1" OperationalMeasurement : observed in
-OperationalAnomaly *-- "1" EvaluationCriterion : violates
-OperationalAnomaly *-- "1" DetectionDateTime : detected at
-OperationalAnomaly --> "1" AnomalyStatus : has
-EvaluationCriterion *-- "2" MeasurementValue : bounded by
-Alert *-- "1" AlertId : identified by
-Alert *-- "1" OperationalAnomalyId : references by identity
-Alert --> "1" AlertPriority : prioritized as
-Alert --> "1" AlertStatus : has
-Alert *-- "1" AlertGenerationDateTime : generated at
-MaintenanceRecommendation *-- "1" MachineId : references by identity
-MaintenanceRecommendation *-- "1" OperationalAnomalyId : references by identity
-MaintenanceRecommendation --> "1" AlertPriority : prioritized as
-AnomalyDetectionService ..> OperationalReading : evaluates
-AnomalyDetectionService ..> EvaluationCriterion : applies
-AnomalyDetectionService ..> OperationalAnomaly : creates
-Result --> "1" Error : carries
-
-OperationalReading ..> OperationalReadingRecorded : raises
-OperationalAnomaly ..> OperationalAnomalyDetected : raises
-Alert ..> OperationalAlertGenerated : raises
-OperationalReadingRecorded ..|> IEvent
-OperationalAnomalyDetected ..|> IEvent
-OperationalAlertGenerated ..|> IEvent
-
-IOperationalReadingRepository --|> IBaseRepository
-IOperationalAnomalyRepository --|> IBaseRepository
-IAlertRepository --|> IBaseRepository
-OperationalReadingRepository ..|> IOperationalReadingRepository
-OperationalAnomalyRepository ..|> IOperationalAnomalyRepository
-AlertRepository ..|> IAlertRepository
-OperationalReadingRepository --|> BaseRepository
-OperationalAnomalyRepository --|> BaseRepository
-AlertRepository --|> BaseRepository
-ModelBuilderExtensions ..> OperationalReading : maps
-ModelBuilderExtensions ..> OperationalAnomaly : maps
-ModelBuilderExtensions ..> Alert : maps
-SensorGatewayAdapter ..> SensorReadingResource : reads
-SensorGatewayAdapter ..> RegisterOperationalReadingCommand : creates
-NotificationDeliveryAdapter ..|> INotificationPort
-
-IntelligenceCommandService --> "1" IExternalMachineService : verifies monitored machines through
-ExternalMachineService ..|> IExternalMachineService
-ExternalMachineService --> "1" IAssetMaintenanceContextFacade : calls
-ExternalMachineService ..> MachineId : unwraps
+B167 ..> B175
+B167 ..> B176
+B167 ..> B174
+B167 ..> B177
+B168 ..|> B167
+B168 ..> B176
+B168 ..> B175
+B168 ..> B177
+B168 ..> B174
+B168 ..> B180
+B168 ..> B171
+B168 ..> B179
+B169 ..|> B171
+B169 ..> B35
+B170 ..|> B173
+B170 ..> B180
+B170 ..> B175
+B170 ..> B174
+B173 ..> B175
+B173 ..> B174
+B174 --|> B338
+B174 ..> B175
+B175 --|> B338
+B175 ..> B179
+B175 ..> B178
+B176 ..> B175
+B177 ..> B174
+B178 ..|> B341
+B180 ..> B175
+B180 ..> B174
+B182 ..|> B172
+B183 ..|> B180
+B183 ..> B352
+B183 ..> B175
+B183 ..> B174
+B184 ..> B173
+B184 ..> B185
+B184 ..> B188
+B188 ..> B186
+B188 ..> B175
+B188 ..> B187
+B188 ..> B174
+FrameworkMediator ..> B168 : dispatches
+B184 ..> FrameworkMediator
 @enduml

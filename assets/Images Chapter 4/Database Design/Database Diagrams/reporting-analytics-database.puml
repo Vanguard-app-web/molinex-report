@@ -1,0 +1,37 @@
+@startuml
+left to right direction
+hide circle
+hide methods
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #486581
+skinparam nodesep 40
+skinparam ranksep 65
+skinparam classBorderColor #486581
+skinparam packageBorderColor #8296A8
+title Molinex - Reporting and Analytics\nDatabase Diagram
+package "Reporting and Analytics - MySQL" #F7FAFC {
+  entity "generated_reports" as generated_reports <<EF Core table>> #DCEEF8 {
+    {field} * id : char(36) <<PK>>
+    {field} * mill_id : bigint
+    {field} * from : datetime(6)
+    {field} * to : datetime(6)
+    {field} * summary_json : longtext
+    {field} created_at : datetime(6)
+    {field} updated_at : datetime(6)
+    --
+    IDX (mill_id, created_at)
+  }
+}
+legend bottom
+|= Notation |= Meaning |
+| * | NOT NULL |
+| PK / FK | Primary key / foreign key |
+| AI / UQ / IDX | Auto increment / unique index / index |
+| Relationship lines | Physical foreign keys |
+endlegend
+@enduml

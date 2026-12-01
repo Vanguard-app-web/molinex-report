@@ -1,58 +1,64 @@
 group "Core Bounded Contexts" {
-    productionModule = component "Production Management" "Core module for raw material receptions, production batches and production records." "ASP.NET Core Module" {
+    productionModule = component "Production Management" "Receives raw material, registers batches and manages production records." "ASP.NET Core Module" {
         tags "Backend Context"
     }
-    qualityModule = component "Quality and Yield Control" "Core module for quality assessments, waste, indicators and deviations." "ASP.NET Core Module" {
+    qualityModule = component "Quality and Yield Control" "Records quality assessments and waste, and calculates yield and rice composition." "ASP.NET Core Module" {
         tags "Backend Context"
     }
-    maintenanceModule = component "Asset and Maintenance Management" "Core module for machines and preventive and corrective maintenance." "ASP.NET Core Module" {
+    maintenanceModule = component "Asset and Maintenance Management" "Manages machines and preventive or corrective maintenance." "ASP.NET Core Module" {
         tags "Backend Context"
     }
-    intelligenceModule = component "Operational Intelligence" "Core module for readings, anomaly detection and operational alerts." "ASP.NET Core Module" {
+    intelligenceModule = component "Operational Intelligence" "Records operational readings, detects threshold breaches and manages alerts." "ASP.NET Core Module" {
         tags "Backend Context"
     }
 }
+
 group "Supporting Bounded Contexts" {
-    commercialModule = component "Commercial Engagement" "Supporting module for plan information and commercial inquiries." "ASP.NET Core Module" {
+    commercialModule = component "Commercial Engagement" "Publishes plans and manages inquiries, purchases, Stripe payments and subscriptions." "ASP.NET Core Module" {
         tags "Backend Context"
     }
-    reportingModule = component "Reporting and Analytics" "Supporting read-side module for summaries, reports and operational trends." "ASP.NET Core Module" {
-        tags "Backend Context" "Read Side"
+    reportingModule = component "Reporting and Analytics" "Builds summaries and trends and persists generated reports." "ASP.NET Core Module" {
+        tags "Backend Context"
     }
 }
+
 group "Generic Bounded Contexts" {
-    identityModule = component "Identity and Access Management" "Generic module for authentication, users, roles, permissions and profiles." "ASP.NET Core Module" {
+    identityModule = component "Identity and Access Management" "Authenticates users and manages mills, memberships, roles and profiles." "ASP.NET Core Module" {
         tags "Backend Context"
     }
 }
-sharedKernel = component "Shared Kernel" "Provides AggregateRoot, Result, Error, IBaseRepository, IUnitOfWork, Weight and MeasurementUnit to the backend modules." "C# Domain Building Blocks and Value Objects" {
+
+sharedKernel = component "Shared Kernel" "Provides result and error types, domain-event dispatch, tenant context, shared persistence and the integration-event outbox." "C# Shared Building Blocks" {
     tags "Shared Kernel"
 }
 
 group "Commercial Engagement" {
     group "Interfaces" {
-        planCatalogInterfaces = component "Plan Catalog REST Interface" "CommercialContentController, plan and value proposition resources and assemblers expose the available plan catalog and value proposition." "ASP.NET Core Web API" {
+        commercialRest = component "Commercial REST Interfaces" "PlanCatalogController, CommercialInquiriesController, PurchasesController, SubscriptionController and StripeWebhookController expose the implemented commercial API." "ASP.NET Core Web API" {
             tags "Backend Interfaces"
         }
-        commercialInquiryInterfaces = component "Commercial Inquiry REST Interface" "CommercialInquiriesController, inquiry resources and assemblers receive and expose visitor contact requests." "ASP.NET Core Web API" {
+        commercialPurchaseFacade = component "Paid Purchase Facade" "IPaidPurchaseFacade and PaidPurchaseFacade publish paid-purchase validation and claim operations to IAM." "C# Published Context Facade" {
             tags "Backend Interfaces"
         }
     }
     group "Application" {
-        commercialCommandServices = component "Commercial Command Services" "ICommercialCommandService defines the application contract; CommercialCommandService validates and coordinates inquiry submission and status changes." "C# Service Interface and Internal Implementation" {
+        commercialApplication = component "Commercial Application Services" "CommercialCommandService, PlanPurchaseCommandService and query services coordinate inquiries, checkout and subscription state." "C# Command and Query Services" {
             tags "Backend Application Layer"
         }
-        commercialQueryServices = component "Commercial Query Services" "ICommercialQueryService defines the query contract; CommercialQueryService answers inquiry, plan catalog and value proposition queries." "C# Service Interface and Internal Implementation" {
-            tags "Backend Application Layer"
+        commercialIamAcl = component "IAM Account Lookup ACL" "IamAccountLookup uses IIamContextFacade to reject purchases for an existing account without depending on IAM repositories." "C# ACL Adapter" {
+            tags "Backend Application Layer" "ACL"
         }
     }
     group "Domain" {
-        commercialDomain = component "Commercial Model and Ports" "CommercialInquiry, PlanSummary and ValueProposition model the commercial workflow; ICommercialInquiryRepository defines its persistence port." "C# Domain Model and Repository Interfaces" {
+        commercialDomain = component "Commercial Domain Model" "CommercialInquiry and PlanPurchase are aggregate roots; plan definitions, purchase states, commands, events and repository ports define the model." "C# Domain Model and Ports" {
             tags "Backend Domain"
         }
     }
     group "Infrastructure" {
-        commercialInfrastructure = component "CommercialEngagement/Infrastructure" "CommercialInquiryRepository implements ICommercialInquiryRepository with EF Core, relational mappings and domain-event dispatch on save." "Entity Framework Core Repository Implementations" {
+        commercialPersistence = component "Commercial Persistence" "CommercialInquiryRepository and PlanPurchaseRepository persist tenant-aware commercial data through EF Core." "Entity Framework Core" {
+            tags "Backend Infrastructure"
+        }
+        stripeAdapter = component "Stripe Sandbox Adapter" "StripeSandboxCheckout creates checkout sessions, verifies webhook signatures and reads subscription state." "Stripe SDK Adapter" {
             tags "Backend Infrastructure"
         }
     }
@@ -60,31 +66,31 @@ group "Commercial Engagement" {
 
 group "Identity and Access Management" {
     group "Interfaces" {
-        authenticationInterfaces = component "Authentication REST Interface" "AuthenticationController, credential resources and assemblers expose sign-in and account-registration operations." "ASP.NET Core Web API and JSON Web Tokens" {
+        identityRest = component "IAM REST Interfaces" "TokensController, MembershipController and PaidRegistrationController expose sign-in, membership, profile and paid registration operations." "ASP.NET Core Web API and JWT" {
             tags "Backend Interfaces"
         }
-        userAdministrationInterfaces = component "User Administration REST Interface" "UsersController, role and permission resources and assemblers expose administrative operations." "ASP.NET Core Web API" {
-            tags "Backend Interfaces"
-        }
-        profileInterfaces = component "Profile REST Interface" "ProfileController, profile resources and assemblers expose the current user's profile operations." "ASP.NET Core Web API" {
+        iamFacade = component "IAM Context Facade" "IIamContextFacade publishes account existence checks to Commercial Engagement." "C# Published Context Facade" {
             tags "Backend Interfaces"
         }
     }
     group "Application" {
-        identityCommandServices = component "Identity Command Services" "IUserCommandService defines the application contract; UserCommandService coordinates registration, authentication, role assignment and profile updates." "C# Service Interface and Internal Implementation" {
+        identityApplication = component "IAM Application Services" "UserCommandService, MembershipCommandService, PaidAdministratorCommandService and UserQueryService coordinate authentication and membership." "C# Command and Query Services" {
             tags "Backend Application Layer"
         }
-        identityQueryServices = component "Identity Query Services" "IUserQueryService defines the query contract; UserQueryService answers user, role, permission and profile queries." "C# Service Interface and Internal Implementation" {
-            tags "Backend Application Layer"
+        identityCommercialAcl = component "Paid Purchase ACL" "PaidPurchaseService calls IPaidPurchaseFacade to validate and claim a paid commercial purchase." "C# ACL Adapter" {
+            tags "Backend Application Layer" "ACL"
         }
     }
     group "Domain" {
-        identityDomain = component "Identity Model and Ports" "User, Profile, Role, Permission and AuthenticatedPrincipal model identity; IUserRepository defines the persistence port." "C# Domain Model and Repository Interfaces" {
+        identityDomain = component "IAM Domain Model" "User and RiceMill are aggregate roots; email, user identity, commands, events and repository ports define the model." "C# Domain Model and Ports" {
             tags "Backend Domain"
         }
     }
     group "Infrastructure" {
-        identityInfrastructure = component "IdentityAccessManagement/Infrastructure" "UserRepository implements IUserRepository; HashingService, TokenService, authorization middleware and notification integration implement outbound concerns." "Entity Framework Core, BCrypt and JSON Web Tokens" {
+        identityPersistence = component "IAM Persistence" "UserRepository and RiceMillRepository persist mill-owned identity data through EF Core." "Entity Framework Core" {
+            tags "Backend Infrastructure"
+        }
+        authenticationServices = component "Authentication Services" "BCrypt hashing, JWT generation and authorization middleware authenticate requests and establish the current mill." "BCrypt, JWT and ASP.NET Core Middleware" {
             tags "Backend Infrastructure"
         }
     }
@@ -92,37 +98,28 @@ group "Identity and Access Management" {
 
 group "Production Management" {
     group "Interfaces" {
-        rawMaterialReceptionInterfaces = component "Raw Material Reception REST Interface" "RawMaterialReceptionsController, resources and assemblers expose reception operations." "ASP.NET Core Web API" {
+        productionRest = component "Production REST Interfaces" "RawMaterialReceptionsController, ProductionBatchesController and ProductionRecordsController expose production operations and history." "ASP.NET Core Web API" {
             tags "Backend Interfaces"
         }
-        productionBatchInterfaces = component "Production Batch REST Interface" "ProductionBatchesController, resources and assemblers expose batch operations." "ASP.NET Core Web API" {
+        productionFacade = component "Production Context Facade" "IProductionContextFacade and ProductionContextFacade publish primitive production summaries to other bounded contexts." "C# Published Context Facade" {
             tags "Backend Interfaces"
-        }
-        productionRecordInterfaces = component "Production Record REST Interface" "ProductionRecordsController, resources and assemblers expose production-record operations and history." "ASP.NET Core Web API" {
-            tags "Backend Interfaces"
-        }
-        productionAclInterface = component "Production Context Facade Contract" "IProductionContextFacade is the only contract published to other bounded contexts; ProductionRecordSummary is its read contract and carries primitive values only." "C# ACL Interface and Read Contract" {
-            tags "Backend Interfaces" "ACL"
         }
     }
     group "Application" {
-        productionCommandServices = component "Production Command Services" "IProductionCommandService defines the application contract; ProductionCommandService coordinates reception, batch and production-record commands." "C# Service Interface and Internal Implementation" {
+        productionApplication = component "Production Application Services" "ProductionCommandService and ProductionQueryService coordinate receptions, batches, records and history." "C# Command and Query Services" {
             tags "Backend Application Layer"
-        }
-        productionQueryServices = component "Production Query Services" "IProductionQueryService defines the query contract; ProductionQueryService answers process, availability and production-history queries." "C# Service Interface and Internal Implementation" {
-            tags "Backend Application Layer"
-        }
-        productionContextFacade = component "Production Context Facade" "ProductionContextFacade implements IProductionContextFacade, delegates to IProductionQueryService and translates ProductionBatch and ProductionRecord into ProductionRecordSummary without exposing aggregates or repositories." "C# ACL Facade" {
-            tags "Backend Application Layer" "ACL"
         }
     }
     group "Domain" {
-        productionDomain = component "Production Model and Ports" "RawMaterialReception, ProductionBatch and ProductionRecord model the process; IRawMaterialReceptionRepository, IProductionBatchRepository and IProductionRecordRepository define persistence ports." "C# Domain Model and Repository Interfaces" {
+        productionDomain = component "Production Domain Model" "RawMaterialReception, ProductionBatch and ProductionRecord are aggregate roots with commands, events, value objects and repository ports." "C# Domain Model and Ports" {
             tags "Backend Domain"
         }
     }
     group "Infrastructure" {
-        productionInfrastructure = component "ProductionManagement/Infrastructure" "RawMaterialReceptionRepository, ProductionBatchRepository and ProductionRecordRepository implement domain ports with EF Core and relational mappings." "Entity Framework Core Repository Implementations" {
+        productionPersistence = component "Production Persistence" "Production repositories persist tenant-aware aggregates and mappings through EF Core." "Entity Framework Core" {
+            tags "Backend Infrastructure"
+        }
+        productionOutbox = component "Production Integration Outbox" "ProductionBatchRegisteredIntegrationEvent is stored in the shared outbox in the same unit of work as its batch." "Transactional Outbox" {
             tags "Backend Infrastructure"
         }
     }
@@ -130,34 +127,28 @@ group "Production Management" {
 
 group "Quality and Yield Control" {
     group "Interfaces" {
-        qualityAssessmentInterfaces = component "Quality Assessment REST Interface" "QualityAssessmentsController, resources and assemblers expose quality-result operations." "ASP.NET Core Web API" {
+        qualityRest = component "Quality REST Interfaces" "QualityAssessmentsController, WasteRecordsController, YieldIndicatorsController and RiceCompositionController expose quality operations." "ASP.NET Core Web API" {
             tags "Backend Interfaces"
         }
-        wasteRecordInterfaces = component "Waste Record REST Interface" "WasteRecordsController, resources and assemblers expose waste-recording operations." "ASP.NET Core Web API" {
-            tags "Backend Interfaces"
-        }
-        yieldAnalysisInterfaces = component "Yield Analysis REST Interface" "YieldIndicatorsController and comparison resources expose indicators, comparisons and deviations." "ASP.NET Core Web API" {
+        qualityFacade = component "Quality Context Facade" "IQualityContextFacade and QualityContextFacade publish quality totals to Reporting and Analytics." "C# Published Context Facade" {
             tags "Backend Interfaces"
         }
     }
     group "Application" {
-        qualityCommandServices = component "Quality Command Services" "IQualityCommandService defines the application contract; QualityCommandService coordinates assessment, waste and deviation-identification commands." "C# Service Interface and Internal Implementation" {
+        qualityApplication = component "Quality Application Services" "QualityCommandService and QualityQueryService coordinate assessments, waste, indicators and rice composition." "C# Command and Query Services" {
             tags "Backend Application Layer"
         }
-        qualityQueryServices = component "Quality Query Services" "IQualityQueryService defines the query contract; QualityQueryService answers quality-result, yield-indicator and comparison queries." "C# Service Interface and Internal Implementation" {
-            tags "Backend Application Layer"
-        }
-        qualityProductionAcl = component "External Production Service" "IExternalProductionService is the outbound port; ExternalProductionService is the anti-corruption layer that calls IProductionContextFacade and translates ProductionRecordSummary into ProductionRecordId and ProductionRecordReference." "C# Outbound Service (ACL Adapter)" {
+        qualityProductionAcl = component "Production ACL" "ExternalProductionService calls IProductionContextFacade and translates production summaries into quality references." "C# ACL Adapter" {
             tags "Backend Application Layer" "ACL"
         }
     }
     group "Domain" {
-        qualityDomain = component "Quality Model and Ports" "QualityAssessment, WasteRecord, QualityDeviation, YieldIndicator and RiceComposition model quality; IQualityAssessmentRepository, IWasteRecordRepository and IQualityDeviationRepository define persistence ports." "C# Domain Model and Repository Interfaces" {
+        qualityDomain = component "Quality Domain Model" "QualityAssessment and WasteRecord are aggregate roots with measurements, weights, commands, events and repository ports." "C# Domain Model and Ports" {
             tags "Backend Domain"
         }
     }
     group "Infrastructure" {
-        qualityInfrastructure = component "QualityYieldControl/Infrastructure" "QualityAssessmentRepository, WasteRecordRepository and QualityDeviationRepository implement domain ports with EF Core and relational mappings." "Entity Framework Core Repository Implementations" {
+        qualityPersistence = component "Quality Persistence" "QualityAssessmentRepository and WasteRecordRepository persist tenant-aware quality data through EF Core." "Entity Framework Core" {
             tags "Backend Infrastructure"
         }
     }
@@ -165,34 +156,25 @@ group "Quality and Yield Control" {
 
 group "Asset and Maintenance Management" {
     group "Interfaces" {
-        machineInterfaces = component "Machine REST Interface" "MachinesController, machine resources and assemblers expose inventory and status operations." "ASP.NET Core Web API" {
+        maintenanceRest = component "Asset and Maintenance REST Interfaces" "MachinesController and MaintenanceRecordsController expose machine inventory, status and maintenance history." "ASP.NET Core Web API" {
             tags "Backend Interfaces"
         }
-        maintenanceRecordInterfaces = component "Maintenance Record REST Interface" "MaintenanceRecordsController, resources and assemblers expose preventive, corrective and history operations." "ASP.NET Core Web API" {
+        assetFacade = component "Asset Context Facade" "IAssetContextFacade and AssetContextFacade publish machine existence checks to Operational Intelligence." "C# Published Context Facade" {
             tags "Backend Interfaces"
-        }
-        maintenanceAclInterface = component "Asset Maintenance Context Facade Contract" "Planned. IAssetMaintenanceContextFacade publishes machine existence and operational status to other bounded contexts using primitive values only." "C# ACL Interface" {
-            tags "Backend Interfaces" "ACL" "Planned"
         }
     }
     group "Application" {
-        maintenanceCommandServices = component "Maintenance Command Services" "IMaintenanceCommandService defines the application contract; MaintenanceCommandService coordinates machine registration and maintenance recording." "C# Service Interface and Internal Implementation" {
+        maintenanceApplication = component "Maintenance Application Services" "MaintenanceCommandService and MaintenanceQueryService coordinate machine and maintenance operations." "C# Command and Query Services" {
             tags "Backend Application Layer"
-        }
-        maintenanceQueryServices = component "Maintenance Query Services" "IMaintenanceQueryService defines the query contract; MaintenanceQueryService answers machine status, inventory and maintenance-history queries." "C# Service Interface and Internal Implementation" {
-            tags "Backend Application Layer"
-        }
-        maintenanceContextFacade = component "Asset Maintenance Context Facade" "Planned. AssetMaintenanceContextFacade implements IAssetMaintenanceContextFacade, delegates to IMaintenanceQueryService and translates Machine into primitive values." "C# ACL Facade" {
-            tags "Backend Application Layer" "ACL" "Planned"
         }
     }
     group "Domain" {
-        maintenanceDomain = component "Maintenance Model and Ports" "Machine, MaintenanceRecord, TechnicianReference and AnomalyReference model maintenance; IMachineRepository and IMaintenanceRecordRepository define persistence ports." "C# Domain Model and Repository Interfaces" {
+        maintenanceDomain = component "Asset and Maintenance Domain Model" "Machine and MaintenanceRecord are aggregate roots with technician, anomaly and corrective-maintenance values." "C# Domain Model and Ports" {
             tags "Backend Domain"
         }
     }
     group "Infrastructure" {
-        maintenanceInfrastructure = component "AssetMaintenanceManagement/Infrastructure" "MachineRepository and MaintenanceRecordRepository implement domain ports with EF Core, relational mappings and domain-event dispatch." "Entity Framework Core Repository Implementations" {
+        maintenancePersistence = component "Asset and Maintenance Persistence" "MachineRepository and MaintenanceRecordRepository persist tenant-aware data through EF Core." "Entity Framework Core" {
             tags "Backend Infrastructure"
         }
     }
@@ -200,31 +182,28 @@ group "Asset and Maintenance Management" {
 
 group "Operational Intelligence" {
     group "Interfaces" {
-        telemetryIngestionInterfaces = component "Telemetry Ingestion Interface" "OperationalReadingsController and ingestion resources receive sensor measurements." "ASP.NET Core Integration Endpoint" {
-            tags "Backend Interfaces"
-        }
-        monitoringInterfaces = component "Monitoring REST Interface" "AnomaliesController, AlertsController, resources and assemblers expose monitoring and alert-attention operations." "ASP.NET Core Web API" {
+        operationalRest = component "Operational REST Interface" "OperationalController exposes reading creation, reading and alert queries, and alert acknowledgement." "ASP.NET Core Web API" {
             tags "Backend Interfaces"
         }
     }
     group "Application" {
-        intelligenceCommandServices = component "Operational Intelligence Command Services" "IIntelligenceCommandService defines the application contract; IntelligenceCommandService coordinates readings, anomaly detection and alerts." "C# Service Interface and Internal Implementation" {
+        operationalApplication = component "Operational Application Services" "OperationalCommandService and OperationalQueryService validate readings, apply configured thresholds and manage alerts." "C# Command and Query Services" {
             tags "Backend Application Layer"
         }
-        intelligenceQueryServices = component "Operational Intelligence Query Services" "IIntelligenceQueryService defines the query contract; IntelligenceQueryService answers history, anomaly, alert and recommendation queries." "C# Service Interface and Internal Implementation" {
-            tags "Backend Application Layer"
-        }
-        intelligenceMachineAcl = component "External Machine Service" "Planned. IExternalMachineService is the outbound port; ExternalMachineService is the anti-corruption layer that calls IAssetMaintenanceContextFacade and translates its answers into MachineId checks." "C# Outbound Service (ACL Adapter)" {
-            tags "Backend Application Layer" "ACL" "Planned"
+        operationalAssetAcl = component "Asset Lookup ACL" "AssetLookup calls IAssetContextFacade before accepting a reading for a machine." "C# ACL Adapter" {
+            tags "Backend Application Layer" "ACL"
         }
     }
     group "Domain" {
-        intelligenceDomain = component "Operational Intelligence Model and Ports" "OperationalReading, OperationalAnomaly, Alert and DetectionCriterion model monitoring; IOperationalReadingRepository, IOperationalAnomalyRepository and IAlertRepository define persistence ports." "C# Domain Model and Repository Interfaces" {
+        operationalDomain = component "Operational Domain Model" "OperationalReading and OperationalAlert are aggregate roots; illustrative ranges and command/event types define monitoring behavior." "C# Domain Model and Ports" {
             tags "Backend Domain"
         }
     }
     group "Infrastructure" {
-        intelligenceInfrastructure = component "OperationalIntelligence/Infrastructure" "OperationalReadingRepository, OperationalAnomalyRepository and AlertRepository implement domain ports; telemetry and notification adapters implement external integrations." "Entity Framework Core Repository Implementations and External Adapters" {
+        operationalPersistence = component "Operational Persistence" "OperationalRepository persists readings and alerts together through EF Core." "Entity Framework Core" {
+            tags "Backend Infrastructure"
+        }
+        notificationWorker = component "Alert Notification Worker" "AlertNotificationWorker retries pending alerts through HttpOperationalNotificationAdapter and marks successful deliveries." "BackgroundService and HTTP Adapter" {
             tags "Backend Infrastructure"
         }
     }
@@ -232,37 +211,38 @@ group "Operational Intelligence" {
 
 group "Reporting and Analytics" {
     group "Interfaces" {
-        reportingInterfaces = component "Reporting REST Interface" "ReportsController, summary, report and trend resources and assemblers expose read-only queries." "ASP.NET Core Web API" {
+        reportingRest = component "Reporting REST Interface" "ReportsController exposes summary queries, generated-report listing and report generation for administrators." "ASP.NET Core Web API" {
             tags "Backend Interfaces"
         }
     }
     group "Application" {
-        reportingQueryServices = component "Reporting Query Services" "IReportingQueryService defines the query contract; ReportingQueryService answers operational summary, production, maintenance and trend queries." "C# Service Interface and Internal Implementation" {
-            tags "Backend Application Layer" "Read Side"
+        reportingApplication = component "Reporting Application Services" "ReportCommandService and ReportQueryService compose summaries, trends and generated reports." "C# Command and Query Services" {
+            tags "Backend Application Layer"
         }
-        reportingProjectionHandlers = component "Reporting Projection Handlers" "Consumes published operational events and updates reporting projections." "C# Event Handlers" {
-            tags "Backend Application Layer" "Read Side"
+        reportSourcesAcl = component "Report Sources ACL" "ReportSources calls production and quality context facades and translates their data into reporting inputs." "C# ACL Adapter" {
+            tags "Backend Application Layer" "ACL"
         }
     }
     group "Domain" {
-        reportingDomain = component "Reporting Model and Ports" "OperationalSummary, ReportRow, ReportDimension, MetricValue, DateRange and TrendPoint define read models; IReportingProjectionRepository defines the projection port." "C# Read Models and Repository Interfaces" {
-            tags "Backend Domain" "Read Side"
+        reportingDomain = component "Reporting Domain Model" "GeneratedReport is the aggregate root; ReportSummary and TrendPoint are read models and IReportRepository is the persistence port." "C# Domain Model and Ports" {
+            tags "Backend Domain"
         }
     }
     group "Infrastructure" {
-        reportingInfrastructure = component "ReportingAnalytics/Infrastructure" "ReportingProjectionRepository implements IReportingProjectionRepository with EF Core and denormalized relational mappings." "Entity Framework Core Repository Implementations" {
-            tags "Backend Infrastructure" "Read Side"
-        }
-        reportingEventAcl = component "Published Event Translator" "DomainEventMessageHandler receives the DomainEventMessage notifications raised by the operational contexts; PublishedDomainEventAssembler is the anti-corruption layer that translates them into the PublishedDomainEvent published language." "C# Messaging Handler and ACL Assembler" {
-            tags "Backend Infrastructure" "Read Side" "ACL"
+        reportingPersistence = component "Reporting Persistence" "ReportRepository persists generated reports and their JSON summaries through EF Core." "Entity Framework Core" {
+            tags "Backend Infrastructure"
         }
     }
 }
 
 group "Shared Kernel" {
-    group "Domain" {
-        sharedKernelDomain = component "Shared Domain Building Blocks" "AggregateRoot, Result, Error, IBaseRepository and IUnitOfWork provide common domain abstractions; Weight and MeasurementUnit are shared value objects." "C# Domain Abstractions and Value Objects" {
-            tags "Backend Domain" "Shared Kernel"
-        }
+    sharedMediator = component "Mediator and Domain Events" "Cortex Mediator dispatches commands and persisted domain events to handlers." "Cortex Mediator" {
+        tags "Backend Application Layer" "Shared Kernel"
+    }
+    sharedPersistence = component "Shared Persistence" "AppDbContext, unit of work, tenant query filters and DispatchDomainEventsInterceptor support all modules." "Entity Framework Core" {
+        tags "Backend Infrastructure" "Shared Kernel"
+    }
+    sharedTenant = component "Current Mill Context" "Authentication establishes the mill identifier used by tenant filters, repositories and background processing." "Scoped Tenant Context" {
+        tags "Backend Infrastructure" "Shared Kernel"
     }
 }

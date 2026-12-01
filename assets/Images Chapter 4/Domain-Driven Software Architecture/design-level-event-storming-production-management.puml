@@ -4,73 +4,73 @@
 title Production Management - Design-Level Event Storming
 top to bottom direction
 
-rectangle "Raw Material Reception\nForm\n[View / Read Model]" as view_reception #B9D98A
-rectangle "Production Operator\n[Actor]" as actor_reception #FFF3A6
-rectangle "Record Raw Material\nReception\n[Command]" as command_reception #A9C7F7
-rectangle "Raw Material Reception\n[Aggregate Root]" as aggregate_reception #FFE27A
-rectangle "Raw Material Reception\nRecorded\n[Domain Event]" as event_reception #FFB26B
-rectangle "Available Raw Material\nReceptions\n[View / Read Model]" as view_receptions #B9D98A
+rectangle "Reception Registration\n[View / Read Model]" as reception_view #B9D98A
+rectangle "Production Operator\n[Actor]" as reception_actor #FFF3A6
+rectangle "Record Raw Material Reception\n[Command]" as reception_command #A9C7F7
+rectangle "Raw Material Reception\n[Aggregate Root]" as reception #FFE27A
+rectangle "Raw Material Reception Recorded\n[Domain Event]" as reception_event #FFB26B
+rectangle "Raw Material Receptions\n[View / Read Model]" as receptions #B9D98A
 
-rectangle "Available Raw Material\nReceptions\n[View / Read Model]" as view_receptions_in #B9D98A
-rectangle "Production Operator\n[Actor]" as actor_batch #FFF3A6
-rectangle "Register Production\nBatch\n[Command]" as command_batch #A9C7F7
-rectangle "Production Batch\n[Aggregate Root]" as aggregate_batch #FFE27A
-rectangle "Production Batch\nRegistered\n[Domain Event]" as event_batch #FFB26B
-rectangle "Available Production\nBatches\n[View / Read Model]" as view_batches #B9D98A
+rectangle "Available Reception\n[View / Read Model]" as batch_input #B9D98A
+rectangle "Production Operator\n[Actor]" as batch_actor #FFF3A6
+rectangle "Register Production Batch\n[Command]" as batch_command #A9C7F7
+rectangle "Production Batch\n[Aggregate Root]" as batch #FFE27A
+rectangle "Production Batch Registered\n[Domain Event]" as batch_event #FFB26B
+rectangle "Enqueue Batch Registration\n[Business Process / Policy]" as outbox_policy #C9A7E8
+rectangle "Production Batch Registered\n[Integration Event / Outbox]" as integration_event #FFB26B
+rectangle "Production Batches\n[View / Read Model]" as batches #B9D98A
 
-rectangle "Available Production\nBatches\n[View / Read Model]" as view_batches_in #B9D98A
-rectangle "Production Operator\n[Actor]" as actor_record #FFF3A6
-rectangle "Record Production\nInformation\n[Command]" as command_record #A9C7F7
-rectangle "Production Record\n[Aggregate Root]" as aggregate_record #FFE27A
-rectangle "Production Information\nRecorded\n[Domain Event]" as event_recorded #FFB26B
-rectangle "Production Processes\nand History\n[View / Read Model]" as view_history #B9D98A
+rectangle "Available Batch\n[View / Read Model]" as record_input #B9D98A
+rectangle "Production Operator\n[Actor]" as record_actor #FFF3A6
+rectangle "Record Production Information\n[Command]" as record_command #A9C7F7
+rectangle "Production Record\n[Aggregate Root]" as record #FFE27A
+rectangle "Production Information Recorded\n[Domain Event]" as record_event #FFB26B
+rectangle "Production Records and History\n[View / Read Model]" as history #B9D98A
 
-rectangle "Production Processes\nand History\n[View / Read Model]" as view_history_in #B9D98A
-rectangle "Production Operator\n[Actor]" as actor_update #FFF3A6
-rectangle "Update Production\nInformation\n[Command]" as command_update #A9C7F7
-rectangle "Production Record\n[Aggregate Root]" as aggregate_update #FFE27A
-rectangle "Production Information\nUpdated\n[Domain Event]" as event_updated #FFB26B
-rectangle "Production Processes\nand History\n[View / Read Model]" as view_history_out #B9D98A
-rectangle "Correction audit and indicator recalculation\nrules require validation\n[Question / Risk]" as risk_corrections #FF8A80
+rectangle "Production Record\n[View / Read Model]" as update_input #B9D98A
+rectangle "Production Operator\n[Actor]" as update_actor #FFF3A6
+rectangle "Update Production Information\n[Command]" as update_command #A9C7F7
+rectangle "Production Record\n[Aggregate Root]" as updated_record #FFE27A
+rectangle "Production Information Updated\n[Domain Event]" as updated_event #FFB26B
+rectangle "Updated Production History\n[View / Read Model]" as updated_history #B9D98A
 
-view_reception -right[dashed]-> actor_reception
-actor_reception -right-> command_reception
-command_reception -right-> aggregate_reception
-aggregate_reception -right-> event_reception
-event_reception -right-> view_receptions
+reception_view -right[dashed]-> reception_actor
+reception_actor -right-> reception_command
+reception_command -right-> reception
+reception -right-> reception_event
+reception_event -right-> receptions
 
-view_receptions_in -right[dashed]-> actor_batch
-actor_batch -right-> command_batch
-command_batch -right-> aggregate_batch
-aggregate_batch -right-> event_batch
-event_batch -right-> view_batches
+batch_input -right[dashed]-> batch_actor
+batch_actor -right-> batch_command
+batch_command -right-> batch
+batch -right-> batch_event
+batch_event -right-> batches
+batch -down-> outbox_policy
+outbox_policy -right-> integration_event
 
-view_batches_in -right[dashed]-> actor_record
-actor_record -right-> command_record
-command_record -right-> aggregate_record
-aggregate_record -right-> event_recorded
-event_recorded -right-> view_history
+record_input -right[dashed]-> record_actor
+record_actor -right-> record_command
+record_command -right-> record
+record -right-> record_event
+record_event -right-> history
 
-view_history_in -right[dashed]-> actor_update
-actor_update -right-> command_update
-command_update -right-> aggregate_update
-aggregate_update -right-> event_updated
-event_updated -right-> view_history_out
-event_updated -down[dashed]-> risk_corrections
+update_input -right[dashed]-> update_actor
+update_actor -right-> update_command
+update_command -right-> updated_record
+updated_record -right-> updated_event
+updated_event -right-> updated_history
 
-actor_reception -[hidden]down-> actor_batch
-actor_batch -[hidden]down-> actor_record
-actor_record -[hidden]down-> actor_update
+reception_actor -[hidden]down-> batch_actor
+batch_actor -[hidden]down-> record_actor
+record_actor -[hidden]down-> update_actor
 
 legend bottom
   |= Color |= EventStorming Element |
   |<#FFF3A6> | Actor |
   |<#A9C7F7> | Command |
   |<#FFE27A> | Aggregate Root |
-  |<#FFB26B> | Domain Event |
+  |<#FFB26B> | Domain / Integration Event |
   |<#C9A7E8> | Business Process / Policy |
-  |<#F5A3D7> | External System |
   |<#B9D98A> | View / Read Model |
-  |<#FF8A80> | Question / Risk |
 endlegend
 @enduml

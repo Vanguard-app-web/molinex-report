@@ -1,452 +1,659 @@
 @startuml
+title Production Management - Backend Classes
 left to right direction
+set namespaceSeparator none
+hide circle
 hide empty members
-
-package "Molinex.ProductionManagement.Interfaces.Rest" as Interfaces {
-  class RawMaterialReceptionsController <<REST Controller>> {
-    -commandService : IProductionCommandService
-    -queryService : IProductionQueryService
-    --
-    +Create(resource : CreateRawMaterialReceptionResource, cancellationToken : CancellationToken) : Task<IActionResult>
-    +GetById(id : long, cancellationToken : CancellationToken) : Task<IActionResult>
-    +GetAll(cancellationToken : CancellationToken) : Task<IActionResult>
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 26
+skinparam ranksep 34
+' Members are extracted from source declarations; no method bodies or field initializers are included.
+package "Interfaces" #DCEEF8 {
+  ' ProductionManagement/Interfaces/Acl/IProductionContextFacade.cs
+  interface "IProductionContextFacade" as B230 <<Published Facade>> {
+    + ExistsProductionRecordById(productionRecordId : long, cancellationToken : CancellationToken) : Task<bool>
+    + ExistsProductionBatchById(productionBatchId : long, cancellationToken : CancellationToken) : Task<bool>
+    + FetchProductionRecordById(productionRecordId : long, cancellationToken : CancellationToken) : Task<ProductionRecordSummary?>
+    + FetchProductionRecords(productionBatchId : long?, from : DateTime?, to : DateTime?, cancellationToken : CancellationToken) : Task<IReadOnlyList<ProductionRecordSummary>>
   }
-  class ProductionBatchesController <<REST Controller>> {
-    -commandService : IProductionCommandService
-    -queryService : IProductionQueryService
-    --
-    +Create(resource : CreateProductionBatchResource, cancellationToken : CancellationToken) : Task<IActionResult>
-    +GetById(id : long, cancellationToken : CancellationToken) : Task<IActionResult>
-    +GetAvailable(cancellationToken : CancellationToken) : Task<IActionResult>
+  ' ProductionManagement/Interfaces/Acl/ProductionRecordSummary.cs
+  class "ProductionRecordSummary" as B231 <<Read Contract>> {
+    + {field} ProductionRecordId : long
+    + {field} ProductionBatchId : long
+    + {field} ProcessedWeightValue : decimal
+    + {field} ProcessedWeightUnit : string
+    + {field} StartedAt : DateTime
   }
-  class ProductionRecordsController <<REST Controller>> {
-    -commandService : IProductionCommandService
-    -queryService : IProductionQueryService
-    --
-    +Create(resource : CreateProductionRecordResource, cancellationToken : CancellationToken) : Task<IActionResult>
-    +Update(id : long, resource : UpdateProductionRecordResource, cancellationToken : CancellationToken) : Task<IActionResult>
-    +GetHistory(cancellationToken : CancellationToken) : Task<IActionResult>
+  ' ProductionManagement/Interfaces/Events/ProductionBatchRegisteredIntegrationEvent.cs
+  class "ProductionBatchRegisteredIntegrationEvent" as B232 <<Event>> {
+    + {field} BatchCode : string
+    + {field} ReceptionId : long
+    + {field} RegisteredAt : DateTime
   }
-
-  class CreateRawMaterialReceptionResource <<Request Resource>> <<(R,#FF7700)>> {
-    +ReceivedAt : DateTimeOffset
-    +Supplier : string
-    +Origin : string
-    +Quantity : decimal
-    +Unit : string
+  ' ProductionManagement/Interfaces/Rest/ProductionBatchesController.cs
+  class "ProductionBatchesController" as B233 <<REST Controller>> {
+    + ProductionBatchesController(mediator : IMediator, queryService : IProductionQueryService, problemDetailsFactory : ProblemDetailsFactory)
+    + CreateProductionBatch(resource : CreateProductionBatchResource, cancellationToken : CancellationToken, acceptLanguage : string? = null) : Task<IActionResult>
+    + GetProductionBatches(receptionId : long?, cancellationToken : CancellationToken, acceptLanguage : string? = null) : Task<IActionResult>
+    + GetProductionBatchById(id : long, cancellationToken : CancellationToken, acceptLanguage : string? = null) : Task<IActionResult>
   }
-  class CreateProductionBatchResource <<Request Resource>> <<(R,#FF7700)>> {
-    +Code : string
-    +ReceptionId : long
-    +RegisteredAt : DateTimeOffset
+  ' ProductionManagement/Interfaces/Rest/ProductionRecordsController.cs
+  class "ProductionRecordsController" as B234 <<REST Controller>> {
+    + ProductionRecordsController(mediator : IMediator, queryService : IProductionQueryService, problemDetailsFactory : ProblemDetailsFactory)
+    + CreateProductionRecord(resource : CreateProductionRecordResource, cancellationToken : CancellationToken, acceptLanguage : string? = null) : Task<IActionResult>
+    + UpdateProductionRecord(id : long, resource : UpdateProductionRecordResource, cancellationToken : CancellationToken, acceptLanguage : string? = null) : Task<IActionResult>
+    + GetProductionRecords(batchId : long?, cancellationToken : CancellationToken, acceptLanguage : string? = null) : Task<IActionResult>
+    + GetProductionHistory(from : DateTime?, to : DateTime?, cancellationToken : CancellationToken, acceptLanguage : string? = null) : Task<IActionResult>
+    + GetProductionRecordById(id : long, cancellationToken : CancellationToken, acceptLanguage : string? = null) : Task<IActionResult>
   }
-  class CreateProductionRecordResource <<Request Resource>> <<(R,#FF7700)>> {
-    +BatchId : long
-    +ProcessName : string
-    +ProcessedWeight : decimal
-    +Unit : string
-    +StartedAt : DateTimeOffset
+  ' ProductionManagement/Interfaces/Rest/RawMaterialReceptionsController.cs
+  class "RawMaterialReceptionsController" as B235 <<REST Controller>> {
+    + RawMaterialReceptionsController(mediator : IMediator, queryService : IProductionQueryService, problemDetailsFactory : ProblemDetailsFactory)
+    + CreateRawMaterialReception(resource : CreateRawMaterialReceptionResource, cancellationToken : CancellationToken, acceptLanguage : string? = null) : Task<IActionResult>
+    + GetAllRawMaterialReceptions(cancellationToken : CancellationToken, acceptLanguage : string? = null) : Task<IActionResult>
+    + GetRawMaterialReceptionById(id : long, cancellationToken : CancellationToken, acceptLanguage : string? = null) : Task<IActionResult>
   }
-  class UpdateProductionRecordResource <<Request Resource>> <<(R,#FF7700)>> {
-    +ProcessName : string
-    +ProcessedWeight : decimal
-    +Unit : string
-    +StartedAt : DateTimeOffset
-    +FinishedAt : DateTimeOffset?
-    +Status : string
+  ' ProductionManagement/Interfaces/Rest/Resources/ProductionBatchResources.cs
+  class "CreateProductionBatchResource" as B236 <<HTTP Resource>> {
+    + {field} Code : string
+    + {field} ReceptionId : long
+    + {field} RegisteredAt : DateTime
   }
-  class RawMaterialReceptionResource <<Response Resource>> <<(R,#FF7700)>> {
-    +Id : long
-    +ReceivedAt : DateTimeOffset
-    +Supplier : string
-    +Origin : string
-    +Quantity : decimal
-    +Unit : string
+  ' ProductionManagement/Interfaces/Rest/Resources/ProductionBatchResources.cs
+  class "ProductionBatchResource" as B237 <<HTTP Resource>> {
+    + {field} Id : long
+    + {field} Code : string
+    + {field} ReceptionId : long
+    + {field} RegisteredAt : DateTime
   }
-  class ProductionBatchResource <<Response Resource>> <<(R,#FF7700)>> {
-    +Id : long
-    +Code : string
-    +ReceptionId : long
-    +RegisteredAt : DateTimeOffset
+  ' ProductionManagement/Interfaces/Rest/Resources/ProductionRecordResources.cs
+  class "CreateProductionRecordResource" as B238 <<HTTP Resource>> {
+    + {field} BatchId : long
+    + {field} ProcessName : string
+    + {field} ProcessedWeight : decimal
+    + {field} Unit : string
+    + {field} StartedAt : DateTime
+    + {field} FinishedAt : DateTime?
+    + {field} Status : string
   }
-  class ProductionRecordResource <<Response Resource>> <<(R,#FF7700)>> {
-    +Id : long
-    +BatchId : long
-    +ProcessName : string
-    +ProcessedWeight : decimal
-    +Unit : string
-    +StartedAt : DateTimeOffset
-    +FinishedAt : DateTimeOffset?
-    +Status : string
-    +RecordedAt : DateTimeOffset
+  ' ProductionManagement/Interfaces/Rest/Resources/ProductionRecordResources.cs
+  class "UpdateProductionRecordResource" as B239 <<HTTP Resource>> {
+    + {field} BatchId : long
+    + {field} ProcessName : string
+    + {field} ProcessedWeight : decimal
+    + {field} Unit : string
+    + {field} StartedAt : DateTime
+    + {field} FinishedAt : DateTime?
+    + {field} Status : string
   }
-
-  class RecordRawMaterialReceptionCommandFromResourceAssembler <<Assembler>> {
-    +{static} ToCommandFromResource(resource : CreateRawMaterialReceptionResource) : RecordRawMaterialReceptionCommand
+  ' ProductionManagement/Interfaces/Rest/Resources/ProductionRecordResources.cs
+  class "ProductionRecordResource" as B240 <<HTTP Resource>> {
+    + {field} Id : long
+    + {field} BatchId : long
+    + {field} ProcessName : string
+    + {field} ProcessedWeight : decimal
+    + {field} Unit : string
+    + {field} StartedAt : DateTime
+    + {field} FinishedAt : DateTime?
+    + {field} Status : string
   }
-  class RegisterProductionBatchCommandFromResourceAssembler <<Assembler>> {
-    +{static} ToCommandFromResource(resource : CreateProductionBatchResource) : RegisterProductionBatchCommand
+  ' ProductionManagement/Interfaces/Rest/Resources/RawMaterialReceptionResources.cs
+  class "CreateRawMaterialReceptionResource" as B241 <<HTTP Resource>> {
+    + {field} ReceivedAt : DateTime
+    + {field} Supplier : string
+    + {field} Origin : string
+    + {field} Quantity : decimal
+    + {field} Unit : string
   }
-  class RecordProductionInformationCommandFromResourceAssembler <<Assembler>> {
-    +{static} ToCommandFromResource(resource : CreateProductionRecordResource) : RecordProductionInformationCommand
+  ' ProductionManagement/Interfaces/Rest/Resources/RawMaterialReceptionResources.cs
+  class "RawMaterialReceptionResource" as B242 <<HTTP Resource>> {
+    + {field} Id : long
+    + {field} ReceivedAt : DateTime
+    + {field} Supplier : string
+    + {field} Origin : string
+    + {field} Quantity : decimal
+    + {field} Unit : string
   }
-  class UpdateProductionInformationCommandFromResourceAssembler <<Assembler>> {
-    +{static} ToCommandFromResource(recordId : long, resource : UpdateProductionRecordResource) : UpdateProductionInformationCommand
+  ' ProductionManagement/Interfaces/Rest/Transform/ProductionCommandAssemblers.cs
+  class "RecordRawMaterialReceptionCommandFromResourceAssembler" as B243 <<Assembler>> {
+    + {static} ToCommandFromResource(resource : CreateRawMaterialReceptionResource) : RecordRawMaterialReceptionCommand
   }
-  class RawMaterialReceptionResourceFromEntityAssembler <<Assembler>> {
-    +{static} ToResourceFromEntity(entity : RawMaterialReception) : RawMaterialReceptionResource
+  ' ProductionManagement/Interfaces/Rest/Transform/ProductionCommandAssemblers.cs
+  class "RegisterProductionBatchCommandFromResourceAssembler" as B244 <<Assembler>> {
+    + {static} ToCommandFromResource(resource : CreateProductionBatchResource) : RegisterProductionBatchCommand
   }
-  class ProductionBatchResourceFromEntityAssembler <<Assembler>> {
-    +{static} ToResourceFromEntity(entity : ProductionBatch) : ProductionBatchResource
+  ' ProductionManagement/Interfaces/Rest/Transform/ProductionCommandAssemblers.cs
+  class "RecordProductionInformationCommandFromResourceAssembler" as B245 <<Assembler>> {
+    + {static} ToCommandFromResource(resource : CreateProductionRecordResource) : RecordProductionInformationCommand
   }
-  class ProductionRecordResourceFromEntityAssembler <<Assembler>> {
-    +{static} ToResourceFromEntity(entity : ProductionRecord) : ProductionRecordResource
+  ' ProductionManagement/Interfaces/Rest/Transform/ProductionCommandAssemblers.cs
+  class "UpdateProductionInformationCommandFromResourceAssembler" as B246 <<Assembler>> {
+    + {static} ToCommandFromResource(recordId : long, resource : UpdateProductionRecordResource) : UpdateProductionInformationCommand
   }
-}
-
-package "Molinex.ProductionManagement.Application" as Application {
-  interface IProductionCommandService <<Command Service>> {
-    +Handle(command : RecordRawMaterialReceptionCommand, cancellationToken : CancellationToken) : Task<Result<RawMaterialReceptionId>>
-    +Handle(command : RegisterProductionBatchCommand, cancellationToken : CancellationToken) : Task<Result<ProductionBatchId>>
-    +Handle(command : RecordProductionInformationCommand, cancellationToken : CancellationToken) : Task<Result<ProductionRecordId>>
-    +Handle(command : UpdateProductionInformationCommand, cancellationToken : CancellationToken) : Task<Result<ProductionRecordId>>
+  ' ProductionManagement/Interfaces/Rest/Transform/ProductionResourceAssemblers.cs
+  class "RawMaterialReceptionResourceFromEntityAssembler" as B247 <<Assembler>> {
+    + {static} ToResourceFromEntity(entity : RawMaterialReception) : RawMaterialReceptionResource
   }
-  interface IProductionQueryService <<Query Service>> {
-    +Handle(query : GetRawMaterialReceptionByIdQuery, cancellationToken : CancellationToken) : Task<RawMaterialReception?>
-    +Handle(query : GetAvailableProductionBatchesQuery, cancellationToken : CancellationToken) : Task<IEnumerable<ProductionBatch>>
-    +Handle(query : GetProductionHistoryQuery, cancellationToken : CancellationToken) : Task<IEnumerable<ProductionRecord>>
-    +Handle(query : GetProductionRecordByIdQuery, cancellationToken : CancellationToken) : Task<ProductionRecord?>
-    +Handle(query : GetProductionBatchByIdQuery, cancellationToken : CancellationToken) : Task<ProductionBatch?>
-    +Handle(query : GetProductionRecordsQuery, cancellationToken : CancellationToken) : Task<IEnumerable<ProductionRecord>>
+  ' ProductionManagement/Interfaces/Rest/Transform/ProductionResourceAssemblers.cs
+  class "ProductionBatchResourceFromEntityAssembler" as B248 <<Assembler>> {
+    + {static} ToResourceFromEntity(entity : ProductionBatch) : ProductionBatchResource
   }
-  class ProductionCommandService <<Command Service>> {
-    -receptionRepository : IRawMaterialReceptionRepository
-    -batchRepository : IProductionBatchRepository
-    -recordRepository : IProductionRecordRepository
-    -unitOfWork : IUnitOfWork
-  }
-  class ProductionQueryService <<Query Service>> {
-    -receptionRepository : IRawMaterialReceptionRepository
-    -batchRepository : IProductionBatchRepository
-    -recordRepository : IProductionRecordRepository
-  }
-}
-
-package "Molinex.ProductionManagement.Domain.Model.Commands" as Commands {
-  class RecordRawMaterialReceptionCommand <<Command>> {
-    +ReceivedAt : DateTimeOffset
-    +Supplier : string
-    +Origin : string
-    +Quantity : decimal
-    +Unit : string
-  }
-  class RegisterProductionBatchCommand <<Command>> {
-    +Code : string
-    +ReceptionId : long
-    +RegisteredAt : DateTimeOffset
-  }
-  class RecordProductionInformationCommand <<Command>> {
-    +BatchId : long
-    +ProcessName : string
-    +ProcessedWeight : decimal
-    +Unit : string
-    +StartedAt : DateTimeOffset
-  }
-  class UpdateProductionInformationCommand <<Command>> {
-    +RecordId : long
-    +ProcessName : string
-    +ProcessedWeight : decimal
-    +Unit : string
-    +StartedAt : DateTimeOffset
-    +FinishedAt : DateTimeOffset?
-    +Status : string
+  ' ProductionManagement/Interfaces/Rest/Transform/ProductionResourceAssemblers.cs
+  class "ProductionRecordResourceFromEntityAssembler" as B249 <<Assembler>> {
+    + {static} ToResourceFromEntity(entity : ProductionRecord) : ProductionRecordResource
   }
 }
-
-package "Molinex.ProductionManagement.Domain.Model.Queries" as Queries {
-  class GetRawMaterialReceptionByIdQuery <<Query>> {
-    +Id : long
+package "Application" #EAF3F8 {
+  ' ProductionManagement/Application/Acl/ProductionContextFacade.cs
+  class "ProductionContextFacade" as B189 {
+    + ProductionContextFacade(queryService : IProductionQueryService)
+    + ExistsProductionRecordById(productionRecordId : long, cancellationToken : CancellationToken) : Task<bool>
+    + ExistsProductionBatchById(productionBatchId : long, cancellationToken : CancellationToken) : Task<bool>
+    + FetchProductionRecordById(productionRecordId : long, cancellationToken : CancellationToken) : Task<ProductionRecordSummary?>
+    + FetchProductionRecords(productionBatchId : long?, from : DateTime?, to : DateTime?, cancellationToken : CancellationToken) : Task<IReadOnlyList<ProductionRecordSummary>>
+    - {static} ToSummary(record : ProductionRecord) : ProductionRecordSummary
   }
-  class GetAvailableProductionBatchesQuery <<Query>>
-  class GetProductionHistoryQuery <<Query>>
-  class GetProductionRecordByIdQuery <<Query>> {
-    +Id : long
+  ' ProductionManagement/Application/CommandServices/IProductionCommandService.cs
+  interface "IProductionCommandService" as B190 <<Application Service>> {
+    + Handle(command : RecordRawMaterialReceptionCommand, cancellationToken : CancellationToken) : Task<Result<RawMaterialReception>>
+    + Handle(command : RegisterProductionBatchCommand, cancellationToken : CancellationToken) : Task<Result<ProductionBatch>>
+    + Handle(command : RecordProductionInformationCommand, cancellationToken : CancellationToken) : Task<Result<ProductionRecord>>
+    + Handle(command : UpdateProductionInformationCommand, cancellationToken : CancellationToken) : Task<Result<ProductionRecord>>
   }
-  class GetProductionBatchByIdQuery <<Query>> {
-    +Id : long
+  ' ProductionManagement/Application/Internal/CommandServices/ProductionCommandService.cs
+  class "ProductionCommandService" as B191 <<Application Service>> {
+    + ProductionCommandService(receptionRepository : IRawMaterialReceptionRepository, batchRepository : IProductionBatchRepository, recordRepository : IProductionRecordRepository, outbox : IIntegrationEventOutbox, timeProvider : TimeProvider)
+    + Handle(command : RecordRawMaterialReceptionCommand, cancellationToken : CancellationToken) : Task<Result<RawMaterialReception>>
+    + Handle(command : RegisterProductionBatchCommand, cancellationToken : CancellationToken) : Task<Result<ProductionBatch>>
+    + Handle(command : RecordProductionInformationCommand, cancellationToken : CancellationToken) : Task<Result<ProductionRecord>>
+    + Handle(command : UpdateProductionInformationCommand, cancellationToken : CancellationToken) : Task<Result<ProductionRecord>>
   }
-  class GetProductionRecordsQuery <<Query>> {
-    +BatchId : long?
-    +From : DateTimeOffset?
-    +To : DateTimeOffset?
+  ' ProductionManagement/Application/Internal/EventHandlers/ProductionEventHandlers.cs
+  class "ProductionEventHandlers" as B192 {
+    + ProductionEventHandlers(logger : ILogger<ProductionEventHandlers>)
+    + Handle(domainEvent : RawMaterialReceptionRecordedEvent, cancellationToken : CancellationToken) : Task
+    + Handle(domainEvent : ProductionBatchRegisteredEvent, cancellationToken : CancellationToken) : Task
+    + Handle(domainEvent : ProductionInformationRecordedEvent, cancellationToken : CancellationToken) : Task
+    + Handle(domainEvent : ProductionInformationUpdatedEvent, cancellationToken : CancellationToken) : Task
+  }
+  ' ProductionManagement/Application/Internal/QueryServices/ProductionQueryService.cs
+  class "ProductionQueryService" as B193 <<Application Service>> {
+    + ProductionQueryService(receptionRepository : IRawMaterialReceptionRepository, batchRepository : IProductionBatchRepository, recordRepository : IProductionRecordRepository)
+    + Handle(query : GetAllRawMaterialReceptionsQuery, cancellationToken : CancellationToken) : Task<IEnumerable<RawMaterialReception>>
+    + Handle(query : GetRawMaterialReceptionByIdQuery, cancellationToken : CancellationToken) : Task<RawMaterialReception?>
+    + Handle(query : GetProductionBatchesQuery, cancellationToken : CancellationToken) : Task<IEnumerable<ProductionBatch>>
+    + Handle(query : GetProductionBatchByIdQuery, cancellationToken : CancellationToken) : Task<ProductionBatch?>
+    + Handle(query : GetProductionRecordByIdQuery, cancellationToken : CancellationToken) : Task<ProductionRecord?>
+    + Handle(query : GetProductionRecordsQuery, cancellationToken : CancellationToken) : Task<Result<IEnumerable<ProductionRecord>>>
+    + Handle(query : GetProductionHistoryQuery, cancellationToken : CancellationToken) : Task<Result<IEnumerable<ProductionRecord>>>
+    - ListRecords(batchId : long?, from : DateTime?, to : DateTime?, newestFirst : bool, cancellationToken : CancellationToken) : Task<Result<IEnumerable<ProductionRecord>>>
+    - {static} ToUtc(value : DateTime?) : DateTime?
+  }
+  ' ProductionManagement/Application/QueryServices/IProductionQueryService.cs
+  interface "IProductionQueryService" as B194 <<Application Service>> {
+    + Handle(query : GetAllRawMaterialReceptionsQuery, cancellationToken : CancellationToken) : Task<IEnumerable<RawMaterialReception>>
+    + Handle(query : GetRawMaterialReceptionByIdQuery, cancellationToken : CancellationToken) : Task<RawMaterialReception?>
+    + Handle(query : GetProductionBatchesQuery, cancellationToken : CancellationToken) : Task<IEnumerable<ProductionBatch>>
+    + Handle(query : GetProductionBatchByIdQuery, cancellationToken : CancellationToken) : Task<ProductionBatch?>
+    + Handle(query : GetProductionRecordByIdQuery, cancellationToken : CancellationToken) : Task<ProductionRecord?>
+    + Handle(query : GetProductionRecordsQuery, cancellationToken : CancellationToken) : Task<Result<IEnumerable<ProductionRecord>>>
+    + Handle(query : GetProductionHistoryQuery, cancellationToken : CancellationToken) : Task<Result<IEnumerable<ProductionRecord>>>
   }
 }
-
-package "Molinex.ProductionManagement.Domain" as Domain {
-  class RawMaterialReception <<Aggregate Root>> {
-    +Id : RawMaterialReceptionId
-    +ReceivedAt : ReceptionDateTime
-    +Supplier : Supplier
-    +Origin : MaterialOrigin
-    +Quantity : Weight
-    --
-    +{static} Record(receivedAt, supplier, origin, quantity) : RawMaterialReception
+package "Domain" #E8F4D4 {
+  ' ProductionManagement/Domain/Model/Aggregates/ProductionBatch.cs
+  class "ProductionBatch" as B195 <<Aggregate Root>> {
+    + ProductionBatch(command : RegisterProductionBatchCommand)
+    + {field} Id : ProductionBatchId {get; private set;}
+    + {field} Code : BatchCode {get; private set;}
+    + {field} ReceptionId : RawMaterialReceptionId {get; private set;}
+    + {field} RegisteredAt : DateTime {get; private set;}
   }
-  class ProductionBatch <<Aggregate Root>> {
-    +Id : ProductionBatchId
-    +Code : BatchCode
-    +ReceptionId : RawMaterialReceptionId
-    +RegisteredAt : BatchRegistrationDateTime
-    --
-    +{static} Register(code, receptionId, registeredAt) : ProductionBatch
+  ' ProductionManagement/Domain/Model/Aggregates/ProductionRecord.cs
+  class "ProductionRecord" as B196 <<Aggregate Root>> {
+    + ProductionRecord(command : RecordProductionInformationCommand)
+    + {field} Id : ProductionRecordId {get; private set;}
+    + {field} BatchId : ProductionBatchId {get; private set;}
+    + {field} Details : ProductionDetails {get; private set;}
+    + UpdateInformation(command : UpdateProductionInformationCommand) : void
+    - {static} CanTransition(current : ProductionStatus, next : ProductionStatus) : bool
   }
-  class ProductionRecord <<Aggregate Root>> {
-    +Id : ProductionRecordId
-    +BatchId : ProductionBatchId
-    +Details : ProductionDetails
-    +RecordedAt : ProductionRecordDateTime
-    --
-    +{static} Record(batchId, details, recordedAt) : ProductionRecord
-    +UpdateDetails(details : ProductionDetails) : void
+  ' ProductionManagement/Domain/Model/Aggregates/RawMaterialReception.cs
+  class "RawMaterialReception" as B197 <<Aggregate Root>> {
+    + {field} {static} ClockTolerance : TimeSpan
+    + RawMaterialReception(command : RecordRawMaterialReceptionCommand, utcNow : DateTime)
+    + {field} Id : RawMaterialReceptionId {get; private set;}
+    + {field} ReceivedAt : DateTime {get; private set;}
+    + {field} Supplier : Supplier {get; private set;}
+    + {field} Origin : MaterialOrigin {get; private set;}
+    + {field} Quantity : Weight {get; private set;}
   }
-
-  class RawMaterialReceptionId <<Value Object>> {
-    +Value : long
+  ' ProductionManagement/Domain/Model/Commands/RecordProductionInformationCommand.cs
+  class "RecordProductionInformationCommand" as B198 <<Command>> {
+    + {field} BatchId : long
+    + {field} ProcessName : string
+    + {field} ProcessedWeight : decimal
+    + {field} Unit : string
+    + {field} StartedAt : DateTime
+    + {field} FinishedAt : DateTime?
+    + {field} Status : string
   }
-  class ProductionBatchId <<Value Object>> {
-    +Value : long
+  ' ProductionManagement/Domain/Model/Commands/RecordRawMaterialReceptionCommand.cs
+  class "RecordRawMaterialReceptionCommand" as B199 <<Command>> {
+    + {field} ReceivedAt : DateTime
+    + {field} Supplier : string
+    + {field} Origin : string
+    + {field} Quantity : decimal
+    + {field} Unit : string
   }
-  class ProductionRecordId <<Value Object>> {
-    +Value : long
+  ' ProductionManagement/Domain/Model/Commands/RegisterProductionBatchCommand.cs
+  class "RegisterProductionBatchCommand" as B200 <<Command>> {
+    + {field} Code : string
+    + {field} ReceptionId : long
+    + {field} RegisteredAt : DateTime
   }
-  class ReceptionDateTime <<Value Object>> {
-    +Value : DateTimeOffset
+  ' ProductionManagement/Domain/Model/Commands/UpdateProductionInformationCommand.cs
+  class "UpdateProductionInformationCommand" as B201 <<Command>> {
+    + {field} RecordId : long
+    + {field} BatchId : long
+    + {field} ProcessName : string
+    + {field} ProcessedWeight : decimal
+    + {field} Unit : string
+    + {field} StartedAt : DateTime
+    + {field} FinishedAt : DateTime?
+    + {field} Status : string
   }
-  class BatchRegistrationDateTime <<Value Object>> {
-    +Value : DateTimeOffset
+  ' ProductionManagement/Domain/Model/Events/ProductionEvents.cs
+  class "RawMaterialReceptionRecordedEvent" as B202 <<Event>> {
+    + {field} ReceptionId : RawMaterialReceptionId
+    + {field} ReceivedAt : DateTime
   }
-  class ProductionRecordDateTime <<Value Object>> {
-    +Value : DateTimeOffset
+  ' ProductionManagement/Domain/Model/Events/ProductionEvents.cs
+  class "ProductionBatchRegisteredEvent" as B203 <<Event>> {
+    + {field} BatchId : ProductionBatchId
+    + {field} BatchCode : string
+    + {field} ReceptionId : RawMaterialReceptionId
   }
-  class BatchCode <<Value Object>> {
-    +Value : string
+  ' ProductionManagement/Domain/Model/Events/ProductionEvents.cs
+  class "ProductionInformationRecordedEvent" as B204 <<Event>> {
+    + {field} RecordId : ProductionRecordId
+    + {field} BatchId : ProductionBatchId
   }
-  class Supplier <<Value Object>> {
-    +Name : string
+  ' ProductionManagement/Domain/Model/Events/ProductionEvents.cs
+  class "ProductionInformationUpdatedEvent" as B205 <<Event>> {
+    + {field} RecordId : ProductionRecordId
+    + {field} Status : string
   }
-  class MaterialOrigin <<Value Object>> {
-    +Description : string
+  ' ProductionManagement/Domain/Model/Queries/ProductionQueries.cs
+  class "GetAllRawMaterialReceptionsQuery" as B206 <<Query>> {
   }
-  class ProductionProcessName <<Value Object>> {
-    +Value : string
+  ' ProductionManagement/Domain/Model/Queries/ProductionQueries.cs
+  class "GetRawMaterialReceptionByIdQuery" as B207 <<Query>> {
+    + {field} Id : long
   }
-  class ProductionPeriod <<Value Object>> {
-    +StartedAt : DateTimeOffset
-    +FinishedAt : DateTimeOffset?
-    --
-    +IsChronologicallyValid() : bool
+  ' ProductionManagement/Domain/Model/Queries/ProductionQueries.cs
+  class "GetProductionBatchesQuery" as B208 <<Query>> {
+    + {field} ReceptionId : long?
   }
-  class ProductionDetails <<Value Object>> {
-    +ProcessName : ProductionProcessName
-    +ProcessedWeight : Weight
-    +Period : ProductionPeriod
-    +Status : ProductionStatus
+  ' ProductionManagement/Domain/Model/Queries/ProductionQueries.cs
+  class "GetProductionBatchByIdQuery" as B209 <<Query>> {
+    + {field} Id : long
   }
-  enum ProductionStatus <<Enumeration>> {
-    Registered
+  ' ProductionManagement/Domain/Model/Queries/ProductionQueries.cs
+  class "GetProductionRecordByIdQuery" as B210 <<Query>> {
+    + {field} Id : long
+  }
+  ' ProductionManagement/Domain/Model/Queries/ProductionQueries.cs
+  class "GetProductionRecordsQuery" as B211 <<Query>> {
+    + {field} BatchId : long?
+    + {field} From : DateTime?
+    + {field} To : DateTime?
+  }
+  ' ProductionManagement/Domain/Model/Queries/ProductionQueries.cs
+  class "GetProductionHistoryQuery" as B212 <<Query>> {
+    + {field} From : DateTime?
+    + {field} To : DateTime?
+  }
+  ' ProductionManagement/Domain/Model/ValueObjects/BatchCode.cs
+  class "BatchCode" as B213 <<Value Object>> {
+    + {field} {static} MaxLength : int
+    + BatchCode(value : string?)
+    + {field} Value : string
+    + Equals(other : BatchCode?) : bool
+    + GetHashCode() : int
+  }
+  ' ProductionManagement/Domain/Model/ValueObjects/MaterialOrigin.cs
+  class "MaterialOrigin" as B214 <<Value Object>> {
+    + {field} {static} MaxLength : int
+    + MaterialOrigin(description : string?)
+    + {field} Description : string
+  }
+  ' ProductionManagement/Domain/Model/ValueObjects/ProductionBatchId.cs
+  class "ProductionBatchId" as B215 <<Value Object>> {
+    + {field} Value : long
+    + ToString() : string
+  }
+  ' ProductionManagement/Domain/Model/ValueObjects/ProductionDetails.cs
+  class "ProductionDetails" as B216 <<Value Object>> {
+    + ProductionDetails(processName : ProductionProcessName, processedWeight : Weight, period : ProductionPeriod, status : ProductionStatus)
+    + {field} ProcessName : ProductionProcessName {get; private set;}
+    + {field} ProcessedWeight : Weight {get; private set;}
+    + {field} Period : ProductionPeriod {get; private set;}
+    + {field} Status : ProductionStatus {get; private set;}
+    + {static} From(processName : string?, processedWeight : decimal, unit : string?, startedAt : DateTime, finishedAt : DateTime?, status : string?) : ProductionDetails
+  }
+  ' ProductionManagement/Domain/Model/ValueObjects/ProductionPeriod.cs
+  class "ProductionPeriod" as B217 <<Value Object>> {
+    + ProductionPeriod(startedAt : DateTime, finishedAt : DateTime?)
+    + {field} StartedAt : DateTime
+    + {field} FinishedAt : DateTime?
+    + {field} IsFinished : bool
+  }
+  ' ProductionManagement/Domain/Model/ValueObjects/ProductionProcessName.cs
+  class "ProductionProcessName" as B218 <<Value Object>> {
+    + {field} {static} MaxLength : int
+    + ProductionProcessName(value : string?)
+    + {field} Value : string
+  }
+  ' ProductionManagement/Domain/Model/ValueObjects/ProductionRecordId.cs
+  class "ProductionRecordId" as B219 <<Value Object>> {
+    + {field} Value : long
+    + ToString() : string
+  }
+  ' ProductionManagement/Domain/Model/ValueObjects/ProductionStatus.cs
+  enum "ProductionStatus" as B220 <<Value Object>> {
+    Pending
     InProgress
     Completed
+    Cancelled
   }
-
-  interface IRawMaterialReceptionRepository <<Repository>>
-  interface IProductionBatchRepository <<Repository>> {
-    +FindAvailableAsync(cancellationToken : CancellationToken) : Task<IEnumerable<ProductionBatch>>
-    +ExistsByCodeAsync(code : BatchCode, cancellationToken : CancellationToken) : Task<bool>
+  ' ProductionManagement/Domain/Model/ValueObjects/ProductionStatus.cs
+  class "ProductionStatusExtensions" as B221 <<Value Object>> {
+    + {static} ToCode(this status : ProductionStatus) : string
+    + {static} FromCode(code : string?) : ProductionStatus
   }
-  interface IProductionRecordRepository <<Repository>>
-
-  class RawMaterialReceptionRecorded <<Domain Event>> {
-    +ReceptionId : RawMaterialReceptionId
-    +OccurredAt : DateTimeOffset
+  ' ProductionManagement/Domain/Model/ValueObjects/RawMaterialReceptionId.cs
+  class "RawMaterialReceptionId" as B222 <<Value Object>> {
+    + {field} Value : long
+    + ToString() : string
   }
-  class ProductionBatchRegistered <<Domain Event>> {
-    +BatchId : ProductionBatchId
-    +ReceptionId : RawMaterialReceptionId
-    +OccurredAt : DateTimeOffset
+  ' ProductionManagement/Domain/Model/ValueObjects/Supplier.cs
+  class "Supplier" as B223 <<Value Object>> {
+    + {field} {static} MaxLength : int
+    + Supplier(name : string?)
+    + {field} Name : string
   }
-  class ProductionInformationRecorded <<Domain Event>> {
-    +RecordId : ProductionRecordId
-    +BatchId : ProductionBatchId
-    +OccurredAt : DateTimeOffset
+  ' ProductionManagement/Domain/Repositories/IProductionBatchRepository.cs
+  interface "IProductionBatchRepository" as B224 <<Repository>> {
+    + ExistsByCodeAsync(code : BatchCode, cancellationToken : CancellationToken = default) : Task<bool>
+    + ListAsync(receptionId : RawMaterialReceptionId?, cancellationToken : CancellationToken = default) : Task<IEnumerable<ProductionBatch>>
   }
-  class ProductionInformationUpdated <<Domain Event>> {
-    +RecordId : ProductionRecordId
-    +OccurredAt : DateTimeOffset
+  ' ProductionManagement/Domain/Repositories/IProductionRecordRepository.cs
+  interface "IProductionRecordRepository" as B225 <<Repository>> {
+    + ListAsync(batchId : ProductionBatchId?, startedFrom : DateTime?, startedTo : DateTime?, newestFirst : bool, cancellationToken : CancellationToken = default) : Task<IEnumerable<ProductionRecord>>
   }
-}
-
-package "Molinex.ProductionManagement.Infrastructure.Persistence.EntityFrameworkCore" as Infrastructure {
-  class RawMaterialReceptionRepository <<EF Core Repository>>
-  class ProductionBatchRepository <<EF Core Repository>> {
-    +FindAvailableAsync(cancellationToken : CancellationToken) : Task<IEnumerable<ProductionBatch>>
-    +ExistsByCodeAsync(code : BatchCode, cancellationToken : CancellationToken) : Task<bool>
-  }
-  class ProductionRecordRepository <<EF Core Repository>>
-  class ModelBuilderExtensions <<EF Core Configuration>> {
-    +{static} ApplyProductionManagementConfiguration(builder : ModelBuilder) : void
+  ' ProductionManagement/Domain/Repositories/IRawMaterialReceptionRepository.cs
+  interface "IRawMaterialReceptionRepository" as B226 <<Repository>> {
+    + ListAsync(cancellationToken : CancellationToken = default) : Task<IEnumerable<RawMaterialReception>>
   }
 }
-
-package "Molinex.ProductionManagement.Interfaces.Acl" as InterfacesAcl {
-  interface IProductionContextFacade <<Facade>> {
-    +ExistsProductionRecordById(productionRecordId : long, cancellationToken : CancellationToken) : Task<bool>
-    +ExistsProductionBatchById(productionBatchId : long, cancellationToken : CancellationToken) : Task<bool>
-    +FetchProductionRecordById(productionRecordId : long, cancellationToken : CancellationToken) : Task<ProductionRecordSummary?>
-    +FetchProductionRecords(productionBatchId : long?, from : DateTimeOffset?, to : DateTimeOffset?, cancellationToken : CancellationToken) : Task<IReadOnlyList<ProductionRecordSummary>>
+package "Infrastructure" #F0E6FA {
+  ' ProductionManagement/Infrastructure/Persistence/EntityFrameworkCore/Repositories/ProductionBatchRepository.cs
+  class "ProductionBatchRepository" as B227 <<Repository>> {
+    + ProductionBatchRepository(context : AppDbContext)
+    + ExistsByCodeAsync(code : BatchCode, cancellationToken : CancellationToken = default) : Task<bool>
+    + ListAsync(receptionId : RawMaterialReceptionId?, cancellationToken : CancellationToken = default) : Task<IEnumerable<ProductionBatch>>
   }
-  class ProductionRecordSummary <<Read Contract>> {
-    +ProductionRecordId : long
-    +ProductionBatchId : long
-    +ProcessedWeightValue : decimal
-    +ProcessedWeightUnit : string
-    +StartedAt : DateTimeOffset
+  ' ProductionManagement/Infrastructure/Persistence/EntityFrameworkCore/Repositories/ProductionRecordRepository.cs
+  class "ProductionRecordRepository" as B228 <<Repository>> {
+    + ProductionRecordRepository(context : AppDbContext)
+    + ListAsync(batchId : ProductionBatchId?, startedFrom : DateTime?, startedTo : DateTime?, newestFirst : bool, cancellationToken : CancellationToken = default) : Task<IEnumerable<ProductionRecord>>
   }
-}
-
-package "Molinex.ProductionManagement.Application.Acl" as ApplicationAcl {
-  class ProductionContextFacade <<Facade>> {
-    -queryService : IProductionQueryService
-    --
-    -{static} ToSummary(record : ProductionRecord) : ProductionRecordSummary
+  ' ProductionManagement/Infrastructure/Persistence/EntityFrameworkCore/Repositories/RawMaterialReceptionRepository.cs
+  class "RawMaterialReceptionRepository" as B229 <<Repository>> {
+    + RawMaterialReceptionRepository(context : AppDbContext)
+    + ListAsync(cancellationToken : CancellationToken = default) : Task<IEnumerable<RawMaterialReception>>
   }
 }
-
-package "Molinex.QualityYieldControl.Application.Internal.OutboundServices.Acl (consumer, reference)" as QualityConsumer {
-  class ExternalProductionService <<ACL>>
-}
-
-package "Molinex.Shared (reference)" as SharedReference {
-  abstract class AggregateRoot <<Shared Base Aggregate>>
-  interface IEntityId<T> <<Shared Identifier Contract>>
-  interface IEvent <<Shared Event Contract>>
-  interface IBaseRepository<TEntity> <<Shared Repository>>
-  abstract class BaseRepository<TEntity> <<Shared EF Core Repository>>
-  interface IUnitOfWork <<Shared Unit of Work>>
-  class Result<T> <<Shared Application Result>>
-  class Error <<Shared Value Object>>
-  class Weight <<Shared Value Object>>
-  enum MeasurementUnit <<Enumeration>> {
-    Kilogram
-    MetricTon
+package "Shared Components (external)" #FFF4D6 {
+  ' Shared/Application/Internal/OutboundServices/IIntegrationEventOutbox.cs
+  interface "IIntegrationEventOutbox" as B334 <<Port>> {
+    + EnqueueAsync<TEvent>(integrationEvent : TEvent, cancellationToken : CancellationToken = default) : Task
+  }
+  ' Shared/Application/Internal/EventHandlers/IEventHandler.cs
+  interface "IEventHandler<in TEvent>" as B333 {
+  }
+  ' Shared/Domain/Model/Aggregates/AuditableAggregateRoot.cs
+  class "AuditableAggregateRoot" as B338 <<Base Aggregate>> {
+    + {field} CreatedAt : DateTime?
+    + {field} UpdatedAt : DateTime?
+  }
+  ' Shared/Domain/Model/ValueObjects/Weight.cs
+  class "Weight" as B346 <<Value Object>> {
+    - {field} {static} KilogramsPerMetricTon : decimal
+    + Weight(value : decimal, unit : MeasurementUnit)
+    + {field} Value : decimal
+    + {field} Unit : MeasurementUnit
+    + {static} From(value : decimal, unitCode : string?) : Weight
+    + ToKilograms() : decimal
+    + Exceeds(other : Weight) : bool
+  }
+  ' Shared/Domain/Model/Events/IEvent.cs
+  interface "IEvent" as B341 <<Event>> {
+  }
+  ' Shared/Domain/Model/ValueObjects/IEntityId.cs
+  interface "IEntityId<out T>" as B343 <<Value Object>> {
+    + {field} Value : T
+  }
+  ' Shared/Domain/Repositories/IBaseRepository.cs
+  interface "IBaseRepository<TEntity>" as B347 <<Repository>> {
+    + AddAsync(entity : TEntity, cancellationToken : CancellationToken = default) : Task
+    + FindByIdAsync(id : long, cancellationToken : CancellationToken = default) : Task<TEntity?>
+    + FindByIdAsNoTrackingAsync(id : long, cancellationToken : CancellationToken = default) : Task<TEntity?>
+    + ExistsByIdAsync(id : long, cancellationToken : CancellationToken = default) : Task<bool>
+  }
+  ' Shared/Infrastructure/Persistence/EntityFrameworkCore/Repositories/BaseRepository.cs
+  class "BaseRepository<TEntity>" as B358 <<Repository>> {
+    + BaseRepository(context : AppDbContext)
+    # {field} Context : AppDbContext
+    - {field} KeyProperty : IProperty
+    + AddAsync(entity : TEntity, cancellationToken : CancellationToken = default) : Task
+    + FindByIdAsync(id : long, cancellationToken : CancellationToken = default) : Task<TEntity?>
+    + FindByIdAsNoTrackingAsync(id : long, cancellationToken : CancellationToken = default) : Task<TEntity?>
+    + ExistsByIdAsync(id : long, cancellationToken : CancellationToken = default) : Task<bool>
+    - BuildKeyEqualsPredicate(id : long) : Expression<Func<TEntity, bool>>
+  }
+  ' Shared/Infrastructure/Persistence/EntityFrameworkCore/Configuration/AppDbContext.cs
+  class "AppDbContext" as B352 {
+    + AppDbContext(options : DbContextOptions<AppDbContext>, currentMill : ICurrentMillContext? = null)
+    - {field} CurrentMillId : long
+    # OnConfiguring(builder : DbContextOptionsBuilder) : void
+    # OnModelCreating(builder : ModelBuilder) : void
+    + SaveChanges(acceptAllChangesOnSuccess : bool) : int
+    + SaveChangesAsync(acceptAllChangesOnSuccess : bool, cancellationToken : CancellationToken = default) : Task<int>
+    - ApplyMillIsolation(builder : ModelBuilder) : void
+    - ConfigureMillScoped<TEntity>(builder : ModelBuilder) : void
+    - EnforceMillIsolation() : void
+  }
+  ' Shared/Domain/Model/Events/IIntegrationEvent.cs
+  interface "IIntegrationEvent" as B342 <<Event>> {
   }
 }
-
-RawMaterialReceptionsController --> "1" IProductionCommandService : delegates commands to
-RawMaterialReceptionsController --> "1" IProductionQueryService : delegates queries to
-ProductionBatchesController --> "1" IProductionCommandService : delegates commands to
-ProductionBatchesController --> "1" IProductionQueryService : delegates queries to
-ProductionRecordsController --> "1" IProductionCommandService : delegates commands to
-ProductionRecordsController --> "1" IProductionQueryService : delegates queries to
-RawMaterialReceptionsController ..> RecordRawMaterialReceptionCommandFromResourceAssembler : uses
-RawMaterialReceptionsController ..> RawMaterialReceptionResourceFromEntityAssembler : uses
-ProductionBatchesController ..> RegisterProductionBatchCommandFromResourceAssembler : uses
-ProductionBatchesController ..> ProductionBatchResourceFromEntityAssembler : uses
-ProductionRecordsController ..> RecordProductionInformationCommandFromResourceAssembler : uses
-ProductionRecordsController ..> UpdateProductionInformationCommandFromResourceAssembler : uses
-ProductionRecordsController ..> ProductionRecordResourceFromEntityAssembler : uses
-
-RecordRawMaterialReceptionCommandFromResourceAssembler ..> CreateRawMaterialReceptionResource : reads
-RecordRawMaterialReceptionCommandFromResourceAssembler ..> RecordRawMaterialReceptionCommand : creates
-RegisterProductionBatchCommandFromResourceAssembler ..> CreateProductionBatchResource : reads
-RegisterProductionBatchCommandFromResourceAssembler ..> RegisterProductionBatchCommand : creates
-RecordProductionInformationCommandFromResourceAssembler ..> CreateProductionRecordResource : reads
-RecordProductionInformationCommandFromResourceAssembler ..> RecordProductionInformationCommand : creates
-UpdateProductionInformationCommandFromResourceAssembler ..> UpdateProductionRecordResource : reads
-UpdateProductionInformationCommandFromResourceAssembler ..> UpdateProductionInformationCommand : creates
-RawMaterialReceptionResourceFromEntityAssembler ..> RawMaterialReception : reads
-RawMaterialReceptionResourceFromEntityAssembler ..> RawMaterialReceptionResource : creates
-ProductionBatchResourceFromEntityAssembler ..> ProductionBatch : reads
-ProductionBatchResourceFromEntityAssembler ..> ProductionBatchResource : creates
-ProductionRecordResourceFromEntityAssembler ..> ProductionRecord : reads
-ProductionRecordResourceFromEntityAssembler ..> ProductionRecordResource : creates
-
-ProductionCommandService ..|> IProductionCommandService
-ProductionQueryService ..|> IProductionQueryService
-IProductionCommandService ..> RecordRawMaterialReceptionCommand : handles
-IProductionCommandService ..> RegisterProductionBatchCommand : handles
-IProductionCommandService ..> RecordProductionInformationCommand : handles
-IProductionCommandService ..> UpdateProductionInformationCommand : handles
-IProductionCommandService ..> Result : returns
-IProductionQueryService ..> GetRawMaterialReceptionByIdQuery : handles
-IProductionQueryService ..> GetAvailableProductionBatchesQuery : handles
-IProductionQueryService ..> GetProductionHistoryQuery : handles
-ProductionCommandService --> "1" IRawMaterialReceptionRepository : persists receptions through
-ProductionCommandService --> "1" IProductionBatchRepository : persists batches through
-ProductionCommandService --> "1" IProductionRecordRepository : persists records through
-ProductionCommandService --> "1" IUnitOfWork : completes changes through
-ProductionQueryService --> "1" IRawMaterialReceptionRepository : reads receptions through
-ProductionQueryService --> "1" IProductionBatchRepository : reads batches through
-ProductionQueryService --> "1" IProductionRecordRepository : reads records through
-
-RawMaterialReception --|> AggregateRoot
-ProductionBatch --|> AggregateRoot
-ProductionRecord --|> AggregateRoot
-RawMaterialReceptionId ..|> IEntityId
-ProductionBatchId ..|> IEntityId
-ProductionRecordId ..|> IEntityId
-RawMaterialReception *-- "1" RawMaterialReceptionId : identified by
-RawMaterialReception *-- "1" ReceptionDateTime : received at
-RawMaterialReception *-- "1" Supplier : supplied by
-RawMaterialReception *-- "1" MaterialOrigin : originates from
-RawMaterialReception *-- "1" Weight : quantifies
-ProductionBatch *-- "1" ProductionBatchId : identified by
-ProductionBatch *-- "1" RawMaterialReceptionId : references by identity
-ProductionBatch *-- "1" BatchCode : coded by
-ProductionBatch *-- "1" BatchRegistrationDateTime : registered at
-ProductionRecord *-- "1" ProductionRecordId : identified by
-ProductionRecord *-- "1" ProductionBatchId : references by identity
-ProductionRecord *-- "1" ProductionDetails : describes
-ProductionRecord *-- "1" ProductionRecordDateTime : recorded at
-ProductionDetails *-- "1" ProductionProcessName : names
-ProductionDetails *-- "1" Weight : processes
-ProductionDetails *-- "1" ProductionPeriod : spans
-ProductionDetails --> "1" ProductionStatus : has
-Weight --> "1" MeasurementUnit : measured in
-Result --> "1" Error : carries
-
-RawMaterialReception ..> RawMaterialReceptionRecorded : raises
-ProductionBatch ..> ProductionBatchRegistered : raises
-ProductionRecord ..> ProductionInformationRecorded : raises
-ProductionRecord ..> ProductionInformationUpdated : raises
-RawMaterialReceptionRecorded ..|> IEvent
-ProductionBatchRegistered ..|> IEvent
-ProductionInformationRecorded ..|> IEvent
-ProductionInformationUpdated ..|> IEvent
-
-IRawMaterialReceptionRepository --|> IBaseRepository
-IProductionBatchRepository --|> IBaseRepository
-IProductionRecordRepository --|> IBaseRepository
-RawMaterialReceptionRepository ..|> IRawMaterialReceptionRepository
-ProductionBatchRepository ..|> IProductionBatchRepository
-ProductionRecordRepository ..|> IProductionRecordRepository
-RawMaterialReceptionRepository --|> BaseRepository
-ProductionBatchRepository --|> BaseRepository
-ProductionRecordRepository --|> BaseRepository
-ModelBuilderExtensions ..> RawMaterialReception : maps
-ModelBuilderExtensions ..> ProductionBatch : maps
-ModelBuilderExtensions ..> ProductionRecord : maps
-
-IProductionQueryService ..> GetProductionRecordByIdQuery : handles
-IProductionQueryService ..> GetProductionBatchByIdQuery : handles
-IProductionQueryService ..> GetProductionRecordsQuery : handles
-ProductionContextFacade ..|> IProductionContextFacade
-ProductionContextFacade --> "1" IProductionQueryService : delegates queries to
-ProductionContextFacade ..> GetProductionRecordByIdQuery : creates
-ProductionContextFacade ..> GetProductionBatchByIdQuery : creates
-ProductionContextFacade ..> GetProductionRecordsQuery : creates
-ProductionContextFacade ..> ProductionRecord : reads to translate
-ProductionContextFacade ..> ProductionRecordSummary : creates
-IProductionContextFacade ..> ProductionRecordSummary : returns
-ExternalProductionService ..> IProductionContextFacade : calls
-ExternalProductionService ..> ProductionRecordSummary : reads
+package "Cortex.Mediator (external)" #FFF4D6 {
+  ' Cortex.Mediator (external library)
+  interface "IMediator" as FrameworkMediator <<Cortex.Mediator>> {
+  }
+}
+B189 ..|> B230
+B189 ..> B194
+B189 ..> B231
+B189 ..> B196
+B189 ..> B210
+B189 ..> B209
+B189 ..> B211
+B190 ..> B197
+B190 ..> B199
+B190 ..> B195
+B190 ..> B200
+B190 ..> B196
+B190 ..> B198
+B190 ..> B201
+B191 ..|> B190
+B191 ..> B199
+B191 ..> B197
+B191 ..> B200
+B191 ..> B195
+B191 ..> B198
+B191 ..> B196
+B191 ..> B201
+B191 ..> B226
+B191 ..> B224
+B191 ..> B225
+B191 ..> B334
+B191 ..> B232
+B192 ..|> B333
+B192 ..> B202
+B192 ..> B203
+B192 ..> B204
+B192 ..> B205
+B193 ..|> B194
+B193 ..> B226
+B193 ..> B224
+B193 ..> B225
+B193 ..> B197
+B193 ..> B206
+B193 ..> B207
+B193 ..> B195
+B193 ..> B208
+B193 ..> B209
+B193 ..> B196
+B193 ..> B210
+B193 ..> B211
+B193 ..> B212
+B193 ..> B222
+B193 ..> B215
+B194 ..> B197
+B194 ..> B206
+B194 ..> B207
+B194 ..> B195
+B194 ..> B208
+B194 ..> B209
+B194 ..> B196
+B194 ..> B210
+B194 ..> B211
+B194 ..> B212
+B195 --|> B338
+B195 ..> B200
+B195 ..> B215
+B195 ..> B213
+B195 ..> B222
+B195 ..> B203
+B196 --|> B338
+B196 ..> B198
+B196 ..> B219
+B196 ..> B215
+B196 ..> B216
+B196 ..> B201
+B196 ..> B220
+B196 ..> B204
+B196 ..> B205
+B197 --|> B338
+B197 ..> B199
+B197 ..> B222
+B197 ..> B223
+B197 ..> B214
+B197 ..> B346
+B197 ..> B202
+B198 ..> B196
+B199 ..> B197
+B200 ..> B195
+B201 ..> B196
+B202 ..|> B341
+B202 ..> B222
+B203 ..|> B341
+B203 ..> B215
+B203 ..> B222
+B204 ..|> B341
+B204 ..> B219
+B204 ..> B215
+B205 ..|> B341
+B205 ..> B219
+B215 ..|> B343
+B216 ..> B218
+B216 ..> B346
+B216 ..> B217
+B216 ..> B220
+B216 ..> B221
+B219 ..|> B343
+B221 ..> B220
+B222 ..|> B343
+B224 ..|> B347
+B224 ..> B195
+B224 ..> B213
+B224 ..> B222
+B225 ..|> B347
+B225 ..> B196
+B225 ..> B215
+B226 ..|> B347
+B226 ..> B197
+B227 --|> B358
+B227 ..|> B224
+B227 ..> B195
+B227 ..> B352
+B227 ..> B213
+B227 ..> B222
+B228 --|> B358
+B228 ..|> B225
+B228 ..> B196
+B228 ..> B352
+B228 ..> B215
+B229 --|> B358
+B229 ..|> B226
+B229 ..> B197
+B229 ..> B352
+B230 ..> B231
+B232 ..|> B342
+B233 ..> B194
+B233 ..> B236
+B233 ..> B244
+B233 ..> B248
+B233 ..> B208
+B233 ..> B209
+B234 ..> B194
+B234 ..> B238
+B234 ..> B239
+B234 ..> B245
+B234 ..> B249
+B234 ..> B246
+B234 ..> B211
+B234 ..> B212
+B234 ..> B210
+B235 ..> B194
+B235 ..> B241
+B235 ..> B243
+B235 ..> B247
+B235 ..> B206
+B235 ..> B207
+B243 ..> B199
+B243 ..> B241
+B244 ..> B200
+B244 ..> B236
+B245 ..> B198
+B245 ..> B238
+B246 ..> B201
+B246 ..> B239
+B247 ..> B242
+B247 ..> B197
+B248 ..> B237
+B248 ..> B195
+B249 ..> B240
+B249 ..> B196
+FrameworkMediator ..> B191 : dispatches
+B233 ..> FrameworkMediator
+B234 ..> FrameworkMediator
+B235 ..> FrameworkMediator
 @enduml

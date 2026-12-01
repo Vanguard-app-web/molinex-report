@@ -50,7 +50,9 @@ Proyecto<br>
 
 **Periodo 202620**
 
-**Noviembre 2026**
+**Diciembre 2026**
+
+**Versión del informe: v4.0.0**
 
 </div>
 <div style="page-break-after: always;"></div>
@@ -76,6 +78,17 @@ Proyecto<br>
 |1.3|08/10|Equipo Vanguard|Se actualizaron el Product Backlog, el Sprint Planning y el Sprint Backlog, y se documentaron las observaciones aplicadas a los modelos EventStorming, C4 y diagramas de clases.|
 |1.4|09/10|Equipo Vanguard|Se documentaron la implementación de la Web Application, la API simulada, las pruebas, el despliegue en Azure y las contribuciones del Sprint 2.|
 |1.5|09/10|Fabricio Rivera|Se incorporaron los GitHub Insights de AV1 y TB1, las evidencias funcionales y los anexos de acceso rápido.|
+| **TB2** |  |  | **Integración final, validación y evidencias del Sprint 4 con el equipo activo de cuatro integrantes.** |
+| 2.0 | 27/11/2026 | Brayan Huerta | Se actualizó la fecha de portada y se organizó la exclusión de archivos locales de exportación del informe. |
+| 2.1 | 29/11/2026 | Brayan Huerta | Se sincronizaron registros y evidencias de entrevistas y se actualizaron entradas de validación y del índice del video del producto. |
+| 2.2 | 01/12/2026 | Luisa Casalino | Se corrigieron Lean UX Problem Statements, Hypothesis Statements, Lean UX Canvas y la planificación del Sprint 3. |
+| 2.3 | 01/12/2026 | Antony Jimenez Saavedra | Se refinaron los backlogs de los Sprints 1 a 4, su descomposición en tareas, la relación con DDD y los estados Done; se aplicaron ajustes adicionales al Sprint Backlog 4. |
+| 2.4 | 01/12/2026 | Luisa Casalino | Se actualizaron los registros de entrevistas y se incorporaron Sprint Planning 4 y Aspect Leaders and Collaborators del Sprint 4. |
+| 2.5 | 01/12/2026 | Antony Jimenez Saavedra | Se alineó la evaluación heurística con la estructura del Anexo D. |
+| 2.6 | 01/12/2026 | Antony Jimenez Saavedra | Se incorporaron y enlazaron 31 capturas de ejecución por rol, servicios, despliegues, releases y contribuidores en los apartados del Sprint 4. |
+| 2.7 | 01/12/2026 | Antony Jimenez Saavedra | Se incorporó documentación de las evidencias de desarrollo, las versiones finales y los productos publicados. |
+| 2.8 | 01/12/2026 | Fabricio Jose Rivera Rupay | Se actualizaron los diagramas Design-Level Event Storming, C4, de clases y de base de datos para reflejar la implementación final del backend y frontend. |
+| 2.9 | 01/12/2026 | Fabricio Jose Rivera Rupay | Se consolidaron las correcciones de configuración, repositorios, evidencias y seguimiento heurístico para publicar el informe v4.0.0 de TB2. |
 
 <div style="page-break-after: always;"></div>
 
@@ -96,12 +109,13 @@ Para el desarrollo del informe correspondiente a la entrega AV1, se distribuyero
 
 ### Repositorios del proyecto
 
-- Project Report: `https://github.com/Vanguard-app-web/molinex-report-apweb`
-- Landing Page: `https://github.com/Vanguard-app-web/molinex-website-apweb`
+- Project Report: `https://github.com/Vanguard-app-web/molinex-report`
+- Landing Page: `https://github.com/Vanguard-app-web/molinex-website`
 - Web Application: `https://github.com/Vanguard-app-web/molinex-webapp`
-- Mock Web Service: `https://github.com/Vanguard-app-web/molinex-platform`
+- RESTful API C# / ASP.NET Core: `https://github.com/Vanguard-app-web/molinex-platform`
+- Mock Web Service (Sprint 2): `https://github.com/Vanguard-app-web/molinex-platform-mock`
 
-La RESTful API definitiva será implementada en un sprint posterior. Durante el Sprint 2, `molinex-platform` proporciona una API simulada desplegable para integrar y validar la Web Application.
+Durante el Sprint 2 se utilizó la API simulada de `molinex-platform-mock`. La integración final utiliza el backend C# de `molinex-platform`.
 
 ### Entrega AV1
 
@@ -171,6 +185,41 @@ El equipo organizó los cambios del backend mediante ramas `feature/*` y Convent
 ![Comparación de commits del backend de Molinex Web para AV2](assets/evidence/sprint-3/collaboration/backend-top-committers.png)
 
 **Figura.** GitHub Insights del repositorio `molinex-backend`. Las vistas **Contributors** y **Top committers** muestran el historial y el conteo por integrante.
+
+## TB2
+
+Durante TB2, el equipo activo de Molinex estuvo conformado por Luisa Nhiriel Casalino Berrocal, Brayan Benjamin Huerta Cardenas, Antony Alexander Jimenez Saavedra y Fabricio Jose Rivera Rupay. El trabajo abarcó la evolución del backend de Aplicaciones Web, la integración del frontend con la API real, la actualización de la Landing Page y las evidencias de cierre del Sprint 4.
+
+El backend de esta entrega corresponde al repositorio molinex-platform, desarrollado en C# y ASP.NET Core. La Web Application corresponde a molinex-webapp, desarrollada en Vue. La Landing Page se mantiene en molinex-website y el informe en molinex-report. El repositorio molinex-platform-mock se conserva como antecedente de la etapa con servicio simulado.
+
+### Participación del equipo en TB2
+
+| Integrante y usuario GitHub | Backend | Frontend | Landing Page e informe |
+| --- | --- | --- | --- |
+| **Casalino Berrocal, Luisa Nhiriel — lulu22nhiri** | Consultas y generación de reportes por molino; contratos y facades de Producción y Calidad. | Validaciones y pruebas de calidad, merma, reportes, fechas, cantidades y normalización de recursos. | Formulario comercial, validación, estados de envío y recuperación ante fallos; correcciones de Lean UX, entrevistas, planificación y matriz de responsabilidades. |
+| **Huerta Cardenas, Brayan Benjamin — brayanjk22** | Identidad, pertenencia a molinos, autorización, recursos comerciales y relación entre compra y registro. | Verificación de operaciones, alertas y suscripciones; acceso por beneficios; guías y registro de resultados de pruebas. | Base modular de la Landing Page y entorno local; actualización de portada, entrevistas e índices de validación y videos del informe. |
+| **Jimenez Saavedra, Antony Alexander — saavedraantony-max** | Consulta de maquinaria; lecturas operativas, alertas y reconocimiento; integración con activos y notificación de demostración. | Pruebas y guías de maquinaria, mantenimiento preventivo y correctivo y recuperación del flujo de compra y registro. | Transporte público y catálogo de planes con precios, traducciones y enlaces a la aplicación; refinamiento de backlogs, evaluación heurística y 31 capturas de evidencias finales. |
+| **Rivera Rupay, Fabricio Jose — Fabricio1924** | Integración compartida, identificadores de recursos, configuración OpenAPI en Azure, aislamiento de compras previas al registro y beneficios de planes. | Integración con la API real, navegación, manejo de errores y catálogo detallado. | Pruebas de integridad, diagnósticos, cobertura responsive y bilingüe, preparación de versiones y publicación de los productos. |
+
+### Capturas de colaboración ya disponibles en el informe
+
+Las siguientes imágenes se encuentran en assets/Images Chapter 5/Sprint 4/. Las gráficas muestran main y el filtro Last month; excluyen fusiones. Algunas conservan nombres de contribuidores históricos. Esa presencia no modifica la composición del equipo activo de TB2.
+
+![TB2, gráfica de contribuciones del frontend](assets/Images%20Chapter%205/Sprint%204/31-frontend-contributors-mes.jpg)
+
+![TB2, tarjetas de Luisa, Brayan, Antony y Fabricio en el frontend](assets/Images%20Chapter%205/Sprint%204/32-frontend-contributors-cuatro.jpg)
+
+![TB2, gráfica de contribuciones del backend](assets/Images%20Chapter%205/Sprint%204/33-backend-contributors-mes.jpg)
+
+![TB2, tarjetas de contribución del backend, primera parte](assets/Images%20Chapter%205/Sprint%204/34-backend-contributors-parte1.jpg)
+
+![TB2, tarjetas de contribución del backend, segunda parte](assets/Images%20Chapter%205/Sprint%204/35-backend-contributors-parte2.jpg)
+
+![TB2, gráfica de contribuciones de la Landing Page](assets/Images%20Chapter%205/Sprint%204/36-landing-contributors-mes.jpg)
+
+![TB2, tarjetas de contribución de la Landing Page, primera parte](assets/Images%20Chapter%205/Sprint%204/37-landing-contributors-parte1.jpg)
+
+![TB2, tarjetas de contribución de la Landing Page, segunda parte](assets/Images%20Chapter%205/Sprint%204/38-landing-contributors-parte2.jpg)
 
 <div style="page-break-after: always;"></div>
 
@@ -261,6 +310,24 @@ El equipo organizó los cambios del backend mediante ramas `feature/*` y Convent
     - [5.2.2.6 Services Documentation Evidence for Sprint Review](#5226-services-documentation-evidence-for-sprint-review)
     - [5.2.2.7 Software Deployment Evidence for Sprint Review](#5227-software-deployment-evidence-for-sprint-review)
     - [5.2.2.8 Team Collaboration Insights during Sprint](#5228-team-collaboration-insights-during-sprint)
+  - [5.2.3. Sprint 3](#523-sprint-3)
+    - [5.2.3.1. Sprint Planning 3](#5231sprint-planning-3)
+    - [5.2.3.2. Aspect Leaders and Collaborators](#5232-aspect-leaders-and-collaborators)
+    - [5.2.3.3. Sprint Backlog 3](#5233-sprint-backlog-3)
+    - [5.2.3.4. Development Evidence for Sprint Review](#5234development-evidence-for-sprint-review)
+    - [5.2.3.5. Execution Evidence for Sprint Review](#5235execution-evidence-for-sprint-review)
+    - [5.2.3.6. Services Documentation Evidence for Sprint Review](#5236services-documentation-evidence-for-sprint-review)
+    - [5.2.3.7. Software Deployment Evidence for Sprint Review](#5237software-deployment-evidence-for-sprint-review)
+    - [5.2.3.8. Team Collaboration Insights during Sprint](#5238team-collaboration-insights-during-sprint)
+  - [5.2.4. Sprint 4](#524-sprint-4)
+    - [5.2.4.1. Sprint Planning 4](#5241-sprint-planning-4)
+    - [5.2.4.2. Aspect Leaders and Collaborators](#5242-aspect-leaders-and-collaborators)
+    - [5.2.4.3. Sprint Backlog 4](#5243-sprint-backlog-4)
+    - [5.2.4.4. Development Evidence for Sprint Review](#5244-development-evidence-for-sprint-review)
+    - [5.2.4.5. Execution Evidence for Sprint Review](#5245-execution-evidence-for-sprint-review)
+    - [5.2.4.6. Services Documentation Evidence for Sprint Review](#5246-services-documentation-evidence-for-sprint-review)
+    - [5.2.4.7. Software Deployment Evidence for Sprint Review](#5247-software-deployment-evidence-for-sprint-review)
+    - [5.2.4.8. Team Collaboration Insights during Sprint](#5248-team-collaboration-insights-during-sprint)
 - [5.3 Validation Interviews](#53-validation-interviews)
   - [5.3.1 Diseño de Entrevistas](#531-diseño-de-entrevistas)
   - [5.3.2 Registro de Entrevistas](#532-registro-de-entrevistas)
@@ -285,10 +352,10 @@ Criterio: La capacidad de funcionar efectivamente en un equipo cuyos miembros ju
 
 En el siguiente cuadro se describe las acciones realizadas y enunciados de conclusiones por parte del grupo, que permiten sustentar el haber alcanzado el logro del ABET – EAC - Student Outcome 5.
 
-|Criterio específico | Acciones realizadas | Conclusiones |
+| Criterio específico | Acciones realizadas | Conclusiones |
 | :--- | :--- | :--- |
-| **Trabaja en equipo para proporcionar liderazgo en forma conjunta** | **Casalino Berrocal, Luisa Nhiriel**<br>**AV1:** Coordinó actividades de planificación y documentación del equipo.<br>**TB1:** Lideró el bounded context Quality & Waste Control e integró las funcionalidades US-11 y US-14 mediante el Pull Request #5.<br>**AV2:** Integró el módulo Quality and Yield Control en el backend C# con evaluaciones de calidad, registros de merma y consultas de rendimiento y composición por lote (TS-02).<br><br>**Gallegos De La Cruz, Giovanni Marcelo**<br>**AV1:** Participó en la definición técnica y en los artefactos UX/UI de la Web Application.<br>**TB1:** Lideró Production Management e integró los flujos US-05 a US-10 mediante el Pull Request #4.<br>**AV2:** Integró los módulos Production Management e Identity and Access Management en el backend C#. Documentó el contrato OpenAPI y las pruebas locales de la API de Molinex. También elaboró la Misión 4 de Web Quest con su video y ejercicio de CSS.<br><br>**Huerta Cardenas, Brayan Benjamin**<br>**AV1:** Participó en la definición del alcance y la documentación de la solución.<br>**TB1:** Lideró la integración del shell compartido, el tema visual, la navegación adaptable y la internacionalización EN/ES mediante el Pull Request #7.<br>**AV2:** Actualizó los diagramas C4 y de clases del backend C#. Documentó las capas anticorrupción, sus contratos y la decisión de integrar Reporting and Analytics mediante eventos.<br><br>**Jimenez Saavedra, Antony Alexander**<br>**AV1:** Participó en la definición y organización del Product Backlog.<br>**TB1:** Lideró Asset & Maintenance e integró las funcionalidades US-17, US-19 y US-20 mediante el Pull Request #6.<br>**AV2:** Integró Asset and Maintenance Management con modelos, servicios, persistencia y endpoints para maquinaria e intervenciones. Añadió la guía de verificación de TS-03.<br><br>**Rivera Rupay, Fabricio Jose**<br>**AV1:** Lideró la documentación de arquitectura y la consolidación técnica del informe.<br>**TB1:** Lideró la configuración del proyecto, el Shared Kernel, la integración con la API simulada, las versiones y el despliegue en Azure mediante los Pull Requests #1, #2, #3, #8, #9 y #10.<br>**AV2:** Alineó los diagramas C4 con la implementación y actualizó el esquema de base de datos a identificadores numéricos BIGINT. Incorporó el diagrama EER de MySQL Workbench y ordenó el backlog por prioridad de los bounded contexts. | En TB1, el liderazgo se distribuyó según los bounded contexts y las responsabilidades de integración. Cada líder coordinó un alcance identificable y los Pull Requests permitieron integrar los resultados en una versión funcional común. En AV2, los cinco integrantes asumieron responsabilidades de implementación o diseño y dejaron sus aportes registrados en los repositorios del backend y del informe. |
-| **Crea un entorno colaborativo e inclusivo, establece metas, planifica tareas y cumple objetivos.** | El equipo definió un Sprint Goal y distribuyó las historias entre Production Management, Quality & Waste Control, Asset & Maintenance y la base compartida. Luisa Casalino integró calidad y merma; Giovanni Gallegos integró recepciones, lotes y producción; Brayan Huerta integró el shell compartido e i18n; Antony Jimenez integró maquinaria y mantenimiento; y Fabricio Rivera preparó la arquitectura base, la integración, las versiones, el despliegue y la consolidación documental. Los cambios se trabajaron mediante ramas feature, Conventional Commits y Pull Requests hacia develop.<br><br>**AV2:** El equipo distribuyó el Sprint 3 por bounded contexts y dio seguimiento a TS-01, TS-02 y TS-03 en el Sprint Backlog. Los módulos de Producción, Calidad, Mantenimiento e IAM se incorporaron a `develop` mediante ramas feature y Conventional Commits. Los diagramas y contratos documentaron dependencias entre contextos, como la consulta de Calidad a Producción. Las verificaciones de la API de referencia quedaron registradas en la sección 5.2.3.6. | La distribución por bounded contexts permitió trabajar en paralelo y cumplir las historias comprometidas del Sprint 2. La revisión mediante Pull Requests y las pruebas automatizadas facilitaron la integración de los aportes de los cinco integrantes, mientras que GitHub Insights dejó evidencia verificable de su participación. En AV2, el historial de Git y la documentación del Sprint 3 permiten identificar los aportes y revisar el avance respecto al Sprint Goal. La compilación integrada del repositorio del equipo depende de incorporar la base compartida y registrar los módulos. |
+| **Trabaja en equipo para proporcionar liderazgo en forma conjunta** | **Casalino Berrocal, Luisa Nhiriel**<br>**AV1:** Coordinó actividades de planificación y documentación del equipo.<br>**TB1:** Lideró el bounded context Quality & Waste Control e integró las funcionalidades US-11 y US-14 mediante el Pull Request #5.<br>**AV2:** Integró el módulo Quality and Yield Control en el backend C# con evaluaciones de calidad, registros de merma y consultas de rendimiento y composición por lote (TS-02).<br>**TB2:** Desarrolló consultas y generación de reportes por molino en el backend, coordinando contratos y facades con Producción y Calidad. En el frontend amplió las validaciones de calidad, merma y reportes, y en la Landing Page implementó la consulta comercial con validación y manejo de errores. Actualizó la planificación del Sprint 4, la matriz de líderes y colaboradores y las evidencias de entrevistas del informe.<br><br>**Huerta Cardenas, Brayan Benjamin**<br>**AV1:** Participó en la definición del alcance y la documentación de la solución.<br>**TB1:** Lideró la integración del shell compartido, el tema visual, la navegación adaptable y la internacionalización EN/ES mediante el Pull Request #7.<br>**AV2:** Actualizó los diagramas C4 y de clases del backend C#. Documentó las capas anticorrupción, sus contratos y la decisión de integrar Reporting and Analytics mediante eventos.<br>**TB2:** Desarrolló funciones de identidad, pertenencia a molinos, autorización y recursos asociados a compra y registro en el backend. En el frontend incorporó validaciones de acceso por suscripción y pruebas de operaciones y suscripciones, con guías de aceptación. Aportó la base modular de la Landing Page y actualizó registros de entrevistas e índices de validación y videos del informe.<br><br>**Jimenez Saavedra, Antony Alexander**<br>**AV1:** Participó en la definición y organización del Product Backlog.<br>**TB1:** Lideró Asset & Maintenance e integró las funcionalidades US-17, US-19 y US-20 mediante el Pull Request #6.<br>**AV2:** Integró Asset and Maintenance Management con modelos, servicios, persistencia y endpoints para maquinaria e intervenciones. Añadió la guía de verificación de TS-03.<br>**TB2:** Desarrolló consultas de maquinaria, lecturas operativas, alertas y reconocimiento en el backend. En el frontend amplió las pruebas y guías de maquinaria, mantenimiento preventivo y correctivo y recuperación del flujo de compra. En la Landing Page integró el catálogo público, precios, traducciones y enlaces a la aplicación. Refinó los backlogs con tareas relacionadas con DDD, alineó la evaluación heurística con el Anexo D e incorporó 31 capturas de evidencias finales al informe.<br><br>**Rivera Rupay, Fabricio Jose**<br>**AV1:** Lideró la documentación de arquitectura y la consolidación técnica del informe.<br>**TB1:** Lideró la configuración del proyecto, el Shared Kernel, la integración con la API simulada, las versiones y el despliegue en Azure mediante los Pull Requests #1, #2, #3, #8, #9 y #10.<br>**AV2:** Alineó los diagramas C4 con la implementación y actualizó el esquema de base de datos a identificadores numéricos BIGINT. Incorporó el diagrama EER de MySQL Workbench y ordenó el backlog por prioridad de los bounded contexts.<br>**TB2:** Integró componentes compartidos del backend, identificadores REST, configuración de OpenAPI para Azure, aislamiento de compras previas al registro del molino y beneficios de planes. En el frontend integró la API real, navegación, manejo de errores y catálogo detallado. En la Landing Page incorporó verificaciones de integridad, diagnóstico de servicios y cobertura responsive y bilingüe. Preparó las versiones publicadas del backend, frontend y Landing Page. | En TB1, el liderazgo se distribuyó según los bounded contexts y las responsabilidades de integración. Cada líder coordinó un alcance identificable y los Pull Requests permitieron integrar los resultados en una versión funcional común. En AV2, los integrantes del equipo asumieron responsabilidades de implementación o diseño y dejaron sus aportes registrados en los repositorios del backend y del informe.<br><br>**TB2:** El liderazgo se distribuyó entre los cuatro integrantes activos, con responsabilidades identificables en backend, frontend, Landing Page y documentación. La separación por bounded contexts, los contratos entre módulos y la integración de cambios permitieron coordinar los aportes en productos comunes publicados. |
+| **Crea un entorno colaborativo e inclusivo, establece metas, planifica tareas y cumple objetivos.** | El equipo definió un Sprint Goal y distribuyó las historias entre Production Management, Quality & Waste Control, Asset & Maintenance y la base compartida. Luisa Casalino integró calidad y merma; Brayan Huerta integró el shell compartido e i18n; Antony Jimenez integró maquinaria y mantenimiento; y Fabricio Rivera preparó la arquitectura base, la integración, las versiones, el despliegue y la consolidación documental. Los cambios se trabajaron mediante ramas feature, Conventional Commits y Pull Requests hacia develop.<br><br>**AV2:** El equipo distribuyó el Sprint 3 por bounded contexts y dio seguimiento a TS-01, TS-02 y TS-03 en el Sprint Backlog. Los módulos de Producción, Calidad, Mantenimiento e IAM se incorporaron a `develop` mediante ramas feature y Conventional Commits. Los diagramas y contratos documentaron dependencias entre contextos, como la consulta de Calidad a Producción. Las verificaciones de la API de referencia quedaron registradas en la sección 5.2.3.6.<br><br>**Casalino Berrocal, Luisa Nhiriel**<br>**TB2:** Registró la planificación y distribución de responsabilidades del Sprint 4 y aportó validaciones de calidad, merma y reportes que facilitaron la revisión del trabajo por el equipo.<br><br>**Huerta Cardenas, Brayan Benjamin**<br>**TB2:** Documentó escenarios y resultados de pruebas de operaciones y suscripciones, además de guías de aceptación y comprobaciones posteriores al despliegue, facilitando la revisión y reproducción de los casos.<br><br>**Jimenez Saavedra, Antony Alexander**<br>**TB2:** Refinó la descomposición de historias en tareas de los cuatro sprints, su relación con DDD y los estados de seguimiento. Organizó las evidencias finales por apartado y rol, facilitando la trazabilidad y consulta de los resultados.<br><br>**Rivera Rupay, Fabricio Jose**<br>**TB2:** Integró los aportes técnicos de los productos compartidos, unificó la configuración de servicios y navegación y preparó las versiones publicadas para el cierre de la entrega. | La distribución por bounded contexts permitió trabajar en paralelo y cumplir las historias comprometidas del Sprint 2. La revisión mediante Pull Requests y las pruebas automatizadas facilitaron la integración de los aportes de los integrantes del equipo, mientras que GitHub Insights dejó evidencia verificable de su participación. En AV2, el historial de Git y la documentación del Sprint 3 permiten identificar los aportes y revisar el avance respecto al Sprint Goal. La compilación integrada del repositorio del equipo depende de incorporar la base compartida y registrar los módulos.<br><br>**TB2:** Los cuatro integrantes activos coordinaron metas, responsabilidades, pruebas e integración del Sprint 4. Los backlogs, las guías de verificación, las capturas y las versiones publicadas permiten revisar los resultados y reconocer la contribución individual. |
 <div style="page-break-after: always;"></div>
 
 # Capítulo I Introducción
@@ -1705,15 +1772,15 @@ Los modelos fueron elaborados con PlantUML bajo el enfoque Diagram-as-Code. Las 
 | `Quality and Yield Control` | Core Subdomain | Registrar resultados de calidad y merma, consultar indicadores e identificar desviaciones. |
 | `Asset and Maintenance Management` | Core Subdomain | Gestionar el inventario de máquinas y registrar mantenimiento preventivo y correctivo. |
 | `Operational Intelligence` | Core Subdomain | Registrar variables operativas, detectar anomalías y generar alertas e información de atención. |
-| `Reporting and Analytics` | Supporting Subdomain / Read Side | Construir proyecciones para resúmenes, reportes y tendencias sin apropiarse de los Aggregates operativos. |
-| `Commercial Engagement` | Supporting Subdomain | Presentar la oferta comercial y registrar solicitudes de visitantes interesados. No incluye todavía contratación, pago ni activación de suscripciones. |
+| `Reporting and Analytics` | Supporting Subdomain | Consultar resúmenes y tendencias, y persistir reportes generados a partir de datos de producción y calidad. |
+| `Commercial Engagement` | Supporting Subdomain | Gestionar catálogo, consultas comerciales, compras, pagos sandbox y acceso por suscripción. |
 | `Identity and Access Management` | Generic Subdomain | Gestionar usuarios, autenticación, roles, permisos y datos de perfil. |
 
 
 
 #### General overview
 
-El panorama general muestra la comunicación entre los Bounded Contexts mediante Domain Events, las proyecciones consumidas por `Reporting and Analytics` y la participación de los dos sistemas externos planificados.
+El panorama general resume los eventos del dominio, las consultas entre contextos mediante ACL y las integraciones implementadas con Stripe y el endpoint de notificaciones.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Domain-Driven%20Software%20Architecture/design-level-event-storming.svg" alt="Panorama general del Design-Level Event Storming de Molinex" width="100%">
@@ -1770,7 +1837,7 @@ El panorama general muestra la comunicación entre los Bounded Contexts mediante
 
 ### 4.6.2 Software Architecture Context Diagram
 
-El diagrama de contexto presenta a Molinex como un único sistema de software, muestra los objetivos principales de sus actores e incorpora `Rice Mill Sensor Gateway` y `Notification Delivery Service` como integraciones externas planificadas. No expone decisiones internas de implementación.
+El diagrama de contexto presenta Molinex como un único sistema e incorpora las integraciones implementadas con Stripe Sandbox y el endpoint de notificaciones operativas.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Domain-Driven%20Software%20Architecture/C4%20Model/software-system-context.svg" alt="Software Architecture Context Diagram de Molinex" width="100%">
@@ -1780,7 +1847,7 @@ El diagrama de contexto presenta a Molinex como un único sistema de software, m
 
 ### 4.6.3 Software Architecture Container Diagrams
 
-El diagrama de contenedores proyecta la arquitectura final de Molinex. La Landing Page redirige a la Web Application alojada en Microsoft Azure y envía solicitudes comerciales a la RESTful API; la Web Application entrega la SPA desarrollada con Vue.js y PrimeVue, que consume la API en ASP.NET Core. La persistencia se modela como una base de datos relacional cuya selección entre MySQL y PostgreSQL permanece pendiente.
+El diagrama de contenedores refleja la Landing Page, la SPA en Azure Static Web Apps, la API modular en ASP.NET Core y la base MySQL utilizada por la solución.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Domain-Driven%20Software%20Architecture/C4%20Model/container-diagram.svg" alt="Software Architecture Container Diagram de Molinex" width="100%">
@@ -1794,7 +1861,7 @@ Los diagramas de componentes se organizan por producto de software y por límite
 
 #### Frontend Component Diagrams
 
-La vista general muestra los siete Bounded Contexts del frontend, el Shared Kernel y su acceso a la RESTful API. En cada vista detallada, Presentation enumera los componentes y vistas de Vue, Application presenta el store de Pinia, Domain agrupa el modelo e Infrastructure identifica el cliente HTTP y los assemblers. El Shared Kernel reúne en un solo límite la presentación común, la infraestructura HTTP reutilizable y los objetos de valor Weight y MeasurementUnit compartidos por Production Management y Quality and Yield Control.
+La vista general muestra los siete Bounded Contexts del frontend y sus componentes reales de presentación, estado, modelo e integración HTTP.
 
 ##### Frontend Component Overview
 
@@ -1870,9 +1937,7 @@ La vista general muestra los siete Bounded Contexts del frontend, el Shared Kern
 
 #### Backend Component Diagrams
 
-La vista general representa los siete módulos de los Bounded Contexts que conviven dentro de la RESTful API, el Shared Kernel, sus eventos en proceso y los sistemas externos planificados. Cada vista detallada separa Interfaces, Application, Domain e Infrastructure; Domain conserva un único componente Model, mientras Infrastructure describe la persistencia y los adaptadores previstos.
-
-Las integraciones entre Bounded Contexts se resuelven con el patrón Anti-Corruption Layer (ACL), resaltado en color en los diagramas. El contexto proveedor publica un único contrato en `Interfaces/Acl` (facade y contrato de lectura con valores primitivos) y lo implementa en `Application/Acl`; el contexto consumidor lo invoca desde un servicio saliente en `Application/Internal/OutboundServices/Acl`, que traduce la respuesta a su propio modelo. Así, ningún contexto accede a agregados, repositorios ni al `DbContext` de otro. Quality and Yield Control → Production Management es la integración vigente; Operational Intelligence → Asset and Maintenance Management se muestra con borde discontinuo por ser diseño planificado. Reporting and Analytics aplica una ACL basada en eventos: no llama a ningún facade, sino que su `PublishedDomainEventAssembler` traduce los eventos de dominio de los contextos operativos al lenguaje publicado `PublishedDomainEvent` antes de proyectarlos. Los demás contextos no requieren ACL porque solo comparten el Shared Kernel o referencias por identidad. Los contratos y nombres se detallan en [docs/acl-design.md](docs/acl-design.md).
+La vista general representa los siete módulos implementados y el Shared Kernel. Las vistas detalladas muestran Interfaces, Application, Domain, Infrastructure y las ACL en uso entre Commercial–IAM, Quality–Production, Operational–Assets y Reporting–Production/Quality.
 
 ##### Backend Component Overview
 
@@ -1938,39 +2003,21 @@ Las integraciones entre Bounded Contexts se resuelven con el patrón Anti-Corrup
 
 **Figura: Identity and Access Management Backend Component Diagram. Fuente: elaboración propia en Structurizr.**
 
-##### Production-Quality Shared Kernel Components
+##### Backend Shared Infrastructure Components
 
 <p align="center">
-  <img src="assets/Images%20Chapter%204/Domain-Driven%20Software%20Architecture/C4%20Model/backend-production-quality-shared-kernel-component-diagram.svg" alt="Production-Quality Shared Kernel Component Diagram" width="100%">
+  <img src="assets/Images%20Chapter%204/Domain-Driven%20Software%20Architecture/C4%20Model/backend-production-quality-shared-kernel-component-diagram.svg" alt="Backend Shared Infrastructure Component Diagram" width="100%">
 </p>
 
-**Figura: Production-Quality Shared Kernel Component Diagram. Fuente: elaboración propia en Structurizr.**
+**Figura: Backend Shared Infrastructure Component Diagram. Fuente: elaboración propia en Structurizr.**
 
 ## 4.7 Software Object-Oriented Design
 
 ### 4.7.1 Class Diagrams
 
-El modelado se separa por producto de software y por límite funcional. Cada Bounded Context dispone de un diagrama para el frontend y otro para el backend, además de los diagramas del Shared Kernel.
-
-
-
-| Notación | Significado en el diseño |
-|:--|:--|
-| `<<Aggregate Root>>` | Único punto de entrada autorizado para modificar un Aggregate y proteger sus invariantes. |
-| `<<Entity>>` | Objeto con identidad subordinado al ciclo de vida de un Aggregate Root. |
-| `<<Value Object>>` | Objeto inmutable definido por sus valores y validaciones. |
-| `<<Repository>>` | Contrato de persistencia definido por el dominio para recuperar o guardar Aggregate Roots. |
-| `<<Pinia Store>>` | Estado y operaciones de aplicación expuestos por un Bounded Context del frontend. |
-| `<<Assembler>>` | Traduce entre Resources de la API y objetos del modelo. |
-| `<<Resource>>` | Estructura intercambiada mediante la API REST. |
-| `<<Domain Event>>` | Hecho ocurrido en el dominio que permite coordinar cambios fuera de un Aggregate. |
-| `<<Domain Service>>` | Comportamiento de dominio que no pertenece naturalmente a una sola Entity o Value Object. |
-| `<<Read Model>>` | Proyección optimizada para consulta que no modifica el modelo transaccional. |
-| `<<Published Language>>` | Contrato estable utilizado para intercambiar información sin compartir modelos internos. |
-| `<<Port>>` | Frontera que desacopla el dominio de una integración externa. |
+Los diagramas muestran los miembros y relaciones implementados por Bounded Context. En Vue se representan los componentes, stores y módulos de funciones; `any` identifica valores cuyo tipo no está declarado ni se puede inferir del JavaScript.
 
 #### Frontend Class Diagrams
-
 
 
 ##### Production Management Frontend
@@ -2039,7 +2086,7 @@ El modelado se separa por producto de software y por límite funcional. Cada Bou
 
 #### Backend Class Diagrams
 
-Los diagramas de Production Management y Quality and Yield Control incluyen los paquetes ACL con los estereotipos `<<Facade>>`, `<<Read Contract>>` y `<<ACL>>`: `ExternalProductionService` realiza `IExternalProductionService`, depende únicamente de `IProductionContextFacade` y traduce `ProductionRecordSummary` a `ProductionRecordReference`. Los diagramas de Asset and Maintenance Management y Operational Intelligence muestran la integración equivalente en paquetes marcados como *planned*. En Reporting and Analytics, `PublishedDomainEventAssembler` lleva el mismo estereotipo `<<ACL>>` y traduce `DomainEventMessage` a `PublishedDomainEvent`.
+Las interfaces publicadas pertenecen al Bounded Context proveedor; cada ACL permanece dentro del contexto consumidor. [Contratos y adaptadores implementados](docs/acl-design.md).
 
 
 ##### Production Management Backend
@@ -2098,31 +2145,83 @@ Los diagramas de Production Management y Quality and Yield Control incluyen los 
 
 **Figura: Identity and Access Management Backend Class Diagram. Fuente: elaboración propia en PlantUML.**
 
-##### Production-Quality Shared Kernel Backend
+##### Backend Shared Components
 
 <p align="center">
-  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend-production-quality-shared-kernel-class-diagram.svg" alt="Production-Quality Shared Kernel Backend Class Diagram" width="100%">
+  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend-shared-components-class-diagram.svg" alt="Backend Shared Components Class Diagram" width="100%">
 </p>
 
-**Figura: Production-Quality Shared Kernel Backend Class Diagram. Fuente: elaboración propia en PlantUML.**
+**Figura: Backend Shared Components Class Diagram. Fuente: elaboración propia en PlantUML.**
 
 ## 4.8 Database Design
 
 ### 4.8.1 Database Diagrams
 
+Los diagramas muestran las tablas persistidas por Bounded Context, sus columnas, claves e índices. Las líneas representan claves foráneas físicas y no composición entre agregados.
 
-| Área lógica | Tablas principales | Decisión de diseño |
-|:--|:--|:--|
-| Commercial Engagement | `plans`, `features`, `plan_features`, `plan_conditions`, `commercial_inquiries` | Mantiene el catálogo público y permite asociar opcionalmente una consulta con el plan de interés, sin representar todavía una suscripción activa. |
-| Tenant and Identity Access Management | `rice_mills`, `users`, `mill_memberships`, `roles`, `permissions`, `role_permissions` | Separa la identidad global del usuario de su rol dentro de cada molino y evita mezclar datos de diferentes tenants. |
-| Operational Management | `raw_material_receptions`, `production_batches`, `production_records`, `quality_assessments`, `quality_measurements`, `waste_records`, `quality_deviations`, `machines`, `maintenance_records`, `operational_readings`, `operational_anomalies`, `alerts` | Conserva la trazabilidad desde el molino hasta producción, calidad, activos, mediciones, anomalías y mantenimientos. |
-| Reporting and Analytics | `report_rows`, `report_dimensions`, `report_metrics` | Implementa proyecciones de lectura reconstruibles, asociadas al molino mediante `mill_id`, sin duplicar las tablas transaccionales de origen. |
+#### Production Management
 
 <p align="center">
-  <img src="assets/Images%20Chapter%204/Database%20Design/Database%20Diagrams/molinex-database.svg" alt="Molinex Relational Database Diagram" width="100%">
+  <img src="assets/Images%20Chapter%204/Database%20Design/Database%20Diagrams/production-management-database.svg" alt="Production Management Database Diagram" width="100%">
 </p>
 
-**Figura: Molinex Relational Database Diagram. Fuente: elaboración propia en MySQL Workbench.**
+**Figura: Production Management Database Diagram. Fuente: elaboración propia en PlantUML.**
+
+#### Quality and Yield Control
+
+<p align="center">
+  <img src="assets/Images%20Chapter%204/Database%20Design/Database%20Diagrams/quality-yield-control-database.svg" alt="Quality and Yield Control Database Diagram" width="100%">
+</p>
+
+**Figura: Quality and Yield Control Database Diagram. Fuente: elaboración propia en PlantUML.**
+
+#### Asset and Maintenance Management
+
+<p align="center">
+  <img src="assets/Images%20Chapter%204/Database%20Design/Database%20Diagrams/asset-maintenance-management-database.svg" alt="Asset and Maintenance Management Database Diagram" width="100%">
+</p>
+
+**Figura: Asset and Maintenance Management Database Diagram. Fuente: elaboración propia en PlantUML.**
+
+#### Operational Intelligence
+
+<p align="center">
+  <img src="assets/Images%20Chapter%204/Database%20Design/Database%20Diagrams/operational-intelligence-database.svg" alt="Operational Intelligence Database Diagram" width="100%">
+</p>
+
+**Figura: Operational Intelligence Database Diagram. Fuente: elaboración propia en PlantUML.**
+
+#### Reporting and Analytics
+
+<p align="center">
+  <img src="assets/Images%20Chapter%204/Database%20Design/Database%20Diagrams/reporting-analytics-database.svg" alt="Reporting and Analytics Database Diagram" width="100%">
+</p>
+
+**Figura: Reporting and Analytics Database Diagram. Fuente: elaboración propia en PlantUML.**
+
+#### Commercial Engagement
+
+<p align="center">
+  <img src="assets/Images%20Chapter%204/Database%20Design/Database%20Diagrams/commercial-engagement-database.svg" alt="Commercial Engagement Database Diagram" width="100%">
+</p>
+
+**Figura: Commercial Engagement Database Diagram. Fuente: elaboración propia en PlantUML.**
+
+#### Identity and Access Management
+
+<p align="center">
+  <img src="assets/Images%20Chapter%204/Database%20Design/Database%20Diagrams/identity-access-management-database.svg" alt="Identity and Access Management Database Diagram" width="100%">
+</p>
+
+**Figura: Identity and Access Management Database Diagram. Fuente: elaboración propia en PlantUML.**
+
+#### Shared Infrastructure
+
+<p align="center">
+  <img src="assets/Images%20Chapter%204/Database%20Design/Database%20Diagrams/shared-infrastructure-database.svg" alt="Shared Infrastructure Database Diagram" width="100%">
+</p>
+
+**Figura: Shared Infrastructure Database Diagram. Fuente: elaboración propia en PlantUML.**
 
 <div style="page-break-after: always;"></div>
 
@@ -2136,20 +2235,21 @@ Los diagramas de Production Management y Quality and Yield Control incluyen los 
 |:--|:--|:--|
 | Landing Page | HTML5, CSS3, JavaScript | WebStorm |
 | Web Application | Vue 3, Vite, Pinia, Vue Router, Axios, PrimeVue, Vue I18n, JavaScript | WebStorm |
-| Mock Web Service | Node.js, JSON Server | WebStorm |
-| RESTful API definitiva (proyectada) | ASP.NET Core, Entity Framework Core, C# | Rider |
-| Base de datos productiva (proyectada) | Base de datos relacional | Herramienta por definir |
+| RESTful API | ASP.NET Core, Entity Framework Core, C# | Rider, Docker Desktop |
+| Base de datos | MySQL, Azure Database for MySQL | MySQL Workbench |
+| Mock Web Service (Sprint 2) | Node.js, JSON Server | WebStorm |
 
 ### 5.1.2 Source Code Management
 
 El proyecto Molinex utiliza **Git** y **GitHub** como sistema de control de versiones, organizado en repositorios independientes por producto dentro de la organización [Vanguard-app-web](https://github.com/Vanguard-app-web):
 
-- Informe del proyecto: [molinex-report-apweb](https://github.com/Vanguard-app-web/molinex-report-apweb)
-- Landing Page: [molinex-website-apweb](https://github.com/Vanguard-app-web/molinex-website-apweb)
+- Informe del proyecto: [molinex-report](https://github.com/Vanguard-app-web/molinex-report)
+- Landing Page: [molinex-website](https://github.com/Vanguard-app-web/molinex-website)
 - Web Application: [molinex-webapp](https://github.com/Vanguard-app-web/molinex-webapp)
-- Mock Web Service: [molinex-platform](https://github.com/Vanguard-app-web/molinex-platform)
+- RESTful API C# / ASP.NET Core: [molinex-platform](https://github.com/Vanguard-app-web/molinex-platform)
+- Mock Web Service (Sprint 2): [molinex-platform-mock](https://github.com/Vanguard-app-web/molinex-platform-mock)
 
-La RESTful API definitiva se implementará en una etapa posterior. Para TB1, el repositorio `molinex-platform` contiene la API simulada utilizada por la Web Application.
+La Web Application consume la RESTful API de `molinex-platform`. El repositorio `molinex-platform-mock` conserva el servicio simulado utilizado durante TB1.
 
 **GitFlow.** Cada repositorio sigue el modelo de ramificación GitFlow, con las ramas `main` (versiones estables) y `develop` (integración continua) como base, y las siguientes ramas de soporte:
 
@@ -2176,13 +2276,13 @@ El equipo gestiona estas ramas mediante la extensión `git-flow` y los complemen
 
 ### 5.1.4 Software Deployment Configuration
 
-La Landing Page de Molinex está desplegada mediante **GitHub Pages**, sirviendo directamente los archivos estáticos (`index.html`, `styles.css`, `script.js`) desde la rama `main` del repositorio [molinex-website-apweb](https://github.com/Vanguard-app-web/molinex-website-apweb).
+La Landing Page de Molinex está desplegada mediante **GitHub Pages** desde la rama `main` del repositorio [molinex-website](https://github.com/Vanguard-app-web/molinex-website).
 
-**URL de despliegue:** [https://vanguard-app-web.github.io/molinex-website-apweb/](https://vanguard-app-web.github.io/molinex-website-apweb/)
+**URL de despliegue:** [https://vanguard-app-web.github.io/molinex-website/](https://vanguard-app-web.github.io/molinex-website/)
 
 El flujo de despliegue sigue el modelo GitFlow: los cambios se integran en `develop` a través de ramas `feature/` y las versiones estables se publican desde `main`.
 
-La Web Application se publica en **Azure Static Web Apps** mediante GitHub Actions y el Mock Web Service se ejecuta en **Azure App Service**. La configuración productiva de la SPA consume la API simulada a través de HTTPS. La RESTful API definitiva permanece fuera del alcance de TB1.
+La Web Application se publica en **Azure Static Web Apps** mediante GitHub Actions y consume por HTTPS el backend C# de **Azure App Service**, empaquetado como imagen Docker. La persistencia utiliza **Azure Database for MySQL**. Los secretos y las cadenas de conexión se configuran en el entorno de despliegue.
 
 ## 5.2 Landing Page, Services & Applications Implementation
 
@@ -2271,7 +2371,7 @@ A continuación se presenta el cuadro resumen del Sprint Planning Meeting, con e
 
 #### 5.2.1.4 Development Evidence for Sprint Review
 
-La siguiente tabla presenta los commits del repositorio de la Landing Page ([molinex-website-apweb](https://github.com/Vanguard-app-web/molinex-website-apweb)), único producto implementado dentro del alcance de esta entrega (AV1). Los repositorios de la Web Application y el RESTful API aún no se han creado, ya que su desarrollo no forma parte del alcance de este AV1.
+La siguiente tabla presenta los commits del repositorio de la Landing Page ([molinex-website](https://github.com/Vanguard-app-web/molinex-website)), único producto implementado dentro del alcance de esta entrega (AV1). Los repositorios de la Web Application y el RESTful API aún no se habían creado en ese momento, ya que su desarrollo no formaba parte del alcance de AV1.
 
 | Repository | Branch | Commit Id | Commit Message | Commited on |
 |:--|:--|:--|:--|:--|
@@ -2316,7 +2416,7 @@ La configuración de despliegue permite publicar la Landing Page en su entorno d
 
 | Componente | Plataforma de despliegue | Estado | URL |
 |:--|:--|:--|:--|
-| Landing Page | GitHub Pages | Desplegado | [https://vanguard-app-web.github.io/molinex-website-apweb/](https://vanguard-app-web.github.io/molinex-website-apweb/) |
+| Landing Page | GitHub Pages | Desplegado | [https://vanguard-app-web.github.io/molinex-website/](https://vanguard-app-web.github.io/molinex-website/) |
 | Web Application | No aplica para este AV1 | Fuera de alcance | — |
 | RESTful API | No aplica para este AV1 | Fuera de alcance | — |
 | Swagger UI | No aplica para este AV1 | Fuera de alcance | — |
@@ -2435,7 +2535,7 @@ L = Líder del aspecto, C = Colaborador.
 
 #### 5.2.2.4 Development Evidence for Sprint Review
 
-El código del Sprint 2 se encuentra en los repositorios [molinex-webapp](https://github.com/Vanguard-app-web/molinex-webapp) y [molinex-platform](https://github.com/Vanguard-app-web/molinex-platform). La Web Application fue desarrollada con Vue 3, Vite, Pinia, Vue Router, Axios, PrimeVue y Vue I18n. Su estructura se organiza por bounded contexts y por las capas Domain, Application, Infrastructure y Presentation.
+El código del Sprint 2 se encuentra en los repositorios [molinex-webapp](https://github.com/Vanguard-app-web/molinex-webapp) y [molinex-platform-mock](https://github.com/Vanguard-app-web/molinex-platform-mock). La Web Application fue desarrollada con Vue 3, Vite, Pinia, Vue Router, Axios, PrimeVue y Vue I18n. Su estructura se organiza por bounded contexts y por las capas Domain, Application, Infrastructure y Presentation.
 
 | Pull Request | Rama | Responsable | Alcance integrado |
 |:--:|:--|:--|:--|
@@ -2458,7 +2558,7 @@ La versión entregada de la Web Application es `0.1.1`. Las pruebas automatizada
 
 #### 5.2.2.5 Execution Evidence for Sprint Review
 
-La evidencia corresponde a la Web Application desplegada en [Azure Static Web Apps](https://red-sand-0da76971e.1.azurestaticapps.net). Las vistas consumen los recursos publicados por `molinex-platform` y permiten consultar y registrar información de los bounded contexts implementados.
+La evidencia corresponde a la Web Application desplegada en [Azure Static Web Apps](https://red-sand-0da76971e.1.azurestaticapps.net) durante el Sprint 2. Las vistas consumían los recursos del servicio simulado conservado en `molinex-platform-mock` y permitían consultar y registrar información de los bounded contexts implementados.
 
 | Historias de usuario | Funcionalidad evidenciada | Resultado observado |
 |:--|:--|:--|
@@ -2520,7 +2620,7 @@ Base URL del Mock Web Service:
 | Maquinaria | [`/api/v1/machines`](https://molinex-platform-apweb-vanguard-dgbuf3dpftf3cbd8.canadacentral-01.azurewebsites.net/api/v1/machines) | US-17 |
 | Mantenimiento | [`/api/v1/maintenance-records`](https://molinex-platform-apweb-vanguard-dgbuf3dpftf3cbd8.canadacentral-01.azurewebsites.net/api/v1/maintenance-records) | US-19 y US-20 |
 
-El repositorio [molinex-platform](https://github.com/Vanguard-app-web/molinex-platform) contiene `db.json`, las rutas versionadas bajo `/api/v1` y el servidor Node.js utilizado para el despliegue.
+El repositorio [molinex-platform-mock](https://github.com/Vanguard-app-web/molinex-platform-mock) contiene `db.json`, las rutas versionadas bajo `/api/v1` y el servidor Node.js utilizado en el Sprint 2.
 
 #### 5.2.2.7 Software Deployment Evidence for Sprint Review
 
@@ -2531,7 +2631,7 @@ La Web Application y el Mock Web Service fueron publicados como productos indepe
 | Web Application | Azure Static Web Apps | `0.1.1` | [Abrir Web Application](https://red-sand-0da76971e.1.azurestaticapps.net) |
 | Mock Web Service | Azure App Service | `0.1.0` | [Abrir Mock Web Service](https://molinex-platform-apweb-vanguard-dgbuf3dpftf3cbd8.canadacentral-01.azurewebsites.net) |
 
-El workflow `azure-static-web-apps-red-sand-0da76971e.yml` compila la Web Application y suministra la licencia de PrimeUI mediante el secreto `VITE_PRIME_UI_LICENSE_KEY`. El Mock Web Service se despliega desde el repositorio `molinex-platform` y expone los recursos consumidos mediante HTTPS.
+El workflow `azure-static-web-apps-red-sand-0da76971e.yml` compila la Web Application y suministra la licencia de PrimeUI mediante el secreto `VITE_PRIME_UI_LICENSE_KEY`. En TB1, la SPA consumía mediante HTTPS el servicio simulado de `molinex-platform-mock`.
 
 ![Web Application desplegada en Azure](assets/Images%20Chapter%205/Sprint%202/production-overview.png)
 
@@ -2644,9 +2744,58 @@ Los aspectos del Sprint 3 son los Web Services (producción y calidad; mantenimi
 | — | Trabajo transversal AV2 | T-S3-VID-02 | Publicar About-the-Team | Registrar sesiones reales, narración y testimonios de los cinco miembros sobre actividades, outcomes y competencias; publicar en Stream y YouTube. | 4 | Todo el equipo | Done |
 | — | Trabajo transversal AV2 | T-S3-REP-01 | Consolidar evidencias y documentación AV2 | Actualizar informe, registro de versiones, colaboración, Student Outcome, conclusiones, bibliografía, anexos y materiales de exposición. | 6 | Todo el equipo | Done |![Sprint Backlog 3.png](assets/Images%20Chapter%205/Sprint%20Backlog%203.png)
 
+
 Link:https://trello.com/invite/b/6aa9c4fdfc659047df591de0/ATTI907effe44c9315a41519954d192d71f48A54EF45/molinex
 
 ### 5.2.3.4.Development Evidence for Sprint Review.
+
+Durante el Sprint 3 se desarrolló la primera versión del backend definitivo de Molinex en C# y ASP.NET Core, con persistencia mediante Entity Framework Core y MySQL. El desarrollo comprendió los módulos de producción, calidad y rendimiento, maquinaria y mantenimiento, identidad y acceso, y solicitudes comerciales. El repositorio del backend definitivo es molinex-platform; molinex-platform-mock corresponde al servicio simulado utilizado como antecedente durante la integración inicial.
+
+La Web Application se mantiene en molinex-webapp y utiliza Vue 3. La Landing Page corresponde a molinex-website y el informe a molinex-report. Estas denominaciones se emplean para identificar los productos vigentes y evitar confundir el backend C# con el mock de JSON Server.
+
+La siguiente tabla presenta commits verificables del historial del backend alcanzable desde develop. Las fechas corresponden a Lima (UTC-5). Se identifica la rama desde la que se consultó el historial; no se atribuyen nombres de ramas feature que no hayan sido reconstruidos.
+
+| Repository | Branch / historial consultado | Commit Id | Commit Message | Commit Message Body | Committed on (Date) |
+| --- | --- | --- | --- | --- | --- |
+| molinex-platform | develop (historial alcanzable) | 2d5402e | feat(production): incorpora el módulo de producción | Consultar el objeto de commit para el detalle completo. | 15/11/2026 04:44:12 |
+| molinex-platform | develop (historial alcanzable) | 7854cb8 | feat(quality): add quality assessments, waste records, yield metrics, and rice composition | Consultar el objeto de commit para el detalle completo. | 15/11/2026 05:05:32 |
+| molinex-platform | develop (historial alcanzable) | b6ba501 | feat(maintenance): add machine and intervention domain models | Consultar el objeto de commit para el detalle completo. | 15/11/2026 05:35:09 |
+| molinex-platform | develop (historial alcanzable) | 2efc8b5 | feat(maintenance): expose machine status and maintenance history APIs | Consultar el objeto de commit para el detalle completo. | 15/11/2026 05:35:11 |
+| molinex-platform | develop (historial alcanzable) | 584bba4 | feat(iam): implement JWT issuance and validation | Consultar el objeto de commit para el detalle completo. | 15/11/2026 05:51:32 |
+| molinex-platform | develop (historial alcanzable) | 3d91474 | feat(iam): expose the token issuance endpoint | Consultar el objeto de commit para el detalle completo. | 15/11/2026 05:52:46 |
+| molinex-platform | develop (historial alcanzable) | 25cfc3c | feat(commercial): expose commercial inquiry endpoints. | Consultar el objeto de commit para el detalle completo. | 15/11/2026 06:18:29 |
+| molinex-platform | develop (historial alcanzable) | 03ec624 | feat(api): compose backend modules | Consultar el objeto de commit para el detalle completo. | 15/11/2026 06:44:48 |
+| molinex-platform | develop (historial alcanzable) | 9819c2a | feat(docker): add multi-stage backend image | Consultar el objeto de commit para el detalle completo. | 15/11/2026 07:29:49 |
+| molinex-platform | develop (historial alcanzable) | f3a526a | chore(release): prepare version 1.0.0 | Consultar el objeto de commit para el detalle completo. | 15/11/2026 08:28:46 |
+
+Fuente del historial: https://github.com/Vanguard-app-web/molinex-platform/commits/develop/
+Para consultar cada cambio: https://github.com/Vanguard-app-web/molinex-platform/commit/ seguido del identificador del commit.
+
+En el frontend se identifican, además, los commits 2e797c2 (configuración de rutas de IAM y Commercial Engagement), 0e20087 (pruebas de identidad, comercial y control de acceso) y c5c3f8d (documentación de acceso y conexión local). Los tres están fechados el 15/11/2026 a las 08:22:08 de Lima. Su presencia demuestra cambios en el código y la documentación; no acredita por sí sola una ejecución integrada contra el backend publicado. En particular, c5c3f8d conserva una referencia a conexión mock, por lo que no debe citarse como prueba de integración definitiva.
+
+Fuente: https://github.com/Vanguard-app-web/molinex-webapp/commits/develop/
+
+Trazabilidad del desarrollo:
+
+| Alcance | Implementación registrada | Evidencia y límite |
+| --- | --- | --- |
+| TS-01 — Producción | Módulo de producción y composición del host de la API. | Commits 2d5402e y 03ec624; contrato OpenAPI incluido en el ZIP. |
+| TS-02, US-12 y US-13 — Calidad e indicadores | Evaluaciones, merma, rendimiento y composición del arroz. | Commit 7854cb8; documentación de operaciones en Scalar. |
+| TS-03, US-18 y US-21 — Maquinaria y mantenimiento | Modelos de máquina e intervención, estado e historial. | Commits b6ba501 y 2efc8b5; documentación de maquinaria. |
+| US-02 — Inicio de sesión | Emisión y validación JWT y endpoint de tokens. | Commits 584bba4 y 3d91474. No equivalen a una captura del acceso desde la SPA. |
+| US-36 — Solicitud comercial | Endpoint de solicitudes comerciales y recursos asociados. | Commit 25cfc3c. La confirmación visible del formulario requiere evidencia de ejecución propia. |
+| Integración y entrega | Registro conjunto de módulos, imagen Docker y preparación de versión. | Commits 03ec624, 9819c2a y f3a526a; evidencias de despliegue en 5.2.3.7. |
+
+![Documentación del backend del Sprint 3](assets/evidence/sprint-3/scalar/01-scalar-vista-general.png)
+
+Figura S3-D1. Documentación de la API de Molinex disponible en el ZIP, con grupos de operaciones y autenticación Bearer. Corresponde al material del Sprint 3; una pantalla de documentación describe el contrato y no demuestra que todas las operaciones hayan sido ejecutadas correctamente.
+
+![Contrato de registro de maquinaria](assets/evidence/sprint-3/scalar/05-scalar-registro-maquinaria.png)
+
+Figura S3-D2. Documentación de la operación de registro de maquinaria. Complementa los commits de Asset and Maintenance Management y permite identificar los datos del recurso y las respuestas previstas.
+
+El desarrollo queda sustentado por el historial de cambios y los artefactos documentales adjuntos. La evidencia de ejecución y persistencia debe consultarse por separado en 5.2.3.5 y 5.2.3.6. Los estados del backlog no sustituyen la comprobación de los escenarios de aceptación.
+
 ### 5.2.3.5.Execution Evidence for Sprint Review.
 La revisión utiliza las capturas de la Web Application incluidas en la entrega. Los archivos disponibles se encuentran en la carpeta `Sprint 2`; se presentan como antecedentes funcionales para contrastar las historias del Sprint 3, conservando su procedencia. No constituyen una nueva ejecución de pruebas ni acreditan que el frontend consuma la API definitiva en ASP.NET Core.
 
@@ -2711,7 +2860,7 @@ Las siguientes capturas muestran la documentación interactiva en Scalar del bac
 
 ### 5.2.3.7.Software Deployment Evidence for Sprint Review.
 
-El backend C# de Molinex Web se empaquetó como una imagen Docker y se ejecutó localmente en Docker Desktop. El repositorio del equipo contiene el [Dockerfile del backend](https://github.com/Vanguard-app-web/molinex-backend/blob/9819c2a/Dockerfile).
+El backend C# de Molinex Web se empaquetó como una imagen Docker y se ejecutó localmente en Docker Desktop. El repositorio del equipo contiene el [Dockerfile del backend](https://github.com/Vanguard-app-web/molinex-platform/blob/9819c2a/Dockerfile).
 
 ![Imagen Docker del backend de Molinex Web en Docker Desktop](assets/evidence/sprint-3/docker/molinex-backend-docker-images.png)
 
@@ -2729,7 +2878,7 @@ El backend Web se publicó en Azure App Service como `molinex-backend-appweb-van
 
 ### 5.2.3.8.Team Collaboration Insights during Sprint.
 
-Las gráficas de GitHub Insights muestran la participación de los cinco integrantes en el repositorio `molinex-backend` de Aplicaciones Web. La vista **Contributors** cuenta los commits de `main` durante la ventana seleccionada de los últimos tres meses y excluye los commits de merge. [GitHub Insights del backend Web](https://github.com/Vanguard-app-web/molinex-backend/graphs/contributors).
+Las gráficas de GitHub Insights muestran la participación de los cinco integrantes en el repositorio del backend, denominado `molinex-backend` en las capturas de AV2 y actualmente `molinex-platform`. La vista **Contributors** cuenta los commits de `main` durante la ventana seleccionada de los últimos tres meses y excluye los commits de merge. [GitHub Insights del backend Web](https://github.com/Vanguard-app-web/molinex-platform/graphs/contributors).
 
 ![Contribuciones por integrante al backend Web](assets/evidence/sprint-3/collaboration/backend-contributors.png)
 
@@ -2817,74 +2966,64 @@ Brayan lidera el acceso y la gestión de permisos, así como la consulta de vari
   | — | Integración y cierre de entrega final | T-S4-DEP-01 | Preparar versionado y registrar los despliegues de Web Application y REST API | Contexto: Trabajo transversal de integración, validación y documentación. Preparar versionado y registrar los despliegues de Web Application y REST API. Separar las responsabilidades de dominio, aplicación, infraestructura y presentación según corresponda; conservar trazabilidad del resultado. | 4 | Rivera Rupay, Fabricio Jose | Done |
   | — | Integración y cierre de entrega final | T-S4-DOC-01 | Consolidar el informe de cierre con capturas, trazabilidad y enlaces del Sprint 4 | Contexto: Trabajo transversal de integración, validación y documentación. Consolidar el informe de cierre con capturas, trazabilidad y enlaces del Sprint 4. Separar las responsabilidades de dominio, aplicación, infraestructura y presentación según corresponda; conservar trazabilidad del resultado. | 6 | Gallegos De La Cruz, Giovanni Marcelo | Done |
 
+
 Link:https://trello.com/invite/b/6aa9c4fdfc659047df591de0/ATTI907effe44c9315a41519954d192d71f48A54EF45/molinex
 
 ![Sprint Backlog 4.png](assets/Images%20Chapter%205/Sprint%204/Sprint%20Backlog%204.png)
 
+
 ### 5.2.4.4. Development Evidence for Sprint Review
+
+La integración final incorpora identidad y acceso, maquinaria y mantenimiento, lecturas operativas, reportes y experiencia comercial. La tabla siguiente usa objetos de commit reales alcanzables desde develop; el nombre de feature se informa cuando puede reconstruirse del merge. Las fechas se expresan en Lima. Sin cuerpo adicional significa que el mensaje no tiene un segundo párrafo.
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Commited on (Date) |
+| --- | --- | --- | --- | --- | --- |
+| molinex-platform | feature/reporting-analytics-api | 0be7d0f | feat(reporting): expose tenant scoped report endpoints | Sin cuerpo adicional | 30/11/2026 01:49 |
+| molinex-platform | feature/operational-intelligence-api | ddbcfad | feat(operations): deliver simulated alerts through http adapter | Sin cuerpo adicional | 30/11/2026 02:15 |
+| molinex-platform | develop (alcanzable) | b8dc650 | style(iam): remove trailing controller whitespace. | Sin cuerpo adicional | 30/11/2026 03:15 |
+| molinex-platform | feature/rich-plan-catalog | 749c542 | feat(plans): publish detailed plan benefits | Sin cuerpo adicional | 30/11/2026 16:37 |
+| molinex-webapp | feature/quality-reporting-validation | bb6dc0e | test(waste): verify recorded timestamps preserve their instant | Sin cuerpo adicional | 30/11/2026 12:54 |
+| molinex-webapp | feature/maintenance-purchase-validation | af2d7c3 | docs(purchase): document checkout recovery and registration checks | Sin cuerpo adicional | 30/11/2026 13:09 |
+| molinex-webapp | develop (alcanzable) | 30dac89 | docs(readme): link completed frontend verification guides. | Sin cuerpo adicional | 30/11/2026 14:01 |
+| molinex-webapp | feature/rich-plan-catalog | 8bc8a4a | feat(plans): display detailed plan benefits | Sin cuerpo adicional | 30/11/2026 16:40 |
+| molinex-website | feature/contact-commercial-inquiries | c696f57 | test(contact): verify failure recovery without automatic retries. | Sin cuerpo adicional | 01/12/2026 00:43 |
+| molinex-website | feature/plans-public-catalog | 4c9b4fc | test(plans): verify stale catalog response handling. | Sin cuerpo adicional | 30/11/2026 23:21 |
+| molinex-website | develop (alcanzable) | 22bd59e | refactor(landing): establish modular shell and local runtime. | Sin cuerpo adicional | 30/11/2026 22:53 |
+| molinex-website | develop (alcanzable) | a50797a | chore(release): prepare version 4.0.0. | Sin cuerpo adicional | 01/12/2026 04:14 |
+
+Historiales: [molinex-platform](https://github.com/Vanguard-app-web/molinex-platform/commits/develop/); [molinex-webapp](https://github.com/Vanguard-app-web/molinex-webapp/commits/develop/); [molinex-website](https://github.com/Vanguard-app-web/molinex-website/commits/develop/).
+
 ### 5.2.4.5. Execution Evidence for Sprint Review
 
-Se verificó el acceso y la consulta de información en la aplicación desplegada con cuentas sandbox de administrador, operador y técnico de mantenimiento. Las capturas muestran datos preexistentes; el formulario correctivo se abrió sin registrar una intervención nueva. La vista de alertas no presenta alertas activas, por lo que no demuestra el recorrido completo de reconocimiento.
+Las siguientes capturas, fechadas el 1 de diciembre de 2026, muestran la aplicación desplegada con datos sandbox.
 
-Fecha de las capturas: **1 de diciembre de 2026**.
+Reportes y tendencias
 
-![Sprint 4, figura 1: Acceso administrador y resumen productivo: 7 recepciones, 7 lotes y 13 procesos.](assets/Images%20Chapter%205/Sprint%204/02-produccion-administrador.jpg)
+La vista de reportes presenta tendencias y tres reportes guardados para los periodos 1–10, 11–20 y 21–30 de noviembre de 2026, junto con los controles Guardar reporte y Exportar tendencias CSV.
 
-**Figura 1.** Acceso administrador y resumen productivo: 7 recepciones, 7 lotes y 13 procesos. [Fuente en línea](https://red-sand-0da76971e.1.azurestaticapps.net/production).
+![Reportes guardados consultados por administrador](assets/Images%20Chapter%205/Sprint%204/16-reportes-guardados.jpg)
 
-![Sprint 4, figura 2: Administrador: resumen y tendencias del periodo consultado, con 191800.5 kg procesados.](assets/Images%20Chapter%205/Sprint%204/03-reportes-tendencias.jpg)
+Figura S4-R1. Consulta de reportes guardados y controles de guardado y exportación.
 
-**Figura 2.** Administrador: resumen y tendencias del periodo consultado, con 191800.5 kg procesados. [Fuente en línea](https://red-sand-0da76971e.1.azurestaticapps.net/reports).
+Mantenimiento y monitoreo
 
-![Sprint 4, figura 3: Tres reportes preexistentes y opciones de guardado y exportación.](assets/Images%20Chapter%205/Sprint%204/16-reportes-guardados.jpg)
+El historial de PUL-01 muestra una intervención preventiva y otra correctiva, con 95 minutos de parada correctiva. La vista de monitoreo muestra el estado sin alertas para la consulta realizada.
 
-**Figura 3.** Tres reportes preexistentes y opciones de guardado y exportación. [Fuente en línea](https://red-sand-0da76971e.1.azurestaticapps.net/reports).
+![Historial consultado de PUL-01](assets/Images%20Chapter%205/Sprint%204/07-historial-mantenimiento.jpg)
 
-![Sprint 4, figura 4: Técnico autenticado: inventario de seis máquinas con distribución de estados.](assets/Images%20Chapter%205/Sprint%204/05-maquinaria-tecnico.jpg)
+Figura S4-R2. Historial de mantenimiento de PUL-01.
 
-**Figura 4.** Técnico autenticado: inventario de seis máquinas con distribución de estados. [Fuente en línea](https://red-sand-0da76971e.1.azurestaticapps.net/assets/machinery).
+![Consulta sin alertas](assets/Images%20Chapter%205/Sprint%204/10-alertas-sin-resultados.jpg)
 
-![Sprint 4, figura 5: Búsqueda de PUL-01: una pulidora requiere atención.](assets/Images%20Chapter%205/Sprint%204/06-maquinaria-busqueda.jpg)
+Figura S4-R3. Estado de la consulta de monitoreo sin alertas.
 
-**Figura 5.** Búsqueda de PUL-01: una pulidora requiere atención. [Fuente en línea](https://red-sand-0da76971e.1.azurestaticapps.net/assets/machinery).
+Catálogo comercial
 
-![Sprint 4, figura 6: Historial de PUL-01: un preventivo, un correctivo y 95 minutos de parada registrados.](assets/Images%20Chapter%205/Sprint%204/07-historial-mantenimiento.jpg)
+La landing publicada presenta los planes y los beneficios de la oferta comercial de Molinex.
 
-**Figura 6.** Historial de PUL-01: un preventivo, un correctivo y 95 minutos de parada registrados. [Fuente en línea](https://red-sand-0da76971e.1.azurestaticapps.net/assets/maintenance?machineId=4).
+![Catálogo comercial de la landing vigente](assets/Images%20Chapter%205/Sprint%204/18-landing-catalogo.jpg)
 
-![Sprint 4, figura 7: Campos de registro correctivo. La apertura del formulario no acredita una creación exitosa.](assets/Images%20Chapter%205/Sprint%204/08-formulario-correctivo.jpg)
-
-**Figura 7.** Campos de registro correctivo. La apertura del formulario no acredita una creación exitosa. [Fuente en línea](https://red-sand-0da76971e.1.azurestaticapps.net/assets/maintenance/corrective/new?machineId=4).
-
-![Sprint 4, figura 8: Lecturas operativas del técnico; los límites son ilustrativos del entorno de demostración.](assets/Images%20Chapter%205/Sprint%204/09-monitoreo-tecnico.jpg)
-
-**Figura 8.** Lecturas operativas del técnico; los límites son ilustrativos del entorno de demostración. [Fuente en línea](https://red-sand-0da76971e.1.azurestaticapps.net/operational).
-
-![Sprint 4, figura 9: Estado sin alertas activas. Este resultado no sustituye el caso de reconocimiento de alerta.](assets/Images%20Chapter%205/Sprint%204/10-alertas-sin-resultados.jpg)
-
-**Figura 9.** Estado sin alertas activas. Este resultado no sustituye el caso de reconocimiento de alerta. [Fuente en línea](https://red-sand-0da76971e.1.azurestaticapps.net/operational).
-
-![Sprint 4, figura 10: Operador de producción: seis evaluaciones de calidad y promedios de composición y rendimiento.](assets/Images%20Chapter%205/Sprint%204/12-calidad-operador.jpg)
-
-**Figura 10.** Operador de producción: seis evaluaciones de calidad y promedios de composición y rendimiento. [Fuente en línea](https://red-sand-0da76971e.1.azurestaticapps.net/quality).
-
-![Sprint 4, figura 11: Operador de producción: seis registros de merma y filtros de consulta.](assets/Images%20Chapter%205/Sprint%204/13-merma-operador.jpg)
-
-**Figura 11.** Operador de producción: seis registros de merma y filtros de consulta. [Fuente en línea](https://red-sand-0da76971e.1.azurestaticapps.net/quality/waste).
-
-![Sprint 4, figura 12: Administrador: cinco usuarios del molino y sus roles.](assets/Images%20Chapter%205/Sprint%204/14-administracion-roles.jpg)
-
-**Figura 12.** Administrador: cinco usuarios del molino y sus roles. [Fuente en línea](https://red-sand-0da76971e.1.azurestaticapps.net/users).
-
-![Sprint 4, figura 13: Perfil activo y permisos visibles del administrador, sin modificar datos.](assets/Images%20Chapter%205/Sprint%204/15-perfil-administrador.jpg)
-
-**Figura 13.** Perfil activo y permisos visibles del administrador, sin modificar datos. [Fuente en línea](https://red-sand-0da76971e.1.azurestaticapps.net/profile).
-
-![Sprint 4, figura 14: Catálogo público de la SPA con Básico, Profesional y Empresarial.](assets/Images%20Chapter%205/Sprint%204/01-planes-publicos.jpg)
-
-**Figura 14.** Catálogo público de la SPA con Básico, Profesional y Empresarial. [Fuente en línea](https://red-sand-0da76971e.1.azurestaticapps.net/plans).
-
-[Registro de procedencia y verificación de las capturas](assets/Images%20Chapter%205/Sprint%204/capturas-manifest.json).
+Figura S4-R4. Catálogo de planes de la landing publicada.
 
 ### 5.2.4.6. Services Documentation Evidence for Sprint Review
 
@@ -3155,13 +3294,13 @@ Muchas gracias por su tiempo y por compartir su experiencia. Sus respuestas nos 
 | <span style="color: #0000FF;">SECCIÓN</span> | <span style="color: #0000FF;">8088</span> |
 | <span style="color: #0000FF;">PROFESORES</span> | <span style="color: #0000FF;">Todos</span> |
 | <span style="color: #0000FF;">AUDITOR</span> | <span style="color: #0000FF;">Vanguard</span> |
-| <span style="color: #0000FF;">CLIENTE(S)</span> | <span style="color: #0000FF;">Yeisen Maculupu Beckam, Jackeline Leon y Paula Chávez (participantes de las entrevistas de validación registradas en 5.3.2; no se dispone de confirmación de una sesión heurística independiente).</span> |
+| <span style="color: #0000FF;">CLIENTE(S)</span> | <span style="color: #0000FF;">Yeisen Maculupu Beckam, Jackeline Leon y Paula Chávez, participantes de las entrevistas de validación registradas en 5.3.2.</span> |
 
 #### SITE O APP A EVALUAR
 
 <span style="color: #0000FF;">Molinex – Landing Page y Web Application.</span>
 
-<span style="color: #0000FF;">La evaluación relaciona los comentarios de las entrevistas de validación de la sección 5.3.2 con una revisión documental de las interfaces. La evaluación documental considera las capturas del Sprint 2, el mockup de la Landing Page y los comentarios registrados en 5.3.2. Los hallazgos son preliminares y no acreditan pruebas interactivas de la versión final TB2. Se consideran los tres segmentos objetivo, aunque el registro disponible solo documenta participantes de gerencia y mantenimiento.</span>
+<span style="color: #0000FF;">Las capturas del Sprint 2 y el mockup de la Landing Page documentan los problemas detectados en la evaluación inicial. El seguimiento registra los cambios de la versión final comprobados en el código de la Web Application y la Landing Page el 1 de diciembre de 2026. Las imágenes originales se conservan como evidencia del estado anterior.</span>
 
 #### TAREAS A EVALUAR
 
@@ -3174,13 +3313,6 @@ Muchas gracias por su tiempo y por compartir su experiencia. Sus respuestas nos 
 5. <span style="color: #0000FF;">Identificar la acción comercial de cada plan de suscripción.</span>
 6. <span style="color: #0000FF;">Localizar las condiciones económicas de los planes.</span>
 
-<span style="color: #0000FF;">Tareas no incluidas en esta revisión documental:</span>
-
-1. <span style="color: #0000FF;">Completar registros y comprobar su persistencia.</span>
-2. <span style="color: #0000FF;">Comprobar recuperación ante errores y cancelación de cambios.</span>
-3. <span style="color: #0000FF;">Completar contratación y pago de planes.</span>
-4. <span style="color: #0000FF;">Verificar navegación por teclado, lector de pantalla, contraste y adaptación responsive mediante pruebas interactivas.</span>
-
 #### ESCALA DE SEVERIDAD
 
 | <span style="color: #0000FF;">Nivel</span> | <span style="color: #0000FF;">Descripción</span> |
@@ -3190,7 +3322,7 @@ Muchas gracias por su tiempo y por compartir su experiencia. Sus respuestas nos 
 | <span style="color: #0000FF;">3</span> | <span style="color: #0000FF;">Problema mayor: dificultad frecuente o difícil de superar; prioridad alta.</span> |
 | <span style="color: #0000FF;">4</span> | <span style="color: #0000FF;">Problema muy grave: impide continuar con el uso; debe resolverse antes del lanzamiento.</span> |
 
-<span style="color: #0000FF;">La escala se adapta del Anexo D. Las puntuaciones son estimadas según las evidencias disponibles; no se ha medido frecuencia ni persistencia mediante pruebas de usuarios.</span>
+<span style="color: #0000FF;">La escala se adapta del Anexo D. Las puntuaciones estimadas corresponden a los problemas de la evaluación inicial.</span>
 
 #### TABLA RESUMEN
 
@@ -3219,7 +3351,7 @@ Muchas gracias por su tiempo y por compartir su experiencia. Sus respuestas nos 
 
 <span style="color: #0000FF;">**Recomendación:** acompañar los controles con etiquetas breves, como «Ver detalle» y «Editar», según su función real. Comprobar también sus nombres accesibles y la posibilidad de activarlos con teclado.</span>
 
-<span style="color: #0000FF;">**Estado:** mejora propuesta. No se ha verificado una corrección.</span>
+<span style="color: #0000FF;">**Estado:** corrección aplicada en el listado de procesos, con acciones «Editar», «Calidad» y «Merma» acompañadas de texto. En la vista general, los iconos incorporan `title` y `aria-label` descriptivos.</span>
 
 <span style="color: #0000FF;">**PROBLEMA #2: Consulta de recepciones sin filtro visible por periodo**</span>
 
@@ -3235,7 +3367,7 @@ Muchas gracias por su tiempo y por compartir su experiencia. Sus respuestas nos 
 
 <span style="color: #0000FF;">**Recomendación:** incorporar filtros de fecha desde/hasta, mostrar cuáles están activos y ofrecer «Limpiar filtros». Verificar que funcionen junto con la búsqueda existente.</span>
 
-<span style="color: #0000FF;">**Estado:** mejora propuesta para la vista mostrada. La sugerencia de incorporar filtros también aparece en la entrevista de Yeisen Maculupu Beckam (5.3.2); no se especifica allí un filtro por fechas.</span>
+<span style="color: #0000FF;">**Estado:** la versión final conserva búsqueda por identificador, proveedor y procedencia, ordenamiento por fecha y paginación. El filtro desde/hasta específico para recepciones queda como mejora adicional.</span>
 
 <span style="color: #0000FF;">**PROBLEMA #3: Indicadores de calidad sin una explicación visible de su cálculo**</span>
 
@@ -3251,7 +3383,7 @@ Muchas gracias por su tiempo y por compartir su experiencia. Sus respuestas nos 
 
 <span style="color: #0000FF;">**Recomendación:** añadir una ayuda junto al indicador con su significado, fórmula validada con el dominio, unidad, periodo y tratamiento de datos insuficientes. No representar falta de información como 0 %.</span>
 
-<span style="color: #0000FF;">**Estado:** mejora propuesta. Debe comprobarse si existe ayuda adicional que no aparezca en la captura. Jackeline Leon solicitó explicaciones para interpretar los indicadores (5.3.2).</span>
+<span style="color: #0000FF;">**Estado:** mejora parcial aplicada. Las tarjetas indican «Promedio de todas las evaluaciones», el formulario explica los límites de los porcentajes y el registro de merma muestra su relación con el peso procesado. Una explicación detallada de la fórmula de rendimiento junto al indicador queda como ampliación.</span>
 
 <span style="color: #0000FF;">**PROBLEMA #4: Instrucción de búsqueda cortada en maquinaria**</span>
 
@@ -3267,7 +3399,7 @@ Muchas gracias por su tiempo y por compartir su experiencia. Sus respuestas nos 
 
 <span style="color: #0000FF;">**Recomendación:** colocar una etiqueta visible, como «Buscar maquinaria», y una ayuda breve con los criterios admitidos. Ajustar el ancho del campo en cada tamaño de pantalla. Verificar por separado que tenga un nombre accesible.</span>
 
-<span style="color: #0000FF;">**Estado:** mejora propuesta. Paula Chávez recomendó mejorar la claridad general de la interfaz (5.3.2), sin identificar específicamente este buscador. No se atribuye un incumplimiento de accesibilidad sin inspeccionar el control implementado.</span>
+<span style="color: #0000FF;">**Estado:** mejora parcial aplicada. El buscador utiliza el texto «Buscar por código, nombre o modelo» y un nombre accesible mediante `aria-label`. La etiqueta visible independiente del placeholder queda como mejora adicional.</span>
 
 <span style="color: #0000FF;">**PROBLEMA #5: Acciones comerciales con etiquetas poco específicas**</span>
 
@@ -3283,7 +3415,7 @@ Muchas gracias por su tiempo y por compartir su experiencia. Sus respuestas nos 
 
 <span style="color: #0000FF;">**Recomendación:** nombrar el resultado real del enlace. Por ejemplo, «Ver características del plan Básico» o «Solicitar información del plan Básico», según el destino implementado. Mantener equivalencia entre EN y ES.</span>
 
-<span style="color: #0000FF;">**Estado:** recomendación sobre el mockup. Debe contrastarse con la Landing Page desplegada antes de registrarla como defecto vigente.</span>
+<span style="color: #0000FF;">**Estado:** corregido. Los botones muestran «Elegir» seguido del nombre del plan y enlazan a la compra del plan seleccionado en la Web Application, con textos equivalentes en EN y ES.</span>
 
 <span style="color: #0000FF;">**PROBLEMA #6: Resumen de planes sin precio ni indicación visible de cotización**</span>
 
@@ -3299,39 +3431,18 @@ Muchas gracias por su tiempo y por compartir su experiencia. Sus respuestas nos 
 
 <span style="color: #0000FF;">**Recomendación:** mostrar las condiciones comerciales aprobadas. Si no existe una tarifa publicada, indicar «Solicitar cotización». No inventar precios. Jackeline Leon solicitó mayor información sobre los planes (5.3.2), sin especificar que el precio fuera el problema. Esta recomendación también debe contrastarse con el criterio de aceptación de US-33.</span>
 
-<span style="color: #0000FF;">**Estado:** recomendación sobre el mockup. No se verificó su presencia o ausencia en la versión desplegada.</span>
+<span style="color: #0000FF;">**Estado:** corregido. Cada tarjeta presenta el importe, la moneda y el periodo de facturación del catálogo de la API, además de la descripción y los beneficios incluidos y excluidos.</span>
 
-#### Comprobaciones complementarias y seguimiento
+#### Seguimiento de correcciones
 
-
-<span style="color: #0000FF;">Las capturas del inventario acompañan el color con nombres de estado, como «Operational», «Requires attention» y «Under maintenance». Esto permite reconocer la categoría sin interpretar únicamente el color. Es una característica favorable respecto al criterio de [uso del color de W3C](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html), aunque no acredita la accesibilidad del flujo completo.</span>
-
-<span style="color: #0000FF;">Para completar la evaluación se deben registrar las siguientes pruebas sobre la aplicación ejecutándose:</span>
-
-| <span style="color: #0000FF;">Aspecto</span> | <span style="color: #0000FF;">Comprobación pendiente</span> | <span style="color: #0000FF;">Evidencia que se debe conservar</span> |
+| <span style="color: #0000FF;">Hallazgo</span> | <span style="color: #0000FF;">Cambio comprobado en la versión final</span> | <span style="color: #0000FF;">Estado</span> |
 | --- | --- | --- |
-| <span style="color: #0000FF;">Teclado</span> | <span style="color: #0000FF;">Recorrer navegación, formularios, filtros y paginación sin ratón, comprobando el orden y la visibilidad del foco.</span> | <span style="color: #0000FF;">Recorrido reproducible, navegador, versión evaluada y resultado.</span> |
-| <span style="color: #0000FF;">Controles e imágenes</span> | <span style="color: #0000FF;">Verificar los nombres accesibles de los botones con iconos y las alternativas de las imágenes informativas.</span> | <span style="color: #0000FF;">Inspección del árbol de accesibilidad y prueba con lector de pantalla.</span> |
-| <span style="color: #0000FF;">Contraste</span> | <span style="color: #0000FF;">Medir texto y fondo con los colores reales de la implementación.</span> | <span style="color: #0000FF;">Colores, relación medida y criterio aplicado. Una captura comprimida no es suficiente para afirmar cumplimiento.</span> |
-| <span style="color: #0000FF;">Adaptación de la interfaz</span> | <span style="color: #0000FF;">Revisar zoom y tamaños de pantalla para localizar etiquetas cortadas, controles ocultos o desplazamientos que dificulten la tarea.</span> | <span style="color: #0000FF;">Capturas con dimensiones, zoom y pasos registrados.</span> |
-| <span style="color: #0000FF;">Formularios y errores</span> | <span style="color: #0000FF;">Enviar datos vacíos, inválidos y válidos; comprobar mensajes, conservación de datos y corrección del error.</span> | <span style="color: #0000FF;">Datos utilizados, resultado esperado, resultado observado y captura.</span> |
-
-<span style="color: #0000FF;">Estas pruebas se apoyan en las referencias de W3C sobre [operación mediante teclado](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html), [contenido no textual](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html) y [contraste](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html). No se registran como pruebas aprobadas en esta revisión.</span>
-
-#### Seguimiento de mejoras
-
-| <span style="color: #0000FF;">Hallazgo</span> | <span style="color: #0000FF;">Próximo paso</span> | <span style="color: #0000FF;">Criterio para cerrar la observación</span> |
-| --- | --- | --- |
-| <span style="color: #0000FF;">Problema #1</span> | <span style="color: #0000FF;">Aclarar las acciones de producción.</span> | <span style="color: #0000FF;">El usuario distingue consulta y edición; se comprueban nombres accesibles y operación por teclado.</span> |
-| <span style="color: #0000FF;">Problema #2</span> | <span style="color: #0000FF;">Facilitar la consulta de recepciones por periodo.</span> | <span style="color: #0000FF;">El rango de fechas devuelve los registros correspondientes y puede limpiarse.</span> |
-| <span style="color: #0000FF;">Problema #3</span> | <span style="color: #0000FF;">Explicar los indicadores.</span> | <span style="color: #0000FF;">La ayuda coincide con la fórmula de negocio y diferencia datos insuficientes de cero observado.</span> |
-| <span style="color: #0000FF;">Problema #4</span> | <span style="color: #0000FF;">Mostrar completa la instrucción del buscador.</span> | <span style="color: #0000FF;">El control conserva una etiqueta legible al escribir, ampliar y cambiar de pantalla.</span> |
-| <span style="color: #0000FF;">Problema #5</span> | <span style="color: #0000FF;">Revisar los destinos y textos comerciales.</span> | <span style="color: #0000FF;">La etiqueta describe la acción que realmente ejecuta el enlace de cada plan.</span> |
-| <span style="color: #0000FF;">Problema #6</span> | <span style="color: #0000FF;">Aclarar cómo conocer el precio.</span> | <span style="color: #0000FF;">Cada plan muestra condiciones aprobadas o una indicación explícita de cotización.</span> |
-
-<span style="color: #0000FF;">**Correcciones verificadas:** ninguna en esta revisión. Los seis hallazgos permanecen como recomendaciones hasta comprobar la versión implementada y conservar evidencia del resultado. Las capturas y las entrevistas ya presentan varias funciones útiles; en particular, la navegación por módulos, el historial por máquina y la protección del lote durante la edición. Las mejoras propuestas se concentran en hacer más claras las acciones, facilitar las consultas y explicar mejor la información presentada.</span>
-
-<span style="color: #0000FF;">La sugerencia de añadir precios a la recepción de materia prima, registrada en la entrevista, debe analizarse también como una posible ampliación funcional. Por sí sola no demuestra un incumplimiento heurístico si ese dato no pertenece al alcance aprobado.</span>
+| <span style="color: #0000FF;">Problema #1</span> | <span style="color: #0000FF;">Acciones con texto en el listado de procesos y nombres accesibles en los iconos de la vista general. [Código del listado](https://github.com/Vanguard-app-web/molinex-webapp/blob/develop/src/production-management/presentation/views/production-record-list.vue).</span> | <span style="color: #0000FF;">Corrección aplicada.</span> |
+| <span style="color: #0000FF;">Problema #2</span> | <span style="color: #0000FF;">Consulta de recepciones mediante búsqueda textual, ordenamiento por fecha y paginación. [Código de recepciones](https://github.com/Vanguard-app-web/molinex-webapp/blob/develop/src/production-management/presentation/views/raw-material-reception-list.vue).</span> | <span style="color: #0000FF;">Filtro desde/hasta como mejora adicional.</span> |
+| <span style="color: #0000FF;">Problema #3</span> | <span style="color: #0000FF;">Descripción de los promedios, ayuda para valores de calidad y explicación del porcentaje de merma respecto al peso procesado. [Textos de ayuda](https://github.com/Vanguard-app-web/molinex-webapp/blob/develop/src/locales/es.json).</span> | <span style="color: #0000FF;">Mejora parcial aplicada.</span> |
+| <span style="color: #0000FF;">Problema #4</span> | <span style="color: #0000FF;">Criterios de búsqueda por código, nombre y modelo; nombre accesible mediante `aria-label`. [Código de maquinaria](https://github.com/Vanguard-app-web/molinex-webapp/blob/develop/src/asset-maintenance-management/presentation/views/machine-list.vue).</span> | <span style="color: #0000FF;">Mejora parcial aplicada.</span> |
+| <span style="color: #0000FF;">Problema #5</span> | <span style="color: #0000FF;">Botones específicos por plan que continúan la compra en la Web Application. [Código del catálogo](https://github.com/Vanguard-app-web/molinex-website/blob/develop/src/features/plans/plans.js).</span> | <span style="color: #0000FF;">Corregido.</span> |
+| <span style="color: #0000FF;">Problema #6</span> | <span style="color: #0000FF;">Precios con moneda y periodo de facturación obtenidos del catálogo público. [Formato y presentación de precios](https://github.com/Vanguard-app-web/molinex-website/blob/develop/src/features/plans/plans.js).</span> | <span style="color: #0000FF;">Corregido.</span> |
 
 #### Referencias
 
@@ -3368,13 +3479,15 @@ Durante TB1 se implementó la primera versión funcional de la Web Application c
 
 La Web Application versión `0.1.1` fue publicada en Azure Static Web Apps y el Mock Web Service versión `0.1.0` en Azure App Service. Las pruebas automatizadas finalizaron con 10 casos aprobados. Los Pull Requests y GitHub Insights evidencian la participación de los cinco integrantes y la integración del trabajo mediante GitFlow y Conventional Commits.
 
-Como recomendaciones para las siguientes entregas, el equipo identifica:
+Durante AV2, se implementó la primera versión de la API REST de Molinex con C# y ASP.NET Core para gestionar datos de producción, calidad, maquinaria y mantenimiento. La API se documentó con OpenAPI y Scalar, se desplegó en Azure App Service y se verificó la disponibilidad del servicio.
 
-- Sustituir progresivamente la API simulada por la RESTful API definitiva desarrollada con ASP.NET Core y documentada mediante Swagger/OpenAPI.
-- Incorporar la base de datos productiva y mantener la correspondencia entre los contratos de los endpoints, los agregados del dominio y los modelos de lectura del frontend.
-- Ampliar las pruebas automatizadas y de integración para cubrir los bounded contexts restantes y los flujos de gestión de identidad y acceso.
-- Mantener GitFlow, Conventional Commits, Pull Requests y versionado semántico para preservar la trazabilidad del trabajo colaborativo.
+Durante TB2, como parte de la entrega final del proyecto, se integró la Web Application con la API REST y se publicaron las versiones `4.0.0` de la Landing Page, `3.0.0` de la Web Application y `2.0.0` del backend. En el entorno desplegado se verificó el acceso con cuentas de administrador, operador y técnico, así como la consulta de indicadores operativos, inventario de maquinaria e historial de mantenimiento. También se verificó la consulta del catálogo público con los planes Básico, Profesional y Empresarial.
 
+Para la evolución de Molinex después de la entrega final, el equipo recomienda:
+
+- Ampliar las pruebas de extremo a extremo para verificar el registro de una intervención nueva, el reconocimiento de una alerta activa y la confirmación de una solicitud comercial.
+- Priorizar las mejoras identificadas en la evaluación heurística, como el filtro por periodo en recepciones, la explicación del cálculo del rendimiento y la claridad de las acciones comerciales en la Landing Page.
+- Evaluar el uso de Molinex en un piloto con molinos arroceros para medir la frecuencia de consulta de indicadores y las acciones registradas en respuesta a las alertas.
 <div style="page-break-after: always;"></div>
 
 # Bibliografía
@@ -3415,29 +3528,39 @@ Vue.js. (s.f.). *Vue.js Guide*. https://vuejs.org/guide/introduction.html
 
 ## Anexo A. Enlaces de acceso rápido
 
-### Productos desplegados
+Se presentan los accesos registrados para los productos de Molinex y sus repositorios.
 
-| Producto | Enlace |
+### Productos y repositorios
+
+| Producto | Acceso publicado registrado en el informe | Repositorio |
+| --- | --- | --- |
+| Landing Page | [Abrir Landing Page](https://vanguard-app-web.github.io/molinex-website/) | [molinex-website](https://github.com/Vanguard-app-web/molinex-website) |
+| Web Application Vue 3 | [Abrir Web Application](https://red-sand-0da76971e.1.azurestaticapps.net/) | [molinex-webapp](https://github.com/Vanguard-app-web/molinex-webapp) |
+| Backend definitivo C# / ASP.NET Core | [Abrir documentación del backend](https://molinex-backend-appweb-vanguard-bkeyccezegcbc4ga.canadacentral-01.azurewebsites.net/scalar/v1) | [molinex-platform](https://github.com/Vanguard-app-web/molinex-platform) |
+| Informe del proyecto | [Abrir informe](https://raw.githubusercontent.com/Vanguard-app-web/molinex-report/develop/README.md) | [molinex-report](https://github.com/Vanguard-app-web/molinex-report) |
+
+### Documentación del backend definitivo
+
+| Recurso | Enlace directo |
 |:--|:--|
-| Landing Page | [Abrir Landing Page](https://vanguard-app-web.github.io/molinex-website-apweb/) |
-| Web Application | [Abrir Web Application](https://red-sand-0da76971e.1.azurestaticapps.net) |
-| Mock Web Service | [Abrir Mock Web Service](https://molinex-platform-apweb-vanguard-dgbuf3dpftf3cbd8.canadacentral-01.azurewebsites.net/) |
+| Documentación interactiva | [Abrir Scalar](https://molinex-backend-appweb-vanguard-bkeyccezegcbc4ga.canadacentral-01.azurewebsites.net/scalar/v1) |
+| Exportación del contrato OpenAPI | [Abrir OpenAPI](https://molinex-backend-appweb-vanguard-bkeyccezegcbc4ga.canadacentral-01.azurewebsites.net/openapi/v1.json) |
+| Estado del servicio | [Consultar salud del backend](https://molinex-backend-appweb-vanguard-bkeyccezegcbc4ga.canadacentral-01.azurewebsites.net/health) |
 
 ### Vistas principales de la Web Application
 
 | Vista | Enlace directo |
 |:--|:--|
 | Operaciones de producción | [Abrir `/production`](https://red-sand-0da76971e.1.azurestaticapps.net/production) |
-| Recepciones de materia prima | [Abrir `/production/receptions`](https://red-sand-0da76971e.1.azurestaticapps.net/production/receptions) |
-| Lotes de producción | [Abrir `/production/batches`](https://red-sand-0da76971e.1.azurestaticapps.net/production/batches) |
-| Procesos productivos | [Abrir `/production/records`](https://red-sand-0da76971e.1.azurestaticapps.net/production/records) |
-| Historial de producción | [Abrir `/production/history`](https://red-sand-0da76971e.1.azurestaticapps.net/production/history) |
 | Resultados de calidad | [Abrir `/quality`](https://red-sand-0da76971e.1.azurestaticapps.net/quality) |
 | Registros de merma | [Abrir `/quality/waste`](https://red-sand-0da76971e.1.azurestaticapps.net/quality/waste) |
 | Inventario de maquinaria | [Abrir `/assets/machinery`](https://red-sand-0da76971e.1.azurestaticapps.net/assets/machinery) |
 | Historial de mantenimiento | [Abrir `/assets/maintenance`](https://red-sand-0da76971e.1.azurestaticapps.net/assets/maintenance) |
+| Monitoreo y alertas | [Abrir `/operational`](https://red-sand-0da76971e.1.azurestaticapps.net/operational) |
+| Reportes y tendencias | [Abrir `/reports`](https://red-sand-0da76971e.1.azurestaticapps.net/reports) |
+| Planes públicos | [Abrir `/plans`](https://red-sand-0da76971e.1.azurestaticapps.net/plans) |
 
-### Recursos del Mock Web Service
+### Recursos del Mock Web Service (Sprint 2)
 
 | Recurso | Enlace directo |
 |:--|:--|
@@ -3454,16 +3577,67 @@ Vue.js. (s.f.). *Vue.js Guide*. https://vuejs.org/guide/introduction.html
 
 | Producto | Repositorio |
 |:--|:--|
-| Project Report | [Vanguard-app-web/molinex-report-apweb](https://github.com/Vanguard-app-web/molinex-report-apweb) |
-| Landing Page | [Vanguard-app-web/molinex-website-apweb](https://github.com/Vanguard-app-web/molinex-website-apweb) |
+| Project Report | [Vanguard-app-web/molinex-report](https://github.com/Vanguard-app-web/molinex-report) |
+| Landing Page | [Vanguard-app-web/molinex-website](https://github.com/Vanguard-app-web/molinex-website) |
 | Web Application | [Vanguard-app-web/molinex-webapp](https://github.com/Vanguard-app-web/molinex-webapp) |
-| Mock Web Service | [Vanguard-app-web/molinex-platform](https://github.com/Vanguard-app-web/molinex-platform) |
+| RESTful API C# / ASP.NET Core | [Vanguard-app-web/molinex-platform](https://github.com/Vanguard-app-web/molinex-platform) |
+| Mock Web Service (Sprint 2) | [Vanguard-app-web/molinex-platform-mock](https://github.com/Vanguard-app-web/molinex-platform-mock) |
 
 ## Anexo B. Videos de Exposiciones
 
-| Entrega | Título | Enlace |
+| Entrega | Título | Enlace                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+|:--|:--|:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| AV1 | Video de exposición del proyecto | [Ver video](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202420031_upc_edu_pe/IQDe6HjgK534RoKJUdNr7jlUAeca07gXpLXC7_NkXEK444Y?e=faXkz9)                                                                                                                                                                                                                                                                                                                     |
+| AV1 | Video de demostración de la Landing Page | [Ver video](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202420031_upc_edu_pe/IQBG3ToqxvMbR7DzQq0B5yLIAU1bxtjN3nuWse2Z3NQ_Ik8?e=exijmP)                                                                                                                                                                                                                                                                                                                     |
+| AV1 | Video del prototipo en Figma | [Ver video](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202420031_upc_edu_pe/IQAuKZpedDkkTr19h5yiaO6hAbRvnrzfZpqPXLHV-w8nY5E?e=2iIVyT)                                                                                                                                                                                                                                                                                                                     |
+| TB1 | Video de exposición y demostración | [Ver video](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202423883_upc_edu_pe/IQDzs8rzIXmAT5CmAadE7oyvAZIinlAtknqZdx4s19rWHL0?e=4bjecK)                                                                                                                                                                                                                                                                                                                     |
+| TB2 | Video de exposición  | [Ver video](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202420031_upc_edu_pe/IQCG-njWBwW_R7hHGriPz4CuAVX98QYjXgRptl4CxgLWA5M?e=nHCrd8&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)                                                                                                                              |
+
+## Anexo C. Contrato OpenAPI de la API desplegada
+
+| Entrega | Documento | Enlace |
 |:--|:--|:--|
-| AV1 | Video de exposición del proyecto | [Ver video](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202420031_upc_edu_pe/IQDe6HjgK534RoKJUdNr7jlUAeca07gXpLXC7_NkXEK444Y?e=faXkz9) |
-| AV1 | Video de demostración de la Landing Page | [Ver video](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202420031_upc_edu_pe/IQBG3ToqxvMbR7DzQq0B5yLIAU1bxtjN3nuWse2Z3NQ_Ik8?e=exijmP) |
-| AV1 | Video del prototipo en Figma | [Ver video](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202420031_upc_edu_pe/IQAuKZpedDkkTr19h5yiaO6hAbRvnrzfZpqPXLHV-w8nY5E?e=2iIVyT) |
-| TB1 | Video de exposición y demostración | [Ver video](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202423883_upc_edu_pe/IQDzs8rzIXmAT5CmAadE7oyvAZIinlAtknqZdx4s19rWHL0?e=4bjecK) |
+| TB2 | Contrato OpenAPI completo de la API desplegada | [Ver contrato completo](https://molinex-backend-appweb-vanguard-bkeyccezegcbc4ga.canadacentral-01.azurewebsites.net/openapi/v1.json) |
+| TB2 | Documentación interactiva de Molinex.Platform | [Abrir Scalar](https://molinex-backend-appweb-vanguard-bkeyccezegcbc4ga.canadacentral-01.azurewebsites.net/scalar/v1) |
+| TB2 | Código fuente del backend definitivo C# / ASP.NET Core | [Ver molinex-platform](https://github.com/Vanguard-app-web/molinex-platform) |
+
+## Anexo E. Contratos OpenAPI
+
+### Acceso a la aplicación
+
+| Recurso | Enlace |
+|:--|:--|
+| Landing de Molinex | [Abrir Landing Page](https://vanguard-app-web.github.io/molinex-website/) |
+| Inicio de sesión | [Ingresar a Molinex](https://red-sand-0da76971e.1.azurestaticapps.net/sign-in) |
+| Catálogo público de planes | [Ver planes](https://red-sand-0da76971e.1.azurestaticapps.net/plans) |
+
+### Cuentas sandbox
+
+Molino registrado: **Molino Santa Rosa**, Chiclayo, Lambayeque. Plan indicado en el archivo de cuentas: **Empresarial**.
+
+| Nombre | Rol | Correo | Contraseña de prueba |
+|:--|:--|:--|:--|
+| María Fernanda Salazar | ADMINISTRATOR | administracion.molino.santa.rosa@example.com | Molinex#SantaRosa2026! |
+| José Luis Mendoza | PRODUCTION_OPERATOR | jose.mendoza.molino.santa.rosa@example.com | Molinex#Sandbox2026! |
+| Carla Milagros Ruiz | MAINTENANCE_TECHNICIAN | carla.ruiz.molino.santa.rosa@example.com | Molinex#Sandbox2026! |
+| Ana Lucía Torres | PRODUCTION_OPERATOR | ana.torres.calidad.santa.rosa@example.com | Molinex#Sandbox2026! |
+| Diego Alonso Vallejos | PRODUCTION_OPERATOR | diego.vallejos.produccion.santa.rosa@example.com | Molinex#Sandbox2026! |
+
+### Recorridos de evaluación
+
+| Cuenta o acceso | Prueba sugerida |
+|:--|:--|
+| Administrador | Consultar producción, reportes, usuarios y roles. |
+| Operador de producción | Consultar y registrar información de producción y calidad, según los permisos asignados. |
+| Técnico de mantenimiento | Consultar maquinaria, historial, monitoreo y alertas; probar intervenciones en el entorno sandbox. |
+| Visitante | Comparar planes y completar el formulario de información comercial con datos de prueba. |
+
+### Datos de prueba para Stripe Checkout
+
+| Campo | Valor de prueba |
+|:--|:--|
+| Número de tarjeta | 4242 4242 4242 4242 |
+| Vencimiento | 12/34 |
+| CVC | 123 |
+
+Usar estos datos únicamente cuando Stripe Checkout esté en modo de prueba. Desde el catálogo, elegir un plan y continuar al pago; completar los demás campos que solicite el formulario con datos de prueba. No usar una tarjeta real. Si el entorno está en modo real, detener la prueba y solicitar al equipo que habilite el modo sandbox.

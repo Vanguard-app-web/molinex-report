@@ -1,349 +1,570 @@
 @startuml
+title Identity and Access Management - Backend Classes
 left to right direction
+set namespaceSeparator none
+hide circle
 hide empty members
-
-package "Molinex.IdentityAccessManagement.Interfaces.Rest" as Interfaces {
-  class AuthenticationController <<REST Controller>> {
-    -authenticationService : IAuthenticationService
-    --
-    +SignIn(resource : SignInResource, cancellationToken : CancellationToken) : Task<IActionResult>
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 26
+skinparam ranksep 34
+' Members are extracted from source declarations; no method bodies or field initializers are included.
+package "Interfaces" #DCEEF8 {
+  ' IdentityAndAccessManagement/Interfaces/Acl/IIamContextFacade.cs
+  interface "IIamContextFacade" as B152 <<Published Facade>> {
+    + AccountExists(email : string, cancellationToken : CancellationToken) : Task<bool>
   }
-  class UsersController <<REST Controller>> {
-    -commandService : IUserCommandService
-    -queryService : IUserQueryService
-    --
-    +Create(resource : CreateUserResource, cancellationToken : CancellationToken) : Task<IActionResult>
-    +ChangeStatus(id : long, resource : ChangeAccountStatusResource, cancellationToken : CancellationToken) : Task<IActionResult>
-    +GetById(id : long, cancellationToken : CancellationToken) : Task<IActionResult>
-    +GetAll(cancellationToken : CancellationToken) : Task<IActionResult>
+  ' IdentityAndAccessManagement/Interfaces/Rest/MembershipController.cs
+  class "MembershipController" as B153 <<REST Controller>> {
+    + MembershipController(mediator : IMediator, users : IUserQueryService, errors : Factory)
+    - {field} Current : DomainUser
+    + SignIn(resource : SignInResource, cancellationToken : CancellationToken, acceptLanguage : string? = null) : Task<IActionResult>
+    + SignOut(cancellationToken : CancellationToken, acceptLanguage : string? = null) : Task<IActionResult>
+    + Profile(acceptLanguage : string? = null) : IActionResult
+    + UpdateProfile(resource : UpdateProfileResource, cancellationToken : CancellationToken, acceptLanguage : string? = null) : Task<IActionResult>
+    + List(cancellationToken : CancellationToken, acceptLanguage : string? = null) : Task<IActionResult>
+    + Register(resource : RegisterMemberResource, cancellationToken : CancellationToken, acceptLanguage : string? = null) : Task<IActionResult>
+    + Update(id : long, resource : UpdateProfileResource, cancellationToken : CancellationToken, acceptLanguage : string? = null) : Task<IActionResult>
+    + Assign(id : long, resource : AssignRoleResource, cancellationToken : CancellationToken, acceptLanguage : string? = null) : Task<IActionResult>
+    - Outcome(result : Result<DomainUser>) : IActionResult
+    - ForbidResult() : IActionResult
   }
-
-  class SignInResource <<Request Resource>> <<(R,#FF7700)>> {
-    +Email : string
-    +Password : string
+  ' IdentityAndAccessManagement/Interfaces/Rest/PaidRegistrationController.cs
+  class "PaidRegistrationController" as B154 <<REST Controller>> {
+    + PaidRegistrationController(mediator : IMediator, errors : Factory)
+    + SignUp(resource : PaidRegistrationResource, token : string, cancellationToken : CancellationToken, acceptLanguage : string? = null) : Task<IActionResult>
   }
-  class CreateUserResource <<Request Resource>> <<(R,#FF7700)>> {
-    +Email : string
-    +Password : string
-    +FullName : string
-    +JobTitle : string
-    +PhoneNumber : string
-    +Role : string
+  ' IdentityAndAccessManagement/Interfaces/Rest/PaidRegistrationController.cs
+  class "PaidRegistrationResource" as B155 <<REST Controller>> {
+    + {field} PurchaseId : Guid
+    + {field} Password : string
+    + {field} FullName : string
+    + {field} MillName : string
+    + {field} MillLocation : string
   }
-  class ChangeAccountStatusResource <<Request Resource>> <<(R,#FF7700)>> {
-    +Status : string
+  ' IdentityAndAccessManagement/Interfaces/Rest/TokensController.cs
+  class "TokensController" as B156 <<REST Controller>> {
+    + TokensController(mediator : IMediator, problemDetailsFactory : ProblemDetailsFactory)
+    + CreateToken(resource : SignInResource, cancellationToken : CancellationToken, acceptLanguage : string? = null) : Task<IActionResult>
   }
-  class AuthenticatedUserResource <<Response Resource>> <<(R,#FF7700)>> {
-    +AccessToken : string
-    +UserId : long
-    +Role : string
-    +Permissions : IReadOnlySet<string>
+  ' IdentityAndAccessManagement/Interfaces/Rest/Resources/MembershipResources.cs
+  class "RegisterMemberResource" as B157 <<HTTP Resource>> {
+    + {field} Email : string
+    + {field} Password : string
+    + {field} FullName : string
+    + {field} Role : string
+    + {field} JobTitle : string
+    + {field} PhoneNumber : string
   }
-  class UserResource <<Response Resource>> <<(R,#FF7700)>> {
-    +Id : long
-    +Email : string
-    +FullName : string
-    +Role : string
-    +Status : string
+  ' IdentityAndAccessManagement/Interfaces/Rest/Resources/MembershipResources.cs
+  class "UpdateProfileResource" as B158 <<HTTP Resource>> {
+    + {field} FullName : string
+    + {field} JobTitle : string
+    + {field} PhoneNumber : string
   }
-
-  class SignInCommandFromResourceAssembler <<Assembler>> {
-    +{static} ToCommandFromResource(resource : SignInResource) : SignInCommand
+  ' IdentityAndAccessManagement/Interfaces/Rest/Resources/MembershipResources.cs
+  class "AssignRoleResource" as B159 <<HTTP Resource>> {
+    + {field} Role : string
   }
-  class CreateUserCommandFromResourceAssembler <<Assembler>> {
-    +{static} ToCommandFromResource(resource : CreateUserResource) : CreateUserCommand
+  ' IdentityAndAccessManagement/Interfaces/Rest/Resources/MembershipResources.cs
+  class "MemberResource" as B160 <<HTTP Resource>> {
+    + {field} Id : long
+    + {field} Email : string
+    + {field} FullName : string
+    + {field} JobTitle : string
+    + {field} PhoneNumber : string
+    + {field} Role : string
+    + {field} Permissions : string[]
+    + {field} Status : string
+    + {field} MillId : long
   }
-  class ChangeAccountStatusCommandFromResourceAssembler <<Assembler>> {
-    +{static} ToCommandFromResource(userId : long, resource : ChangeAccountStatusResource) : ChangeAccountStatusCommand
+  ' IdentityAndAccessManagement/Interfaces/Rest/Resources/MembershipResources.cs
+  class "SessionResource" as B161 <<HTTP Resource>> {
+    + {field} UserId : long
+    + {field} Token : string
+    + {field} Email : string
+    + {field} Role : string
+    + {field} Permissions : string[]
+    + {field} MillId : long
   }
-  class AuthenticatedUserResourceFromEntityAssembler <<Assembler>> {
-    +{static} ToResourceFromEntity(result : AuthenticationResult) : AuthenticatedUserResource
+  ' IdentityAndAccessManagement/Interfaces/Rest/Resources/TokenResources.cs
+  class "SignInResource" as B162 <<HTTP Resource>> {
+    + {field} Email : string
+    + {field} Password : string
   }
-  class UserResourceFromEntityAssembler <<Assembler>> {
-    +{static} ToResourceFromEntity(entity : User) : UserResource
+  ' IdentityAndAccessManagement/Interfaces/Rest/Resources/TokenResources.cs
+  class "AuthenticatedUserResource" as B163 <<HTTP Resource>> {
+    + {field} Token : string
+    + {field} Email : string
+    + {field} Role : string
   }
-}
-
-package "Molinex.IdentityAccessManagement.Application" as Application {
-  interface IAuthenticationService <<Command Service>> {
-    +Handle(command : SignInCommand, cancellationToken : CancellationToken) : Task<Result<AuthenticationResult>>
+  ' IdentityAndAccessManagement/Interfaces/Rest/Transform/MemberAssembler.cs
+  class "MemberAssembler" as B164 <<Assembler>> {
+    + {static} ToResource(u : User) : MemberResource
   }
-  interface IUserCommandService <<Command Service>> {
-    +Handle(command : CreateUserCommand, cancellationToken : CancellationToken) : Task<Result<UserId>>
-    +Handle(command : ChangeAccountStatusCommand, cancellationToken : CancellationToken) : Task<Result<UserId>>
+  ' IdentityAndAccessManagement/Interfaces/Rest/Transform/TokenAssemblers.cs
+  class "SignInCommandFromResourceAssembler" as B165 <<Assembler>> {
+    + {static} ToCommandFromResource(resource : SignInResource) : SignInCommand
   }
-  interface IUserQueryService <<Query Service>> {
-    +Handle(query : GetUserByIdQuery, cancellationToken : CancellationToken) : Task<User?>
-    +Handle(query : GetUsersQuery, cancellationToken : CancellationToken) : Task<IEnumerable<User>>
-  }
-  interface IHashingService <<Outbound Service>> {
-    +HashPassword(password : string) : PasswordHash
-    +VerifyPassword(password : string, passwordHash : PasswordHash) : bool
-  }
-  interface ITokenService <<Outbound Service>> {
-    +GenerateToken(principal : AuthenticatedPrincipal) : string
-    +ValidateToken(token : string) : Task<AuthenticatedPrincipal?>
-  }
-  class AuthenticationService <<Command Service>> {
-    -repository : IUserRepository
-    -hashingService : IHashingService
-    -tokenService : ITokenService
-  }
-  class UserCommandService <<Command Service>> {
-    -repository : IUserRepository
-    -uniqueEmailPolicy : UniqueEmailPolicy
-    -hashingService : IHashingService
-    -unitOfWork : IUnitOfWork
-  }
-  class UserQueryService <<Query Service>> {
-    -repository : IUserRepository
-  }
-  class AuthenticationResult <<Application Result>> {
-    +AccessToken : string
-    +Principal : AuthenticatedPrincipal
-  }
-}
-
-package "Molinex.IdentityAccessManagement.Domain.Model.Commands" as Commands {
-  class SignInCommand <<Command>> {
-    +Email : string
-    +Password : string
-  }
-  class CreateUserCommand <<Command>> {
-    +Email : string
-    +Password : string
-    +FullName : string
-    +JobTitle : string
-    +PhoneNumber : string
-    +Role : string
-  }
-  class ChangeAccountStatusCommand <<Command>> {
-    +UserId : long
-    +Status : string
+  ' IdentityAndAccessManagement/Interfaces/Rest/Transform/TokenAssemblers.cs
+  class "AuthenticatedUserResourceFromEntityAssembler" as B166 <<Assembler>> {
+    + {static} ToResourceFromEntity(authenticatedUser : AuthenticatedUser) : AuthenticatedUserResource
   }
 }
-
-package "Molinex.IdentityAccessManagement.Domain.Model.Queries" as Queries {
-  class GetUserByIdQuery <<Query>> {
-    +UserId : long
+package "Application" #EAF3F8 {
+  ' IdentityAndAccessManagement/Application/CommandServices/IMembershipCommandService.cs
+  interface "IMembershipCommandService" as B111 <<Application Service>> {
+    + Handle(command : RegisterMemberCommand, token : CancellationToken) : Task<Result<User>>
+    + Handle(command : UpdateMemberCommand, token : CancellationToken) : Task<Result<User>>
+    + Handle(command : AssignMemberRoleCommand, token : CancellationToken) : Task<Result<User>>
+    + Handle(command : EndUserSessionCommand, token : CancellationToken) : Task<Result<User>>
   }
-  class GetUsersQuery <<Query>>
-}
-
-package "Molinex.IdentityAccessManagement.Domain" as Domain {
-  class User <<Aggregate Root>> {
-    +Id : UserId
-    +Email : EmailAddress
-    +Credential : PasswordHash
-    +Profile : UserProfile
-    +Role : Role
-    +Status : AccountStatus
-    --
-    +{static} Register(email, credential, profile, role) : User
-    +AssignRole(role : Role) : void
-    +UpdateProfile(profile : UserProfile) : void
-    +Activate() : void
-    +Deactivate() : void
-    +Lock() : void
-    +ToPrincipal() : AuthenticatedPrincipal
+  ' IdentityAndAccessManagement/Application/CommandServices/IUserCommandService.cs
+  interface "IUserCommandService" as B112 <<Application Service>> {
+    + Handle(command : SignInCommand, cancellationToken : CancellationToken) : Task<Result<AuthenticatedUser>>
+    + Handle(command : RegisterAdministratorCommand, cancellationToken : CancellationToken) : Task<Result<User>>
   }
-  class UserId <<Value Object>> {
-    +Value : long
+  ' IdentityAndAccessManagement/Application/Internal/CommandServices/MembershipCommandService.cs
+  class "MembershipCommandService" as B113 <<Application Service>> {
+    + MembershipCommandService(users : IUserRepository, hashing : IHashingService)
+    - {field} {static} Missing : Error
+    + Handle(c : RegisterMemberCommand, t : CancellationToken) : Task<Result<User>>
+    + Handle(c : UpdateMemberCommand, t : CancellationToken) : Task<Result<User>>
+    + Handle(c : AssignMemberRoleCommand, t : CancellationToken) : Task<Result<User>>
+    + Handle(c : EndUserSessionCommand, t : CancellationToken) : Task<Result<User>>
   }
-  class EmailAddress <<Value Object>> {
-    +Value : string
-    --
-    +IsValid() : bool
+  ' IdentityAndAccessManagement/Application/Internal/CommandServices/PaidAdministratorCommandService.cs
+  class "PaidAdministratorCommandService" as B114 <<Application Service>> {
+    + PaidAdministratorCommandService(paid : IPaidPurchaseService, users : IUserRepository, mills : IRiceMillRepository, hashing : IHashingService, currentMill : ICurrentMillContextAccessor)
+    + Handle(c : RegisterPaidAdministratorCommand, t : CancellationToken) : Task<Result<User>>
   }
-  class PasswordHash <<Value Object>> {
-    +Value : string
+  ' IdentityAndAccessManagement/Application/Internal/CommandServices/UserCommandService.cs
+  class "UserCommandService" as B115 <<Application Service>> {
+    + UserCommandService(userRepository : IUserRepository, hashingService : IHashingService, tokenService : ITokenService)
+    + {field} {static} MinimumPasswordLength : int
+    + Handle(command : SignInCommand, cancellationToken : CancellationToken) : Task<Result<AuthenticatedUser>>
+    + Handle(command : RegisterAdministratorCommand, cancellationToken : CancellationToken) : Task<Result<User>>
   }
-  class UserProfile <<Value Object>> {
-    +FullName : FullName
-    +JobTitle : JobTitle
-    +PhoneNumber : PhoneNumber
+  ' IdentityAndAccessManagement/Application/Internal/EventHandlers/UserRegisteredEventHandler.cs
+  class "UserRegisteredEventHandler" as B116 {
+    + UserRegisteredEventHandler(logger : ILogger<UserRegisteredEventHandler>)
+    + Handle(domainEvent : UserRegisteredEvent, cancellationToken : CancellationToken) : Task
   }
-  class FullName <<Value Object>> {
-    +Value : string
+  ' IdentityAndAccessManagement/Application/Internal/OutboundServices/IHashingService.cs
+  interface "IHashingService" as B117 <<Port>> {
+    + HashPassword(password : string) : string
+    + VerifyPassword(password : string, passwordHash : string) : bool
   }
-  class JobTitle <<Value Object>> {
-    +Value : string
+  ' IdentityAndAccessManagement/Application/Internal/OutboundServices/ITokenService.cs
+  interface "ITokenService" as B118 <<Port>> {
+    + GenerateToken(user : User) : string
+    + ValidateToken(token : string) : Task<long?>
   }
-  class PhoneNumber <<Value Object>> {
-    +Value : string
+  ' IdentityAndAccessManagement/Application/Internal/OutboundServices/PaidPurchaseService.cs
+  class "PaidPurchaseService" as B119 <<ACL Adapter>> {
+    + PaidPurchaseService(facade : IPaidPurchaseFacade)
+    + Email(id : Guid, token : string, t : CancellationToken) : Task<string?>
+    + Claim(id : Guid, token : string, mill : long, t : CancellationToken) : Task
   }
-  class Role <<Value Object>> {
-    +Type : RoleType
-    +Permissions : IReadOnlySet<Permission>
-    --
-    +Allows(permission : Permission) : bool
+  ' IdentityAndAccessManagement/Application/Internal/QueryServices/IamContextFacade.cs
+  class "IamContextFacade" as B120 <<Application Service>> {
+    + IamContextFacade(users : IUserRepository)
+    + AccountExists(email : string, cancellationToken : CancellationToken) : Task<bool>
   }
-  enum RoleType <<Enumeration>> {
-    Administrator
-    MaintenanceTechnician
-    ProductionOperator
+  ' IdentityAndAccessManagement/Application/Internal/QueryServices/UserQueryService.cs
+  class "UserQueryService" as B121 <<Application Service>> {
+    + UserQueryService(userRepository : IUserRepository)
+    + Handle(query : GetUserByIdQuery, cancellationToken : CancellationToken) : Task<User?>
+    + Handle(query : GetUsersByMillQuery, cancellationToken : CancellationToken) : Task<IReadOnlyList<User>>
+    + Handle(query : GetUserByIdForMillQuery, cancellationToken : CancellationToken) : Task<User?>
   }
-  enum Permission <<Enumeration>> {
-    ManageUsers
-    ManageProduction
-    ManageMaintenance
-    ViewOperationalInformation
-    ViewReports
+  ' IdentityAndAccessManagement/Application/OutboundServices/IPaidPurchaseService.cs
+  interface "IPaidPurchaseService" as B122 <<Port>> {
+    + Email(purchaseId : Guid, token : string, t : CancellationToken) : Task<string?>
+    + Claim(purchaseId : Guid, token : string, millId : long, t : CancellationToken) : Task
   }
-  enum AccountStatus <<Enumeration>> {
-    Active
-    Inactive
-    Locked
-  }
-  class AuthenticatedPrincipal <<Published Language>> {
-    +Subject : long
-    +Role : string
-    +Permissions : IReadOnlySet<string>
-  }
-  class UniqueEmailPolicy <<Domain Service>> {
-    -repository : IUserRepository
-    --
-    +IsSatisfiedByAsync(email : EmailAddress, cancellationToken : CancellationToken) : Task<bool>
-  }
-  interface IUserRepository <<Repository>> {
-    +FindByEmailAsync(email : EmailAddress, cancellationToken : CancellationToken) : Task<User?>
-    +ExistsByEmailAsync(email : EmailAddress, cancellationToken : CancellationToken) : Task<bool>
-  }
-  class UserRegistered <<Domain Event>> {
-    +UserId : UserId
-    +OccurredAt : DateTimeOffset
-  }
-  class AccountStatusChanged <<Domain Event>> {
-    +UserId : UserId
-    +Status : AccountStatus
-    +OccurredAt : DateTimeOffset
+  ' IdentityAndAccessManagement/Application/QueryServices/IUserQueryService.cs
+  interface "IUserQueryService" as B123 <<Application Service>> {
+    + Handle(query : GetUserByIdQuery, cancellationToken : CancellationToken) : Task<User?>
+    + Handle(query : GetUsersByMillQuery, cancellationToken : CancellationToken) : Task<IReadOnlyList<User>>
+    + Handle(query : GetUserByIdForMillQuery, cancellationToken : CancellationToken) : Task<User?>
   }
 }
-
-package "Molinex.IdentityAccessManagement.Infrastructure.Persistence.EntityFrameworkCore" as Infrastructure {
-  class UserRepository <<EF Core Repository>> {
-    +FindByEmailAsync(email : EmailAddress, cancellationToken : CancellationToken) : Task<User?>
-    +ExistsByEmailAsync(email : EmailAddress, cancellationToken : CancellationToken) : Task<bool>
+package "Domain" #E8F4D4 {
+  ' IdentityAndAccessManagement/Domain/Model/Aggregates/RiceMill.cs
+  class "RiceMill" as B124 <<Aggregate Root>> {
+    + {field} Id : long {get; private set;}
+    + {field} Name : string {get; private set;}
+    + {field} Location : string {get; private set;}
+    + RiceMill(id : long, name : string, location : string)
   }
-  class ModelBuilderExtensions <<EF Core Configuration>> {
-    +{static} ApplyIdentityAccessManagementConfiguration(builder : ModelBuilder) : void
+  ' IdentityAndAccessManagement/Domain/Model/Aggregates/User.cs
+  class "User" as B125 <<Aggregate Root>> {
+    + {field} {static} AdministratorRole : string
+    + {field} FullName : string {get; private set;}
+    + {field} JobTitle : string {get; private set;}
+    + {field} PhoneNumber : string {get; private set;}
+    + {field} MillId : long {get; private set;}
+    + {field} Status : string
+    + {field} TokenVersion : int {get; private set;}
+    + EndSessions() : void
+    + {field} {static} Roles : string[]
+    + {static} Register(email : EmailAddress, hash : string, fullName : string, role : string, millId : long) : User
+    + UpdateProfile(name : string, job : string, phone : string) : void
+    + AssignRole(role : string) : void
+    + {field} Id : UserId {get; private set;}
+    + {field} Email : EmailAddress {get; private set;}
+    + {field} PasswordHash : string {get; private set;}
+    + {field} Role : string {get; private set;}
+    + {field} Active : bool {get; private set;}
+    + {static} RegisterAdministrator(email : EmailAddress, passwordHash : string) : User
+  }
+  ' IdentityAndAccessManagement/Domain/Model/Commands/ManageUserCommands.cs
+  class "RegisterMemberCommand" as B126 <<Command>> {
+    + {field} Email : string
+    + {field} Password : string
+    + {field} FullName : string
+    + {field} Role : string
+    + {field} MillId : long
+    + {field} JobTitle : string
+    + {field} PhoneNumber : string
+  }
+  ' IdentityAndAccessManagement/Domain/Model/Commands/ManageUserCommands.cs
+  class "UpdateMemberCommand" as B127 <<Command>> {
+    + {field} UserId : long
+    + {field} FullName : string
+    + {field} JobTitle : string
+    + {field} PhoneNumber : string
+  }
+  ' IdentityAndAccessManagement/Domain/Model/Commands/ManageUserCommands.cs
+  class "AssignMemberRoleCommand" as B128 <<Command>> {
+    + {field} UserId : long
+    + {field} Role : string
+  }
+  ' IdentityAndAccessManagement/Domain/Model/Commands/ManageUserCommands.cs
+  class "EndUserSessionCommand" as B129 <<Command>> {
+    + {field} UserId : long
+  }
+  ' IdentityAndAccessManagement/Domain/Model/Commands/RegisterAdministratorCommand.cs
+  class "RegisterAdministratorCommand" as B130 <<Command>> {
+    + {field} Email : string
+    + {field} Password : string
+  }
+  ' IdentityAndAccessManagement/Domain/Model/Commands/RegisterPaidAdministratorCommand.cs
+  class "RegisterPaidAdministratorCommand" as B131 <<Command>> {
+    + {field} PurchaseId : Guid
+    + {field} PurchaseToken : string
+    + {field} Password : string
+    + {field} FullName : string
+    + {field} MillName : string
+    + {field} MillLocation : string
+  }
+  ' IdentityAndAccessManagement/Domain/Model/Commands/SignInCommand.cs
+  class "SignInCommand" as B132 <<Command>> {
+    + {field} Email : string
+    + {field} Password : string
+  }
+  ' IdentityAndAccessManagement/Domain/Model/Events/UserRegisteredEvent.cs
+  class "UserRegisteredEvent" as B133 <<Event>> {
+    + {field} UserId : UserId
+    + {field} Role : string
+  }
+  ' IdentityAndAccessManagement/Domain/Model/Queries/GetUserByIdQuery.cs
+  class "GetUserByIdQuery" as B134 <<Query>> {
+    + {field} Id : long
+  }
+  ' IdentityAndAccessManagement/Domain/Model/Queries/MembershipQueries.cs
+  class "GetUsersByMillQuery" as B135 <<Query>> {
+    + {field} MillId : long
+  }
+  ' IdentityAndAccessManagement/Domain/Model/Queries/MembershipQueries.cs
+  class "GetUserByIdForMillQuery" as B136 <<Query>> {
+    + {field} UserId : long
+    + {field} MillId : long
+  }
+  ' IdentityAndAccessManagement/Domain/Model/ValueObjects/AuthenticatedUser.cs
+  class "AuthenticatedUser" as B137 <<Value Object>> {
+    + {field} User : User
+    + {field} Token : string
+  }
+  ' IdentityAndAccessManagement/Domain/Model/ValueObjects/EmailAddress.cs
+  class "EmailAddress" as B138 <<Value Object>> {
+    + {field} {static} MaxLength : int
+    + EmailAddress(address : string?)
+    + {field} Address : string
+  }
+  ' IdentityAndAccessManagement/Domain/Model/ValueObjects/RolePermissions.cs
+  class "RolePermissions" as B139 <<Value Object>> {
+    + {static} For(role : string) : string[]
+  }
+  ' IdentityAndAccessManagement/Domain/Model/ValueObjects/UserId.cs
+  class "UserId" as B140 <<Value Object>> {
+    + {field} Value : long
+    + ToString() : string
+  }
+  ' IdentityAndAccessManagement/Domain/Repositories/IRiceMillRepository.cs
+  interface "IRiceMillRepository" as B141 <<Repository>> {
+    + Add(mill : RiceMill, t : CancellationToken) : Task
+    + Find(id : long, t : CancellationToken) : Task<RiceMill?>
+  }
+  ' IdentityAndAccessManagement/Domain/Repositories/IUserRepository.cs
+  interface "IUserRepository" as B142 <<Repository>> {
+    + FindByEmailAsync(email : EmailAddress, cancellationToken : CancellationToken = default) : Task<User?>
+    + ListAsync(cancellationToken : CancellationToken = default) : Task<IReadOnlyList<User>>
+    + ListByMillAsNoTrackingAsync(millId : long, cancellationToken : CancellationToken = default) : Task<IReadOnlyList<User>>
+    + FindByIdAndMillAsNoTrackingAsync(id : long, millId : long, cancellationToken : CancellationToken = default) : Task<User?>
+    + AnyAsync(cancellationToken : CancellationToken = default) : Task<bool>
   }
 }
-
-package "Molinex.IdentityAccessManagement.Infrastructure.Hashing.BCrypt" as Hashing {
-  class HashingService <<BCrypt Hashing Service>> {
-    +HashPassword(password : string) : PasswordHash
-    +VerifyPassword(password : string, passwordHash : PasswordHash) : bool
+package "Infrastructure" #F0E6FA {
+  ' IdentityAndAccessManagement/Infrastructure/Hashing/BCrypt/Services/HashingService.cs
+  class "HashingService" as B143 {
+    + HashPassword(password : string) : string
+    + VerifyPassword(password : string, passwordHash : string) : bool
+  }
+  ' IdentityAndAccessManagement/Infrastructure/Persistence/EntityFrameworkCore/Repositories/RiceMillRepository.cs
+  class "RiceMillRepository" as B144 <<Repository>> {
+    + RiceMillRepository(context : AppDbContext)
+    + Add(mill : RiceMill, cancellationToken : CancellationToken) : Task
+    + Find(id : long, cancellationToken : CancellationToken) : Task<RiceMill?>
+  }
+  ' IdentityAndAccessManagement/Infrastructure/Persistence/EntityFrameworkCore/Repositories/UserRepository.cs
+  class "UserRepository" as B145 <<Repository>> {
+    + UserRepository(context : AppDbContext)
+    + FindByEmailAsync(email : EmailAddress, cancellationToken : CancellationToken = default) : Task<User?>
+    + ListAsync(cancellationToken : CancellationToken = default) : Task<IReadOnlyList<User>>
+    + ListByMillAsNoTrackingAsync(millId : long, cancellationToken : CancellationToken = default) : Task<IReadOnlyList<User>>
+    + FindByIdAndMillAsNoTrackingAsync(id : long, millId : long, cancellationToken : CancellationToken = default) : Task<User?>
+    + AnyAsync(cancellationToken : CancellationToken = default) : Task<bool>
+  }
+  ' IdentityAndAccessManagement/Infrastructure/Pipeline/Middleware/Attributes/AllowAnonymousAttribute.cs
+  class "AllowAnonymousAttribute" as B146 {
+  }
+  ' IdentityAndAccessManagement/Infrastructure/Pipeline/Middleware/Attributes/AuthorizeAttribute.cs
+  class "AuthorizeAttribute" as B147 {
+    + {field} {static} UserItemKey : string
+    + OnAuthorizationAsync(context : AuthorizationFilterContext) : Task
+  }
+  ' IdentityAndAccessManagement/Infrastructure/Pipeline/Middleware/Components/RequestAuthorizationMiddleware.cs
+  class "RequestAuthorizationMiddleware" as B148 {
+    + RequestAuthorizationMiddleware(next : RequestDelegate)
+    - {field} {static} BearerPrefix : string
+    + InvokeAsync(context : HttpContext, userQueryService : IUserQueryService, tokenService : ITokenService, currentMill : ICurrentMillContextAccessor) : Task
+  }
+  ' IdentityAndAccessManagement/Infrastructure/Pipeline/Middleware/Extensions/RequestAuthorizationMiddlewareExtensions.cs
+  class "RequestAuthorizationMiddlewareExtensions" as B149 {
+    + {static} UseRequestAuthorization(this builder : IApplicationBuilder) : IApplicationBuilder
+  }
+  ' IdentityAndAccessManagement/Infrastructure/Tokens/Jwt/Configuration/TokenSettings.cs
+  class "TokenSettings" as B150 {
+    + {field} {static} SectionName : string
+    + {field} {static} MinimumSecretBytes : int
+    + {field} Secret : string?
+    + {field} Issuer : string
+    + {field} Audience : string
+    + {field} ExpirationMinutes : int
+  }
+  ' IdentityAndAccessManagement/Infrastructure/Tokens/Jwt/Services/TokenService.cs
+  class "TokenService" as B151 {
+    + TokenService(tokenSettings : IOptions<TokenSettings>, timeProvider : TimeProvider)
+    - {field} _settings : TokenSettings
+    - {field} SigningKey : SymmetricSecurityKey
+    + GenerateToken(user : User) : string
+    + ValidateToken(token : string) : Task<long?>
   }
 }
-
-package "Molinex.IdentityAccessManagement.Infrastructure.Tokens.Jwt" as Tokens {
-  class TokenService <<JWT Token Service>> {
-    -tokenSettings : TokenSettings
-    --
-    +GenerateToken(principal : AuthenticatedPrincipal) : string
-    +ValidateToken(token : string) : Task<AuthenticatedPrincipal?>
+package "Shared Components (external)" #FFF4D6 {
+  ' Shared/Application/Context/ICurrentMillContext.cs
+  interface "ICurrentMillContextAccessor" as B332 {
+    + Set(millId : long) : void
+    + Clear() : void
   }
-  class TokenSettings <<Settings>> {
-    +Secret : string
+  ' Shared/Application/Internal/EventHandlers/IEventHandler.cs
+  interface "IEventHandler<in TEvent>" as B333 {
+  }
+  ' Shared/Domain/Model/Aggregates/AuditableAggregateRoot.cs
+  class "AuditableAggregateRoot" as B338 <<Base Aggregate>> {
+    + {field} CreatedAt : DateTime?
+    + {field} UpdatedAt : DateTime?
+  }
+  ' Shared/Domain/Model/Events/IEvent.cs
+  interface "IEvent" as B341 <<Event>> {
+  }
+  ' Shared/Domain/Model/ValueObjects/IEntityId.cs
+  interface "IEntityId<out T>" as B343 <<Value Object>> {
+    + {field} Value : T
+  }
+  ' Shared/Domain/Repositories/IBaseRepository.cs
+  interface "IBaseRepository<TEntity>" as B347 <<Repository>> {
+    + AddAsync(entity : TEntity, cancellationToken : CancellationToken = default) : Task
+    + FindByIdAsync(id : long, cancellationToken : CancellationToken = default) : Task<TEntity?>
+    + FindByIdAsNoTrackingAsync(id : long, cancellationToken : CancellationToken = default) : Task<TEntity?>
+    + ExistsByIdAsync(id : long, cancellationToken : CancellationToken = default) : Task<bool>
+  }
+  ' Shared/Infrastructure/Persistence/EntityFrameworkCore/Configuration/AppDbContext.cs
+  class "AppDbContext" as B352 {
+    + AppDbContext(options : DbContextOptions<AppDbContext>, currentMill : ICurrentMillContext? = null)
+    - {field} CurrentMillId : long
+    # OnConfiguring(builder : DbContextOptionsBuilder) : void
+    # OnModelCreating(builder : ModelBuilder) : void
+    + SaveChanges(acceptAllChangesOnSuccess : bool) : int
+    + SaveChangesAsync(acceptAllChangesOnSuccess : bool, cancellationToken : CancellationToken = default) : Task<int>
+    - ApplyMillIsolation(builder : ModelBuilder) : void
+    - ConfigureMillScoped<TEntity>(builder : ModelBuilder) : void
+    - EnforceMillIsolation() : void
+  }
+  ' Shared/Infrastructure/Persistence/EntityFrameworkCore/Repositories/BaseRepository.cs
+  class "BaseRepository<TEntity>" as B358 <<Repository>> {
+    + BaseRepository(context : AppDbContext)
+    # {field} Context : AppDbContext
+    - {field} KeyProperty : IProperty
+    + AddAsync(entity : TEntity, cancellationToken : CancellationToken = default) : Task
+    + FindByIdAsync(id : long, cancellationToken : CancellationToken = default) : Task<TEntity?>
+    + FindByIdAsNoTrackingAsync(id : long, cancellationToken : CancellationToken = default) : Task<TEntity?>
+    + ExistsByIdAsync(id : long, cancellationToken : CancellationToken = default) : Task<bool>
+    - BuildKeyEqualsPredicate(id : long) : Expression<Func<TEntity, bool>>
   }
 }
-
-package "Molinex.IdentityAccessManagement.Infrastructure.Pipeline.Middleware" as Pipeline {
-  class RequestAuthorizationMiddleware <<Middleware>> {
-    -next : RequestDelegate
-    --
-    +InvokeAsync(context : HttpContext, userQueryService : IUserQueryService, tokenService : ITokenService) : Task
+package "Commercial Engagement (external)" #FFF4D6 {
+  ' CommercialEngagement/Interfaces/Acl/IPaidPurchaseFacade.cs
+  interface "IPaidPurchaseFacade" as B91 <<Published Facade>> {
+    + GetPurchaserEmail(id : Guid, token : string, t : CancellationToken) : Task<string?>
+    + Claim(id : Guid, token : string, millId : long, t : CancellationToken) : Task
   }
-  class AuthorizeAttribute <<Authorization Filter>> {
-    +OnAuthorization(context : AuthorizationFilterContext) : void
+}
+package "Cortex.Mediator (external)" #FFF4D6 {
+  ' Cortex.Mediator (external library)
+  interface "IMediator" as FrameworkMediator <<Cortex.Mediator>> {
   }
-  class AllowAnonymousAttribute <<Attribute>>
 }
-
-package "Molinex.Shared (reference)" as SharedReference {
-  abstract class AggregateRoot <<Shared Base Aggregate>>
-  interface IEntityId<T> <<Shared Identifier Contract>>
-  interface IEvent <<Shared Event Contract>>
-  interface IBaseRepository<TEntity> <<Shared Repository>>
-  abstract class BaseRepository<TEntity> <<Shared EF Core Repository>>
-  interface IUnitOfWork <<Shared Unit of Work>>
-  class Result<T> <<Shared Application Result>>
-  class Error <<Shared Value Object>>
-}
-
-AuthenticationController --> "1" IAuthenticationService : delegates sign-in to
-UsersController --> "1" IUserCommandService : delegates commands to
-UsersController --> "1" IUserQueryService : delegates queries to
-AuthenticationController ..> SignInCommandFromResourceAssembler : uses
-AuthenticationController ..> AuthenticatedUserResourceFromEntityAssembler : uses
-UsersController ..> CreateUserCommandFromResourceAssembler : uses
-UsersController ..> ChangeAccountStatusCommandFromResourceAssembler : uses
-UsersController ..> UserResourceFromEntityAssembler : uses
-
-SignInCommandFromResourceAssembler ..> SignInResource : reads
-SignInCommandFromResourceAssembler ..> SignInCommand : creates
-CreateUserCommandFromResourceAssembler ..> CreateUserResource : reads
-CreateUserCommandFromResourceAssembler ..> CreateUserCommand : creates
-ChangeAccountStatusCommandFromResourceAssembler ..> ChangeAccountStatusResource : reads
-ChangeAccountStatusCommandFromResourceAssembler ..> ChangeAccountStatusCommand : creates
-AuthenticatedUserResourceFromEntityAssembler ..> AuthenticationResult : reads
-AuthenticatedUserResourceFromEntityAssembler ..> AuthenticatedUserResource : creates
-UserResourceFromEntityAssembler ..> User : reads
-UserResourceFromEntityAssembler ..> UserResource : creates
-
-AuthenticationService ..|> IAuthenticationService
-UserCommandService ..|> IUserCommandService
-UserQueryService ..|> IUserQueryService
-IAuthenticationService ..> SignInCommand : handles
-IAuthenticationService ..> AuthenticationResult : returns
-IAuthenticationService ..> Result : returns
-IUserCommandService ..> CreateUserCommand : handles
-IUserCommandService ..> ChangeAccountStatusCommand : handles
-IUserCommandService ..> Result : returns
-IUserQueryService ..> GetUserByIdQuery : handles
-IUserQueryService ..> GetUsersQuery : handles
-AuthenticationService --> "1" IUserRepository : finds users through
-AuthenticationService --> "1" IHashingService : verifies passwords through
-AuthenticationService --> "1" ITokenService : issues tokens through
-UserCommandService --> "1" IUserRepository : persists users through
-UserCommandService --> "1" UniqueEmailPolicy : validates emails with
-UserCommandService --> "1" IHashingService : hashes passwords through
-UserCommandService --> "1" IUnitOfWork : completes changes through
-UserQueryService --> "1" IUserRepository : reads users through
-AuthenticationResult *-- "1" AuthenticatedPrincipal : carries
-
-User --|> AggregateRoot
-UserId ..|> IEntityId
-User *-- "1" UserId : identified by
-User *-- "1" EmailAddress : signs in with
-User *-- "1" PasswordHash : protected by
-User *-- "1" UserProfile : described by
-User *-- "1" Role : authorized by
-User --> "1" AccountStatus : has
-UserProfile *-- "1" FullName : names
-UserProfile *-- "1" JobTitle : holds
-UserProfile *-- "1" PhoneNumber : reached at
-Role --> "1" RoleType : typed as
-Role --> "1..*" Permission : grants
-User ..> AuthenticatedPrincipal : publishes
-UniqueEmailPolicy --> "1" IUserRepository : checks emails through
-Result --> "1" Error : carries
-
-User ..> UserRegistered : raises
-User ..> AccountStatusChanged : raises
-UserRegistered ..|> IEvent
-AccountStatusChanged ..|> IEvent
-
-IUserRepository --|> IBaseRepository
-UserRepository ..|> IUserRepository
-UserRepository --|> BaseRepository
-ModelBuilderExtensions ..> User : maps
-HashingService ..|> IHashingService
-TokenService ..|> ITokenService
-TokenService --> "1" TokenSettings : configured by
-RequestAuthorizationMiddleware ..> ITokenService : validates tokens through
-RequestAuthorizationMiddleware ..> IUserQueryService : loads the user through
-RequestAuthorizationMiddleware ..> AllowAnonymousAttribute : skips endpoints marked with
-AuthorizeAttribute ..> AllowAnonymousAttribute : skips endpoints marked with
+B111 ..> B125
+B111 ..> B126
+B111 ..> B127
+B111 ..> B128
+B111 ..> B129
+B112 ..> B137
+B112 ..> B132
+B112 ..> B125
+B112 ..> B130
+B113 ..|> B111
+B113 ..> B126
+B113 ..> B125
+B113 ..> B127
+B113 ..> B128
+B113 ..> B129
+B113 ..> B142
+B113 ..> B117
+B113 ..> B138
+B114 ..> B131
+B114 ..> B125
+B114 ..> B122
+B114 ..> B142
+B114 ..> B141
+B114 ..> B117
+B114 ..> B332
+B114 ..> B138
+B114 ..> B124
+B115 ..|> B112
+B115 ..> B132
+B115 ..> B137
+B115 ..> B130
+B115 ..> B125
+B115 ..> B142
+B115 ..> B117
+B115 ..> B118
+B115 ..> B138
+B116 ..|> B333
+B116 ..> B133
+B118 ..> B125
+B119 ..|> B122
+B119 ..> B91
+B120 ..|> B152
+B120 ..> B142
+B120 ..> B138
+B121 ..|> B123
+B121 ..> B142
+B121 ..> B125
+B121 ..> B134
+B121 ..> B135
+B121 ..> B136
+B123 ..> B125
+B123 ..> B134
+B123 ..> B135
+B123 ..> B136
+B124 --|> B338
+B125 --|> B338
+B125 ..> B138
+B125 ..> B140
+B125 ..> B133
+B126 ..> B125
+B127 ..> B125
+B128 ..> B125
+B129 ..> B125
+B130 ..> B125
+B131 ..> B125
+B132 ..> B137
+B133 ..|> B341
+B133 ..> B140
+B137 ..> B125
+B140 ..|> B343
+B141 ..> B124
+B142 ..|> B347
+B142 ..> B125
+B142 ..> B138
+B143 ..|> B117
+B144 ..|> B141
+B144 ..> B352
+B144 ..> B124
+B145 --|> B358
+B145 ..|> B142
+B145 ..> B125
+B145 ..> B352
+B145 ..> B138
+B145 ..> B140
+B147 ..> B125
+B148 ..> B123
+B148 ..> B118
+B148 ..> B332
+B148 ..> B134
+B148 ..> B147
+B151 ..|> B118
+B151 ..> B150
+B151 ..> B125
+B153 ..> B123
+B153 ..> B162
+B153 ..> B158
+B153 ..> B157
+B153 ..> B159
+B153 ..> B147
+B153 ..> B132
+B153 ..> B161
+B153 ..> B139
+B153 ..> B129
+B153 ..> B164
+B153 ..> B127
+B153 ..> B135
+B153 ..> B126
+B153 ..> B136
+B153 ..> B128
+B154 ..> B155
+B154 ..> B164
+B156 ..> B162
+B156 ..> B165
+B156 ..> B166
+B164 ..> B160
+B164 ..> B125
+B164 ..> B139
+B165 ..> B132
+B165 ..> B162
+B166 ..> B163
+B166 ..> B137
+FrameworkMediator ..> B113 : dispatches
+FrameworkMediator ..> B114 : dispatches
+FrameworkMediator ..> B115 : dispatches
+B153 ..> FrameworkMediator
+B154 ..> FrameworkMediator
+B156 ..> FrameworkMediator
 @enduml

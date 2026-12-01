@@ -1,361 +1,488 @@
 @startuml
+title Asset and Maintenance Management - Backend Classes
 left to right direction
+set namespaceSeparator none
+hide circle
 hide empty members
-
-package "Molinex.AssetMaintenanceManagement.Interfaces.Rest" as Interfaces {
-  class MachinesController <<REST Controller>> {
-    -commandService : IMaintenanceCommandService
-    -queryService : IMaintenanceQueryService
-    --
-    +Create(resource : RegisterMachineResource, cancellationToken : CancellationToken) : Task<IActionResult>
-    +ChangeStatus(id : long, resource : ChangeMachineStatusResource, cancellationToken : CancellationToken) : Task<IActionResult>
-    +GetAll(cancellationToken : CancellationToken) : Task<IActionResult>
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 26
+skinparam ranksep 34
+' Members are extracted from source declarations; no method bodies or field initializers are included.
+package "Interfaces" #DCEEF8 {
+  ' AssetAndMaintenanceManagement/Interfaces/Acl/IAssetContextFacade.cs
+  interface "IAssetContextFacade" as B35 <<Published Facade>> {
+    + MachineExists(id : long, cancellationToken : CancellationToken) : Task<bool>
   }
-  class MaintenanceRecordsController <<REST Controller>> {
-    -commandService : IMaintenanceCommandService
-    -queryService : IMaintenanceQueryService
-    --
-    +Create(resource : RecordMaintenanceResource, cancellationToken : CancellationToken) : Task<IActionResult>
-    +GetHistory(machineId : long, cancellationToken : CancellationToken) : Task<IActionResult>
+  ' AssetAndMaintenanceManagement/Interfaces/Rest/MachinesController.cs
+  class "MachinesController" as B36 <<REST Controller>> {
+    + MachinesController(mediator : IMediator, queryService : IMaintenanceQueryService, problemDetailsFactory : ProblemDetailsFactory)
+    + CreateMachine(resource : CreateMachineResource, cancellationToken : CancellationToken, acceptLanguage : string? = null) : Task<IActionResult>
+    + GetMachines(cancellationToken : CancellationToken, acceptLanguage : string? = null) : Task<IActionResult>
+    + GetMachineById(id : long, cancellationToken : CancellationToken, acceptLanguage : string? = null) : Task<IActionResult>
+    + GetMachineStatus(id : long, cancellationToken : CancellationToken, acceptLanguage : string? = null) : Task<IActionResult>
   }
-
-  class RegisterMachineResource <<Request Resource>> <<(R,#FF7700)>> {
-    +Code : string
-    +Name : string
-    +Model : string
+  ' AssetAndMaintenanceManagement/Interfaces/Rest/MaintenanceRecordsController.cs
+  class "MaintenanceRecordsController" as B37 <<REST Controller>> {
+    + MaintenanceRecordsController(mediator : IMediator, queryService : IMaintenanceQueryService, problemDetailsFactory : ProblemDetailsFactory)
+    + CreateMaintenanceRecord(resource : CreateMaintenanceRecordResource, cancellationToken : CancellationToken, acceptLanguage : string? = null) : Task<IActionResult>
+    + GetMaintenanceRecords(machineId : long?, cancellationToken : CancellationToken, acceptLanguage : string? = null) : Task<IActionResult>
+    + GetMaintenanceHistory(machineId : long, cancellationToken : CancellationToken, acceptLanguage : string? = null) : Task<IActionResult>
+    + GetMaintenanceRecordById(id : long, cancellationToken : CancellationToken, acceptLanguage : string? = null) : Task<IActionResult>
   }
-  class ChangeMachineStatusResource <<Request Resource>> <<(R,#FF7700)>> {
-    +Status : string
-    +ChangedAt : DateTimeOffset
+  ' AssetAndMaintenanceManagement/Interfaces/Rest/Resources/MachineResources.cs
+  class "CreateMachineResource" as B38 <<HTTP Resource>> {
+    + {field} Code : string
+    + {field} Name : string
+    + {field} Model : string
+    + {field} Status : string
+    + {field} StatusChangedAt : DateTime?
   }
-  class RecordMaintenanceResource <<Request Resource>> <<(R,#FF7700)>> {
-    +MachineId : long
-    +Type : string
-    +PerformedAt : DateTimeOffset
-    +Description : string
-    +TechnicianId : long
-    +TechnicianName : string
-    +AnomalyId : long?
-    +Failure : string?
-    +Cause : string?
-    +ActionTaken : string?
-    +DowntimeMinutes : long?
+  ' AssetAndMaintenanceManagement/Interfaces/Rest/Resources/MachineResources.cs
+  class "MachineResource" as B39 <<HTTP Resource>> {
+    + {field} Id : long
+    + {field} Code : string
+    + {field} Name : string
+    + {field} Model : string
+    + {field} Status : string
+    + {field} StatusChangedAt : DateTime
   }
-  class MachineResource <<Response Resource>> <<(R,#FF7700)>> {
-    +Id : long
-    +Code : string
-    +Name : string
-    +Model : string
-    +Status : string
-    +StatusChangedAt : DateTimeOffset
+  ' AssetAndMaintenanceManagement/Interfaces/Rest/Resources/MachineResources.cs
+  class "MachineStatusResource" as B40 <<HTTP Resource>> {
+    + {field} Id : long
+    + {field} Status : string
+    + {field} StatusChangedAt : DateTime
+    + {field} Pending : bool
   }
-  class MaintenanceRecordResource <<Response Resource>> <<(R,#FF7700)>> {
-    +Id : long
-    +MachineId : long
-    +Type : string
-    +PerformedAt : DateTimeOffset
-    +Description : string
-    +TechnicianId : long
-    +TechnicianName : string
-    +AnomalyId : long?
-    +Failure : string?
-    +Cause : string?
-    +ActionTaken : string?
-    +DowntimeMinutes : long?
+  ' AssetAndMaintenanceManagement/Interfaces/Rest/Resources/MaintenanceRecordResources.cs
+  class "CreateMaintenanceRecordResource" as B41 <<HTTP Resource>> {
+    + {field} MachineId : long
+    + {field} Type : string
+    + {field} PerformedAt : DateTime
+    + {field} Description : string
+    + {field} TechnicianId : string?
+    + {field} TechnicianName : string
+    + {field} AnomalyId : string?
+    + {field} Failure : string?
+    + {field} Cause : string?
+    + {field} ActionTaken : string?
+    + {field} DowntimeMinutes : int?
   }
-
-  class RegisterMachineCommandFromResourceAssembler <<Assembler>> {
-    +{static} ToCommandFromResource(resource : RegisterMachineResource) : RegisterMachineCommand
+  ' AssetAndMaintenanceManagement/Interfaces/Rest/Resources/MaintenanceRecordResources.cs
+  class "MaintenanceRecordResource" as B42 <<HTTP Resource>> {
+    + {field} Id : long
+    + {field} MachineId : long
+    + {field} Type : string
+    + {field} PerformedAt : DateTime
+    + {field} Description : string
+    + {field} TechnicianId : string?
+    + {field} TechnicianName : string
+    + {field} AnomalyId : string?
+    + {field} Failure : string?
+    + {field} Cause : string?
+    + {field} ActionTaken : string?
+    + {field} DowntimeMinutes : int?
   }
-  class ChangeMachineStatusCommandFromResourceAssembler <<Assembler>> {
-    +{static} ToCommandFromResource(machineId : long, resource : ChangeMachineStatusResource) : ChangeMachineStatusCommand
+  ' AssetAndMaintenanceManagement/Interfaces/Rest/Transform/MaintenanceAssemblers.cs
+  class "RegisterMachineCommandFromResourceAssembler" as B43 <<Assembler>> {
+    + {static} ToCommandFromResource(resource : CreateMachineResource) : RegisterMachineCommand
   }
-  class RecordMaintenanceCommandFromResourceAssembler <<Assembler>> {
-    +{static} ToCommandFromResource(resource : RecordMaintenanceResource) : RecordMaintenanceCommand
+  ' AssetAndMaintenanceManagement/Interfaces/Rest/Transform/MaintenanceAssemblers.cs
+  class "RecordMaintenanceCommandFromResourceAssembler" as B44 <<Assembler>> {
+    + {static} ToCommandFromResource(resource : CreateMaintenanceRecordResource) : RecordMaintenanceCommand
   }
-  class MachineResourceFromEntityAssembler <<Assembler>> {
-    +{static} ToResourceFromEntity(entity : Machine) : MachineResource
+  ' AssetAndMaintenanceManagement/Interfaces/Rest/Transform/MaintenanceAssemblers.cs
+  class "MachineResourceFromEntityAssembler" as B45 <<Assembler>> {
+    + {static} ToResourceFromEntity(entity : Machine) : MachineResource
+    + {static} ToStatusResourceFromEntity(entity : Machine) : MachineStatusResource
   }
-  class MaintenanceRecordResourceFromEntityAssembler <<Assembler>> {
-    +{static} ToResourceFromEntity(entity : MaintenanceRecord) : MaintenanceRecordResource
-  }
-}
-
-package "Molinex.AssetMaintenanceManagement.Application" as Application {
-  interface IMaintenanceCommandService <<Command Service>> {
-    +Handle(command : RegisterMachineCommand, cancellationToken : CancellationToken) : Task<Result<MachineId>>
-    +Handle(command : ChangeMachineStatusCommand, cancellationToken : CancellationToken) : Task<Result<MachineId>>
-    +Handle(command : RecordMaintenanceCommand, cancellationToken : CancellationToken) : Task<Result<MaintenanceRecordId>>
-  }
-  interface IMaintenanceQueryService <<Query Service>> {
-    +Handle(query : GetMachinesQuery, cancellationToken : CancellationToken) : Task<IEnumerable<Machine>>
-    +Handle(query : GetMachineByIdQuery, cancellationToken : CancellationToken) : Task<Machine?>
-    +Handle(query : GetMaintenanceHistoryQuery, cancellationToken : CancellationToken) : Task<IEnumerable<MaintenanceRecord>>
-  }
-  class MaintenanceCommandService <<Command Service>> {
-    -machineRepository : IMachineRepository
-    -maintenanceRepository : IMaintenanceRecordRepository
-    -unitOfWork : IUnitOfWork
-  }
-  class MaintenanceQueryService <<Query Service>> {
-    -machineRepository : IMachineRepository
-    -maintenanceRepository : IMaintenanceRecordRepository
-  }
-}
-
-package "Molinex.AssetMaintenanceManagement.Domain.Model.Commands" as Commands {
-  class RegisterMachineCommand <<Command>> {
-    +Code : string
-    +Name : string
-    +Model : string
-  }
-  class ChangeMachineStatusCommand <<Command>> {
-    +MachineId : long
-    +Status : string
-    +ChangedAt : DateTimeOffset
-  }
-  class RecordMaintenanceCommand <<Command>> {
-    +MachineId : long
-    +Type : string
-    +PerformedAt : DateTimeOffset
-    +Description : string
-    +TechnicianId : long
-    +TechnicianName : string
-    +AnomalyId : long?
-    +Failure : string?
-    +Cause : string?
-    +ActionTaken : string?
-    +DowntimeMinutes : long?
+  ' AssetAndMaintenanceManagement/Interfaces/Rest/Transform/MaintenanceAssemblers.cs
+  class "MaintenanceRecordResourceFromEntityAssembler" as B46 <<Assembler>> {
+    + {static} ToResourceFromEntity(entity : MaintenanceRecord) : MaintenanceRecordResource
   }
 }
-
-package "Molinex.AssetMaintenanceManagement.Domain.Model.Queries" as Queries {
-  class GetMachinesQuery <<Query>>
-  class GetMachineByIdQuery <<Query>> {
-    +MachineId : long
+package "Application" #EAF3F8 {
+  ' AssetAndMaintenanceManagement/Application/CommandServices/IMaintenanceCommandService.cs
+  interface "IMaintenanceCommandService" as B0 <<Application Service>> {
+    + Handle(command : RegisterMachineCommand, cancellationToken : CancellationToken) : Task<Result<Machine>>
+    + Handle(command : RecordMaintenanceCommand, cancellationToken : CancellationToken) : Task<Result<MaintenanceRecord>>
   }
-  class GetMaintenanceHistoryQuery <<Query>> {
-    +MachineId : long
+  ' AssetAndMaintenanceManagement/Application/Internal/CommandServices/MaintenanceCommandService.cs
+  class "MaintenanceCommandService" as B1 <<Application Service>> {
+    + MaintenanceCommandService(machineRepository : IMachineRepository, maintenanceRepository : IMaintenanceRecordRepository)
+    + Handle(command : RegisterMachineCommand, cancellationToken : CancellationToken) : Task<Result<Machine>>
+    + Handle(command : RecordMaintenanceCommand, cancellationToken : CancellationToken) : Task<Result<MaintenanceRecord>>
+  }
+  ' AssetAndMaintenanceManagement/Application/Internal/EventHandlers/MaintenanceEventHandlers.cs
+  class "MaintenanceEventHandlers" as B2 {
+    + MaintenanceEventHandlers(logger : ILogger<MaintenanceEventHandlers>)
+    + Handle(domainEvent : MachineRegisteredEvent, cancellationToken : CancellationToken) : Task
+    + Handle(domainEvent : MaintenanceRecordedEvent, cancellationToken : CancellationToken) : Task
+  }
+  ' AssetAndMaintenanceManagement/Application/Internal/QueryServices/AssetContextFacade.cs
+  class "AssetContextFacade" as B3 <<Application Service>> {
+    + AssetContextFacade(machines : IMachineRepository)
+    + MachineExists(id : long, cancellationToken : CancellationToken) : Task<bool>
+  }
+  ' AssetAndMaintenanceManagement/Application/Internal/QueryServices/MaintenanceQueryService.cs
+  class "MaintenanceQueryService" as B4 <<Application Service>> {
+    + MaintenanceQueryService(machineRepository : IMachineRepository, maintenanceRepository : IMaintenanceRecordRepository)
+    + Handle(query : GetMachinesQuery, cancellationToken : CancellationToken) : Task<IEnumerable<Machine>>
+    + Handle(query : GetMachineByIdQuery, cancellationToken : CancellationToken) : Task<Machine?>
+    + Handle(query : GetMaintenanceRecordsQuery, cancellationToken : CancellationToken) : Task<IEnumerable<MaintenanceRecord>>
+    + Handle(query : GetMaintenanceRecordByIdQuery, cancellationToken : CancellationToken) : Task<MaintenanceRecord?>
+    + Handle(query : GetMaintenanceHistoryQuery, cancellationToken : CancellationToken) : Task<Result<IEnumerable<MaintenanceRecord>>>
+  }
+  ' AssetAndMaintenanceManagement/Application/QueryServices/IMaintenanceQueryService.cs
+  interface "IMaintenanceQueryService" as B5 <<Application Service>> {
+    + Handle(query : GetMachinesQuery, cancellationToken : CancellationToken) : Task<IEnumerable<Machine>>
+    + Handle(query : GetMachineByIdQuery, cancellationToken : CancellationToken) : Task<Machine?>
+    + Handle(query : GetMaintenanceRecordsQuery, cancellationToken : CancellationToken) : Task<IEnumerable<MaintenanceRecord>>
+    + Handle(query : GetMaintenanceRecordByIdQuery, cancellationToken : CancellationToken) : Task<MaintenanceRecord?>
+    + Handle(query : GetMaintenanceHistoryQuery, cancellationToken : CancellationToken) : Task<Result<IEnumerable<MaintenanceRecord>>>
   }
 }
-
-package "Molinex.AssetMaintenanceManagement.Domain" as Domain {
-  class Machine <<Aggregate Root>> {
-    +Id : MachineId
-    +Code : MachineCode
-    +Name : MachineName
-    +Model : MachineModel
-    +Status : MachineStatus
-    +StatusChangedAt : StatusChangeDateTime
-    --
-    +{static} Register(code, name, model) : Machine
-    +ChangeStatus(status : MachineStatus, changedAt : StatusChangeDateTime) : void
+package "Domain" #E8F4D4 {
+  ' AssetAndMaintenanceManagement/Domain/Model/Aggregates/Machine.cs
+  class "Machine" as B6 <<Aggregate Root>> {
+    + Machine(command : RegisterMachineCommand)
+    + {field} Id : MachineId {get; private set;}
+    + {field} Code : MachineCode {get; private set;}
+    + {field} Name : MachineName {get; private set;}
+    + {field} Model : MachineModel {get; private set;}
+    + {field} Status : MachineStatus {get; private set;}
+    + {field} StatusChangedAt : DateTime {get; private set;}
   }
-  class MaintenanceRecord <<Aggregate Root>> {
-    +Id : MaintenanceRecordId
-    +MachineId : MachineId
-    +Type : MaintenanceType
-    +PerformedAt : MaintenanceDateTime
-    +Description : MaintenanceDescription
-    +Responsible : TechnicianReference
-    +AnomalyReference : AnomalyReference?
-    +CorrectiveDetails : CorrectiveMaintenanceDetails?
-    --
-    +{static} RecordPreventive(machineId, performedAt, description, responsible) : MaintenanceRecord
-    +{static} RecordCorrective(machineId, performedAt, description, responsible, anomaly, details) : MaintenanceRecord
+  ' AssetAndMaintenanceManagement/Domain/Model/Aggregates/MaintenanceRecord.cs
+  class "MaintenanceRecord" as B7 <<Aggregate Root>> {
+    + MaintenanceRecord(command : RecordMaintenanceCommand)
+    + {field} Id : MaintenanceRecordId {get; private set;}
+    + {field} MachineId : MachineId {get; private set;}
+    + {field} Type : MaintenanceType {get; private set;}
+    + {field} PerformedAt : DateTime {get; private set;}
+    + {field} Description : MaintenanceDescription {get; private set;}
+    + {field} Responsible : TechnicianReference {get; private set;}
+    + {field} AnomalyReference : AnomalyReference? {get; private set;}
+    + {field} CorrectiveDetails : CorrectiveMaintenanceDetails? {get; private set;}
   }
-
-  class MachineId <<Value Object>> {
-    +Value : long
+  ' AssetAndMaintenanceManagement/Domain/Model/Commands/RecordMaintenanceCommand.cs
+  class "RecordMaintenanceCommand" as B8 <<Command>> {
+    + {field} MachineId : long
+    + {field} Type : string
+    + {field} PerformedAt : DateTime
+    + {field} Description : string
+    + {field} TechnicianId : string?
+    + {field} TechnicianName : string
+    + {field} AnomalyId : string?
+    + {field} Failure : string?
+    + {field} Cause : string?
+    + {field} ActionTaken : string?
+    + {field} DowntimeMinutes : int?
   }
-  class MaintenanceRecordId <<Value Object>> {
-    +Value : long
+  ' AssetAndMaintenanceManagement/Domain/Model/Commands/RegisterMachineCommand.cs
+  class "RegisterMachineCommand" as B9 <<Command>> {
+    + {field} Code : string
+    + {field} Name : string
+    + {field} Model : string
+    + {field} Status : string
+    + {field} StatusChangedAt : DateTime?
   }
-  class MachineCode <<Value Object>> {
-    +Value : string
+  ' AssetAndMaintenanceManagement/Domain/Model/Events/MaintenanceEvents.cs
+  class "MachineRegisteredEvent" as B10 <<Event>> {
+    + {field} MachineId : MachineId
+    + {field} MachineCode : string
   }
-  class MachineName <<Value Object>> {
-    +Value : string
+  ' AssetAndMaintenanceManagement/Domain/Model/Events/MaintenanceEvents.cs
+  class "MaintenanceRecordedEvent" as B11 <<Event>> {
+    + {field} RecordId : MaintenanceRecordId
+    + {field} MachineId : MachineId
+    + {field} Type : string
   }
-  class MachineModel <<Value Object>> {
-    +Value : string
+  ' AssetAndMaintenanceManagement/Domain/Model/Queries/MaintenanceQueries.cs
+  class "GetMachinesQuery" as B12 <<Query>> {
   }
-  class StatusChangeDateTime <<Value Object>> {
-    +Value : DateTimeOffset
+  ' AssetAndMaintenanceManagement/Domain/Model/Queries/MaintenanceQueries.cs
+  class "GetMachineByIdQuery" as B13 <<Query>> {
+    + {field} Id : long
   }
-  class MaintenanceDateTime <<Value Object>> {
-    +Value : DateTimeOffset
+  ' AssetAndMaintenanceManagement/Domain/Model/Queries/MaintenanceQueries.cs
+  class "GetMaintenanceRecordsQuery" as B14 <<Query>> {
+    + {field} MachineId : long?
   }
-  class MaintenanceDescription <<Value Object>> {
-    +Value : string
-    --
-    +IsBlank() : bool
+  ' AssetAndMaintenanceManagement/Domain/Model/Queries/MaintenanceQueries.cs
+  class "GetMaintenanceRecordByIdQuery" as B15 <<Query>> {
+    + {field} Id : long
   }
-  class TechnicianReference <<Value Object>> {
-    +PrincipalId : long
-    +DisplayName : string
+  ' AssetAndMaintenanceManagement/Domain/Model/Queries/MaintenanceQueries.cs
+  class "GetMaintenanceHistoryQuery" as B16 <<Query>> {
+    + {field} MachineId : long
   }
-  class AnomalyReference <<Value Object>> {
-    +AnomalyId : long
+  ' AssetAndMaintenanceManagement/Domain/Model/ValueObjects/AnomalyReference.cs
+  class "AnomalyReference" as B17 <<Value Object>> {
+    + {field} {static} MaxLength : int
+    + AnomalyReference(anomalyId : string?)
+    + {field} AnomalyId : string
   }
-  class CorrectiveMaintenanceDetails <<Value Object>> {
-    +Failure : string
-    +Cause : string
-    +ActionTaken : string
-    +DowntimeMinutes : long
-    --
-    +HasValidDowntime() : bool
+  ' AssetAndMaintenanceManagement/Domain/Model/ValueObjects/CorrectiveMaintenanceDetails.cs
+  class "CorrectiveMaintenanceDetails" as B18 <<Value Object>> {
+    + {field} {static} FailureMaxLength : int
+    + {field} {static} CauseMaxLength : int
+    + {field} {static} ActionTakenMaxLength : int
+    + CorrectiveMaintenanceDetails(failure : string?, cause : string?, actionTaken : string?, downtimeMinutes : int)
+    + {field} Failure : string
+    + {field} Cause : string
+    + {field} ActionTaken : string
+    + {field} DowntimeMinutes : int
   }
-  enum MachineStatus <<Enumeration>> {
+  ' AssetAndMaintenanceManagement/Domain/Model/ValueObjects/MachineCode.cs
+  class "MachineCode" as B19 <<Value Object>> {
+    + {field} {static} MaxLength : int
+    + MachineCode(value : string?)
+    + {field} Value : string
+  }
+  ' AssetAndMaintenanceManagement/Domain/Model/ValueObjects/MachineId.cs
+  class "MachineId" as B20 <<Value Object>> {
+    + {field} Value : long
+    + ToString() : string
+  }
+  ' AssetAndMaintenanceManagement/Domain/Model/ValueObjects/MachineModel.cs
+  class "MachineModel" as B21 <<Value Object>> {
+    + {field} {static} MaxLength : int
+    + MachineModel(value : string?)
+    + {field} Value : string
+  }
+  ' AssetAndMaintenanceManagement/Domain/Model/ValueObjects/MachineName.cs
+  class "MachineName" as B22 <<Value Object>> {
+    + {field} {static} MaxLength : int
+    + MachineName(value : string?)
+    + {field} Value : string
+  }
+  ' AssetAndMaintenanceManagement/Domain/Model/ValueObjects/MachineStatus.cs
+  enum "MachineStatus" as B23 <<Value Object>> {
     Operational
     RequiresAttention
     UnderMaintenance
     OutOfService
   }
-  enum MaintenanceType <<Enumeration>> {
+  ' AssetAndMaintenanceManagement/Domain/Model/ValueObjects/MachineStatus.cs
+  class "MachineStatusExtensions" as B24 <<Value Object>> {
+    + {static} ToCode(this status : MachineStatus) : string
+    + {static} FromCode(code : string?) : MachineStatus
+  }
+  ' AssetAndMaintenanceManagement/Domain/Model/ValueObjects/MaintenanceDescription.cs
+  class "MaintenanceDescription" as B25 <<Value Object>> {
+    + {field} {static} MaxLength : int
+    + MaintenanceDescription(value : string?)
+    + {field} Value : string
+  }
+  ' AssetAndMaintenanceManagement/Domain/Model/ValueObjects/MaintenanceRecordId.cs
+  class "MaintenanceRecordId" as B26 <<Value Object>> {
+    + {field} Value : long
+    + ToString() : string
+  }
+  ' AssetAndMaintenanceManagement/Domain/Model/ValueObjects/MaintenanceType.cs
+  enum "MaintenanceType" as B27 <<Value Object>> {
     Preventive
     Corrective
   }
-
-  interface IMachineRepository <<Repository>> {
-    +ExistsByCodeAsync(code : MachineCode, cancellationToken : CancellationToken) : Task<bool>
+  ' AssetAndMaintenanceManagement/Domain/Model/ValueObjects/MaintenanceType.cs
+  class "MaintenanceTypeExtensions" as B28 <<Value Object>> {
+    + {static} ToCode(this type : MaintenanceType) : string
+    + {static} FromCode(code : string?) : MaintenanceType
   }
-  interface IMaintenanceRecordRepository <<Repository>> {
-    +FindByMachineIdAsync(machineId : MachineId, cancellationToken : CancellationToken) : Task<IEnumerable<MaintenanceRecord>>
+  ' AssetAndMaintenanceManagement/Domain/Model/ValueObjects/TechnicianReference.cs
+  class "TechnicianReference" as B29 <<Value Object>> {
+    + {field} {static} MaxLength : int
+    + TechnicianReference(displayName : string?, principalId : string?)
+    + {field} DisplayName : string
+    + {field} PrincipalId : string?
   }
-
-  class MachineRegistered <<Domain Event>> {
-    +MachineId : MachineId
-    +OccurredAt : DateTimeOffset
+  ' AssetAndMaintenanceManagement/Domain/Repositories/IMachineRepository.cs
+  interface "IMachineRepository" as B30 <<Repository>> {
+    + ExistsByCodeAsync(code : MachineCode, cancellationToken : CancellationToken = default) : Task<bool>
+    + ListAsync(cancellationToken : CancellationToken = default) : Task<IEnumerable<Machine>>
   }
-  class MachineStatusChanged <<Domain Event>> {
-    +MachineId : MachineId
-    +Status : MachineStatus
-    +OccurredAt : DateTimeOffset
-  }
-  class MaintenanceRecorded <<Domain Event>> {
-    +RecordId : MaintenanceRecordId
-    +MachineId : MachineId
-    +OccurredAt : DateTimeOffset
-  }
-}
-
-package "Molinex.AssetMaintenanceManagement.Infrastructure.Persistence.EntityFrameworkCore" as Infrastructure {
-  class MachineRepository <<EF Core Repository>> {
-    +ExistsByCodeAsync(code : MachineCode, cancellationToken : CancellationToken) : Task<bool>
-  }
-  class MaintenanceRecordRepository <<EF Core Repository>> {
-    +FindByMachineIdAsync(machineId : MachineId, cancellationToken : CancellationToken) : Task<IEnumerable<MaintenanceRecord>>
-  }
-  class ModelBuilderExtensions <<EF Core Configuration>> {
-    +{static} ApplyAssetMaintenanceManagementConfiguration(builder : ModelBuilder) : void
+  ' AssetAndMaintenanceManagement/Domain/Repositories/IMaintenanceRecordRepository.cs
+  interface "IMaintenanceRecordRepository" as B31 <<Repository>> {
+    + ListAsync(machineId : MachineId?, newestFirst : bool, cancellationToken : CancellationToken = default) : Task<IEnumerable<MaintenanceRecord>>
   }
 }
-
-package "Molinex.AssetMaintenanceManagement.Interfaces.Acl (planned)" as InterfacesAcl {
-  interface IAssetMaintenanceContextFacade <<Facade>> {
-    +ExistsMachineById(machineId : long, cancellationToken : CancellationToken) : Task<bool>
-    +FetchMachineStatusById(machineId : long, cancellationToken : CancellationToken) : Task<string>
+package "Infrastructure" #F0E6FA {
+  ' AssetAndMaintenanceManagement/Infrastructure/Configuration/ServiceCollectionExtensions.cs
+  class "ServiceCollectionExtensions" as B32 {
+    + {static} AddAssetAndMaintenanceManagement(this services : IServiceCollection) : IServiceCollection
+  }
+  ' AssetAndMaintenanceManagement/Infrastructure/Persistence/EntityFrameworkCore/Repositories/MachineRepository.cs
+  class "MachineRepository" as B33 <<Repository>> {
+    + MachineRepository(context : AppDbContext)
+    + ExistsByCodeAsync(code : MachineCode, cancellationToken : CancellationToken = default) : Task<bool>
+    + ListAsync(cancellationToken : CancellationToken = default) : Task<IEnumerable<Machine>>
+  }
+  ' AssetAndMaintenanceManagement/Infrastructure/Persistence/EntityFrameworkCore/Repositories/MaintenanceRecordRepository.cs
+  class "MaintenanceRecordRepository" as B34 <<Repository>> {
+    + MaintenanceRecordRepository(context : AppDbContext)
+    + ListAsync(machineId : MachineId?, newestFirst : bool, cancellationToken : CancellationToken = default) : Task<IEnumerable<MaintenanceRecord>>
   }
 }
-
-package "Molinex.AssetMaintenanceManagement.Application.Acl (planned)" as ApplicationAcl {
-  class AssetMaintenanceContextFacade <<Facade>> {
-    -queryService : IMaintenanceQueryService
+package "Shared Components (external)" #FFF4D6 {
+  ' Shared/Application/Internal/EventHandlers/IEventHandler.cs
+  interface "IEventHandler<in TEvent>" as B333 {
+  }
+  ' Shared/Domain/Model/Aggregates/AuditableAggregateRoot.cs
+  class "AuditableAggregateRoot" as B338 <<Base Aggregate>> {
+    + {field} CreatedAt : DateTime?
+    + {field} UpdatedAt : DateTime?
+  }
+  ' Shared/Domain/Model/Events/IEvent.cs
+  interface "IEvent" as B341 <<Event>> {
+  }
+  ' Shared/Domain/Model/ValueObjects/IEntityId.cs
+  interface "IEntityId<out T>" as B343 <<Value Object>> {
+    + {field} Value : T
+  }
+  ' Shared/Domain/Repositories/IBaseRepository.cs
+  interface "IBaseRepository<TEntity>" as B347 <<Repository>> {
+    + AddAsync(entity : TEntity, cancellationToken : CancellationToken = default) : Task
+    + FindByIdAsync(id : long, cancellationToken : CancellationToken = default) : Task<TEntity?>
+    + FindByIdAsNoTrackingAsync(id : long, cancellationToken : CancellationToken = default) : Task<TEntity?>
+    + ExistsByIdAsync(id : long, cancellationToken : CancellationToken = default) : Task<bool>
+  }
+  ' Shared/Infrastructure/Persistence/EntityFrameworkCore/Repositories/BaseRepository.cs
+  class "BaseRepository<TEntity>" as B358 <<Repository>> {
+    + BaseRepository(context : AppDbContext)
+    # {field} Context : AppDbContext
+    - {field} KeyProperty : IProperty
+    + AddAsync(entity : TEntity, cancellationToken : CancellationToken = default) : Task
+    + FindByIdAsync(id : long, cancellationToken : CancellationToken = default) : Task<TEntity?>
+    + FindByIdAsNoTrackingAsync(id : long, cancellationToken : CancellationToken = default) : Task<TEntity?>
+    + ExistsByIdAsync(id : long, cancellationToken : CancellationToken = default) : Task<bool>
+    - BuildKeyEqualsPredicate(id : long) : Expression<Func<TEntity, bool>>
+  }
+  ' Shared/Infrastructure/Persistence/EntityFrameworkCore/Configuration/AppDbContext.cs
+  class "AppDbContext" as B352 {
+    + AppDbContext(options : DbContextOptions<AppDbContext>, currentMill : ICurrentMillContext? = null)
+    - {field} CurrentMillId : long
+    # OnConfiguring(builder : DbContextOptionsBuilder) : void
+    # OnModelCreating(builder : ModelBuilder) : void
+    + SaveChanges(acceptAllChangesOnSuccess : bool) : int
+    + SaveChangesAsync(acceptAllChangesOnSuccess : bool, cancellationToken : CancellationToken = default) : Task<int>
+    - ApplyMillIsolation(builder : ModelBuilder) : void
+    - ConfigureMillScoped<TEntity>(builder : ModelBuilder) : void
+    - EnforceMillIsolation() : void
   }
 }
-
-package "Molinex.OperationalIntelligence.Application.Internal.OutboundServices.Acl (planned consumer, reference)" as IntelligenceConsumer {
-  class ExternalMachineService <<ACL>>
+package "Cortex.Mediator (external)" #FFF4D6 {
+  ' Cortex.Mediator (external library)
+  interface "IMediator" as FrameworkMediator <<Cortex.Mediator>> {
+  }
 }
-
-package "Molinex.Shared (reference)" as SharedReference {
-  abstract class AggregateRoot <<Shared Base Aggregate>>
-  interface IEntityId<T> <<Shared Identifier Contract>>
-  interface IEvent <<Shared Event Contract>>
-  interface IBaseRepository<TEntity> <<Shared Repository>>
-  abstract class BaseRepository<TEntity> <<Shared EF Core Repository>>
-  interface IUnitOfWork <<Shared Unit of Work>>
-  class Result<T> <<Shared Application Result>>
-  class Error <<Shared Value Object>>
-}
-
-MachinesController --> "1" IMaintenanceCommandService : delegates commands to
-MachinesController --> "1" IMaintenanceQueryService : delegates queries to
-MaintenanceRecordsController --> "1" IMaintenanceCommandService : delegates commands to
-MaintenanceRecordsController --> "1" IMaintenanceQueryService : delegates queries to
-MachinesController ..> RegisterMachineCommandFromResourceAssembler : uses
-MachinesController ..> ChangeMachineStatusCommandFromResourceAssembler : uses
-MachinesController ..> MachineResourceFromEntityAssembler : uses
-MaintenanceRecordsController ..> RecordMaintenanceCommandFromResourceAssembler : uses
-MaintenanceRecordsController ..> MaintenanceRecordResourceFromEntityAssembler : uses
-
-RegisterMachineCommandFromResourceAssembler ..> RegisterMachineResource : reads
-RegisterMachineCommandFromResourceAssembler ..> RegisterMachineCommand : creates
-ChangeMachineStatusCommandFromResourceAssembler ..> ChangeMachineStatusResource : reads
-ChangeMachineStatusCommandFromResourceAssembler ..> ChangeMachineStatusCommand : creates
-RecordMaintenanceCommandFromResourceAssembler ..> RecordMaintenanceResource : reads
-RecordMaintenanceCommandFromResourceAssembler ..> RecordMaintenanceCommand : creates
-MachineResourceFromEntityAssembler ..> Machine : reads
-MachineResourceFromEntityAssembler ..> MachineResource : creates
-MaintenanceRecordResourceFromEntityAssembler ..> MaintenanceRecord : reads
-MaintenanceRecordResourceFromEntityAssembler ..> MaintenanceRecordResource : creates
-
-MaintenanceCommandService ..|> IMaintenanceCommandService
-MaintenanceQueryService ..|> IMaintenanceQueryService
-IMaintenanceCommandService ..> RegisterMachineCommand : handles
-IMaintenanceCommandService ..> ChangeMachineStatusCommand : handles
-IMaintenanceCommandService ..> RecordMaintenanceCommand : handles
-IMaintenanceCommandService ..> Result : returns
-IMaintenanceQueryService ..> GetMachinesQuery : handles
-IMaintenanceQueryService ..> GetMachineByIdQuery : handles
-IMaintenanceQueryService ..> GetMaintenanceHistoryQuery : handles
-MaintenanceCommandService --> "1" IMachineRepository : persists machines through
-MaintenanceCommandService --> "1" IMaintenanceRecordRepository : persists maintenance through
-MaintenanceCommandService --> "1" IUnitOfWork : completes changes through
-MaintenanceQueryService --> "1" IMachineRepository : reads machines through
-MaintenanceQueryService --> "1" IMaintenanceRecordRepository : reads maintenance through
-
-Machine --|> AggregateRoot
-MaintenanceRecord --|> AggregateRoot
-MachineId ..|> IEntityId
-MaintenanceRecordId ..|> IEntityId
-Machine *-- "1" MachineId : identified by
-Machine *-- "1" MachineCode : coded by
-Machine *-- "1" MachineName : named
-Machine *-- "1" MachineModel : modeled as
-Machine --> "1" MachineStatus : has
-Machine *-- "1" StatusChangeDateTime : status changed at
-MaintenanceRecord *-- "1" MaintenanceRecordId : identified by
-MaintenanceRecord *-- "1" MachineId : references by identity
-MaintenanceRecord --> "1" MaintenanceType : typed as
-MaintenanceRecord *-- "1" MaintenanceDateTime : performed at
-MaintenanceRecord *-- "1" MaintenanceDescription : described by
-MaintenanceRecord *-- "1" TechnicianReference : performed by
-MaintenanceRecord o-- "0..1" AnomalyReference : attends
-MaintenanceRecord o-- "0..1" CorrectiveMaintenanceDetails : details correction with
-Result --> "1" Error : carries
-
-Machine ..> MachineRegistered : raises
-Machine ..> MachineStatusChanged : raises
-MaintenanceRecord ..> MaintenanceRecorded : raises
-MachineRegistered ..|> IEvent
-MachineStatusChanged ..|> IEvent
-MaintenanceRecorded ..|> IEvent
-
-IMachineRepository --|> IBaseRepository
-IMaintenanceRecordRepository --|> IBaseRepository
-MachineRepository ..|> IMachineRepository
-MaintenanceRecordRepository ..|> IMaintenanceRecordRepository
-MachineRepository --|> BaseRepository
-MaintenanceRecordRepository --|> BaseRepository
-ModelBuilderExtensions ..> Machine : maps
-ModelBuilderExtensions ..> MaintenanceRecord : maps
-
-AssetMaintenanceContextFacade ..|> IAssetMaintenanceContextFacade
-AssetMaintenanceContextFacade --> "1" IMaintenanceQueryService : delegates queries to
-AssetMaintenanceContextFacade ..> GetMachineByIdQuery : creates
-AssetMaintenanceContextFacade ..> Machine : reads to translate
-AssetMaintenanceContextFacade ..> MachineStatus : translates to string
-ExternalMachineService ..> IAssetMaintenanceContextFacade : calls
+B0 ..> B6
+B0 ..> B9
+B0 ..> B7
+B0 ..> B8
+B1 ..|> B0
+B1 ..> B9
+B1 ..> B6
+B1 ..> B8
+B1 ..> B7
+B1 ..> B30
+B1 ..> B31
+B2 ..|> B333
+B2 ..> B10
+B2 ..> B11
+B3 ..|> B35
+B3 ..> B30
+B4 ..|> B5
+B4 ..> B30
+B4 ..> B31
+B4 ..> B6
+B4 ..> B12
+B4 ..> B13
+B4 ..> B7
+B4 ..> B14
+B4 ..> B15
+B4 ..> B16
+B4 ..> B20
+B5 ..> B6
+B5 ..> B12
+B5 ..> B13
+B5 ..> B7
+B5 ..> B14
+B5 ..> B15
+B5 ..> B16
+B6 --|> B338
+B6 ..> B9
+B6 ..> B20
+B6 ..> B19
+B6 ..> B22
+B6 ..> B21
+B6 ..> B23
+B6 ..> B24
+B6 ..> B10
+B7 --|> B338
+B7 ..> B8
+B7 ..> B26
+B7 ..> B20
+B7 ..> B27
+B7 ..> B25
+B7 ..> B29
+B7 ..> B17
+B7 ..> B18
+B7 ..> B28
+B7 ..> B11
+B8 ..> B7
+B9 ..> B6
+B10 ..|> B341
+B10 ..> B20
+B11 ..|> B341
+B11 ..> B26
+B11 ..> B20
+B20 ..|> B343
+B24 ..> B23
+B26 ..|> B343
+B28 ..> B27
+B30 ..|> B347
+B30 ..> B6
+B30 ..> B19
+B31 ..|> B347
+B31 ..> B7
+B31 ..> B20
+B33 --|> B358
+B33 ..|> B30
+B33 ..> B6
+B33 ..> B352
+B33 ..> B19
+B34 --|> B358
+B34 ..|> B31
+B34 ..> B7
+B34 ..> B352
+B34 ..> B20
+B36 ..> B5
+B36 ..> B38
+B36 ..> B43
+B36 ..> B45
+B36 ..> B12
+B36 ..> B13
+B37 ..> B5
+B37 ..> B41
+B37 ..> B44
+B37 ..> B46
+B37 ..> B14
+B37 ..> B16
+B37 ..> B15
+B43 ..> B9
+B43 ..> B38
+B44 ..> B8
+B44 ..> B41
+B45 ..> B39
+B45 ..> B6
+B45 ..> B40
+B46 ..> B42
+B46 ..> B7
+FrameworkMediator ..> B1 : dispatches
+B36 ..> FrameworkMediator
+B37 ..> FrameworkMediator
 @enduml
