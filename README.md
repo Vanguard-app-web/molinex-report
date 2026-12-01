@@ -2772,8 +2772,6 @@ La siguiente matriz muestra la distribución de responsabilidades para el Sprint
 | Rivera Rupay, Fabricio Jose | `Fabricio1924` | C | C | C | C | L | L |
 
 Brayan lidera el acceso y la gestión de permisos, así como la consulta de variables operativas y alertas. Antony lidera el registro de maquinaria y el seguimiento de mantenimientos. Luisa lidera el resumen operativo, los reportes y las tendencias, y colabora en las solicitudes comerciales. Fabricio lidera la consulta y comparación de planes y coordina la integración, el despliegue y el cierre de la entrega. En la matriz, **—** indica que no se propone una participación directa en ese aspecto.
-```
-
 
 ### 5.2.4.3. Sprint Backlog 4
   | Story Id | Story Title | Task Id | Task Title | Task Description | Estimation (Hours) | Assigned To | Status |
@@ -2818,8 +2816,10 @@ Brayan lidera el acceso y la gestión de permisos, así como la consulta de vari
   | — | Integración y cierre de entrega final | T-S4-QA-01 | Consolidar resultados de pruebas automatizadas y guías de aceptación existentes | Contexto: Trabajo transversal de integración, validación y documentación. Consolidar resultados de pruebas automatizadas y guías de aceptación existentes. Separar las responsabilidades de dominio, aplicación, infraestructura y presentación según corresponda; conservar trazabilidad del resultado. | 6 | Huerta Cardenas, Brayan Benjamin | Done |
   | — | Integración y cierre de entrega final | T-S4-DEP-01 | Preparar versionado y registrar los despliegues de Web Application y REST API | Contexto: Trabajo transversal de integración, validación y documentación. Preparar versionado y registrar los despliegues de Web Application y REST API. Separar las responsabilidades de dominio, aplicación, infraestructura y presentación según corresponda; conservar trazabilidad del resultado. | 4 | Rivera Rupay, Fabricio Jose | Done |
   | — | Integración y cierre de entrega final | T-S4-DOC-01 | Consolidar el informe de cierre con capturas, trazabilidad y enlaces del Sprint 4 | Contexto: Trabajo transversal de integración, validación y documentación. Consolidar el informe de cierre con capturas, trazabilidad y enlaces del Sprint 4. Separar las responsabilidades de dominio, aplicación, infraestructura y presentación según corresponda; conservar trazabilidad del resultado. | 6 | Gallegos De La Cruz, Giovanni Marcelo | Done |
-Link:
 
+Link:https://trello.com/invite/b/6aa9c4fdfc659047df591de0/ATTI907effe44c9315a41519954d192d71f48A54EF45/molinex
+
+![Sprint Backlog 4.png](assets/Images%20Chapter%205/Sprint%204/Sprint%20Backlog%204.png)
 
 ### 5.2.4.4. Development Evidence for Sprint Review
 ### 5.2.4.5. Execution Evidence for Sprint Review
