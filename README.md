@@ -52,6 +52,8 @@ Proyecto<br>
 
 **Diciembre 2026**
 
+**Versión del informe: v4.0.0**
+
 </div>
 <div style="page-break-after: always;"></div>
 
@@ -86,6 +88,7 @@ Proyecto<br>
 | 2.6 | 01/12/2026 | Antony Jimenez Saavedra | Se incorporaron y enlazaron 31 capturas de ejecución por rol, servicios, despliegues, releases y contribuidores en los apartados del Sprint 4. |
 | 2.7 | 01/12/2026 | Antony Jimenez Saavedra | Se incorporó documentación de las evidencias de desarrollo, las versiones finales y los productos publicados. |
 | 2.8 | 01/12/2026 | Fabricio Jose Rivera Rupay | Se actualizaron los diagramas Design-Level Event Storming, C4, de clases y de base de datos para reflejar la implementación final del backend y frontend. |
+| 2.9 | 01/12/2026 | Fabricio Jose Rivera Rupay | Se consolidaron las correcciones de configuración, repositorios, evidencias y seguimiento heurístico para publicar el informe v4.0.0 de TB2. |
 
 <div style="page-break-after: always;"></div>
 
