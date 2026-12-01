@@ -1,58 +1,60 @@
 @startuml
-title Asset and Maintenance Management - Persistent Model
 left to right direction
+hide circle
 hide methods
+skinparam backgroundColor #FFFFFF
 skinparam shadowing false
 skinparam defaultFontName Arial
-skinparam defaultFontSize 12
-skinparam packageStyle rectangle
+skinparam defaultFontSize 13
 skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
 skinparam ArrowColor #486581
+skinparam nodesep 40
+skinparam ranksep 65
+skinparam classBorderColor #486581
 skinparam packageBorderColor #8296A8
-skinparam entityBorderColor #486581
-skinparam nodesep 35
-skinparam ranksep 45
-package "Machine aggregate boundary" #F7FAFC {
-  entity "machines" as machines #DCEEF8 {
-    {field} id : bigint [PK, AI] [NN]
-    {field} mill_id : bigint [tenant identity] [NN]
-    {field} code : varchar(30) [NN]
-    {field} name : varchar(100) [NN]
-    {field} model : varchar(100) [NN]
-    {field} status : varchar(30) [NN]
-    {field} status_changed_at : datetime(6) [NN]
-      {field} created_at : datetime(6)
-      {field} updated_at : datetime(6)
+title Molinex - Asset and Maintenance Management\nDatabase Diagram
+package "Asset and Maintenance Management - MySQL" #F7FAFC {
+  entity "machines" as machines <<EF Core table>> #DCEEF8 {
+    {field} * id : bigint <<PK, AI>>
+    {field} * mill_id : bigint
+    {field} * code : varchar(30)
+    {field} * name : varchar(100)
+    {field} * model : varchar(100)
+    {field} * status : varchar(30)
+    {field} * status_changed_at : datetime(6)
+    {field} created_at : datetime(6)
+    {field} updated_at : datetime(6)
     --
     UQ (mill_id, code)
   }
-}
-
-package "MaintenanceRecord aggregate boundary" #F7FAFC {
-  entity "maintenance_records" as maintenance_records #DCEEF8 {
-    {field} id : bigint [PK, AI] [NN]
-    {field} mill_id : bigint [tenant identity] [NN]
-    {field} machine_id : bigint [aggregate identity] [NN]
-    {field} type : varchar(20) [NN]
-    {field} description : varchar(500) [NN]
-    {field} performed_at : datetime(6) [NN]
-      {field} anomaly_id : varchar(100)
-      {field} technician_id : varchar(100)
-    {field} technician_name : varchar(100) [NN]
-      {field} failure : varchar(250)
-      {field} cause : varchar(250)
-      {field} action_taken : varchar(500)
-      {field} downtime_minutes : int
-      {field} created_at : datetime(6)
-      {field} updated_at : datetime(6)
+  entity "maintenance_records" as maintenance_records <<EF Core table>> #DCEEF8 {
+    {field} * id : bigint <<PK, AI>>
+    {field} * mill_id : bigint
+    {field} * machine_id : bigint <<FK>>
+    {field} * type : varchar(20)
+    {field} * description : varchar(500)
+    {field} * performed_at : datetime(6)
+    {field} anomaly_id : varchar(100)
+    {field} technician_id : varchar(100)
+    {field} * technician_name : varchar(100)
+    {field} failure : varchar(250)
+    {field} cause : varchar(250)
+    {field} action_taken : varchar(500)
+    {field} downtime_minutes : int
+    {field} created_at : datetime(6)
+    {field} updated_at : datetime(6)
     --
     IDX (machine_id)
     IDX (performed_at)
   }
 }
-
-note bottom
-machine_id is an identity reference to another aggregate.
-It does not make MaintenanceRecord part of the Machine aggregate.
-end note
+machines ||--o{ maintenance_records : machine_id
+legend bottom
+|= Notation |= Meaning |
+| * | NOT NULL |
+| PK / FK | Primary key / foreign key |
+| AI / UQ / IDX | Auto increment / unique index / index |
+| Relationship lines | Physical foreign keys |
+endlegend
 @enduml

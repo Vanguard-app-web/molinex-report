@@ -2153,7 +2153,7 @@ Las interfaces publicadas pertenecen al Bounded Context proveedor; cada ACL perm
 
 ### 4.8.1 Database Diagrams
 
-Los diagramas muestran únicamente la persistencia implementada. Los identificadores entre agregados expresan referencias por identidad, no composición entre sus límites de consistencia.
+Los diagramas muestran las tablas persistidas por Bounded Context, sus columnas, claves e índices. Las líneas representan claves foráneas físicas y no composición entre agregados.
 
 #### Production Management
 
