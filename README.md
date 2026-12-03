@@ -2407,6 +2407,12 @@ A continuación se presenta el cuadro resumen del Sprint Planning Meeting, con e
 
 #### 5.2.1.3 Sprint Backlog 1
 
+El Sprint 1 busca que los molinos interesados conozcan Molinex y evalúen sus planes desde la Landing Page, y deja las bases de acceso para el personal autorizado del molino. Su backlog reúne las historias de la propuesta de valor, las funcionalidades, los beneficios, los planes de suscripción y la solicitud de información comercial (US-31 a US-36), junto con las de registro de usuarios, inicio de sesión, roles y perfil (US-01 a US-04).
+
+**Captura y enlace al Board:** `https://trello.com/invite/b/6aa9c4fdfc659047df591de0/ATTI907effe44c9315a41519954d192d71f48A54EF45/molinex`
+
+![Sprint Backlog.png](assets/Images%20Chapter%205/Sprint%20Backlog.png)
+
 | Story Id | Story Title | Task Id | Task Title | Task Description | Estimation (Hours) | Assigned To | Status |
 |:--|:--|:--|:--|:--|--:|:--|:--|
 | US-31 | Conocer la propuesta de valor | T-S1-U31-01 | Definir contenido y lenguaje de la propuesta | Redactar el problema del molino y la propuesta de valor con el lenguaje ubicuo del proyecto, evitando funciones no contempladas. | 4 | Gallegos De La Cruz, Giovanni Marcelo | Done |
@@ -2449,11 +2455,6 @@ A continuación se presenta el cuadro resumen del Sprint Planning Meeting, con e
 | US-04 | Gestionar perfil | T-S1-U04-02 | Construir vista de perfil | Implementar consulta y edición de datos personales con etiquetas y validación accesible. | 4 | Rivera Rupay, Fabricio Jose | Done |
 | US-04 | Gestionar perfil | T-S1-U04-03 | Coordinar actualización del perfil | Separar la actualización de aplicación de su adaptador HTTP o persistencia y conservar la identidad del usuario. | 4 | Casalino Berrocal, Luisa Nhiriel | Done |
 | US-04 | Gestionar perfil | T-S1-U04-04 | Verificar actualización y errores | Comprobar modificación válida, campos inválidos y recuperación del formulario sin pérdida de los datos. | 4 | Huerta Cardenas, Brayan Benjamin | Done |
-
-
-**Captura y enlace al Board:** `https://trello.com/invite/b/6aa9c4fdfc659047df591de0/ATTI907effe44c9315a41519954d192d71f48A54EF45/molinex`
-
-![Sprint Backlog.png](assets/Images%20Chapter%205/Sprint%20Backlog.png)
 
 #### 5.2.1.4 Development Evidence for Sprint Review
 
@@ -2571,6 +2572,12 @@ L = Líder del aspecto, C = Colaborador.
 
 #### 5.2.2.3 Sprint Backlog 2
 
+El Sprint 2 se centra en la gestión operativa inicial de la información de los molinos arroceros. Su backlog cubre el registro de la recepción y los lotes de materia prima (US-05 y US-06), la información de producción, los resultados de calidad y la merma (US-07, US-11 y US-14), y la maquinaria con sus mantenimientos preventivos y correctivos (US-17, US-19 y US-20).
+
+![Sprin baclog2.png](assets/Images%20Chapter%205/Sprin%20baclog2.png)
+
+**Figura:** Tablero de Trello del Sprint 2 con las historias comprometidas y sus tareas. Fuente: elaboración propia.
+
 | Story Id | Story Title | Task Id | Task Title | Task Description | Estimation (Hours) | Assigned To | Status |
 |:--|:--|:--|:--|:--|--:|:--|:--|
 | US-05 | Registrar recepción de materia prima | T-S2-U05-01 | Modelar entidad e invariantes | Contexto: Production Management. Definir el modelo de recepción de materia prima y encapsular sus reglas: fecha, proveedor, procedencia, cantidad positiva y unidad admitida. Referenciar otros modelos por identidad. | 6 | Gallegos De La Cruz, Giovanni Marcelo | Done |
@@ -2613,12 +2620,6 @@ L = Líder del aspecto, C = Colaborador.
 | US-20 | Registrar mantenimiento correctivo | T-S2-U20-03 | Implementar adaptador REST simulado | Conectar las operaciones de mantenimiento correctivo con JSON Server mediante la capa de infraestructura, sin acceso HTTP directo desde la vista. | 4 | Rivera Rupay, Fabricio Jose | Done |
 | US-20 | Registrar mantenimiento correctivo | T-S2-U20-04 | Coordinar store y presentación | Implementar el caso de uso en el store y su formulario o listado de mantenimiento correctivo; mostrar carga, validación y errores de forma consistente. | 6 | Gallegos De La Cruz, Giovanni Marcelo | Done |
 | US-20 | Registrar mantenimiento correctivo | T-S2-U20-05 | Verificar escenarios de la historia | Comprobar datos válidos, invariantes inválidas, referencias inexistentes y estados de error de mantenimiento correctivo; incluir sus casos de consulta cuando correspondan. | 4 | Gallegos De La Cruz, Giovanni Marcelo | Done |
-
-
-![Sprin baclog2.png](assets/Images%20Chapter%205/Sprin%20baclog2.png)
-
-
-**Figura:** Tablero de Trello del Sprint 2 con las historias comprometidas y sus tareas. Fuente: elaboración propia.
 
 #### 5.2.2.4 Development Evidence for Sprint Review
 
@@ -2777,6 +2778,14 @@ Los aspectos del Sprint 3 son los Web Services (producción y calidad; mantenimi
 
 #### 5.2.3.3 Sprint Backlog 3
 
+El Sprint 3 busca que administradores y supervisores consulten el rendimiento de la producción, la composición del arroz, el estado de la maquinaria y el historial de mantenimiento, y que los clientes registren solicitudes comerciales. El backlog combina las historias técnicas de la API (TS-01 a TS-03) con el inicio de sesión (US-02), las consultas de indicadores, maquinaria y mantenimiento (US-12, US-13, US-18 y US-21) y la solicitud de información comercial (US-36).
+
+Link:https://trello.com/invite/b/6aa9c4fdfc659047df591de0/ATTI907effe44c9315a41519954d192d71f48A54EF45/molinex
+
+![Sprint Backlog 3.png](assets/Images%20Chapter%205/Sprint%20Backlog%203.png)
+
+Las filas con Story Id N/A son tareas transversales del Sprint que no dependen de una User Story en particular.
+
 | Story Id | Story Title | Task Id | Task Title | Task Description | Estimation (Hours) | Assigned To | Status |
 |:--|:--|:--|:--|:--|--:|:--|:--|
 | TS-01 | Gestionar recursos de producción mediante API | T-S3-PROD-01 | Implementar persistencia productiva con Entity Framework Core | Implementar recepción, lote y registro productivo respetando referencias, código único, peso válido y vínculo estable con el lote; retomar los modelos iniciados con mock. | 8 | Gallegos De La Cruz, Giovanni Marcelo | Done |
@@ -2815,25 +2824,22 @@ Los aspectos del Sprint 3 son los Web Services (producción y calidad; mantenimi
 | US-02 | Iniciar sesión | T-S3-U02-02 | Integrar caso de uso de autenticación | Coordinar validación de credenciales, estado de cuenta y generación de sesión mediante el servicio de aplicación y sus contratos. | 6 | Rivera Rupay, Fabricio Jose | Done |
 | US-02 | Iniciar sesión | T-S3-U02-03 | Conectar vista y estado de sesión | Integrar inicio de sesión en Vue, proteger rutas y mantener únicamente los datos de sesión necesarios; no persistir la contraseña. | 4 | Jimenez Saavedra, Antony Alexander | Done |
 | US-02 | Iniciar sesión | T-S3-U02-04 | Verificar autenticación y autorización | Comprobar acceso válido, datos incompletos, credenciales inválidas, ausencia de token y falta de permisos según el contrato. | 4 | Huerta Cardenas, Brayan Benjamin | Done |
-| — | Trabajo transversal AV2 | T-S3-BASE-01 | Configurar proyecto backend y base de datos | Configurar C#, ASP.NET Core, Entity Framework Core, entornos y estructura por bounded contexts; confirmar el motor de base de datos y documentar las versiones realmente utilizadas. | 6 | Rivera Rupay, Fabricio Jose | Done |
-| — | Trabajo transversal AV2 | T-S3-BASE-02 | Alinear esquema y reglas de dominio | Revisar diagramas, SQL y entidades; resolver diferencias de campos, referencias y fórmulas antes de validar la primera API. | 6 | Rivera Rupay, Fabricio Jose | Done |
-| — | Trabajo transversal AV2 | T-S3-QA-01 | Trazar escenarios, tareas y evidencias | Relacionar las historias y los escenarios del alcance confirmado con pruebas o revisiones; resolver la inclusión de US-02 y declarar explícitamente las dependencias IAM diferidas. | 4 | Todo el equipo | Done |
-| — | Trabajo transversal AV2 | T-S3-QA-02 | Comprobar integración y corregir defectos | Ejecutar verificaciones apropiadas de dominio, API y flujos Vue 3 del alcance; comprobar inglés/español, accesibilidad, persistencia y errores; documentar resultados reales. | 6 | Todo el equipo | Done |
-| — | Documentación transversal de servicios | T-S3-DOC-01 | Publicar Swagger/OpenAPI del alcance | Documentar los contratos de TS-01, TS-02 y TS-03: rutas, verbos, parámetros, recursos y errores; publicar OpenAPI y registrar repositorio y commits. | 4 | Gallegos De La Cruz, Giovanni Marcelo | Done |
-| — | Trabajo transversal AV2 | T-S3-LP-01 | Actualizar Landing Page y CTA | Revalidar contenido, idiomas y visualización móvil; conectar CTA por segmento con las vistas entregadas, sin afirmar disponibilidad de funciones pendientes. | 6 | Huerta Cardenas, Brayan Benjamin | Done |
-| — | Trabajo transversal AV2 | T-S3-LP-02 | Incrustar videos de producto y equipo | Incluir About-the-Product y About-the-Team publicados y comprobar su reproducción desde la Landing Page. | 4 | Huerta Cardenas, Brayan Benjamin | Done |
-| — | Trabajo transversal AV2 | T-S3-DEP-01 | Desplegar primera API propia y base de datos | Publicar backend real y persistencia, verificar recuperación de registros y documentación accesible; conservar evidencia de configuración y despliegue. | 6 | Rivera Rupay, Fabricio Jose | Done |
-| — | Trabajo transversal AV2 | T-S3-DEP-02 | Desplegar nueva Web Application | Publicar la Web Application Vue 3 con la URL real de servicios para el alcance y verificar navegación, recarga de rutas e integración. | 4 | Rivera Rupay, Fabricio Jose | Done |
-| — | Trabajo transversal AV2 | T-S3-DEP-03 | Desplegar nueva Landing Page | Publicar cambios AV2 y verificar CTA, formulario, idiomas y videos. | 4 | Huerta Cardenas, Brayan Benjamin | Done |
-| — | Trabajo transversal AV2 | T-S3-VAL-01 | Diseñar validaciones por segmento | Definir tareas, user flows, preguntas y registro de resultados para gerentes, técnicos y operarios usando funciones disponibles. | 4 | Huerta Cardenas, Brayan Benjamin | Done |
-| — | Trabajo transversal AV2 | T-S3-VAL-02 | Realizar entrevistas de validación | Realizar y registrar de 3 a 5 sesiones por cada uno de los tres segmentos; consolidar evidencia, datos, tiempos, capturas y resúmenes reales. | 8 | Todo el equipo | Done |
-| — | Trabajo transversal AV2 | T-S3-VAL-03 | Evaluar heurísticas y registrar mejoras | Aplicar Anexo D con usabilidad, diseño inclusivo y arquitectura de información; registrar severidad 1–4, captura, recomendación y correcciones reales. | 4 | Huerta Cardenas, Brayan Benjamin | Done |
-| — | Trabajo transversal AV2 | T-S3-VID-01 | Publicar About-the-Product | Producir MP4 de 1–3 minutos con escenas del producto y una opinión por segmento, al menos una positiva de validación; publicar en Stream y YouTube. | 4 | Todo el equipo | Done |
-| — | Trabajo transversal AV2 | T-S3-VID-02 | Publicar About-the-Team | Registrar sesiones reales, narración y testimonios de los cinco miembros sobre actividades, outcomes y competencias; publicar en Stream y YouTube. | 4 | Todo el equipo | Done |
-| — | Trabajo transversal AV2 | T-S3-REP-01 | Consolidar evidencias y documentación AV2 | Actualizar informe, registro de versiones, colaboración, Student Outcome, conclusiones, bibliografía, anexos y materiales de exposición. | 6 | Todo el equipo | Done |![Sprint Backlog 3.png](assets/Images%20Chapter%205/Sprint%20Backlog%203.png)
-
-
-Link:https://trello.com/invite/b/6aa9c4fdfc659047df591de0/ATTI907effe44c9315a41519954d192d71f48A54EF45/molinex
+| N/A | Trabajo transversal AV2 | T-S3-BASE-01 | Configurar proyecto backend y base de datos | Configurar C#, ASP.NET Core, Entity Framework Core, entornos y estructura por bounded contexts; confirmar el motor de base de datos y documentar las versiones realmente utilizadas. | 6 | Rivera Rupay, Fabricio Jose | Done |
+| N/A | Trabajo transversal AV2 | T-S3-BASE-02 | Alinear esquema y reglas de dominio | Revisar diagramas, SQL y entidades; resolver diferencias de campos, referencias y fórmulas antes de validar la primera API. | 6 | Rivera Rupay, Fabricio Jose | Done |
+| N/A | Trabajo transversal AV2 | T-S3-QA-01 | Trazar escenarios, tareas y evidencias | Relacionar las historias y los escenarios del alcance confirmado con pruebas o revisiones; resolver la inclusión de US-02 y declarar explícitamente las dependencias IAM diferidas. | 4 | Todo el equipo | Done |
+| N/A | Trabajo transversal AV2 | T-S3-QA-02 | Comprobar integración y corregir defectos | Ejecutar verificaciones apropiadas de dominio, API y flujos Vue 3 del alcance; comprobar inglés/español, accesibilidad, persistencia y errores; documentar resultados reales. | 6 | Todo el equipo | Done |
+| N/A | Documentación transversal de servicios | T-S3-DOC-01 | Publicar Swagger/OpenAPI del alcance | Documentar los contratos de TS-01, TS-02 y TS-03: rutas, verbos, parámetros, recursos y errores; publicar OpenAPI y registrar repositorio y commits. | 4 | Gallegos De La Cruz, Giovanni Marcelo | Done |
+| N/A | Trabajo transversal AV2 | T-S3-LP-01 | Actualizar Landing Page y CTA | Revalidar contenido, idiomas y visualización móvil; conectar CTA por segmento con las vistas entregadas, sin afirmar disponibilidad de funciones pendientes. | 6 | Huerta Cardenas, Brayan Benjamin | Done |
+| N/A | Trabajo transversal AV2 | T-S3-LP-02 | Incrustar videos de producto y equipo | Incluir About-the-Product y About-the-Team publicados y comprobar su reproducción desde la Landing Page. | 4 | Huerta Cardenas, Brayan Benjamin | Done |
+| N/A | Trabajo transversal AV2 | T-S3-DEP-01 | Desplegar primera API propia y base de datos | Publicar backend real y persistencia, verificar recuperación de registros y documentación accesible; conservar evidencia de configuración y despliegue. | 6 | Rivera Rupay, Fabricio Jose | Done |
+| N/A | Trabajo transversal AV2 | T-S3-DEP-02 | Desplegar nueva Web Application | Publicar la Web Application Vue 3 con la URL real de servicios para el alcance y verificar navegación, recarga de rutas e integración. | 4 | Rivera Rupay, Fabricio Jose | Done |
+| N/A | Trabajo transversal AV2 | T-S3-DEP-03 | Desplegar nueva Landing Page | Publicar cambios AV2 y verificar CTA, formulario, idiomas y videos. | 4 | Huerta Cardenas, Brayan Benjamin | Done |
+| N/A | Trabajo transversal AV2 | T-S3-VAL-01 | Diseñar validaciones por segmento | Definir tareas, user flows, preguntas y registro de resultados para gerentes, técnicos y operarios usando funciones disponibles. | 4 | Huerta Cardenas, Brayan Benjamin | Done |
+| N/A | Trabajo transversal AV2 | T-S3-VAL-02 | Realizar entrevistas de validación | Realizar y registrar de 3 a 5 sesiones por cada uno de los tres segmentos; consolidar evidencia, datos, tiempos, capturas y resúmenes reales. | 8 | Todo el equipo | Done |
+| N/A | Trabajo transversal AV2 | T-S3-VAL-03 | Evaluar heurísticas y registrar mejoras | Aplicar Anexo D con usabilidad, diseño inclusivo y arquitectura de información; registrar severidad 1–4, captura, recomendación y correcciones reales. | 4 | Huerta Cardenas, Brayan Benjamin | Done |
+| N/A | Trabajo transversal AV2 | T-S3-VID-01 | Publicar About-the-Product | Producir MP4 de 1–3 minutos con escenas del producto y una opinión por segmento, al menos una positiva de validación; publicar en Stream y YouTube. | 4 | Todo el equipo | Done |
+| N/A | Trabajo transversal AV2 | T-S3-VID-02 | Publicar About-the-Team | Registrar sesiones reales, narración y testimonios de los cinco miembros sobre actividades, outcomes y competencias; publicar en Stream y YouTube. | 4 | Todo el equipo | Done |
+| N/A | Trabajo transversal AV2 | T-S3-REP-01 | Consolidar evidencias y documentación AV2 | Actualizar informe, registro de versiones, colaboración, Student Outcome, conclusiones, bibliografía, anexos y materiales de exposición. | 6 | Todo el equipo | Done |
 
 ### 5.2.3.4.Development Evidence for Sprint Review.
 
@@ -3011,6 +3017,15 @@ La siguiente matriz muestra la distribución de responsabilidades para el Sprint
 Brayan lidera el acceso y la gestión de permisos, así como la consulta de variables operativas y alertas. Antony lidera el registro de maquinaria y el seguimiento de mantenimientos. Luisa lidera el resumen operativo, los reportes y las tendencias, y colabora en las solicitudes comerciales. Fabricio lidera la consulta y comparación de planes y coordina la integración, el despliegue y el cierre de la entrega. En la matriz, **—** indica que no se propone una participación directa en ese aspecto.
 
 ### 5.2.4.3. Sprint Backlog 4
+
+El Sprint 4 busca que administradores y técnicos supervisen la producción y den seguimiento al mantenimiento, y que los visitantes identifiquen el plan de Molinex que se ajusta a sus necesidades. El backlog integra el acceso y los perfiles (US-01 a US-04), la maquinaria y su mantenimiento (US-17 a US-21), las variables operativas, anomalías y alertas (US-22 a US-24), los reportes y tendencias (US-27, US-28 y US-30) y la consulta, comparación y solicitud de planes comerciales (US-33, US-34 y US-36).
+
+Link:https://trello.com/invite/b/6aa9c4fdfc659047df591de0/ATTI907effe44c9315a41519954d192d71f48A54EF45/molinex
+
+![Sprint Backlog 4.png](assets/Images%20Chapter%205/Sprint%204/Sprint%20Backlog%204.png)
+
+Las filas con Story Id N/A son tareas transversales del Sprint que no dependen de una User Story en particular.
+
   | Story Id | Story Title | Task Id | Task Title | Task Description | Estimation (Hours) | Assigned To | Status |
   |:--|:--|:--|:--|:--|--:|:--|:--|
   | US-01 | Registrar usuario | T-S4-01-01 | Integrar contrato de registro y validación de cuenta y molino | Contexto: Identity and Access Management. Integrar contrato de registro y validación de cuenta y molino. Separar las responsabilidades de dominio, aplicación, infraestructura y presentación según corresponda; conservar trazabilidad del resultado. | 6 | Gallegos De La Cruz, Giovanni Marcelo | Done |
@@ -3049,16 +3064,10 @@ Brayan lidera el acceso y la gestión de permisos, así como la consulta de vari
   | US-34 | Comparar planes de suscripción | T-S4-34-02 | Incorporar traducciones y pruebas de comparación y respuestas antiguas | Contexto: Commercial Engagement. Incorporar traducciones y pruebas de comparación y respuestas antiguas. Separar las responsabilidades de dominio, aplicación, infraestructura y presentación según corresponda; conservar trazabilidad del resultado. | 4 | Jimenez Saavedra, Antony Alexander | Done |
   | US-36 | Solicitar información comercial | T-S4-36-01 | Integrar validación y envío controlado de consultas comerciales | Contexto: Commercial Engagement. Integrar validación y envío controlado de consultas comerciales. Separar las responsabilidades de dominio, aplicación, infraestructura y presentación según corresponda; conservar trazabilidad del resultado. | 6 | Casalino Berrocal, Luisa Nhiriel | Done |
   | US-36 | Solicitar información comercial | T-S4-36-02 | Incorporar pruebas de respuestas incompletas y recuperación de fallos | Contexto: Commercial Engagement. Incorporar pruebas de respuestas incompletas y recuperación de fallos. Separar las responsabilidades de dominio, aplicación, infraestructura y presentación según corresponda; conservar trazabilidad del resultado. | 4 | Gallegos De La Cruz, Giovanni Marcelo | Done |
-  | — | Integración y cierre de entrega final | T-S4-INT-01 | Integrar runtime de API real, navegación por rol y manejo compartido de errores | Contexto: Trabajo transversal de integración, validación y documentación. Integrar runtime de API real, navegación por rol y manejo compartido de errores. Separar las responsabilidades de dominio, aplicación, infraestructura y presentación según corresponda; conservar trazabilidad del resultado. | 8 | Rivera Rupay, Fabricio Jose | Done |
-  | — | Integración y cierre de entrega final | T-S4-QA-01 | Consolidar resultados de pruebas automatizadas y guías de aceptación existentes | Contexto: Trabajo transversal de integración, validación y documentación. Consolidar resultados de pruebas automatizadas y guías de aceptación existentes. Separar las responsabilidades de dominio, aplicación, infraestructura y presentación según corresponda; conservar trazabilidad del resultado. | 6 | Huerta Cardenas, Brayan Benjamin | Done |
-  | — | Integración y cierre de entrega final | T-S4-DEP-01 | Preparar versionado y registrar los despliegues de Web Application y REST API | Contexto: Trabajo transversal de integración, validación y documentación. Preparar versionado y registrar los despliegues de Web Application y REST API. Separar las responsabilidades de dominio, aplicación, infraestructura y presentación según corresponda; conservar trazabilidad del resultado. | 4 | Rivera Rupay, Fabricio Jose | Done |
-  | — | Integración y cierre de entrega final | T-S4-DOC-01 | Consolidar el informe de cierre con capturas, trazabilidad y enlaces del Sprint 4 | Contexto: Trabajo transversal de integración, validación y documentación. Consolidar el informe de cierre con capturas, trazabilidad y enlaces del Sprint 4. Separar las responsabilidades de dominio, aplicación, infraestructura y presentación según corresponda; conservar trazabilidad del resultado. | 6 | Gallegos De La Cruz, Giovanni Marcelo | Done |
-
-
-Link:https://trello.com/invite/b/6aa9c4fdfc659047df591de0/ATTI907effe44c9315a41519954d192d71f48A54EF45/molinex
-
-![Sprint Backlog 4.png](assets/Images%20Chapter%205/Sprint%204/Sprint%20Backlog%204.png)
-
+  | N/A | Integración y cierre de entrega final | T-S4-INT-01 | Integrar runtime de API real, navegación por rol y manejo compartido de errores | Contexto: Trabajo transversal de integración, validación y documentación. Integrar runtime de API real, navegación por rol y manejo compartido de errores. Separar las responsabilidades de dominio, aplicación, infraestructura y presentación según corresponda; conservar trazabilidad del resultado. | 8 | Rivera Rupay, Fabricio Jose | Done |
+  | N/A | Integración y cierre de entrega final | T-S4-QA-01 | Consolidar resultados de pruebas automatizadas y guías de aceptación existentes | Contexto: Trabajo transversal de integración, validación y documentación. Consolidar resultados de pruebas automatizadas y guías de aceptación existentes. Separar las responsabilidades de dominio, aplicación, infraestructura y presentación según corresponda; conservar trazabilidad del resultado. | 6 | Huerta Cardenas, Brayan Benjamin | Done |
+  | N/A | Integración y cierre de entrega final | T-S4-DEP-01 | Preparar versionado y registrar los despliegues de Web Application y REST API | Contexto: Trabajo transversal de integración, validación y documentación. Preparar versionado y registrar los despliegues de Web Application y REST API. Separar las responsabilidades de dominio, aplicación, infraestructura y presentación según corresponda; conservar trazabilidad del resultado. | 4 | Rivera Rupay, Fabricio Jose | Done |
+  | N/A | Integración y cierre de entrega final | T-S4-DOC-01 | Consolidar el informe de cierre con capturas, trazabilidad y enlaces del Sprint 4 | Contexto: Trabajo transversal de integración, validación y documentación. Consolidar el informe de cierre con capturas, trazabilidad y enlaces del Sprint 4. Separar las responsabilidades de dominio, aplicación, infraestructura y presentación según corresponda; conservar trazabilidad del resultado. | 6 | Gallegos De La Cruz, Giovanni Marcelo | Done |
 
 ### 5.2.4.4. Development Evidence for Sprint Review
 
