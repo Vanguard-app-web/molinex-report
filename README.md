@@ -2383,7 +2383,7 @@ A continuación se presenta el cuadro resumen del Sprint Planning Meeting, con e
 | Sprint # | Sprint 1 |
 |:--|:--|
 | **Sprint Planning Background** | |
-| Date | 26-09-2026 |
+| Date | 2026-09-26 |
 | Time | 7:00 PM |
 | Location | Virtual (videollamada del equipo por Google Meet) |
 | Prepared By | Gallegos De La Cruz, Giovanni Marcelo |
@@ -2547,17 +2547,17 @@ A continuación se presenta el cuadro resumen del Sprint Planning Meeting, con e
 | Sprint # | Sprint 2 |
 |:--|:--|
 | **Sprint Planning Background** | |
-| **Date** | 26-10-03 |
-| **Time** | 7:00 PM |
-| **Location** | virtual (videollamada del equipo por Discord) |
-| **Prepared By** | Gallegos De La Cruz, Giovanni Marcelo |
-| **Attendees (to planning meeting)** | Gallegos De La Cruz, Giovanni Marcelo / Casalino Berrocal, Luisa Nhiriel / Huerta Cardenas, Brayan Benjamin / Jimenez Saavedra, Antony Alexander / Rivera Rupay, Fabricio Jose |
-| **Sprint 1 Review Summary** | Se revisó la primera versión de la Landing Page de Molinex, incluyendo la propuesta de valor, funcionalidades, beneficios y planes de suscripción Básico, Profesional y Empresarial. Las historias de gestión de acceso y usuarios no alcanzaron el estado Done. |
-| **Sprint 1 Retrospective Summary** | El equipo identificó como aspectos positivos la distribución de actividades y la coordinación para desarrollar las funcionalidades iniciales. Como oportunidad de mejora, se estableció fortalecer la coordinación entre los integrantes y precisar los criterios de aceptación antes de iniciar el desarrollo de cada historia de usuario. |
+| Date | 2026-10-03 |
+| Time | 7:00 PM |
+| Location | virtual (videollamada del equipo por Discord) |
+| Prepared By | Gallegos De La Cruz, Giovanni Marcelo |
+| Attendees (to planning meeting) | Gallegos De La Cruz, Giovanni Marcelo / Casalino Berrocal, Luisa Nhiriel / Huerta Cardenas, Brayan Benjamin / Jimenez Saavedra, Antony Alexander / Rivera Rupay, Fabricio Jose |
+| Sprint 1 Review Summary | Se revisó la primera versión de la Landing Page de Molinex, incluyendo la propuesta de valor, funcionalidades, beneficios y planes de suscripción Básico, Profesional y Empresarial. Las historias de gestión de acceso y usuarios no alcanzaron el estado Done. |
+| Sprint 1 Retrospective Summary | El equipo identificó como aspectos positivos la distribución de actividades y la coordinación para desarrollar las funcionalidades iniciales. Como oportunidad de mejora, se estableció fortalecer la coordinación entre los integrantes y precisar los criterios de aceptación antes de iniciar el desarrollo de cada historia de usuario. |
 | **Sprint Goal & User Stories** | |
-| **Sprint 2 Goal** | **Nuestro enfoque está en habilitar la gestión operativa inicial de la información de los molinos arroceros en Molinex. Consideramos que esto proporciona una forma estructurada para que el personal del molino registre y gestione la información necesaria para las actividades de producción y mantenimiento. Esto se confirmará cuando los usuarios puedan registrar la recepción y los lotes de materia prima, la maquinaria, la información de producción y calidad, la merma y los registros de mantenimiento preventivo y correctivo.** |
-| **Sprint 2 Velocity** | **23 Story Points.** Se establece una capacidad de 23 Story Points considerando la experiencia obtenida durante el Sprint 1 y la capacidad de trabajo del equipo de 5 integrantes. |
-| **Sum of Story Points** | **23 Story Points (US-05, US-06, US-07, US-11, US-14, US-17, US-19 y US-20)** |
+| Sprint 2 Goal | Nuestro enfoque está en habilitar la gestión operativa inicial de la información de los molinos arroceros en Molinex. Consideramos que esto proporciona una forma estructurada para que el personal del molino registre y gestione la información necesaria para las actividades de producción y mantenimiento. Esto se confirmará cuando los usuarios puedan registrar la recepción y los lotes de materia prima, la maquinaria, la información de producción y calidad, la merma y los registros de mantenimiento preventivo y correctivo. |
+| Sprint 2 Velocity | **23 Story Points.** Se establece una capacidad de 23 Story Points considerando la experiencia obtenida durante el Sprint 1 y la capacidad de trabajo del equipo de 5 integrantes. |
+| Sum of Story Points | 23 Story Points (US-05, US-06, US-07, US-11, US-14, US-17, US-19 y US-20) |
 
 #### 5.2.2.2 Aspect Leaders and Collaborators
 
@@ -2751,18 +2751,18 @@ A continuación se presenta el cuadro resumen del Sprint Planning Meeting, con e
 
 | Sprint # | Sprint 3 |
 |:--|:--|
-| *Sprint Planning Background* | |
-| *Date* | 2026-11-01 |
-| *Time* | 07:00 PM |
-| *Location* | virtual (videollamada del equipo por Discord)  |
-| *Prepared By* | Gallegos De La Cruz, Giovanni Marcelo |
-| *Attendees (to planning meeting)* | Gallegos De La Cruz, Giovanni Marcelo / Casalino Berrocal, Luisa Nhiriel / Huerta Cardenas, Brayan Benjamin / Jimenez Saavedra, Antony Alexander / Rivera Rupay, Fabricio Jose |
-| *Sprint 2 Review Summary* | Se revisó la Web Application desplegada en Azure Static Web Apps con los módulos de producción, calidad, merma, maquinaria y mantenimiento, integrados con una API simulada (JSON Server). Quedaron pendientes la RESTful API definitiva, la base de datos productiva, la documentación Swagger/OpenAPI, las historias de gestión de acceso (US-01 a US-04) y la persistencia de las solicitudes comerciales (US-36). |
-| *Sprint 2 Retrospective Summary* |  Durante el Sprint 2, el equipo integró 9 Pull Requests en la rama develop, aplicando GitFlow y Conventional Commits. Se destacó el trabajo colaborativo, pero también se identificó la necesidad de mejorar la coordinación y el seguimiento de tareas. Para el siguiente sprint, se acordó fortalecer la comunicación y planificar mejor las actividades. |
-| *Sprint Goal & User Stories* | |
-| *Sprint 3 Goal* |    Nuestro enfoque es que los administradores y supervisores de los molinos arroceros puedan consultar en Molinex el rendimiento de la producción, la composición del arroz, el estado de la maquinaria y el historial de mantenimiento, y que los clientes puedan registrar sus solicitudes comerciales.Creemos que esto ayudará a los administradores y supervisores a tomar decisiones operativas con información reunida en un solo lugar y facilitará a los clientes el registro de sus solicitudes comerciales.Esto se confirmará cuando, al cierre del Sprint 3, un administrador y un supervisor puedan iniciar sesión y realizar las cuatro consultas, y un cliente pueda registrar una solicitud comercial en Molinex.      |
-| *Sprint 3 Velocity* | *24 Story Points.* Se establece una capacidad de 24 Story Points considerando la experiencia de los Sprints 1 y 2 (20 y 23 Story Points) y la capacidad de trabajo del equipo de 5 integrantes. |
-| *Sum of Story Points* | 24 Story Points (TS-01, TS-02, TS-03, US-02, US-12, US-13, US-18, US-21 y US-36) |
+| **Sprint Planning Background** | |
+| Date | 2026-11-01 |
+| Time | 07:00 PM |
+| Location | virtual (videollamada del equipo por Discord)  |
+| Prepared By | Gallegos De La Cruz, Giovanni Marcelo |
+| Attendees (to planning meeting) | Gallegos De La Cruz, Giovanni Marcelo / Casalino Berrocal, Luisa Nhiriel / Huerta Cardenas, Brayan Benjamin / Jimenez Saavedra, Antony Alexander / Rivera Rupay, Fabricio Jose |
+| Sprint 2 Review Summary | Se revisó la Web Application desplegada en Azure Static Web Apps con los módulos de producción, calidad, merma, maquinaria y mantenimiento, integrados con una API simulada (JSON Server). Quedaron pendientes la RESTful API definitiva, la base de datos productiva, la documentación Swagger/OpenAPI, las historias de gestión de acceso (US-01 a US-04) y la persistencia de las solicitudes comerciales (US-36). |
+| Sprint 2 Retrospective Summary |  Durante el Sprint 2, el equipo integró 9 Pull Requests en la rama develop, aplicando GitFlow y Conventional Commits. Se destacó el trabajo colaborativo, pero también se identificó la necesidad de mejorar la coordinación y el seguimiento de tareas. Para el siguiente sprint, se acordó fortalecer la comunicación y planificar mejor las actividades. |
+| **Sprint Goal & User Stories** | |
+| Sprint 3 Goal |    Nuestro enfoque es que los administradores y supervisores de los molinos arroceros puedan consultar en Molinex el rendimiento de la producción, la composición del arroz, el estado de la maquinaria y el historial de mantenimiento, y que los clientes puedan registrar sus solicitudes comerciales. Creemos que esto ayudará a los administradores y supervisores a tomar decisiones operativas con información reunida en un solo lugar y facilitará a los clientes el registro de sus solicitudes comerciales. Esto se confirmará cuando, al cierre del Sprint 3, un administrador y un supervisor puedan iniciar sesión y realizar las cuatro consultas, y un cliente pueda registrar una solicitud comercial en Molinex.      |
+| Sprint 3 Velocity | *24 Story Points.* Se establece una capacidad de 24 Story Points considerando la experiencia de los Sprints 1 y 2 (20 y 23 Story Points) y la capacidad de trabajo del equipo de 5 integrantes. |
+| Sum of Story Points | 24 Story Points (TS-01, TS-02, TS-03, US-02, US-12, US-13, US-18, US-21 y US-36) |
 
 ### 5.2.3.2. Aspect Leaders and Collaborators.
 Los aspectos del Sprint 3 son los Web Services (producción y calidad; mantenimiento y acceso), la integración de la Web Application, la Landing Page con los videos, y la base de datos con el despliegue.
@@ -2984,17 +2984,17 @@ En el Sprint 4, el equipo Vanguard priorizará el seguimiento de la producción 
 | Sprint # | Sprint 4 |
 |:--|:--|
 | **Sprint Planning Background** | |
-| **Date** | 2026-11-15  |
-| **Time** | 07:00 PM |
-| **Location** | Videollamada por Discord  |
-| **Prepared By** | Huerta Cardenas, Brayan Benjamin |
-| **Attendees (to planning meeting)** | Casalino Berrocal, Luisa Nhiriel / Huerta Cardenas, Brayan Benjamin / Jimenez Saavedra, Antony Alexander / Rivera Rupay, Fabricio Jose |
-| **Sprint 3 Review Summary** | Se publicó la primera versión de los servicios de Molinex, con operaciones de producción, calidad, maquinaria y mantenimiento. Quedó pendiente verificar el inicio de sesión y el envío de solicitudes comerciales desde la aplicación web. |
-| **Sprint 3 Retrospective Summary** | Como mejora propuesta, el equipo revisará los criterios de aceptación antes de iniciar cada historia y validará los recorridos completos de usuario antes de la revisión del sprint. |
+| Date | 2026-11-15  |
+| Time | 07:00 PM |
+| Location | Videollamada por Discord  |
+| Prepared By | Huerta Cardenas, Brayan Benjamin |
+| Attendees (to planning meeting) | Casalino Berrocal, Luisa Nhiriel / Huerta Cardenas, Brayan Benjamin / Jimenez Saavedra, Antony Alexander / Rivera Rupay, Fabricio Jose |
+| Sprint 3 Review Summary | Se publicó la primera versión de los servicios de Molinex, con operaciones de producción, calidad, maquinaria y mantenimiento. Quedó pendiente verificar el inicio de sesión y el envío de solicitudes comerciales desde la aplicación web. |
+| Sprint 3 Retrospective Summary | Como mejora propuesta, el equipo revisará los criterios de aceptación antes de iniciar cada historia y validará los recorridos completos de usuario antes de la revisión del sprint. |
 | **Sprint Goal & User Stories** | |
-| **Sprint 4 Goal** | **Nuestro enfoque es** que los administradores y técnicos de molinos arroceros puedan supervisar la producción y dar seguimiento al mantenimiento, y que los visitantes puedan identificar un plan de Molinex acorde con sus necesidades. <br><br> **Creemos que esto aporta** a los administradores una visión más clara del rendimiento del molino, a los técnicos información para priorizar intervenciones y a los visitantes criterios para elegir un plan y solicitar asesoría. <br><br> **Esto se confirmará cuando**, al cierre del Sprint 4, se completen **tres de tres recorridos**: (1) un administrador revisa el rendimiento del molino y genera un reporte de producción, (2) un técnico identifica una alerta de maquinaria, registra una intervención y la consulta en el historial, y (3) un visitante compara los planes y recibe la confirmación de su solicitud de información comercial. |
-| **Sprint 4 Velocity** | **19 Story Points estimados.** La estimación ajusta la capacidad planificada del Sprint 3, de 24 puntos para cinco integrantes, a un equipo de cuatro. |
-| **Sum of Story Points** | **59 Story Points** para las 18 historias registradas en el Sprint Backlog 4, según el Product Backlog (US-01, US-02, US-03, US-04, US-17, US-18, US-19, US-20, US-21, US-22, US-23, US-24, US-27, US-28, US-30, US-33, US-34 y US-36). El alcance registrado supera en 40 puntos la capacidad estimada. |
+| Sprint 4 Goal | **Nuestro enfoque es** que los administradores y técnicos de molinos arroceros puedan supervisar la producción y dar seguimiento al mantenimiento, y que los visitantes puedan identificar un plan de Molinex acorde con sus necesidades. <br><br> **Creemos que esto aporta** a los administradores una visión más clara del rendimiento del molino, a los técnicos información para priorizar intervenciones y a los visitantes criterios para elegir un plan y solicitar asesoría. <br><br> **Esto se confirmará cuando**, al cierre del Sprint 4, se completen **tres de tres recorridos**: (1) un administrador revisa el rendimiento del molino y genera un reporte de producción, (2) un técnico identifica una alerta de maquinaria, registra una intervención y la consulta en el historial, y (3) un visitante compara los planes y recibe la confirmación de su solicitud de información comercial. |
+| Sprint 4 Velocity | **19 Story Points estimados.** La estimación ajusta la capacidad planificada del Sprint 3, de 24 puntos para cinco integrantes, a un equipo de cuatro. |
+| Sum of Story Points | **59 Story Points** para las 18 historias registradas en el Sprint Backlog 4, según el Product Backlog (US-01, US-02, US-03, US-04, US-17, US-18, US-19, US-20, US-21, US-22, US-23, US-24, US-27, US-28, US-30, US-33, US-34 y US-36). El alcance registrado supera en 40 puntos la capacidad estimada. |
 
 
 ### 5.2.4.2. Aspect Leaders and Collaborators 
