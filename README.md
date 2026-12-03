@@ -519,31 +519,117 @@ En conjunto, estos segmentos permitirán que Molinex atienda las necesidades de 
 
 ### 2.1.1 Análisis competitivo
 
-**Competitive Analysis Landscape**
-
 El análisis competitivo permite identificar las empresas, plataformas y alternativas que atienden necesidades relacionadas con la gestión de operaciones, producción, mantenimiento, trazabilidad y digitalización de empresas agroindustriales en el mercado peruano.
 
 En el caso de Molinex, este análisis permite conocer qué soluciones ofrecen actualmente funcionalidades similares, reconocer sus fortalezas y limitaciones, y determinar oportunidades de diferenciación.
 
-| Perfil | Molinex (Vanguard) | Nisira | TGI Perú | IBAO |
-|:--|:--|:--|:--|:--|
-| Overview | Startup peruana que desarrolla una plataforma SaaS para la gestión operativa y el análisis inteligente de información en molinos de arroz. Integra datos de materia prima, lotes, producción, calidad y mantenimiento. | Empresa de tecnología que ofrece soluciones ERP para la gestión empresarial y agroindustrial. Su plataforma permite integrar procesos productivos, administrativos, logísticos y de trazabilidad. | Empresa peruana que desarrolla software industrial y soluciones tecnológicas a medida para monitorear y optimizar procesos productivos. | Empresa peruana que desarrolla soluciones tecnológicas para el sector agroindustrial, incluyendo software, IoT, monitoreo y trazabilidad. |
-| Ventaja competitiva | Especialización en molinos de arroz, integración de distintas áreas operativas, análisis de indicadores, alertas y recomendaciones inteligentes, y planes de suscripción diferenciados. | Integración de diferentes áreas de la empresa mediante una solución ERP, con funcionalidades orientadas a la gestión agroindustrial, producción, trazabilidad y control de operaciones. | Capacidad de desarrollar soluciones industriales personalizadas e integrar indicadores de producción, mantenimiento y operación. | Experiencia en digitalización agroindustrial, monitoreo de variables y uso de tecnologías IoT. |
-| ¿Qué valor ofrece a los clientes? | Centraliza información, facilita el control de producción y calidad, permite analizar rendimiento y merma, ayuda a detectar anomalías y facilita la toma de decisiones. | Permite centralizar y controlar los procesos empresariales y agroindustriales, mejorar la trazabilidad, organizar la producción y disponer de información integrada para la toma de decisiones. | Permite monitorear procesos industriales, controlar indicadores y mejorar la eficiencia de las operaciones. | Permite digitalizar procesos agroindustriales, monitorear variables y centralizar información operativa. |
-| Mercado objetivo | Molinos de arroz pequeños, medianos y grandes en Perú. Sus usuarios principales son gerentes, administradores, técnicos de mantenimiento y responsables de producción. | Empresas agroindustriales y organizaciones que necesitan gestionar procesos productivos, administrativos, logísticos, comerciales y de trazabilidad. | Empresas industriales y organizaciones que necesitan soluciones de producción, mantenimiento, trazabilidad y gestión de recursos. | Empresas agroindustriales que buscan digitalizar procesos, monitorear variables y gestionar información operativa. |
-| Estrategias de marketing | Marketing digital, demostraciones del producto, contacto directo con molinos, alianzas con empresas agroindustriales y ofrecimiento de planes de suscripción. | Presentación de sus soluciones ERP mediante su página web, demostraciones comerciales, contacto directo, asesoría e implementación personalizada. | Promoción de servicios mediante su página web, presentación de casos o soluciones y contacto comercial para proyectos personalizados. | Promoción de soluciones tecnológicas mediante su página web, presentación de servicios y contacto con empresas agroindustriales. |
-| Productos y servicios | Plataforma SaaS para gestión de lotes, producción, calidad, rendimiento, merma, mantenimiento, alertas y recomendaciones inteligentes. | Soluciones ERP para la gestión empresarial y agroindustrial, incluyendo producción, trazabilidad, inventarios, logística, calidad, procesos administrativos y aplicaciones móviles. | Software industrial, dashboards, indicadores de producción, OEE, planificación de fabricación, trazabilidad y gestión de recursos. | Software como servicio, soluciones IoT, monitoreo de temperatura y humedad, trazabilidad, centralización de información e integración mediante API. |
-| Precios y costos | Tres planes de suscripción: Básico, Profesional y Empresarial. El precio dependerá del tamaño del molino y de las funcionalidades contratadas. | No se identifica una tarifa pública general. El costo dependería de los módulos, usuarios, implementación, personalización y soporte contratado. | El precio normalmente depende del alcance, nivel de personalización, implementación e integración requerida. | El costo puede variar según el tipo de solución, dispositivos, sensores, implementación e integraciones necesarias. |
-| Canales de distribución (Web y/o Móvil) | Plataforma web SaaS accesible desde computadoras, tablets y dispositivos móviles mediante navegador. | Plataforma ERP y aplicaciones móviles para la consulta, registro y gestión de información empresarial y operativa. | Soluciones digitales implementadas de acuerdo con las necesidades del cliente. | Plataformas digitales, soluciones web, dispositivos IoT e integraciones tecnológicas. |
+<table>
+<thead>
+<tr><th colspan="6" align="left">Competitive Analysis Landscape</th></tr>
+</thead>
+<tbody>
+<tr>
+<td colspan="2"><strong>¿Por qué llevar a cabo este análisis?</strong></td>
+<td colspan="4">¿Qué ofrecen Nisira, TGI Perú e IBAO a las empresas agroindustriales peruanas, y en qué puede diferenciarse Molinex en la gestión de los molinos de arroz?</td>
+</tr>
+<tr>
+<td colspan="2"></td>
+<td><strong>Molinex (Vanguard)</strong></td>
+<td><strong>Nisira</strong></td>
+<td><strong>TGI Perú</strong></td>
+<td><strong>IBAO</strong></td>
+</tr>
+<tr>
+<td rowspan="3"><strong>Perfil</strong></td>
+<td>Overview</td>
+<td>Startup peruana que desarrolla una plataforma SaaS para la gestión operativa y el análisis inteligente de información en molinos de arroz. Integra datos de materia prima, lotes, producción, calidad y mantenimiento.</td>
+<td>Empresa de tecnología que ofrece soluciones ERP para la gestión empresarial y agroindustrial. Su plataforma permite integrar procesos productivos, administrativos, logísticos y de trazabilidad.</td>
+<td>Empresa peruana que desarrolla software industrial y soluciones tecnológicas a medida para monitorear y optimizar procesos productivos.</td>
+<td>Empresa peruana que desarrolla soluciones tecnológicas para el sector agroindustrial, incluyendo software, IoT, monitoreo y trazabilidad.</td>
+</tr>
+<tr>
+<td>Ventaja competitiva</td>
+<td>Especialización en molinos de arroz, integración de distintas áreas operativas, análisis de indicadores, alertas y recomendaciones inteligentes, y planes de suscripción diferenciados.</td>
+<td>Integración de diferentes áreas de la empresa mediante una solución ERP, con funcionalidades orientadas a la gestión agroindustrial, producción, trazabilidad y control de operaciones.</td>
+<td>Capacidad de desarrollar soluciones industriales personalizadas e integrar indicadores de producción, mantenimiento y operación.</td>
+<td>Experiencia en digitalización agroindustrial, monitoreo de variables y uso de tecnologías IoT.</td>
+</tr>
+<tr>
+<td>¿Qué valor ofrece a los clientes?</td>
+<td>Centraliza información, facilita el control de producción y calidad, permite analizar rendimiento y merma, ayuda a detectar anomalías y facilita la toma de decisiones.</td>
+<td>Permite centralizar y controlar los procesos empresariales y agroindustriales, mejorar la trazabilidad, organizar la producción y disponer de información integrada para la toma de decisiones.</td>
+<td>Permite monitorear procesos industriales, controlar indicadores y mejorar la eficiencia de las operaciones.</td>
+<td>Permite digitalizar procesos agroindustriales, monitorear variables y centralizar información operativa.</td>
+</tr>
+<tr>
+<td rowspan="2"><strong>Perfil de Marketing</strong></td>
+<td>Mercado objetivo</td>
+<td>Molinos de arroz pequeños, medianos y grandes en Perú. Sus usuarios principales son gerentes, administradores, técnicos de mantenimiento y responsables de producción.</td>
+<td>Empresas agroindustriales y organizaciones que necesitan gestionar procesos productivos, administrativos, logísticos, comerciales y de trazabilidad.</td>
+<td>Empresas industriales y organizaciones que necesitan soluciones de producción, mantenimiento, trazabilidad y gestión de recursos.</td>
+<td>Empresas agroindustriales que buscan digitalizar procesos, monitorear variables y gestionar información operativa.</td>
+</tr>
+<tr>
+<td>Estrategias de marketing</td>
+<td>Marketing digital, demostraciones del producto, contacto directo con molinos, alianzas con empresas agroindustriales y ofrecimiento de planes de suscripción.</td>
+<td>Presentación de sus soluciones ERP mediante su página web, demostraciones comerciales, contacto directo, asesoría e implementación personalizada.</td>
+<td>Promoción de servicios mediante su página web, presentación de casos o soluciones y contacto comercial para proyectos personalizados.</td>
+<td>Promoción de soluciones tecnológicas mediante su página web, presentación de servicios y contacto con empresas agroindustriales.</td>
+</tr>
+<tr>
+<td rowspan="3"><strong>Perfil de Producto</strong></td>
+<td>Productos y servicios</td>
+<td>Plataforma SaaS para gestión de lotes, producción, calidad, rendimiento, merma, mantenimiento, alertas y recomendaciones inteligentes.</td>
+<td>Soluciones ERP para la gestión empresarial y agroindustrial, incluyendo producción, trazabilidad, inventarios, logística, calidad, procesos administrativos y aplicaciones móviles.</td>
+<td>Software industrial, dashboards, indicadores de producción, OEE, planificación de fabricación, trazabilidad y gestión de recursos.</td>
+<td>Software como servicio, soluciones IoT, monitoreo de temperatura y humedad, trazabilidad, centralización de información e integración mediante API.</td>
+</tr>
+<tr>
+<td>Precios y costos</td>
+<td>Tres planes de suscripción: Básico, Profesional y Empresarial. El precio dependerá del tamaño del molino y de las funcionalidades contratadas.</td>
+<td>No se identifica una tarifa pública general. El costo dependería de los módulos, usuarios, implementación, personalización y soporte contratado.</td>
+<td>El precio normalmente depende del alcance, nivel de personalización, implementación e integración requerida.</td>
+<td>El costo puede variar según el tipo de solución, dispositivos, sensores, implementación e integraciones necesarias.</td>
+</tr>
+<tr>
+<td>Canales de distribución (Web y/o Móvil)</td>
+<td>Plataforma web SaaS accesible desde computadoras, tablets y dispositivos móviles mediante navegador.</td>
+<td>Plataforma ERP y aplicaciones móviles para la consulta, registro y gestión de información empresarial y operativa.</td>
+<td>Soluciones digitales implementadas de acuerdo con las necesidades del cliente.</td>
+<td>Plataformas digitales, soluciones web, dispositivos IoT e integraciones tecnológicas.</td>
+</tr>
+<tr>
+<td rowspan="4"><strong>Análisis SWOT</strong></td>
+<td><strong>Fortalezas</strong></td>
+<td>Especialización en molinos de arroz; integración de producción, calidad, mantenimiento y rendimiento; análisis de datos; alertas y recomendaciones; planes de suscripción diferenciados.</td>
+<td>Experiencia en soluciones ERP; integración de procesos empresariales y agroindustriales; funcionalidades de producción, trazabilidad, inventarios y gestión operativa.</td>
+<td>Experiencia en software industrial; capacidad de personalización; conocimiento de indicadores productivos y mantenimiento.</td>
+<td>Enfoque agroindustrial; experiencia en IoT, monitoreo de variables y digitalización de procesos.</td>
+</tr>
+<tr>
+<td><strong>Debilidades</strong></td>
+<td>Startup nueva en el mercado; limitada experiencia comercial; necesidad de validar el producto con molinos reales; dependencia de la calidad de los datos registrados.</td>
+<td>Su solución tiene un alcance amplio y puede requerir configuración, capacitación e implementación especializada para adaptarse a las necesidades particulares de un molino de arroz.</td>
+<td>Sus soluciones pueden requerir mayor inversión, tiempo de implementación y personal especializado; no está enfocada exclusivamente en molinos de arroz.</td>
+<td>Su propuesta está dirigida al sector agroindustrial en general y puede requerir adaptaciones para cubrir las necesidades específicas de un molino de arroz.</td>
+</tr>
+<tr>
+<td><strong>Oportunidades</strong></td>
+<td>Crecimiento de la digitalización agroindustrial en Perú; necesidad de mejorar el rendimiento y reducir mermas; interés por el mantenimiento preventivo y predictivo; posibilidad de atender molinos pequeños y medianos con planes accesibles.</td>
+<td>Incorporar analítica avanzada, inteligencia artificial y funcionalidades especializadas para plantas de procesamiento y molinos de arroz.</td>
+<td>Expandir sus soluciones hacia el sector molinero y desarrollar productos especializados para empresas agroindustriales.</td>
+<td>Integrar nuevas funcionalidades de análisis de producción, mantenimiento y optimización para empresas agroindustriales.</td>
+</tr>
+<tr>
+<td><strong>Amenazas</strong></td>
+<td>Dependencia de la disponibilidad y calidad de los datos: El funcionamiento de las capacidades de análisis y predicción de Molinex dependerá de que los molinos dispongan de información suficiente, confiable y actualizada sobre sus procesos, máquinas y producción. La falta de datos o registros incompletos podría limitar la precisión de los análisis y recomendaciones de la plataforma.</td>
+<td>Competencia de otros ERP agroindustriales, soluciones especializadas y sistemas propios desarrollados por las empresas.</td>
+<td>Competencia de empresas de software industrial nacionales e internacionales y posibles soluciones internas de las empresas.</td>
+<td>Competencia de proveedores IoT, empresas de software agroindustrial y fabricantes de maquinaria que incorporen plataformas digitales propias.</td>
+</tr>
+</tbody>
+</table>
 
-**Análisis SWOT**
-
-| | Molinex (Vanguard) | Nisira | TGI Perú | IBAO |
-|:--|:--|:--|:--|:--|
-| **Fortalezas** | Especialización en molinos de arroz; integración de producción, calidad, mantenimiento y rendimiento; análisis de datos; alertas y recomendaciones; planes de suscripción diferenciados. | Experiencia en soluciones ERP; integración de procesos empresariales y agroindustriales; funcionalidades de producción, trazabilidad, inventarios y gestión operativa. | Experiencia en software industrial; capacidad de personalización; conocimiento de indicadores productivos y mantenimiento. | Enfoque agroindustrial; experiencia en IoT, monitoreo de variables y digitalización de procesos. |
-| **Debilidades** | Startup nueva en el mercado; limitada experiencia comercial; necesidad de validar el producto con molinos reales; dependencia de la calidad de los datos registrados. | Su solución tiene un alcance amplio y puede requerir configuración, capacitación e implementación especializada para adaptarse a las necesidades particulares de un molino de arroz. | Sus soluciones pueden requerir mayor inversión, tiempo de implementación y personal especializado; no está enfocada exclusivamente en molinos de arroz. | Su propuesta está dirigida al sector agroindustrial en general y puede requerir adaptaciones para cubrir las necesidades específicas de un molino de arroz. |
-| **Oportunidades** | Crecimiento de la digitalización agroindustrial en Perú; necesidad de mejorar el rendimiento y reducir mermas; interés por el mantenimiento preventivo y predictivo; posibilidad de atender molinos pequeños y medianos con planes accesibles. | Incorporar analítica avanzada, inteligencia artificial y funcionalidades especializadas para plantas de procesamiento y molinos de arroz. | Expandir sus soluciones hacia el sector molinero y desarrollar productos especializados para empresas agroindustriales. | Integrar nuevas funcionalidades de análisis de producción, mantenimiento y optimización para empresas agroindustriales. |
-| **Amenazas** | Dependencia de la disponibilidad y calidad de los datos: El funcionamiento de las capacidades de análisis y predicción de Molinex dependerá de que los molinos dispongan de información suficiente, confiable y actualizada sobre sus procesos, máquinas y producción. La falta de datos o registros incompletos podría limitar la precisión de los análisis y recomendaciones de la plataforma. | Competencia de otros ERP agroindustriales, soluciones especializadas y sistemas propios desarrollados por las empresas. | Competencia de empresas de software industrial nacionales e internacionales y posibles soluciones internas de las empresas. | Competencia de proveedores IoT, empresas de software agroindustrial y fabricantes de maquinaria que incorporen plataformas digitales propias. |
 ### 2.1.2 Estrategias y tácticas frente a competidores
 
 | Estrategia | Tácticas de Molinex |
@@ -2304,6 +2390,7 @@ A continuación se presenta el cuadro resumen del Sprint Planning Meeting, con e
 | Attendees (to planning meeting) | Gallegos De La Cruz, Giovanni Marcelo / Casalino Berrocal, Luisa Nhiriel / Huerta Cardenas, Brayan Benjamin / Jimenez Saavedra, Antony Alexander / Rivera Rupay, Fabricio Jose |
 | Sprint n - 1 Review Summary | No aplica (primer Sprint). |
 | Sprint n - 1 Retrospective Summary | No aplica (primer Sprint). |
+| **Sprint Goal & User Stories** | |
 | Sprint 1 Goal | Nuestro enfoque está en permitir que los molinos potenciales conozcan Molinex y evalúen sus planes de suscripción mediante la Landing Page, mientras se establecen las capacidades iniciales de acceso y gestión de usuarios para el personal autorizado del molino. Consideramos que esto brindará a los visitantes una comprensión clara de la propuesta de valor, las funcionalidades, los beneficios y los planes de suscripción de Molinex, al mismo tiempo que establecerá un acceso controlado para administradores, técnicos y operarios. Esto se confirmará cuando un visitante pueda revisar la propuesta de valor, las funcionalidades, los beneficios y los planes Básico, Profesional y Empresarial, enviar una solicitud de información comercial, y cuando el personal autorizado pueda registrar usuarios, asignar roles, iniciar sesión y gestionar sus perfiles. |
 | Sprint 1 Velocity | 7 Story Points completados. |
 | Sum of Story Points | 20 Story Points comprometidos (US-31 a US-36, US-01 a US-04); 7 Story Points completados (US-31 a US-36). |
@@ -2467,6 +2554,7 @@ A continuación se presenta el cuadro resumen del Sprint Planning Meeting, con e
 | **Attendees (to planning meeting)** | Gallegos De La Cruz, Giovanni Marcelo / Casalino Berrocal, Luisa Nhiriel / Huerta Cardenas, Brayan Benjamin / Jimenez Saavedra, Antony Alexander / Rivera Rupay, Fabricio Jose |
 | **Sprint 1 Review Summary** | Se revisó la primera versión de la Landing Page de Molinex, incluyendo la propuesta de valor, funcionalidades, beneficios y planes de suscripción Básico, Profesional y Empresarial. Las historias de gestión de acceso y usuarios no alcanzaron el estado Done. |
 | **Sprint 1 Retrospective Summary** | El equipo identificó como aspectos positivos la distribución de actividades y la coordinación para desarrollar las funcionalidades iniciales. Como oportunidad de mejora, se estableció fortalecer la coordinación entre los integrantes y precisar los criterios de aceptación antes de iniciar el desarrollo de cada historia de usuario. |
+| **Sprint Goal & User Stories** | |
 | **Sprint 2 Goal** | **Nuestro enfoque está en habilitar la gestión operativa inicial de la información de los molinos arroceros en Molinex. Consideramos que esto proporciona una forma estructurada para que el personal del molino registre y gestione la información necesaria para las actividades de producción y mantenimiento. Esto se confirmará cuando los usuarios puedan registrar la recepción y los lotes de materia prima, la maquinaria, la información de producción y calidad, la merma y los registros de mantenimiento preventivo y correctivo.** |
 | **Sprint 2 Velocity** | **23 Story Points.** Se establece una capacidad de 23 Story Points considerando la experiencia obtenida durante el Sprint 1 y la capacidad de trabajo del equipo de 5 integrantes. |
 | **Sum of Story Points** | **23 Story Points (US-05, US-06, US-07, US-11, US-14, US-17, US-19 y US-20)** |
@@ -2671,6 +2759,7 @@ A continuación se presenta el cuadro resumen del Sprint Planning Meeting, con e
 | *Attendees (to planning meeting)* | Gallegos De La Cruz, Giovanni Marcelo / Casalino Berrocal, Luisa Nhiriel / Huerta Cardenas, Brayan Benjamin / Jimenez Saavedra, Antony Alexander / Rivera Rupay, Fabricio Jose |
 | *Sprint 2 Review Summary* | Se revisó la Web Application desplegada en Azure Static Web Apps con los módulos de producción, calidad, merma, maquinaria y mantenimiento, integrados con una API simulada (JSON Server). Quedaron pendientes la RESTful API definitiva, la base de datos productiva, la documentación Swagger/OpenAPI, las historias de gestión de acceso (US-01 a US-04) y la persistencia de las solicitudes comerciales (US-36). |
 | *Sprint 2 Retrospective Summary* |  Durante el Sprint 2, el equipo integró 9 Pull Requests en la rama develop, aplicando GitFlow y Conventional Commits. Se destacó el trabajo colaborativo, pero también se identificó la necesidad de mejorar la coordinación y el seguimiento de tareas. Para el siguiente sprint, se acordó fortalecer la comunicación y planificar mejor las actividades. |
+| *Sprint Goal & User Stories* | |
 | *Sprint 3 Goal* |    Nuestro enfoque es que los administradores y supervisores de los molinos arroceros puedan consultar en Molinex el rendimiento de la producción, la composición del arroz, el estado de la maquinaria y el historial de mantenimiento, y que los clientes puedan registrar sus solicitudes comerciales.Creemos que esto ayudará a los administradores y supervisores a tomar decisiones operativas con información reunida en un solo lugar y facilitará a los clientes el registro de sus solicitudes comerciales.Esto se confirmará cuando, al cierre del Sprint 3, un administrador y un supervisor puedan iniciar sesión y realizar las cuatro consultas, y un cliente pueda registrar una solicitud comercial en Molinex.      |
 | *Sprint 3 Velocity* | *24 Story Points.* Se establece una capacidad de 24 Story Points considerando la experiencia de los Sprints 1 y 2 (20 y 23 Story Points) y la capacidad de trabajo del equipo de 5 integrantes. |
 | *Sum of Story Points* | 24 Story Points (TS-01, TS-02, TS-03, US-02, US-12, US-13, US-18, US-21 y US-36) |
