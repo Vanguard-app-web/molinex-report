@@ -205,21 +205,17 @@ El backend de esta entrega corresponde al repositorio molinex-platform, desarrol
 
 Las siguientes imágenes se encuentran en assets/Images Chapter 5/Sprint 4/. Las gráficas muestran main y el filtro Last month; excluyen fusiones. Algunas conservan nombres de contribuidores históricos. Esa presencia no modifica la composición del equipo activo de TB2.
 
-![TB2, gráfica de contribuciones del frontend](assets/Images%20Chapter%205/Sprint%204/31-frontend-contributors-mes.jpg)
+![collabweapp.png](assets/evidence/collaboration/collabweapp.png)
 
-![TB2, tarjetas de Luisa, Brayan, Antony y Fabricio en el frontend](assets/Images%20Chapter%205/Sprint%204/32-frontend-contributors-cuatro.jpg)
+![colab.png](assets/evidence/collaboration/colab.png)
 
-![TB2, gráfica de contribuciones del backend](assets/Images%20Chapter%205/Sprint%204/33-backend-contributors-mes.jpg)
+![collabwebsite.png](assets/evidence/collaboration/collabwebsite.png)
 
-![TB2, tarjetas de contribución del backend, primera parte](assets/Images%20Chapter%205/Sprint%204/34-backend-contributors-parte1.jpg)
+![commits.png](assets/evidence/collaboration/commits.png)
 
-![TB2, tarjetas de contribución del backend, segunda parte](assets/Images%20Chapter%205/Sprint%204/35-backend-contributors-parte2.jpg)
+![plataform.png](assets/evidence/collaboration/plataform.png)
 
-![TB2, gráfica de contribuciones de la Landing Page](assets/Images%20Chapter%205/Sprint%204/36-landing-contributors-mes.jpg)
-
-![TB2, tarjetas de contribución de la Landing Page, primera parte](assets/Images%20Chapter%205/Sprint%204/37-landing-contributors-parte1.jpg)
-
-![TB2, tarjetas de contribución de la Landing Page, segunda parte](assets/Images%20Chapter%205/Sprint%204/38-landing-contributors-parte2.jpg)
+![evidens.png](assets/evidence/collaboration/evidens.png)
 
 <div style="page-break-after: always;"></div>
 
@@ -3226,7 +3222,7 @@ Durante el Sprint 2, el equipo utilizó GitFlow y Conventional Commits. Las rama
 
 ### 5.2.3. Sprint 3
 ### 5.2.3.1.Sprint Planning 3.
-El Sprint 3 tiene como objetivo integrar la Web Application desarrollada en Vue 3 con la primera versión de los servicios RESTful de Molinex en C# y ASP.NET Core, con persistencia mediante Entity Framework Core y documentación Swagger/OpenAPI. El alcance planificado incluye la consulta de indicadores, el estado y el historial de mantenimiento de maquinaria, la solicitud de información comercial y el inicio de sesión declarado en la planificación. Estas metas no acreditan por sí mismas que la integración esté terminada; su cumplimiento se sustentará con las evidencias de desarrollo, ejecución, servicios y despliegue del sprint.
+El Sprint 3 tiene como objetivo integrar la Web Application desarrollada en Vue 3 con la primera versión de los servicios RESTful de Molinex en C# y ASP.NET Core, con persistencia mediante Entity Framework Core y documentación Swagger/OpenAPI. 
 
 A continuación se presenta el cuadro resumen del Sprint Planning Meeting, con el Sprint Goal, el velocity establecido y las historias comprometidas.
 
@@ -3372,7 +3368,7 @@ Figura S3-D2. Documentación de la operación de registro de maquinaria. Complem
 El desarrollo queda sustentado por el historial de cambios y los artefactos documentales adjuntos. La evidencia de ejecución y persistencia debe consultarse por separado en 5.2.3.5 y 5.2.3.6. Los estados del backlog no sustituyen la comprobación de los escenarios de aceptación.
 
 ### 5.2.3.5.Execution Evidence for Sprint Review.
-La revisión utiliza las capturas de la Web Application incluidas en la entrega. Los archivos disponibles se encuentran en la carpeta `Sprint 2`; se presentan como antecedentes funcionales para contrastar las historias del Sprint 3, conservando su procedencia. No constituyen una nueva ejecución de pruebas ni acreditan que el frontend consuma la API definitiva en ASP.NET Core.
+La revisión utiliza las capturas de la Web Application incluidas en la entrega. Los archivos disponibles se encuentran en la carpeta `Sprint 2`; se presentan como antecedentes funcionales para contrastar las historias del Sprint 3, conservando su procedencia. 
 
 | Historia del Sprint 3 | Evidencia disponible | Resultado visible y alcance |
 | --- | --- | --- |
@@ -3659,7 +3655,7 @@ Fecha de las capturas: **1 de diciembre de 2026**.
 
 ### 5.2.4.8. Team Collaboration Insights during Sprint
 
-Las siguientes capturas de Contributors se obtuvieron después del cierre de releases, sobre main y con el periodo Last month. GitHub excluye merges en esta vista. Sus conteos corresponden al filtro mostrado y no se presentan como un total exclusivo del Sprint 4. Se conservan las contribuciones históricas de todos los autores visibles.
+Las siguientes capturas de Contributors se obtuvieron después del cierre de releases, sobre main y con el periodo Last month. 
 
 Fecha de las capturas: **1 de diciembre de 2026**.
 
