@@ -1,0 +1,68 @@
+@startuml
+title Operational Intelligence - Backend - Infrastructure
+left to right direction
+set namespaceSeparator none
+hide circle
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 18
+skinparam ranksep 55
+
+' Members are extracted from source declarations; no method bodies or field initializers are included.
+' A reference box may be repeated next to each group that uses it, so that lines stay short and apart.
+package "Infrastructure" #F0E6FA {
+  ' OperationalIntelligence/Infrastructure/Persistence/OperationalRepository.cs
+  class "OperationalRepository" as B183 {
+    + OperationalRepository(db : AppDbContext)
+    - RequireTenantConfiguration() : void
+    + Add(reading : OperationalReading,\n      alert : OperationalAlert?,\n      cancellationToken : CancellationToken)\n      : Task
+    + Readings(\n      cancellationToken : CancellationToken)\n      : Task<IReadOnlyList<OperationalReading>>
+    + Alerts(\n      cancellationToken : CancellationToken)\n      : Task<IReadOnlyList<OperationalAlert>>
+    + Alert(id : long,\n      cancellationToken : CancellationToken)\n      : Task<OperationalAlert?>
+  }
+  ' OperationalIntelligence/Infrastructure/Persistence/EntityFrameworkCore/Configuration/Extensions/ModelBuilderExtensions.cs
+  class "ModelBuilderExtensions" as B506 <<Configuration>> {
+    + {static} ApplyOperationalIntelligenceConfiguration(\n      this builder : ModelBuilder) : void
+  }
+  ' OperationalIntelligence/Infrastructure/Notifications/HttpOperationalNotificationAdapter.cs
+  class "HttpOperationalNotificationAdapter" as B182 {
+    + HttpOperationalNotificationAdapter(\n      client : HttpClient,\n      configuration : IConfiguration)
+    + Send(id : long, millId : long,\n      message : string,\n      cancellationToken : CancellationToken)\n      : Task<bool>
+  }
+  ' OperationalIntelligence/Infrastructure/Notifications/AlertNotificationWorker.cs
+  class "AlertNotificationWorker" as B181 {
+    + AlertNotificationWorker(\n      scopes : IServiceScopeFactory,\n      logger : ILogger<AlertNotificationWorker>)
+    # ExecuteAsync(\n      stoppingToken : CancellationToken)\n      : Task
+    - Deliver(\n      cancellationToken : CancellationToken)\n      : Task
+  }
+}
+package "Domain (reference)" as R0 #FFF4D6 {
+  ' OperationalIntelligence/Domain/Repositories/IOperationalRepository.cs
+  interface "IOperationalRepository" as B180x0 <<Repository>> #EEEEEE
+}
+package "Domain aggregates (reference)" as H0 #FFF4D6 {
+  ' OperationalIntelligence/Domain/Model/Aggregates/OperationalReading.cs
+  class "OperationalReading" as B175x0 <<Aggregate Root>> #EEEEEE
+  ' OperationalIntelligence/Domain/Model/Aggregates/OperationalAlert.cs
+  class "OperationalAlert" as B174x0 <<Aggregate Root>> #EEEEEE
+}
+B175x0 -[hidden] B174x0
+package "Shared - Infrastructure (reference)" as R2 #FFF4D6 {
+  ' Shared/Infrastructure/Persistence/EntityFrameworkCore/Configuration/AppDbContext.cs
+  class "AppDbContext" as B352x0 #EEEEEE
+}
+package "Application (reference)" as R3 #FFF4D6 {
+  ' OperationalIntelligence/Application/OutboundServices/IOperationalNotificationAdapter.cs
+  interface "IOperationalNotificationAdapter" as B172x1 <<Port>> #EEEEEE
+}
+B182 .[#1E7B34].|> B172x1
+B183 .[#1F5FA8].|> B180x0
+B183 "1" -[#1F5FA8]-> "1" B352x0 : <color:#1F5FA8>db</color>
+B183 .[#1F5FA8].> H0 : <color:#1F5FA8>returns</color>
+B506 .[#C0282D].> H0 : <color:#C0282D>configures</color>
+B352x0 .[#C0282D].> B506 : <color:#C0282D>applies</color>
+@enduml

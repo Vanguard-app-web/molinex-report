@@ -1,0 +1,118 @@
+@startuml
+title Operational Intelligence - Backend - Application
+left to right direction
+set namespaceSeparator none
+hide circle
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 18
+skinparam ranksep 55
+
+' Members are extracted from source declarations; no method bodies or field initializers are included.
+' A reference box may be repeated next to each group that uses it, so that lines stay short and apart.
+package "Application - Command Handling" as G0 #EAF3F8 {
+  ' OperationalIntelligence/Application/CommandServices/IOperationalCommandService.cs
+  interface "IOperationalCommandService" as B167 <<Application Service>> {
+    + Handle(\n      command : RecordOperationalReadingCommand,\n      cancellationToken : CancellationToken)\n      : Task<Result<OperationalReading>>
+    + Handle(command : AcknowledgeAlertCommand,\n      cancellationToken : CancellationToken)\n      : Task<Result<OperationalAlert>>
+  }
+  ' OperationalIntelligence/Application/Internal/CommandServices/OperationalCommandService.cs
+  class "OperationalCommandService" as B168 <<Application Service>> {
+    + OperationalCommandService(\n      repository : IOperationalRepository,\n      assets : IAssetLookup,\n      configuration : IConfiguration)
+    + Handle(\n      command : RecordOperationalReadingCommand,\n      cancellationToken : CancellationToken)\n      : Task<Result<OperationalReading>>
+    + Handle(command : AcknowledgeAlertCommand,\n      cancellationToken : CancellationToken)\n      : Task<Result<OperationalAlert>>
+  }
+}
+package "Application - Query Handling" as G1 #EAF3F8 {
+  ' OperationalIntelligence/Application/QueryServices/IOperationalQueryService.cs
+  interface "IOperationalQueryService" as B173 <<Application Service>> {
+    + Readings(\n      cancellationToken : CancellationToken)\n      : Task<IReadOnlyList<OperationalReading>>
+    + Alerts(\n      cancellationToken : CancellationToken)\n      : Task<IReadOnlyList<OperationalAlert>>
+  }
+  ' OperationalIntelligence/Application/Internal/QueryServices/OperationalQueryService.cs
+  class "OperationalQueryService" as B170 <<Application Service>> {
+    + OperationalQueryService(\n      repository : IOperationalRepository)
+    + Readings(\n      cancellationToken : CancellationToken)\n      : Task<IReadOnlyList<OperationalReading>>
+    + Alerts(\n      cancellationToken : CancellationToken)\n      : Task<IReadOnlyList<OperationalAlert>>
+  }
+}
+package "Application - Outbound Services" as G2 #EAF3F8 {
+  ' OperationalIntelligence/Application/OutboundServices/IAssetLookup.cs
+  interface "IAssetLookup" as B171 <<Port>> {
+    + Exists(id : long,\n      cancellationToken : CancellationToken)\n      : Task<bool>
+  }
+  ' OperationalIntelligence/Application/Internal/OutboundServices/AssetLookup.cs
+  class "AssetLookup" as B169 <<ACL Adapter>> {
+    + AssetLookup(facade : IAssetContextFacade)
+    + Exists(id : long,\n      cancellationToken : CancellationToken)\n      : Task<bool>
+  }
+  ' OperationalIntelligence/Application/OutboundServices/IOperationalNotificationAdapter.cs
+  interface "IOperationalNotificationAdapter" as B172 <<Port>> {
+    + Send(id : long, millId : long,\n      message : string,\n      cancellationToken : CancellationToken)\n      : Task<bool>
+  }
+}
+package "Cortex.Mediator (reference)" as R0 #FFF4D6 {
+  ' Cortex.Mediator (external library)
+  interface "IMediator" as FrameworkMediatorx0 <<Cortex.Mediator>> #EEEEEE
+}
+package "Domain (reference)" as R1 #FFF4D6 {
+  ' OperationalIntelligence/Domain/Repositories/IOperationalRepository.cs
+  interface "IOperationalRepository" as B180x0 <<Repository>> #EEEEEE
+  ' OperationalIntelligence/Domain/Model/ValueObjects/IllustrativeRange.cs
+  class "IllustrativeRange" as B179x0 <<Value Object>> #EEEEEE
+}
+package "Domain commands (reference)" as H0 #FFF4D6 {
+  ' OperationalIntelligence/Domain/Model/Commands/OperationalCommands.cs
+  class "RecordOperationalReadingCommand" as B176x0 <<Command>> #EEEEEE
+  ' OperationalIntelligence/Domain/Model/Commands/OperationalCommands.cs
+  class "AcknowledgeAlertCommand" as B177x0 <<Command>> #EEEEEE
+}
+B176x0 -[hidden] B177x0
+package "Domain aggregates (reference)" as H1 #FFF4D6 {
+  ' OperationalIntelligence/Domain/Model/Aggregates/OperationalReading.cs
+  class "OperationalReading" as B175x0 <<Aggregate Root>> #EEEEEE
+  ' OperationalIntelligence/Domain/Model/Aggregates/OperationalAlert.cs
+  class "OperationalAlert" as B174x0 <<Aggregate Root>> #EEEEEE
+}
+B175x0 -[hidden] B174x0
+package "Shared - Application (reference)" as R4 #FFF4D6 {
+  ' Shared/Application/Model/Result.cs
+  class "Result<T>" as B336x0 #EEEEEE
+}
+package "Domain (reference)" as R5 #FFF4D6 {
+  ' OperationalIntelligence/Domain/Repositories/IOperationalRepository.cs
+  interface "IOperationalRepository" as B180x1 <<Repository>> #EEEEEE
+}
+package "Domain aggregates (reference)" as H4 #FFF4D6 {
+  ' OperationalIntelligence/Domain/Model/Aggregates/OperationalReading.cs
+  class "OperationalReading" as B175x1 <<Aggregate Root>> #EEEEEE
+  ' OperationalIntelligence/Domain/Model/Aggregates/OperationalAlert.cs
+  class "OperationalAlert" as B174x1 <<Aggregate Root>> #EEEEEE
+}
+B175x1 -[hidden] B174x1
+package "Asset and Maintenance Management - Interfaces (reference)" as R7 #FFF4D6 {
+  ' AssetAndMaintenanceManagement/Interfaces/Acl/IAssetContextFacade.cs
+  interface "IAssetContextFacade" as B35x2 <<Published Facade>> #EEEEEE
+}
+B167 .[#1F5FA8].> H1 : <color:#1F5FA8>returns</color>
+H0 <.[#1F5FA8]. B167 : <color:#1F5FA8>handles</color>
+B168 .[#C0282D].|> B167
+H0 <.[#C0282D]. B168 : <color:#C0282D>handles</color>
+B168 .[#C0282D].> H1 : <color:#C0282D>creates</color>
+B168 "1" -[#C0282D]-> "1" B180x0 : <color:#C0282D>repository</color>
+B168 "1" -[#C0282D]-> "1" B171 : <color:#C0282D>assets</color>
+B168 .[#C0282D].> B179x0 : <color:#C0282D>creates</color>
+B169 .[#0F7C8C].|> B171
+B169 .[#0F7C8C].> B35x2 : <color:#0F7C8C>receives</color>
+B170 .[#6F42A8].|> B173
+B180x1 "1" <-[#6F42A8]- "1" B170 : <color:#6F42A8>repository</color>
+B170 .[#6F42A8].> H4 : <color:#6F42A8>returns</color>
+B173 .[#1E7B34].> H4 : <color:#1E7B34>returns</color>
+FrameworkMediatorx0 .[#C0282D].> B168 : <color:#C0282D>dispatches</color>
+B336x0 <.[#1F5FA8]. B167 : <color:#1F5FA8>returns</color>
+B336x0 <.[#C0282D]. B168 : <color:#C0282D>returns</color>
+@enduml
