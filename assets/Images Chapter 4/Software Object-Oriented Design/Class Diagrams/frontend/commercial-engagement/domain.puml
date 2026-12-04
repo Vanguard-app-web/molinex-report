@@ -1,0 +1,178 @@
+@startuml
+title Commercial Engagement - Frontend - Domain
+left to right direction
+set namespaceSeparator none
+hide circle
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 18
+skinparam ranksep 55
+
+' Members are extracted from source declarations; no method bodies or field initializers are included.
+' A reference box may be repeated next to each group that uses it, so that lines stay short and apart.
+package "Domain" #E8F4D4 {
+  ' commercial-engagement/domain/model/commercial-inquiry.entity.js
+  class "CommercialInquiry" as F33 <<Aggregate Root>> {
+    - {field} id : CommercialInquiryId
+    - {field} contact : ContactInformation
+    - {field} message : InquiryMessage
+    - {field} submittedAt : SubmissionDateTime
+    + constructor(\n      {id = null, contact, message,\n        submittedAt = null} : { id?: CommercialInquiryId |\n        null; contact: ContactInformation;\n        message: InquiryMessage;\n        submittedAt?: SubmissionDateTime |\n        null; })
+    + {static} submit(\n      {contact,\n        message} : { contact: ContactInformation;\n        message: InquiryMessage; })\n      : CommercialInquiry
+    + {field} id : CommercialInquiryId {get}
+    + {field} contact : ContactInformation {get}
+    + {field} message : InquiryMessage {get}
+    + {field} submittedAt : SubmissionDateTime {get}
+    + {field} isStored : boolean {get}
+  }
+  ' commercial-engagement/domain/model/commercial-inquiry-id.js
+  class "CommercialInquiryId" as F32 <<Value Object>> {
+    - {field} value : string
+    + constructor(value : string)
+    + {field} value : string {get}
+    + equals(\n      other : CommercialInquiryId) : boolean
+    + toString() : string
+  }
+  ' commercial-engagement/domain/model/contact-information.js
+  class "ContactInformation" as F35 <<Value Object>> {
+    - {field} fullName : FullName
+    - {field} email : EmailAddress
+    - {field} phone : PhoneNumber
+    - {field} companyName : CompanyName
+    + constructor(\n      {fullName, email, phone = null,\n        companyName} : { fullName: FullName;\n        email: EmailAddress;\n        phone?: PhoneNumber | null;\n        companyName: CompanyName; })
+    + {field} fullName : FullName {get}
+    + {field} email : EmailAddress {get}
+    + {field} phone : PhoneNumber {get}
+    + {field} companyName : CompanyName {get}
+  }
+  ' commercial-engagement/domain/model/full-name.js
+  class "FullName" as F37 <<Value Object>> {
+    - {field} value : string
+    + constructor(value : string)
+    + {field} value : string {get}
+    + equals(other : FullName) : boolean
+    + toString() : string
+  }
+  ' commercial-engagement/domain/model/company-name.js
+  class "CompanyName" as F34 <<Value Object>> {
+    - {field} value : string
+    + constructor(value : string)
+    + {field} value : string {get}
+    + equals(other : CompanyName) : boolean
+    + toString() : string
+  }
+  ' commercial-engagement/domain/model/email-address.js
+  class "EmailAddress" as F36 <<Value Object>> {
+    - {field} {static} PATTERN : RegExp
+    - {field} value : string
+    + constructor(value : string)
+    + {static} isValid(value : unknown) : boolean
+    + {field} value : string {get}
+    + isValid() : boolean
+    + toString() : string
+  }
+  ' commercial-engagement/domain/model/phone-number.js
+  class "PhoneNumber" as F39 <<Value Object>> {
+    - {field} {static} CHARACTERS : RegExp
+    - {field} value : string
+    + constructor(value : string)
+    + {static} isValid(value : unknown) : boolean
+    + {field} value : string {get}
+    + isValid() : boolean
+    + toString() : string
+  }
+  ' commercial-engagement/domain/model/inquiry-message.js
+  class "InquiryMessage" as F38 <<Value Object>> {
+    - {field} value : string
+    + constructor(value : string)
+    + {static} isBlank(value : unknown) : boolean
+    + {field} value : string {get}
+    + isBlank() : boolean
+    + toString() : string
+  }
+  ' commercial-engagement/domain/model/submission-date-time.js
+  class "SubmissionDateTime" as F45 <<Value Object>> {
+    - {field} value : Date
+    + constructor(value : string | Date)
+    + {field} value : Date {get}
+  }
+  ' commercial-engagement/domain/model/plan.entity.js
+  class "Plan" as F42 <<Entity>> {
+    - {field} id : PlanId
+    - {field} name : PlanName
+    - {field} price : PriceLabel
+    - {field} description : string
+    - {field} features : readonly string[]
+    - {field} featureAvailability : readonly Readonly<{ code: string;\n        label: string; included: boolean; }>[]
+    + constructor(\n      {id, name, price, description = '',\n        features,\n        featureAvailability = null} : { id: PlanId;\n        name: PlanName; price: PriceLabel;\n        description?: string;\n        features: string[];\n        featureAvailability?: { code: string;\n        label: string; included: boolean; }[];\n        })
+    + {field} id : PlanId {get}
+    + {field} name : PlanName {get}
+    + {field} price : PriceLabel {get}
+    + {field} description : string {get}
+    + {field} features : readonly string[] {get}
+    + {field} featureAvailability : readonly Readonly<{ code: string;\n        label: string; included: boolean;\n        }>[] {get}
+  }
+  ' commercial-engagement/domain/model/plan-id.js
+  class "PlanId" as F40 <<Value Object>> {
+    - {field} value : string
+    + constructor(value : string)
+    + {field} value : string {get}
+    + equals(other : PlanId) : boolean
+    + toString() : string
+  }
+  ' commercial-engagement/domain/model/plan-name.js
+  class "PlanName" as F41 <<Value Object>> {
+    - {field} value : string
+    + constructor(value : string)
+    + {field} value : string {get}
+    + equals(other : PlanName) : boolean
+    + toString() : string
+  }
+  ' commercial-engagement/domain/model/price-label.js
+  class "PriceLabel" as F43 <<Value Object>> {
+    - {field} value : string
+    + constructor(value : string)
+    + {field} value : string {get}
+    + equals(other : PriceLabel) : boolean
+    + toString() : string
+  }
+  ' commercial-engagement/domain/model/value-proposition.entity.js
+  class "ValueProposition" as F47 <<Entity>> {
+    - {field} headline : PropositionHeadline
+    - {field} benefits : readonly string[]
+    + constructor(\n      {headline,\n        benefits} : { headline: PropositionHeadline;\n        benefits: string[]; })
+    + {field} headline : PropositionHeadline {get}
+    + {field} benefits : readonly string[] {get}
+  }
+  ' commercial-engagement/domain/model/proposition-headline.js
+  class "PropositionHeadline" as F44 <<Value Object>> {
+    - {field} value : string
+    + constructor(value : string)
+    + {field} value : string {get}
+    + equals(\n      other : PropositionHeadline) : boolean
+    + toString() : string
+  }
+  ' commercial-engagement/domain/model/subscription-access.js
+  class "subscription-access.js" as F46 <<Function module>> {
+    + featureForPath(path : any) : any
+    + allowsFeature(subscription : any,\n      feature : any) : any
+    - {field} moduleFeatures : object
+  }
+}
+F33 "1" *-[#1F5FA8]- "1" F32 : <color:#1F5FA8>id</color>
+F33 "1" *-[#1F5FA8]- "1" F35 : <color:#1F5FA8>contact</color>
+F33 "1" *-[#1F5FA8]- "1" F38 : <color:#1F5FA8>message</color>
+F33 "1" *-[#1F5FA8]- "1" F45 : <color:#1F5FA8>submittedAt</color>
+F35 "1" *-[#1E7B34]- "1" F37 : <color:#1E7B34>fullName</color>
+F35 "1" *-[#1E7B34]- "1" F36 : <color:#1E7B34>email</color>
+F35 "1" *-[#1E7B34]- "1" F39 : <color:#1E7B34>phone</color>
+F35 "1" *-[#1E7B34]- "1" F34 : <color:#1E7B34>companyName</color>
+F42 "1" *-[#C0282D]- "1" F40 : <color:#C0282D>id</color>
+F42 "1" *-[#C0282D]- "1" F41 : <color:#C0282D>name</color>
+F42 "1" *-[#C0282D]- "1" F43 : <color:#C0282D>price</color>
+F47 "1" *-[#0F7C8C]- "1" F44 : <color:#0F7C8C>headline</color>
+@enduml

@@ -1,0 +1,244 @@
+@startuml
+title Commercial Engagement - Backend - Interfaces
+left to right direction
+set namespaceSeparator none
+hide circle
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 36
+skinparam ranksep 105
+skinparam linetype polyline
+' Members are extracted from source declarations; no method bodies or field initializers are included.
+' A reference box may be repeated next to each group that uses it, so that lines stay short and apart.
+package "Interfaces" #DCEEF8 {
+  ' CommercialEngagement/Interfaces/Rest/CommercialInquiriesController.cs
+  class "CommercialInquiriesController" as B94 <<REST Controller>> {
+    + CommercialInquiriesController(\n      mediator : IMediator,\n      queryService : ICommercialQueryService,\n      problemDetailsFactory : ProblemDetailsFactory)
+    + CreateCommercialInquiry(\n      resource : CreateCommercialInquiryResource,\n      cancellationToken : CancellationToken,\n      acceptLanguage : string? = null)\n      : Task<IActionResult>
+    + GetCommercialInquiryById(id : long,\n      cancellationToken : CancellationToken,\n      acceptLanguage : string? = null)\n      : Task<IActionResult>
+  }
+  ' CommercialEngagement/Interfaces/Rest/Resources/CommercialInquiryResources.cs
+  class "CreateCommercialInquiryResource" as B99 <<HTTP Resource>> {
+    + {field} FullName : string
+    + {field} CompanyName : string
+    + {field} Email : string
+    + {field} Message : string
+  }
+  ' CommercialEngagement/Interfaces/Rest/Resources/CommercialInquiryResources.cs
+  class "CommercialInquiryResource" as B100 <<HTTP Resource>> {
+    + {field} Id : long
+    + {field} FullName : string
+    + {field} CompanyName : string
+    + {field} Email : string
+    + {field} Message : string
+    + {field} SubmittedAt : DateTime
+  }
+  ' CommercialEngagement/Interfaces/Rest/Transform/CommercialInquiryAssemblers.cs
+  class "CommercialInquiryResourceFromEntityAssembler" as B109 <<Assembler>> {
+    + {static} ToResourceFromEntity(\n      entity : CommercialInquiry)\n      : CommercialInquiryResource
+  }
+  ' CommercialEngagement/Interfaces/Rest/Transform/CommercialInquiryAssemblers.cs
+  class "SubmitCommercialInquiryCommandFromResourceAssembler" as B108 <<Assembler>> {
+    + {static} ToCommandFromResource(\n      resource : CreateCommercialInquiryResource)\n      : SubmitCommercialInquiryCommand
+  }
+  ' CommercialEngagement/Interfaces/Rest/PlanCatalogController.cs
+  class "PlanCatalogController" as B95 <<REST Controller>> {
+    + PlanCatalogController(\n      plans : IPlanCatalogQueryService)
+    + Plans(\n      acceptLanguage : string? = null)\n      : IActionResult
+    + Proposition(\n      acceptLanguage : string? = null)\n      : IActionResult
+  }
+  ' CommercialEngagement/Interfaces/Rest/Resources/CommercialResources.cs
+  class "PlanResource" as B101 <<HTTP Resource>> {
+    + {field} Id : string
+    + {field} Name : string
+    + {field} Description : string
+    + {field} PriceLabel : string
+    + {field} Amount : decimal
+    + {field} Currency : string
+    + {field} BillingPeriod : string
+    + {field} Features : string[]
+    + {field} FeatureAvailability : PlanFeatureResource[]
+  }
+  ' CommercialEngagement/Interfaces/Rest/Resources/CommercialResources.cs
+  class "PlanFeatureResource" as B102 <<HTTP Resource>> {
+    + {field} Code : string
+    + {field} Label : string
+    + {field} Included : bool
+  }
+  ' CommercialEngagement/Interfaces/Rest/Resources/CommercialResources.cs
+  class "ValuePropositionResource" as B103 <<HTTP Resource>> {
+    + {field} Headline : string
+    + {field} Benefits : string[]
+  }
+  ' CommercialEngagement/Interfaces/Rest/Transform/CommercialResourceAssembler.cs
+  class "CommercialResourceAssembler" as B110 <<Assembler>> {
+    + {static} ToResource(\n      plan : PlanDefinition) : PlanResource
+    + {static} ToResource(\n      purchase : StartedPurchase)\n      : StartedPurchaseResource
+    + {static} ToResource(\n      purchase : PlanPurchase)\n      : PurchaseStatusResource
+    + {static} ToResource(\n      subscription : SubscriptionAccess)\n      : SubscriptionResource
+  }
+  ' CommercialEngagement/Interfaces/Rest/PurchasesController.cs
+  class "PurchasesController" as B96 <<REST Controller>> {
+    + PurchasesController(mediator : IMediator,\n      purchases : IPlanPurchaseQueryService,\n      errors : Factory)
+    + Start(r : StartPurchaseResource,\n      t : CancellationToken,\n      acceptLanguage : string? = null)\n      : Task<IActionResult>
+    + Status(id : Guid, token : string,\n      t : CancellationToken,\n      acceptLanguage : string? = null)\n      : Task<IActionResult>
+  }
+  ' CommercialEngagement/Interfaces/Rest/StripeWebhookController.cs
+  class "StripeWebhookController" as B97 <<REST Controller>> {
+    + StripeWebhookController(\n      stripe : ISubscriptionCheckout,\n      mediator : IMediator)
+    + Handle(\n      cancellationToken : CancellationToken,\n      acceptLanguage : string? = null)\n      : Task<IActionResult>
+    - ConfirmCheckout(dataObject : JsonElement,\n      occurredAt : DateTime,\n      cancellationToken : CancellationToken)\n      : Task
+    - FailCheckout(dataObject : JsonElement,\n      reason : CheckoutFailureReason,\n      occurredAt : DateTime,\n      cancellationToken : CancellationToken)\n      : Task
+    - ReconcileSubscription(eventType : string,\n      dataObject : JsonElement,\n      occurredAt : DateTime,\n      cancellationToken : CancellationToken)\n      : Task
+    - {static} FindInvoiceSubscription(\n      invoice : JsonElement) : string?
+    - {static} IsSandboxEvent(\n      root : JsonElement) : bool
+    - {static} TryEventTime(root : JsonElement,\n      out occurredAt : DateTime) : bool
+    - {static} TryObject(root : JsonElement,\n      out dataObject : JsonElement) : bool
+    - {static} TryString(element : JsonElement,\n      property : string,\n      out value : string) : bool
+    - InvalidPayload() : BadRequestObjectResult
+  }
+  ' CommercialEngagement/Interfaces/Rest/SubscriptionController.cs
+  class "SubscriptionController" as B98 <<REST Controller>> {
+    + SubscriptionController(\n      facade : ISubscriptionAccessFacade)
+    + Get(t : CancellationToken,\n      acceptLanguage : string? = null)\n      : Task<IActionResult>
+  }
+  ' CommercialEngagement/Interfaces/Rest/Resources/CommercialResources.cs
+  class "StartPurchaseResource" as B104 <<HTTP Resource>> {
+    + {field} Email : string
+    + {field} Plan : string
+  }
+  ' CommercialEngagement/Interfaces/Rest/Resources/CommercialResources.cs
+  class "StartedPurchaseResource" as B105 <<HTTP Resource>> {
+    + {field} Id : Guid
+    + {field} RecoveryToken : string
+    + {field} CheckoutUrl : string
+  }
+  ' CommercialEngagement/Interfaces/Rest/Resources/CommercialResources.cs
+  class "PurchaseStatusResource" as B106 <<HTTP Resource>> {
+    + {field} Id : Guid
+    + {field} Email : string
+    + {field} PlanCode : string
+    + {field} State : string
+    + {field} ActiveUntil : DateTime?
+    + {field} CheckoutUrl : string?
+  }
+  ' CommercialEngagement/Interfaces/Rest/Resources/CommercialResources.cs
+  class "SubscriptionResource" as B107 <<HTTP Resource>> {
+    + {field} State : string
+    + {field} PlanCode : string?
+    + {field} ActiveUntil : DateTime?
+    + {field} Features : string[]
+  }
+  ' CommercialEngagement/Interfaces/Acl/IPaidPurchaseFacade.cs
+  interface "IPaidPurchaseFacade" as B91 <<Published Facade>> {
+    + GetPurchaserEmail(id : Guid,\n      token : string,\n      t : CancellationToken) : Task<string?>
+    + Claim(id : Guid, token : string,\n      millId : long,\n      t : CancellationToken) : Task
+  }
+  ' CommercialEngagement/Interfaces/Acl/ISubscriptionAccessFacade.cs
+  interface "ISubscriptionAccessFacade" as B93 <<Published Facade>> {
+    + GetAccess(millId : long,\n      t : CancellationToken)\n      : Task<SubscriptionAccess>
+  }
+  ' CommercialEngagement/Interfaces/Acl/ISubscriptionAccessFacade.cs
+  class "SubscriptionAccess" as B92 <<Read Contract>> {
+    + {field} State : string
+    + {field} PlanCode : string?
+    + {field} ActiveUntil : DateTime?
+    + {field} Features : string[]
+  }
+}
+package "Application (reference)" as R0 #FFF4D6 {
+  ' CommercialEngagement/Application/QueryServices/ICommercialQueryService.cs
+  interface "ICommercialQueryService" as B62x0 <<Application Service>> #EEEEEE
+}
+package "Cortex.Mediator (reference)" as R1 #FFF4D6 {
+  ' Cortex.Mediator (external library)
+  interface "IMediator" as FrameworkMediatorx0 <<Cortex.Mediator>> #EEEEEE
+}
+package "Domain (reference)" as R2 #FFF4D6 {
+  ' CommercialEngagement/Domain/Model/Queries/GetCommercialInquiryByIdQuery.cs
+  class "GetCommercialInquiryByIdQuery" as B77x0 <<Query>> #EEEEEE
+  ' CommercialEngagement/Domain/Model/Commands/SubmitCommercialInquiryCommand.cs
+  class "SubmitCommercialInquiryCommand" as B73x0 <<Command>> #EEEEEE
+  ' CommercialEngagement/Domain/Model/Aggregates/CommercialInquiry.cs
+  class "CommercialInquiry" as B65x0 <<Aggregate Root>> #EEEEEE
+}
+package "Shared - Interfaces (reference)" as R3 #FFF4D6 {
+  ' Shared/Interfaces/Rest/ProblemDetails/ProblemDetailsFactory.cs
+  class "ProblemDetailsFactory" as B531x0 <<Problem Details>> #EEEEEE
+}
+package "Application (reference)" as R4 #FFF4D6 {
+  ' CommercialEngagement/Application/QueryServices/IPlanCatalogQueryService.cs
+  interface "IPlanCatalogQueryService" as B63x1 <<Application Service>> #EEEEEE
+}
+package "Domain types (reference)" as H3 #FFF4D6 {
+  ' CommercialEngagement/Domain/Model/ValueObjects/PlanDefinition.cs
+  class "PlanDefinition" as B81x1 <<Value Object>> #EEEEEE
+  ' CommercialEngagement/Domain/Model/Commands/PurchaseCommands.cs
+  class "StartedPurchase" as B68x1 <<record>> #EEEEEE
+  ' CommercialEngagement/Domain/Model/Aggregates/PlanPurchase.cs
+  class "PlanPurchase" as B66x1 <<Aggregate Root>> #EEEEEE
+}
+B81x1 -[hidden] B68x1
+B68x1 -[hidden] B66x1
+package "Application (reference)" as R6 #FFF4D6 {
+  ' CommercialEngagement/Application/QueryServices/IPlanPurchaseQueryService.cs
+  interface "IPlanPurchaseQueryService" as B64x2 <<Application Service>> #EEEEEE
+  ' CommercialEngagement/Application/Internal/OutboundServices/ISubscriptionCheckout.cs
+  interface "ISubscriptionCheckout" as B55x2 <<Port>> #EEEEEE
+}
+package "Cortex.Mediator (reference)" as R7 #FFF4D6 {
+  ' Cortex.Mediator (external library)
+  interface "IMediator" as FrameworkMediatorx2 <<Cortex.Mediator>> #EEEEEE
+}
+package "Domain (reference)" as R8 #FFF4D6 {
+  ' CommercialEngagement/Domain/Model/Commands/PurchaseCommands.cs
+  enum "CheckoutFailureReason" as B70x2 #EEEEEE
+}
+package "Domain commands (reference)" as H4 #FFF4D6 {
+  ' CommercialEngagement/Domain/Model/Commands/PurchaseCommands.cs
+  class "ConfirmPlanPaymentCommand" as B69x2 <<Command>> #EEEEEE
+  ' CommercialEngagement/Domain/Model/Commands/PurchaseCommands.cs
+  class "FailPlanPaymentCommand" as B71x2 <<Command>> #EEEEEE
+  ' CommercialEngagement/Domain/Model/Commands/PurchaseCommands.cs
+  class "ReconcileSubscriptionCommand" as B72x2 <<Command>> #EEEEEE
+}
+B69x2 -[hidden] B71x2
+B71x2 -[hidden] B72x2
+B93 .[#1E7B34].> B92 : <color:#1E7B34>returns</color>
+B62x0 "1" <-[#1F5FA8]- "1" B94 : <color:#1F5FA8>queryService</color>
+B94 .[#1F5FA8].> B99 : <color:#1F5FA8>receives</color>
+B94 .[#1F5FA8].> B108 : <color:#1F5FA8>calls</color>
+B94 .[#1F5FA8].> B109 : <color:#1F5FA8>calls</color>
+B94 .[#1F5FA8].> B77x0 : <color:#1F5FA8>creates</color>
+B63x1 "1" <-[#0F7C8C]- "1" B95 : <color:#0F7C8C>plans</color>
+B95 .[#0F7C8C].> B110 : <color:#0F7C8C>uses</color>
+B95 .[#0F7C8C].> B103 : <color:#0F7C8C>creates</color>
+B64x2 "1" <-[#1E7B34]- "1" B96 : <color:#1E7B34>purchases</color>
+B96 .[#1E7B34].> B104 : <color:#1E7B34>receives</color>
+B96 .[#1E7B34].> B110 : <color:#1E7B34>calls</color>
+B55x2 "1" <-[#6F42A8]- "1" B97 : <color:#6F42A8>stripe</color>
+B97 .[#6F42A8].> B70x2 : <color:#6F42A8>receives</color>
+B97 .[#6F42A8].> H4 : <color:#6F42A8>creates</color>
+B98 "1" -[#B85C00]-> "1" B93 : <color:#B85C00>facade</color>
+B98 .[#B85C00].> B110 : <color:#B85C00>calls</color>
+B101 "1" -[#A61B6B]-> "0..*" B102 : <color:#A61B6B>FeatureAvailability</color>
+B108 .[#B85C00].> B73x0 : <color:#B85C00>returns</color>
+B108 .[#B85C00].> B99 : <color:#B85C00>receives</color>
+B109 .[#6F42A8].> B100 : <color:#6F42A8>returns</color>
+B109 .[#6F42A8].> B65x0 : <color:#6F42A8>receives</color>
+B110 .[#C0282D].> B101 : <color:#C0282D>returns</color>
+B110 .[#C0282D].> H3 : <color:#C0282D>receives</color>
+B110 .[#C0282D].> B105 : <color:#C0282D>returns</color>
+B110 .[#C0282D].> B106 : <color:#C0282D>returns</color>
+B110 .[#C0282D].> B107 : <color:#C0282D>returns</color>
+B110 .[#C0282D].> B92 : <color:#C0282D>receives</color>
+B110 .[#C0282D].> B102 : <color:#C0282D>creates</color>
+FrameworkMediatorx0 "1" <-[#1F5FA8]- "1" B94 : <color:#1F5FA8>mediator</color>
+FrameworkMediatorx2 "1" <-[#1E7B34]- "1" B96 : <color:#1E7B34>mediator</color>
+FrameworkMediatorx2 "1" <-[#6F42A8]- "1" B97 : <color:#6F42A8>mediator</color>
+B531x0 "1" <-[#1F5FA8]- "1" B94 : <color:#1F5FA8>problemDetailsFactory</color>
+@enduml

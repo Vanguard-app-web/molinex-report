@@ -1,0 +1,126 @@
+@startuml
+title Commercial Engagement - Backend - Infrastructure
+left to right direction
+set namespaceSeparator none
+hide circle
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 18
+skinparam ranksep 55
+
+' Members are extracted from source declarations; no method bodies or field initializers are included.
+' A reference box may be repeated next to each group that uses it, so that lines stay short and apart.
+package "Infrastructure" #F0E6FA {
+  ' CommercialEngagement/Infrastructure/Persistence/EntityFrameworkCore/Repositories/CommercialInquiryRepository.cs
+  class "CommercialInquiryRepository" as B89 <<Repository>> {
+    + CommercialInquiryRepository(\n      context : AppDbContext)
+  }
+  ' CommercialEngagement/Infrastructure/Persistence/EntityFrameworkCore/Repositories/PlanPurchaseRepository.cs
+  class "PlanPurchaseRepository" as B90 <<Repository>> {
+    + PlanPurchaseRepository(db : AppDbContext)
+    + Find(id : Guid,\n      t : CancellationToken)\n      : Task<PlanPurchase?>
+    + ByCheckout(id : string,\n      t : CancellationToken)\n      : Task<PlanPurchase?>
+    + Active(millId : long,\n      t : CancellationToken)\n      : Task<PlanPurchase?>
+    + BySubscription(id : string,\n      t : CancellationToken)\n      : Task<PlanPurchase?>
+    + Add(p : PlanPurchase,\n      t : CancellationToken) : Task
+  }
+  ' CommercialEngagement/Infrastructure/Payments/StripeSandboxCheckout.cs
+  class "StripeSandboxCheckout" as B88 {
+    + StripeSandboxCheckout(client : HttpClient,\n      configuration : IConfiguration,\n      timeProvider : TimeProvider)
+    - {field} {static} StripeApi : string
+    - {field} {static} SignatureTolerance : TimeSpan
+    + Create(purchaseId : Guid, email : string,\n      planCode : string,\n      cancellationToken : CancellationToken)\n      : Task<CheckoutResult>
+    + SubscriptionEnd(subscriptionId : string,\n      cancellationToken : CancellationToken)\n      : Task<DateTime>
+    + SubscriptionStatus(subscriptionId : string,\n      cancellationToken : CancellationToken)\n      : Task<SubscriptionSnapshot>
+    + Verify(body : string,\n      signature : string) : bool
+    - CreateRequest(method : HttpMethod,\n      relativeUrl : string)\n      : HttpRequestMessage
+    - {static} RequireTestMode(\n      root : JsonElement) : void
+    - {static} RequiredString(root : JsonElement,\n      property : string) : string
+    - {static} TryReadInt64(root : JsonElement,\n      property : string) : long?
+    - {static} ReadNestedPeriodEnd(\n      root : JsonElement) : long?
+  }
+  ' CommercialEngagement/Infrastructure/Persistence/EntityFrameworkCore/Configuration/Extensions/ModelBuilderExtensions.cs
+  class "ModelBuilderExtensions" as B503 <<Configuration>> {
+    + {static} ApplyCommercialEngagementConfiguration(\n      this builder : ModelBuilder) : void
+  }
+  ' CommercialEngagement/Infrastructure/Configuration/ServiceCollectionExtensions.cs
+  class "ServiceCollectionExtensions" as B87 {
+    + {static} AddCommercialEngagement(\n      this services : IServiceCollection)\n      : IServiceCollection
+  }
+}
+package "Domain (reference)" as R0 #FFF4D6 {
+  ' CommercialEngagement/Domain/Repositories/ICommercialInquiryRepository.cs
+  interface "ICommercialInquiryRepository" as B85x0 <<Repository>> #EEEEEE
+  ' CommercialEngagement/Domain/Model/Aggregates/CommercialInquiry.cs
+  class "CommercialInquiry" as B65x0 <<Aggregate Root>> #EEEEEE
+  ' CommercialEngagement/Domain/Repositories/IPlanPurchaseRepository.cs
+  interface "IPlanPurchaseRepository" as B86x0 <<Repository>> #EEEEEE
+  ' CommercialEngagement/Domain/Model/Aggregates/PlanPurchase.cs
+  class "PlanPurchase" as B66x0 <<Aggregate Root>> #EEEEEE
+  ' CommercialEngagement/Domain/Model/ValueObjects/PurchaseState.cs
+  enum "PurchaseState" as B83x0 <<Value Object>> #EEEEEE
+}
+package "Shared - Infrastructure (reference)" as R1 #FFF4D6 {
+  ' Shared/Infrastructure/Persistence/EntityFrameworkCore/Repositories/BaseRepository.cs
+  abstract class "BaseRepository<TEntity>" as B358x0 <<Repository>> #EEEEEE
+  ' Shared/Infrastructure/Persistence/EntityFrameworkCore/Configuration/AppDbContext.cs
+  class "AppDbContext" as B352x0 #EEEEEE
+}
+package "Application (reference)" as R2 #FFF4D6 {
+  ' CommercialEngagement/Application/Internal/OutboundServices/ISubscriptionCheckout.cs
+  interface "ISubscriptionCheckout" as B55x1 <<Port>> #EEEEEE
+}
+package "Application types (reference)" as H3 #FFF4D6 {
+  ' CommercialEngagement/Application/Internal/OutboundServices/ISubscriptionCheckout.cs
+  class "CheckoutResult" as B53x1 <<record>> #EEEEEE
+  ' CommercialEngagement/Application/Internal/OutboundServices/ISubscriptionCheckout.cs
+  class "SubscriptionSnapshot" as B54x1 <<record>> #EEEEEE
+}
+B53x1 -[hidden] B54x1
+package "Domain (reference)" as R4 #FFF4D6 {
+  ' CommercialEngagement/Domain/Model/ValueObjects/PlanDefinition.cs
+  class "PlanDefinition" as B81x1 <<Value Object>> #EEEEEE
+  ' CommercialEngagement/Domain/Model/ValueObjects/PurchaseState.cs
+  class "PurchaseStateCodes" as B84x1 <<Value Object>> #EEEEEE
+}
+package "Domain aggregates (reference)" as H5 #FFF4D6 {
+  ' CommercialEngagement/Domain/Model/Aggregates/CommercialInquiry.cs
+  class "CommercialInquiry" as B65x1 <<Aggregate Root>> #EEEEEE
+  ' CommercialEngagement/Domain/Model/Aggregates/PlanPurchase.cs
+  class "PlanPurchase" as B66x1 <<Aggregate Root>> #EEEEEE
+}
+B65x1 -[hidden] B66x1
+package "Domain value objects (reference)" as H6 #FFF4D6 {
+  ' CommercialEngagement/Domain/Model/ValueObjects/CommercialInquiryId.cs
+  class "CommercialInquiryId" as B78x1 <<Value Object>> #EEEEEE
+  ' CommercialEngagement/Domain/Model/ValueObjects/ContactEmail.cs
+  class "ContactEmail" as B79x1 <<Value Object>> #EEEEEE
+}
+B78x1 -[hidden] B79x1
+package "Shared - Infrastructure (reference)" as R7 #FFF4D6 {
+  ' Shared/Infrastructure/Persistence/EntityFrameworkCore/Configuration/ValueConverters/StronglyTypedIdConverter.cs
+  class "StronglyTypedIdConverter<TId, TValue>" as B529x1 #EEEEEE
+  ' Shared/Infrastructure/Persistence/EntityFrameworkCore/Configuration/AppDbContext.cs
+  class "AppDbContext" as B352x1 #EEEEEE
+}
+B55x1 <|.[#1E7B34]. B88
+B88 .[#1E7B34].> H3 : <color:#1E7B34>creates</color>
+B81x1 <.[#1E7B34]. B88 : <color:#1E7B34>calls</color>
+B358x0 <|-[#1F5FA8]- B89
+B89 .[#1F5FA8].|> B85x0
+B89 .[#1F5FA8].> B65x0 : <color:#1F5FA8>uses</color>
+B352x0 "1" <-[#1F5FA8]- "1" B89 : <color:#1F5FA8>context</color>
+B90 .[#C0282D].|> B86x0
+B352x0 "1" <-[#C0282D]- "1" B90 : <color:#C0282D>db</color>
+B90 .[#C0282D].> B66x0 : <color:#C0282D>returns</color>
+B90 .[#C0282D].> B83x0 : <color:#C0282D>uses</color>
+B503 .[#6F42A8].> H5 : <color:#6F42A8>configures</color>
+H6 <.[#6F42A8]. B503 : <color:#6F42A8>creates</color>
+B84x1 <.[#6F42A8]. B503 : <color:#6F42A8>calls</color>
+B503 .[#6F42A8].> B529x1 : <color:#6F42A8>creates</color>
+B352x1 .[#6F42A8].> B503 : <color:#6F42A8>applies</color>
+@enduml

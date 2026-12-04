@@ -1,0 +1,243 @@
+@startuml
+title Commercial Engagement - Backend - Domain
+left to right direction
+set namespaceSeparator none
+hide circle
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 18
+skinparam ranksep 55
+skinparam linetype polyline
+' Members are extracted from source declarations; no method bodies or field initializers are included.
+' A reference box may be repeated next to each group that uses it, so that lines stay short and apart.
+package "Domain - Commercial Inquiry" as G0 #E8F4D4 {
+  ' CommercialEngagement/Domain/Model/Aggregates/CommercialInquiry.cs
+  class "CommercialInquiry" as B65 <<Aggregate Root>> {
+    - CommercialInquiry()
+    + {field} {static} MaxTextLength : int
+    + CommercialInquiry(\n      command : SubmitCommercialInquiryCommand,\n      utcNow : DateTime)
+    + {field} Id : CommercialInquiryId {get; private set;}
+    + {field} FullName : string {get; private set;}
+    + {field} CompanyName : string {get; private set;}
+    + {field} Email : ContactEmail {get; private set;}
+    + {field} Message : string {get; private set;}
+    + {field} SubmittedAt : DateTime {get; private set;}
+  }
+  ' CommercialEngagement/Domain/Model/ValueObjects/CommercialInquiryId.cs
+  class "CommercialInquiryId" as B78 <<Value Object>> {
+    + {field} Value : long
+    + ToString() : string
+  }
+  ' CommercialEngagement/Domain/Model/ValueObjects/ContactEmail.cs
+  class "ContactEmail" as B79 <<Value Object>> {
+    + {field} {static} MaxLength : int
+    + ContactEmail(address : string?)
+    + {field} Address : string
+  }
+  ' CommercialEngagement/Domain/Model/Commands/SubmitCommercialInquiryCommand.cs
+  class "SubmitCommercialInquiryCommand" as B73 <<Command>> {
+    + {field} FullName : string
+    + {field} CompanyName : string
+    + {field} Email : string
+    + {field} Message : string
+  }
+  ' CommercialEngagement/Domain/Model/Events/CommercialInquirySubmittedEvent.cs
+  class "CommercialInquirySubmittedEvent" as B74 <<Event>> {
+    + {field} InquiryId : CommercialInquiryId
+    + {field} CompanyName : string
+  }
+  ' CommercialEngagement/Domain/Model/Queries/GetCommercialInquiryByIdQuery.cs
+  class "GetCommercialInquiryByIdQuery" as B77 <<Query>> {
+    + {field} Id : long
+  }
+  ' CommercialEngagement/Domain/Repositories/ICommercialInquiryRepository.cs
+  interface "ICommercialInquiryRepository" as B85 <<Repository>> {
+  }
+}
+package "Domain - Plan Purchase" as G1 #E8F4D4 {
+  ' CommercialEngagement/Domain/Model/Aggregates/PlanPurchase.cs
+  class "PlanPurchase" as B66 <<Aggregate Root>> {
+    - PlanPurchase()
+    + {field} Id : Guid {get; private set;}
+    + {field} Email : string {get; private set;}
+    + {field} PlanCode : string {get; private set;}
+    + {field} TokenHash : string {get; private set;}
+    + {field} State : PurchaseState {get; private set;}
+    + {field} CheckoutUrl : string? {get; private set;}
+    + {field} CheckoutId : string? {get; private set;}
+    + {field} SubscriptionId : string? {get; private set;}
+    + {field} MillId : long? {get; private set;}
+    + {field} ActiveUntil : DateTime? {get; private set;}
+    + {field} LastPaymentEventAt : DateTime? {get; private set;}
+    + PlanPurchase(email : string, plan : string,\n      token : string, millId : long?)
+    + Owns(token : string) : bool
+    + AttachCheckout(id : string,\n      url : string) : void
+    + ConfirmPayment(checkout : string,\n      subscription : string,\n      until : DateTime,\n      occurredAt : DateTime? = null) : bool
+    + FailCheckout(expired : bool,\n      occurredAt : DateTime) : bool
+    + ReconcileSubscription(status : string,\n      until : DateTime?,\n      occurredAt : DateTime) : bool
+    + Claim(mill : long) : void
+    + Suspend() : void
+    - IsStale(occurredAt : DateTime?) : bool
+    - Record(occurredAt : DateTime?) : void
+  }
+  ' CommercialEngagement/Domain/Model/ValueObjects/PurchaseState.cs
+  enum "PurchaseState" as B83 <<Value Object>> {
+    PendingPayment
+    Paid
+    Active
+    Suspended
+    PaymentFailed
+    Expired
+  }
+  ' CommercialEngagement/Domain/Model/ValueObjects/PurchaseState.cs
+  class "PurchaseStateCodes" as B84 <<Value Object>> {
+    + {static} ToCode(\n      this state : PurchaseState) : string
+    + {static} FromCode(\n      code : string) : PurchaseState
+  }
+  ' CommercialEngagement/Domain/Model/ValueObjects/PurchaseRecoveryToken.cs
+  class "PurchaseRecoveryToken" as B82 <<Value Object>> {
+    + {field} Hash : string
+    + PurchaseRecoveryToken(hash : string)
+    + {static} FromSecret(\n      token : string) : PurchaseRecoveryToken
+    + Matches(token : string) : bool
+  }
+  ' CommercialEngagement/Domain/Model/Events/PlanPurchaseEvents.cs
+  class "PlanPurchasePaid" as B75 <<Event>> {
+    + {field} PurchaseId : Guid
+    + {field} PlanCode : string
+  }
+  ' CommercialEngagement/Domain/Model/Events/PlanPurchaseEvents.cs
+  class "PlanPurchaseRegistered" as B76 <<Event>> {
+    + {field} PurchaseId : Guid
+    + {field} MillId : long
+  }
+  ' CommercialEngagement/Domain/Repositories/IPlanPurchaseRepository.cs
+  interface "IPlanPurchaseRepository" as B86 <<Repository>> {
+    + Find(id : Guid,\n      t : CancellationToken)\n      : Task<PlanPurchase?>
+    + ByCheckout(id : string,\n      t : CancellationToken)\n      : Task<PlanPurchase?>
+    + Active(millId : long,\n      t : CancellationToken)\n      : Task<PlanPurchase?>
+    + BySubscription(id : string,\n      t : CancellationToken)\n      : Task<PlanPurchase?>
+    + Add(purchase : PlanPurchase,\n      t : CancellationToken) : Task
+  }
+}
+package "Domain - Purchase Commands" as G2 #E8F4D4 {
+  ' CommercialEngagement/Domain/Model/Commands/PurchaseCommands.cs
+  class "StartPlanPurchaseCommand" as B67 <<Command>> {
+    + {field} Email : string
+    + {field} Plan : string
+    + {field} MillId : long?
+  }
+  ' CommercialEngagement/Domain/Model/Commands/PurchaseCommands.cs
+  class "StartedPurchase" as B68 <<record>> {
+    + {field} Id : Guid
+    + {field} RecoveryToken : string
+    + {field} CheckoutUrl : string
+  }
+  ' CommercialEngagement/Domain/Model/Commands/PurchaseCommands.cs
+  class "ConfirmPlanPaymentCommand" as B69 <<Command>> {
+    + {field} CheckoutId : string
+    + {field} SubscriptionId : string
+    + {field} OccurredAt : DateTime?
+  }
+  ' CommercialEngagement/Domain/Model/Commands/PurchaseCommands.cs
+  class "FailPlanPaymentCommand" as B71 <<Command>> {
+    + {field} CheckoutId : string
+    + {field} Reason : CheckoutFailureReason
+    + {field} OccurredAt : DateTime
+  }
+  ' CommercialEngagement/Domain/Model/Commands/PurchaseCommands.cs
+  enum "CheckoutFailureReason" as B70 {
+    PaymentFailed
+    Expired
+  }
+  ' CommercialEngagement/Domain/Model/Commands/PurchaseCommands.cs
+  class "ReconcileSubscriptionCommand" as B72 <<Command>> {
+    + {field} SubscriptionId : string
+    + {field} StatusHint : string?
+    + {field} OccurredAt : DateTime
+  }
+}
+package "Domain - Plan Catalog and Errors" as G3 #E8F4D4 {
+  ' CommercialEngagement/Domain/Model/ValueObjects/PlanDefinition.cs
+  class "PlanDefinition" as B81 <<Value Object>> {
+    + {field} Id : string
+    + {field} Name : string
+    + {field} Description : string
+    + {field} Amount : decimal
+    + {field} Currency : string
+    + {field} FeatureAvailability : PlanFeatureDefinition[]
+    + {field} PriceLabel : string
+    + {field} Features : string[]
+    - {static} Availability(\n      includedCount : int)\n      : PlanFeatureDefinition[]
+    + {field} {static} Catalog : PlanDefinition[]
+    + {static} Find(id : string) : PlanDefinition?
+  }
+  ' CommercialEngagement/Domain/Model/ValueObjects/PlanDefinition.cs
+  class "PlanFeatureDefinition" as B80 <<Value Object>> {
+    + {field} Code : string
+    + {field} Label : string
+    + {field} Included : bool
+  }
+  ' CommercialEngagement/Domain/Model/Errors/CommercialErrors.cs
+  class "CommercialErrors" as B502 <<Errors>> {
+    + {field} {static} InquiryNotFound : Error
+    + {field} {static} InvalidFullName : Error
+    + {field} {static} InvalidCompanyName : Error
+    + {field} {static} InvalidEmail : Error
+    + {field} {static} InvalidMessage : Error
+  }
+}
+note bottom of B502
+  Used inside method bodies by:
+  CommercialInquiriesController, CommercialInquiry
+  ContactEmail
+end note
+package "Shared - Domain (reference)" as R0 #FFF4D6 {
+  ' Shared/Domain/Model/Aggregates/AuditableAggregateRoot.cs
+  abstract class "AuditableAggregateRoot" as B338x0 <<Base Aggregate>> #EEEEEE
+  ' Shared/Domain/Model/Events/IEvent.cs
+  interface "IEvent" as B341x0 <<Event>> #EEEEEE
+  ' Shared/Domain/Model/ValueObjects/IEntityId.cs
+  interface "IEntityId<out T>" as B343x0 <<Value Object>> #EEEEEE
+  ' Shared/Domain/Repositories/IBaseRepository.cs
+  interface "IBaseRepository<TEntity>" as B347x0 <<Repository>> #EEEEEE
+}
+package "Shared - Domain (reference)" as R1 #FFF4D6 {
+  ' Shared/Domain/Model/Aggregates/AuditableAggregateRoot.cs
+  abstract class "AuditableAggregateRoot" as B338x1 <<Base Aggregate>> #EEEEEE
+  ' Shared/Domain/Model/Events/IEvent.cs
+  interface "IEvent" as B341x1 <<Event>> #EEEEEE
+}
+package "Shared - Domain (reference)" as R2 #FFF4D6 {
+  ' Shared/Domain/Model/Errors/Error.cs
+  class "Error" as B517x3 <<Errors>> #EEEEEE
+}
+B65 -[#1F5FA8]-|> B338x0
+B65 .[#1F5FA8].> B73 : <color:#1F5FA8>receives</color>
+B65 "1" *-[#1F5FA8]- "1" B78 : <color:#1F5FA8>Id</color>
+B65 "1" *-[#1F5FA8]- "1" B79 : <color:#1F5FA8>Email</color>
+B65 .[#1F5FA8].> B74 : <color:#1F5FA8>raises</color>
+B66 -[#5D4037]-|> B338x1
+B66 "1" -[#5D4037]-> "1" B83 : <color:#5D4037>State</color>
+B66 .[#5D4037].> B82 : <color:#5D4037>creates</color>
+B66 .[#5D4037].> B75 : <color:#5D4037>raises</color>
+B66 .[#5D4037].> B76 : <color:#5D4037>raises</color>
+B67 .[#A61B6B].> B68 : <color:#A61B6B>returns</color>
+B71 "1" -[#C0282D]-> "1" B70 : <color:#C0282D>Reason</color>
+B73 .[#6F42A8].> B65 : <color:#6F42A8>returns</color>
+B74 .[#B85C00].|> B341x0
+B74 "1" -[#B85C00]-> "1" B78 : <color:#B85C00>InquiryId</color>
+B75 .[#6F42A8].|> B341x1
+B76 .[#B85C00].|> B341x1
+B78 .[#C0282D].|> B343x0
+B81 "1" *-[#B85C00]- "0..*" B80 : <color:#B85C00>FeatureAvailability</color>
+B84 .[#C0282D].> B83 : <color:#C0282D>converts</color>
+B85 .[#A61B6B].|> B347x0
+B85 .[#A61B6B].> B65 : <color:#A61B6B>uses</color>
+B86 .[#0F7C8C].> B66 : <color:#0F7C8C>returns</color>
+B502 "1" -[#A61B6B]-> "5" B517x3 : <color:#A61B6B>declares</color>
+@enduml
