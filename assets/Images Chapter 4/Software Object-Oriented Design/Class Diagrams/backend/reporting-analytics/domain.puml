@@ -1,0 +1,50 @@
+@startuml
+title Reporting and Analytics - Backend - Domain
+top to bottom direction
+set namespaceSeparator none
+hide circle
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 18
+skinparam ranksep 55
+
+' Members are extracted from source declarations; no method bodies or field initializers are included.
+' A reference box may be repeated next to each group that uses it, so that lines stay short and apart.
+package "Domain - Generated Report" as G0 #E8F4D4 {
+  ' ReportingAndAnalytics/Domain/Model/Aggregates/GeneratedReport.cs
+  class "GeneratedReport" as B319 <<Aggregate Root>> {
+    - GeneratedReport()
+    + {field} Id : Guid {get; private set;}
+    + {field} From : DateTime {get; private set;}
+    + {field} To : DateTime {get; private set;}
+    + {field} SummaryJson : string {get; private set;}
+    + GeneratedReport(from : DateTime,\n      to : DateTime, summaryJson : string)
+    ~ {static} IsValidPeriod(from : DateTime,\n      to : DateTime) : bool
+    ~ {field} {static} InvalidPeriod : Error
+  }
+  ' ReportingAndAnalytics/Domain/Model/Commands/GenerateReportCommand.cs
+  class "GenerateReportCommand" as B320 <<Command>> {
+    + {field} From : DateTime
+    + {field} To : DateTime
+  }
+  ' ReportingAndAnalytics/Domain/Repositories/IReportRepository.cs
+  interface "IReportRepository" as B321 <<Repository>> {
+    + Add(report : GeneratedReport,\n      cancellationToken : CancellationToken)\n      : Task
+    + List(\n      cancellationToken : CancellationToken)\n      : Task<IReadOnlyList<GeneratedReport>>
+  }
+}
+package "Shared - Domain (reference)" as R0 #FFF4D6 {
+  ' Shared/Domain/Model/Aggregates/AuditableAggregateRoot.cs
+  abstract class "AuditableAggregateRoot" as B338x0 <<Base Aggregate>> #EEEEEE
+  ' Shared/Domain/Model/Errors/Error.cs
+  class "Error" as B517x0 <<Errors>> #EEEEEE
+}
+B319 -[#1F5FA8]-|> B338x0
+B320 .[#C0282D].> B319 : <color:#C0282D>returns</color>
+B321 .[#1E7B34].> B319 : <color:#1E7B34>returns</color>
+B319 "1" -[#1F5FA8]-> "1" B517x0 : <color:#1F5FA8>InvalidPeriod</color>
+@enduml

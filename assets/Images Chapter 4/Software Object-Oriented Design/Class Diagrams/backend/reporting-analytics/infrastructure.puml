@@ -1,0 +1,44 @@
+@startuml
+title Reporting and Analytics - Backend - Infrastructure
+top to bottom direction
+set namespaceSeparator none
+hide circle
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 18
+skinparam ranksep 55
+
+' Members are extracted from source declarations; no method bodies or field initializers are included.
+' A reference box may be repeated next to each group that uses it, so that lines stay short and apart.
+package "Infrastructure - Persistence" as G0 #F0E6FA {
+  ' ReportingAndAnalytics/Infrastructure/Persistence/ReportRepository.cs
+  class "ReportRepository" as B322 {
+    + ReportRepository(context : AppDbContext)
+    + Add(report : GeneratedReport,\n      cancellationToken : CancellationToken)\n      : Task
+    + List(\n      cancellationToken : CancellationToken)\n      : Task<IReadOnlyList<GeneratedReport>>
+  }
+  ' ReportingAndAnalytics/Infrastructure/Persistence/EntityFrameworkCore/Configuration/Extensions/ModelBuilderExtensions.cs
+  class "ModelBuilderExtensions" as B512 <<Configuration>> {
+    + {static} ApplyReportingAndAnalyticsConfiguration(\n      this builder : ModelBuilder) : void
+  }
+}
+package "Domain (reference)" as R0 #FFF4D6 {
+  ' ReportingAndAnalytics/Domain/Repositories/IReportRepository.cs
+  interface "IReportRepository" as B321x0 <<Repository>> #EEEEEE
+  ' ReportingAndAnalytics/Domain/Model/Aggregates/GeneratedReport.cs
+  class "GeneratedReport" as B319x0 <<Aggregate Root>> #EEEEEE
+}
+package "Shared - Infrastructure (reference)" as R1 #FFF4D6 {
+  ' Shared/Infrastructure/Persistence/EntityFrameworkCore/Configuration/AppDbContext.cs
+  class "AppDbContext" as B352x0 #EEEEEE
+}
+B322 .[#1F5FA8].|> B321x0
+B352x0 "1" <-[#1F5FA8]- "1" B322 : <color:#1F5FA8>context</color>
+B322 .[#1F5FA8].> B319x0 : <color:#1F5FA8>returns</color>
+B512 .[#C0282D].> B319x0 : <color:#C0282D>configures</color>
+B352x0 .[#C0282D].> B512 : <color:#C0282D>applies</color>
+@enduml
