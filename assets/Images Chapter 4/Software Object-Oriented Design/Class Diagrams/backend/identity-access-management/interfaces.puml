@@ -1,0 +1,212 @@
+@startuml
+title Identity and Access Management - Backend - Interfaces
+left to right direction
+set namespaceSeparator none
+hide circle
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 18
+skinparam ranksep 55
+skinparam linetype polyline
+' Members are extracted from source declarations; no method bodies or field initializers are included.
+' A reference box may be repeated next to each group that uses it, so that lines stay short and apart.
+package "Interfaces - Authentication" as G0 #DCEEF8 {
+  ' IdentityAndAccessManagement/Interfaces/Rest/TokensController.cs
+  class "TokensController" as B156 <<REST Controller>> {
+    + TokensController(mediator : IMediator,\n      problemDetailsFactory : ProblemDetailsFactory)
+    + CreateToken(resource : SignInResource,\n      cancellationToken : CancellationToken,\n      acceptLanguage : string? = null) : Task<IActionResult>
+  }
+  ' IdentityAndAccessManagement/Interfaces/Rest/Resources/TokenResources.cs
+  class "SignInResource" as B162 <<HTTP Resource>> {
+    + {field} Email : string
+    + {field} Password : string
+  }
+  ' IdentityAndAccessManagement/Interfaces/Rest/Resources/TokenResources.cs
+  class "AuthenticatedUserResource" as B163 <<HTTP Resource>> {
+    + {field} Token : string
+    + {field} Email : string
+    + {field} Role : string
+  }
+  ' IdentityAndAccessManagement/Interfaces/Rest/Resources/MembershipResources.cs
+  class "SessionResource" as B161 <<HTTP Resource>> {
+    + {field} UserId : long
+    + {field} Token : string
+    + {field} Email : string
+    + {field} Role : string
+    + {field} Permissions : string[]
+    + {field} MillId : long
+  }
+  ' IdentityAndAccessManagement/Interfaces/Rest/Transform/TokenAssemblers.cs
+  class "SignInCommandFromResourceAssembler" as B165 <<Assembler>> {
+    + {static} ToCommandFromResource(\n      resource : SignInResource) : SignInCommand
+  }
+  ' IdentityAndAccessManagement/Interfaces/Rest/Transform/TokenAssemblers.cs
+  class "AuthenticatedUserResourceFromEntityAssembler" as B166 <<Assembler>> {
+    + {static} ToResourceFromEntity(\n      authenticatedUser : AuthenticatedUser)\n      : AuthenticatedUserResource
+  }
+}
+package "Interfaces - Membership" as G1 #DCEEF8 {
+  ' IdentityAndAccessManagement/Interfaces/Rest/MembershipController.cs
+  class "MembershipController" as B153 <<REST Controller>> {
+    + MembershipController(mediator : IMediator,\n      users : IUserQueryService, errors : Factory)
+    - {field} Current : DomainUser
+    + SignIn(resource : SignInResource,\n      cancellationToken : CancellationToken,\n      acceptLanguage : string? = null) : Task<IActionResult>
+    + SignOut(cancellationToken : CancellationToken,\n      acceptLanguage : string? = null) : Task<IActionResult>
+    + Profile(acceptLanguage : string? = null) : IActionResult
+    + UpdateProfile(resource : UpdateProfileResource,\n      cancellationToken : CancellationToken,\n      acceptLanguage : string? = null) : Task<IActionResult>
+    + List(cancellationToken : CancellationToken,\n      acceptLanguage : string? = null) : Task<IActionResult>
+    + Register(resource : RegisterMemberResource,\n      cancellationToken : CancellationToken,\n      acceptLanguage : string? = null) : Task<IActionResult>
+    + Update(id : long, resource : UpdateProfileResource,\n      cancellationToken : CancellationToken,\n      acceptLanguage : string? = null) : Task<IActionResult>
+    + Assign(id : long, resource : AssignRoleResource,\n      cancellationToken : CancellationToken,\n      acceptLanguage : string? = null) : Task<IActionResult>
+    - Outcome(result : Result<DomainUser>) : IActionResult
+    - ForbidResult() : IActionResult
+  }
+  ' IdentityAndAccessManagement/Interfaces/Rest/Resources/MembershipResources.cs
+  class "RegisterMemberResource" as B157 <<HTTP Resource>> {
+    + {field} Email : string
+    + {field} Password : string
+    + {field} FullName : string
+    + {field} Role : string
+    + {field} JobTitle : string
+    + {field} PhoneNumber : string
+  }
+  ' IdentityAndAccessManagement/Interfaces/Rest/Resources/MembershipResources.cs
+  class "MemberResource" as B160 <<HTTP Resource>> {
+    + {field} Id : long
+    + {field} Email : string
+    + {field} FullName : string
+    + {field} JobTitle : string
+    + {field} PhoneNumber : string
+    + {field} Role : string
+    + {field} Permissions : string[]
+    + {field} Status : string
+    + {field} MillId : long
+  }
+  ' IdentityAndAccessManagement/Interfaces/Rest/Resources/MembershipResources.cs
+  class "UpdateProfileResource" as B158 <<HTTP Resource>> {
+    + {field} FullName : string
+    + {field} JobTitle : string
+    + {field} PhoneNumber : string
+  }
+  ' IdentityAndAccessManagement/Interfaces/Rest/Resources/MembershipResources.cs
+  class "AssignRoleResource" as B159 <<HTTP Resource>> {
+    + {field} Role : string
+  }
+  ' IdentityAndAccessManagement/Interfaces/Rest/Transform/MemberAssembler.cs
+  class "MemberAssembler" as B164 <<Assembler>> {
+    + {static} ToResource(u : User) : MemberResource
+  }
+}
+package "Interfaces - Paid Registration and ACL" as G2 #DCEEF8 {
+  ' IdentityAndAccessManagement/Interfaces/Rest/PaidRegistrationController.cs
+  class "PaidRegistrationController" as B154 <<REST Controller>> {
+    + PaidRegistrationController(mediator : IMediator,\n      errors : Factory)
+    + SignUp(resource : PaidRegistrationResource,\n      token : string,\n      cancellationToken : CancellationToken,\n      acceptLanguage : string? = null) : Task<IActionResult>
+  }
+  ' IdentityAndAccessManagement/Interfaces/Rest/PaidRegistrationController.cs
+  class "PaidRegistrationResource" as B155 <<REST Controller>> {
+    + {field} PurchaseId : Guid
+    + {field} Password : string
+    + {field} FullName : string
+    + {field} MillName : string
+    + {field} MillLocation : string
+  }
+  ' IdentityAndAccessManagement/Interfaces/Acl/IIamContextFacade.cs
+  interface "IIamContextFacade" as B152 <<Published Facade>> {
+    + AccountExists(email : string,\n      cancellationToken : CancellationToken) : Task<bool>
+  }
+}
+package "Cortex.Mediator (reference)" as R0 #FFF4D6 {
+  ' Cortex.Mediator (external library)
+  interface "IMediator" as FrameworkMediatorx0 <<Cortex.Mediator>> #EEEEEE
+}
+package "Domain (reference)" as R1 #FFF4D6 {
+  ' IdentityAndAccessManagement/Domain/Model/Commands/SignInCommand.cs
+  class "SignInCommand" as B132x0 <<Command>> #EEEEEE
+  ' IdentityAndAccessManagement/Domain/Model/ValueObjects/AuthenticatedUser.cs
+  class "AuthenticatedUser" as B137x0 <<Value Object>> #EEEEEE
+}
+package "Shared - Interfaces (reference)" as R2 #FFF4D6 {
+  ' Shared/Interfaces/Rest/ProblemDetails/ProblemDetailsFactory.cs
+  class "ProblemDetailsFactory" as B531x0 <<Problem Details>> #EEEEEE
+}
+package "Application (reference)" as R3 #FFF4D6 {
+  ' IdentityAndAccessManagement/Application/QueryServices/IUserQueryService.cs
+  interface "IUserQueryService" as B123x1 <<Application Service>> #EEEEEE
+}
+package "Cortex.Mediator (reference)" as R4 #FFF4D6 {
+  ' Cortex.Mediator (external library)
+  interface "IMediator" as FrameworkMediatorx1 <<Cortex.Mediator>> #EEEEEE
+}
+package "Domain (reference)" as R5 #FFF4D6 {
+  ' IdentityAndAccessManagement/Domain/Model/ValueObjects/RolePermissions.cs
+  class "RolePermissions" as B139x1 <<Value Object>> #EEEEEE
+  ' IdentityAndAccessManagement/Domain/Model/Aggregates/User.cs
+  class "User" as B125x1 <<Aggregate Root>> #EEEEEE
+}
+package "Domain types (reference)" as H3 #FFF4D6 {
+  ' IdentityAndAccessManagement/Domain/Model/Commands/SignInCommand.cs
+  class "SignInCommand" as B132x1 <<Command>> #EEEEEE
+  ' IdentityAndAccessManagement/Domain/Model/Commands/ManageUserCommands.cs
+  class "EndUserSessionCommand" as B129x1 <<Command>> #EEEEEE
+  ' IdentityAndAccessManagement/Domain/Model/Commands/ManageUserCommands.cs
+  class "UpdateMemberCommand" as B127x1 <<Command>> #EEEEEE
+  ' IdentityAndAccessManagement/Domain/Model/Queries/MembershipQueries.cs
+  class "GetUsersByMillQuery" as B135x1 <<Query>> #EEEEEE
+  ' IdentityAndAccessManagement/Domain/Model/Commands/ManageUserCommands.cs
+  class "RegisterMemberCommand" as B126x1 <<Command>> #EEEEEE
+  ' IdentityAndAccessManagement/Domain/Model/Queries/MembershipQueries.cs
+  class "GetUserByIdForMillQuery" as B136x1 <<Query>> #EEEEEE
+  ' IdentityAndAccessManagement/Domain/Model/Commands/ManageUserCommands.cs
+  class "AssignMemberRoleCommand" as B128x1 <<Command>> #EEEEEE
+}
+B132x1 -[hidden] B129x1
+B129x1 -[hidden] B127x1
+B127x1 -[hidden] B135x1
+B135x1 -[hidden] B126x1
+B126x1 -[hidden] B136x1
+B136x1 -[hidden] B128x1
+package "Infrastructure (reference)" as R7 #FFF4D6 {
+  ' IdentityAndAccessManagement/Infrastructure/Pipeline/Middleware/Attributes/AuthorizeAttribute.cs
+  class "AuthorizeAttribute" as B147x1 #EEEEEE
+}
+package "Shared - Application (reference)" as R8 #FFF4D6 {
+  ' Shared/Application/Model/Result.cs
+  class "Result<T>" as B336x1 #EEEEEE
+}
+package "Cortex.Mediator (reference)" as R9 #FFF4D6 {
+  ' Cortex.Mediator (external library)
+  interface "IMediator" as FrameworkMediatorx2 <<Cortex.Mediator>> #EEEEEE
+}
+B153 "1" -[#A61B6B]-> "1" B123x1 : <color:#A61B6B>users</color>
+B153 .[#A61B6B].> B162 : <color:#A61B6B>receives</color>
+B153 .[#A61B6B].> B158 : <color:#A61B6B>receives</color>
+B153 .[#A61B6B].> B157 : <color:#A61B6B>receives</color>
+B153 .[#A61B6B].> B159 : <color:#A61B6B>receives</color>
+B153 .[#A61B6B].> B147x1 : <color:#A61B6B>uses</color>
+B153 .[#A61B6B].> H3 : <color:#A61B6B>creates</color>
+B153 .[#A61B6B].> B161 : <color:#A61B6B>creates</color>
+B153 .[#A61B6B].> B139x1 : <color:#A61B6B>calls</color>
+B153 .[#A61B6B].> B164 : <color:#A61B6B>calls</color>
+B154 .[#B85C00].> B155 : <color:#B85C00>receives</color>
+B154 .[#B85C00].> B164 : <color:#B85C00>calls</color>
+B156 .[#1F5FA8].> B162 : <color:#1F5FA8>receives</color>
+B156 .[#1F5FA8].> B165 : <color:#1F5FA8>calls</color>
+B156 .[#1F5FA8].> B166 : <color:#1F5FA8>calls</color>
+B164 .[#6F42A8].> B160 : <color:#6F42A8>returns</color>
+B164 .[#6F42A8].> B125x1 : <color:#6F42A8>receives</color>
+B164 .[#6F42A8].> B139x1 : <color:#6F42A8>calls</color>
+B165 .[#B85C00].> B132x0 : <color:#B85C00>returns</color>
+B165 .[#B85C00].> B162 : <color:#B85C00>receives</color>
+B166 .[#0F7C8C].> B163 : <color:#0F7C8C>returns</color>
+B166 .[#0F7C8C].> B137x0 : <color:#0F7C8C>receives</color>
+B153 "1" -[#A61B6B]-> "1" FrameworkMediatorx1 : <color:#A61B6B>mediator</color>
+B154 "1" -[#B85C00]-> "1" FrameworkMediatorx2 : <color:#B85C00>mediator</color>
+B156 "1" -[#1F5FA8]-> "1" FrameworkMediatorx0 : <color:#1F5FA8>mediator</color>
+B153 .[#A61B6B].> B336x1 : <color:#A61B6B>receives</color>
+B156 "1" -[#1F5FA8]-> "1" B531x0 : <color:#1F5FA8>problemDetailsFactory</color>
+@enduml

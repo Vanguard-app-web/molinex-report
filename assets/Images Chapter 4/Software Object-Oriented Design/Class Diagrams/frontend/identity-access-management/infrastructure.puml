@@ -1,0 +1,245 @@
+@startuml
+title Identity and Access Management - Frontend - Infrastructure
+left to right direction
+set namespaceSeparator none
+hide circle
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 18
+skinparam ranksep 55
+skinparam linetype polyline
+' Members are extracted from source declarations; no method bodies or field initializers are included.
+' A reference box may be repeated next to each group that uses it, so that lines stay short and apart.
+package "Infrastructure - API Client and Storage" as G0 #F0E6FA {
+  ' iam/infrastructure/iam-api.js
+  class "IamApi" as F92 <<API Client>> {
+    - {field} signInEndpoint : BaseEndpoint
+    - {field} signUpEndpoint : BaseEndpoint
+    - {field} signOutEndpoint : BaseEndpoint
+    - {field} usersEndpoint : BaseEndpoint
+    - {field} profileEndpoint : BaseEndpoint
+    + constructor()
+    + signIn(request : SignInRequest) : Promise<AxiosResponse<any, any, {}, any>>
+    + signUp(request : SignUpRequest) : Promise<AxiosResponse<any, any, {}, any>>
+    + signOut() : Promise<AxiosResponse<any, any, {}, any>>
+    + getUsers() : Promise<AxiosResponse<any, any, {}, any>>
+    + createUser(request : object) : Promise<AxiosResponse<any, any, {}, any>>
+    + updateUser(id : string, resource : UserResource) : Promise<AxiosResponse<any, any, {}, any>>
+    + assignRole(id : string, role : string) : Promise<AxiosResponse<any, { role: string; }, {}, any>>
+    + getProfile() : Promise<AxiosResponse<any, any, {}, any>>
+    + updateProfile(resource : UserResource) : Promise<AxiosResponse<any, UserResource, {}, any>>
+    - {field} signInEndpointPath : string
+    - {field} signUpEndpointPath : string
+    - {field} signOutEndpointPath : string
+    - {field} usersEndpointPath : string
+    - {field} profileEndpointPath : string
+  }
+  ' iam/infrastructure/iam-interceptor.js
+  class "iamInterceptor" as F93 <<JavaScript object>> {
+    + {field} onRequest : (config: InternalAxiosRequestConfig) => InternalAxiosRequestConfig<any, any>
+    + {field} onResponseError : (error: AxiosError) => void
+    + {field} setUnauthorizedListener : (listener: (() => void) | null) => void
+    - {field} CREDENTIAL_ERROR_CODES : Set<string>
+    - {field} unauthorizedListener : (() => void)|null
+    - originOf(url : string|undefined, baseUrl : string|undefined) : string|null
+  }
+  ' iam/infrastructure/token-storage.js
+  class "TokenStorage" as F94 {
+    - {field} memoryToken : null
+    + save(token : AccessToken) : void
+    + get() : AccessToken
+    + clear() : void
+    - {field} STORAGE_KEY : string
+    + {field} tokenStorage : TokenStorage
+  }
+}
+package "Infrastructure - Access Rules" as G1 #F0E6FA {
+  ' iam/infrastructure/access-rules.js
+  class "access-rules.js" as F82 <<Function module>> {
+    + canActivate(meta : Record<string, unknown>, session : AuthenticatedSession) : boolean
+    + protectModuleRoutes(moduleRoutes : RouteRecordRaw[], managePermission : string) : object
+    + landingRoute(\n      session : AuthenticatedSession)\n      : string | RouteLocationAsRelativeGeneric | RouteLocationAsPathGeneric
+    + safeRedirectPath(value : unknown) : string
+  }
+  ' iam/infrastructure/authentication.guard.js
+  class "authentication.guard.js" as F91 <<Function module>> {
+    + authenticationGuard(\n      to : RouteLocationNormalizedGeneric)\n      : Promise<string | true | RouteLocationAsRelativeGeneric | RouteLocationAsPathGeneric>
+  }
+}
+package "Infrastructure - Sign In and Sign Up" as G2 #F0E6FA {
+  ' iam/infrastructure/assemblers/sign-in.assembler.js
+  class "SignInAssembler" as F85 <<Assembler>> {
+    + {static} toRequest(command : SignInCommand) : SignInRequest
+    + {static} toSession(resource : SignInResource) : AuthenticatedSession
+  }
+  ' iam/infrastructure/assemblers/sign-in.assembler.js
+  interface "SignInRequest" as F83 <<JSDoc contract>> {
+    + {field} email : string
+    + {field} password : string
+  }
+  ' iam/infrastructure/assemblers/sign-in.assembler.js
+  interface "SignInResource" as F84 <<JSDoc contract>> {
+    + {field} userId : string
+    + {field} token : string
+    + {field} role : string
+    + {field} permissions : string[]
+  }
+  ' iam/infrastructure/assemblers/sign-up.assembler.js
+  class "SignUpAssembler" as F87 <<Assembler>> {
+    + {static} toRequest(command : SignUpCommand) : SignUpRequest
+    + {static} toEntity(resource : UserResource) : User
+  }
+  ' iam/infrastructure/assemblers/sign-up.assembler.js
+  interface "SignUpRequest" as F86 <<JSDoc contract>> {
+    + {field} email : string
+    + {field} password : string
+    + {field} fullName : string
+  }
+}
+package "Infrastructure - Users" as G3 #F0E6FA {
+  ' iam/infrastructure/assemblers/user.assembler.js
+  class "UserAssembler" as F90 <<Assembler>> {
+    + {static} toEntity(resource : UserResource) : User
+    + {static} toResource(entity : User) : UserResource
+    + {static} toEntities(response : AxiosResponse<any, any, any, any>) : User[]
+    + {static} toRegisterRequest(command : RegisterUserCommand) : RegisterUserRequest
+  }
+  ' iam/infrastructure/assemblers/user.assembler.js
+  interface "UserResource" as F88 <<JSDoc contract>> {
+    + {field} id : string
+    + {field} email : string
+    + {field} fullName : string
+    + {field} jobTitle : string
+    + {field} phoneNumber : string
+    + {field} role : string
+    + {field} permissions : string[]
+    + {field} status : string
+  }
+  ' iam/infrastructure/assemblers/user.assembler.js
+  interface "RegisterUserRequest" as F89 <<JSDoc contract>> {
+    + {field} email : string
+    + {field} password : string
+    + {field} fullName : string
+    + {field} jobTitle : string
+    + {field} phoneNumber : string
+    + {field} role : string
+  }
+}
+package "Domain (reference)" as R0 #FFF4D6 {
+  ' iam/domain/model/access-token.js
+  class "AccessToken" as F65x0 <<Value Object>> #EEEEEE
+}
+package "Shared - Infrastructure (reference)" as R1 #FFF4D6 {
+  ' shared/infrastructure/base-api.js
+  class "BaseApi" as F177x0 <<API Client>> #EEEEEE
+  ' shared/infrastructure/base-endpoint.js
+  class "BaseEndpoint" as F178x0 <<API Client>> #EEEEEE
+}
+package "Application (reference)" as R2 #FFF4D6 {
+  ' iam/application/iam.store.js
+  class "useIamStore" as F61x1 <<Pinia setup store>> #EEEEEE
+}
+package "Commercial Engagement - Application (reference)" as R3 #FFF4D6 {
+  ' commercial-engagement/application/subscription.store.js
+  class "useSubscriptionStore" as F31x1 <<Pinia setup store>> #EEEEEE
+}
+package "Commercial Engagement - Domain (reference)" as R4 #FFF4D6 {
+  ' commercial-engagement/domain/model/subscription-access.js
+  class "subscription-access.js" as F46x1 <<Function module>> #EEEEEE
+}
+package "Domain (reference)" as R5 #FFF4D6 {
+  ' iam/domain/model/authenticated-session.js
+  class "AuthenticatedSession" as F68x1 <<Value Object>> #EEEEEE
+}
+package "Domain enums (reference)" as H4 #FFF4D6 {
+  ' iam/domain/model/permission.js
+  enum "Permission" as F72x1 <<JavaScript enum object>> #EEEEEE
+  ' iam/domain/model/role-type.js
+  enum "RoleType" as F76x1 <<JavaScript enum object>> #EEEEEE
+}
+F72x1 -[hidden] F76x1
+package "Application (reference)" as R7 #FFF4D6 {
+  ' iam/application/sign-in.command.js
+  class "SignInCommand" as F63x2 #EEEEEE
+  ' iam/application/sign-up.command.js
+  class "SignUpCommand" as F64x2 #EEEEEE
+}
+package "Domain (reference)" as R8 #FFF4D6 {
+  ' iam/domain/model/role.js
+  class "Role" as F78x2 <<Value Object>> #EEEEEE
+  ' iam/domain/model/user.entity.js
+  class "User" as F81x2 <<Aggregate Root>> #EEEEEE
+}
+package "Domain value objects (reference)" as H9 #FFF4D6 {
+  ' iam/domain/model/authenticated-session.js
+  class "AuthenticatedSession" as F68x2 <<Value Object>> #EEEEEE
+  ' iam/domain/model/access-token.js
+  class "AccessToken" as F65x2 <<Value Object>> #EEEEEE
+  ' iam/domain/model/user-id.js
+  class "UserId" as F79x2 <<Value Object>> #EEEEEE
+}
+F68x2 -[hidden] F65x2
+F65x2 -[hidden] F79x2
+package "Application (reference)" as R10 #FFF4D6 {
+  ' iam/application/register-user.command.js
+  class "RegisterUserCommand" as F62x3 #EEEEEE
+}
+package "Domain (reference)" as R11 #FFF4D6 {
+  ' iam/domain/model/role.js
+  class "Role" as F78x3 <<Value Object>> #EEEEEE
+}
+package "Domain types (reference)" as H13 #FFF4D6 {
+  ' iam/domain/model/user.entity.js
+  class "User" as F81x3 <<Aggregate Root>> #EEEEEE
+  ' iam/domain/model/user-id.js
+  class "UserId" as F79x3 <<Value Object>> #EEEEEE
+  ' iam/domain/model/email-address.js
+  class "EmailAddress" as F69x3 <<Value Object>> #EEEEEE
+  ' iam/domain/model/full-name.js
+  class "FullName" as F70x3 <<Value Object>> #EEEEEE
+  ' iam/domain/model/job-title.js
+  class "JobTitle" as F71x3 <<Value Object>> #EEEEEE
+  ' iam/domain/model/phone-number.js
+  class "PhoneNumber" as F74x3 <<Value Object>> #EEEEEE
+  ' iam/domain/model/user-profile.js
+  class "UserProfile" as F80x3 <<Value Object>> #EEEEEE
+}
+F81x3 -[hidden] F79x3
+F79x3 -[hidden] F69x3
+F69x3 -[hidden] F70x3
+F70x3 -[hidden] F71x3
+F71x3 -[hidden] F74x3
+F74x3 -[hidden] F80x3
+F82 .[#6F42A8].> H4 : <color:#6F42A8>reads</color>
+F85 .[#0F7C8C].> F83 : <color:#0F7C8C>returns</color>
+F85 .[#0F7C8C].> F84 : <color:#0F7C8C>receives</color>
+F85 .[#0F7C8C].> H9 : <color:#0F7C8C>creates</color>
+F78x2 <.[#0F7C8C]. F85 : <color:#0F7C8C>calls</color>
+F87 .[#1F5FA8].> F86 : <color:#1F5FA8>returns</color>
+F87 .[#1F5FA8].> F88 : <color:#1F5FA8>receives</color>
+F87 .[#1F5FA8].> F90 : <color:#1F5FA8>calls</color>
+F90 .[#1E7B34].> F88 : <color:#1E7B34>returns</color>
+F90 .[#1E7B34].> F89 : <color:#1E7B34>returns</color>
+F90 .[#1E7B34].> H13 : <color:#1E7B34>creates</color>
+F78x3 <.[#1E7B34]. F90 : <color:#1E7B34>calls</color>
+F61x1 <.[#B85C00]. F91 : <color:#B85C00>uses</color>
+F91 .[#B85C00].> F82 : <color:#B85C00>calls</color>
+F31x1 <.[#B85C00]. F91 : <color:#B85C00>uses</color>
+F91 .[#B85C00].> F46x1 : <color:#B85C00>calls</color>
+F92 .[#1F5FA8].> F83 : <color:#1F5FA8>receives</color>
+F92 .[#1F5FA8].> F86 : <color:#1F5FA8>receives</color>
+F92 .[#1F5FA8].> F88 : <color:#1F5FA8>returns</color>
+F92 -[#1F5FA8]-|> F177x0
+F92 "1" -[#1F5FA8]-> "1" F178x0 : <color:#1F5FA8>signInEndpoint (+4)</color>
+F65x0 <.[#1E7B34]. F94 : <color:#1E7B34>creates</color>\n 
+F68x1 <.[#6F42A8]. F82 : <color:#6F42A8>receives</color>
+F63x2 <.[#0F7C8C]. F85 : <color:#0F7C8C>receives</color>
+F64x2 <.[#1F5FA8]. F87 : <color:#1F5FA8>receives</color>
+F81x2 <.[#1F5FA8]. F87 : <color:#1F5FA8>returns</color>
+F62x3 <.[#1E7B34]. F90 : <color:#1E7B34>receives</color>
+F93 .[#C0282D].> F94 : <color:#C0282D>calls</color>
+@enduml
