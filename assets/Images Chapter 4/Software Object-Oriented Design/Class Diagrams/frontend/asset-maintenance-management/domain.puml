@@ -1,0 +1,189 @@
+@startuml
+title Asset and Maintenance Management - Frontend - Domain
+left to right direction
+set namespaceSeparator none
+hide circle
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 18
+skinparam ranksep 55
+
+' Members are extracted from source declarations; no method bodies or field initializers are included.
+' A reference box may be repeated next to each group that uses it, so that lines stay short and apart.
+package "Domain" #E8F4D4 {
+  ' asset-maintenance-management/domain/model/machine.entity.js
+  class "Machine" as F9 <<Aggregate Root>> {
+    - {field} id : MachineId
+    - {field} code : MachineCode
+    - {field} name : MachineName
+    - {field} model : MachineModel
+    - {field} status : string
+    - {field} statusChangedAt : StatusChangeDateTime
+    + constructor(\n      {id = null, code, name, model, status,\n        statusChangedAt} : { id?: MachineId | null; code: MachineCode;\n        name: MachineName; model: MachineModel; status: string;\n        statusChangedAt: StatusChangeDateTime; })
+    + {static} register(\n      {code, name, model, status, statusChangedAt} : { code: MachineCode;\n        name: MachineName; model: MachineModel; status: string;\n        statusChangedAt: StatusChangeDateTime; })\n      : Machine
+    + {field} id : MachineId {get}
+    + {field} code : MachineCode {get}
+    + {field} name : MachineName {get}
+    + {field} model : MachineModel {get}
+    + {field} status : string {get}
+    + {field} statusChangedAt : StatusChangeDateTime {get}
+  }
+  ' asset-maintenance-management/domain/model/machine-id.js
+  class "MachineId" as F4 <<Value Object>> {
+    - {field} value : string
+    + constructor(value : string | number)
+    + {field} value : string {get}
+    + equals(other : MachineId) : boolean
+    + toString() : string
+  }
+  ' asset-maintenance-management/domain/model/machine-code.js
+  class "MachineCode" as F3 <<Value Object>> {
+    + {field} {static} MAX_LENGTH : number
+    - {field} value : string
+    + constructor(value : string)
+    + {field} value : string {get}
+    + equals(other : MachineCode) : boolean
+    + toString() : string
+  }
+  ' asset-maintenance-management/domain/model/machine-name.js
+  class "MachineName" as F6 <<Value Object>> {
+    + {field} {static} MAX_LENGTH : number
+    - {field} value : string
+    + constructor(value : string)
+    + {field} value : string {get}
+    + toString() : string
+  }
+  ' asset-maintenance-management/domain/model/machine-model.js
+  class "MachineModel" as F5 <<Value Object>> {
+    + {field} {static} MAX_LENGTH : number
+    - {field} value : string
+    + constructor(value : string)
+    + {field} value : string {get}
+    + toString() : string
+  }
+  ' asset-maintenance-management/domain/model/machine-status.js
+  enum "MachineStatus" as F7 <<JavaScript enum object>> {
+    OPERATIONAL
+    REQUIRES_ATTENTION
+    UNDER_MAINTENANCE
+    OUT_OF_SERVICE
+  }
+  ' asset-maintenance-management/domain/model/machine-status.js
+  class "machine-status.js" as F8 <<Function module>> {
+    + isMachineStatus(value : unknown) : boolean
+    + {field} machineStatuses : readonly string[]
+  }
+  ' asset-maintenance-management/domain/model/status-change-date-time.js
+  class "StatusChangeDateTime" as F16 <<Value Object>> {
+    - {field} value : Date
+    + constructor(value : string | Date)
+    + {field} value : Date {get}
+  }
+  ' asset-maintenance-management/domain/model/maintenance-record.entity.js
+  class "MaintenanceRecord" as F13 <<Aggregate Root>> {
+    - {field} id : MaintenanceRecordId
+    - {field} machineId : MachineId
+    - {field} type : string
+    - {field} performedAt : MaintenanceDateTime
+    - {field} description : MaintenanceDescription
+    - {field} responsible : TechnicianReference
+    - {field} anomalyReference : AnomalyReference
+    - {field} correctiveDetails : CorrectiveMaintenanceDetails
+    + constructor(\n      {id = null, machineId, type, performedAt, description, responsible,\n        anomalyReference = null, correctiveDetails = null} : object)
+    + {static} recordPreventive(\n      {machineId, performedAt, description,\n        responsible} : { machineId: MachineId; performedAt: MaintenanceDateTime;\n        description: MaintenanceDescription; responsible: TechnicianReference;\n        })\n      : MaintenanceRecord
+    + {static} recordCorrective(\n      {machineId, performedAt, responsible, correctiveDetails,\n        anomalyReference = null} : object)\n      : MaintenanceRecord
+    + {field} id : MaintenanceRecordId {get}
+    + {field} machineId : MachineId {get}
+    + {field} type : string {get}
+    + {field} performedAt : MaintenanceDateTime {get}
+    + {field} description : MaintenanceDescription {get}
+    + {field} responsible : TechnicianReference {get}
+    + {field} anomalyReference : AnomalyReference {get}
+    + {field} correctiveDetails : CorrectiveMaintenanceDetails {get}
+    + isCorrective() : boolean
+  }
+  ' asset-maintenance-management/domain/model/maintenance-record-id.js
+  class "MaintenanceRecordId" as F12 <<Value Object>> {
+    - {field} value : string
+    + constructor(value : string | number)
+    + {field} value : string {get}
+    + equals(other : MaintenanceRecordId) : boolean
+    + toString() : string
+  }
+  ' asset-maintenance-management/domain/model/maintenance-type.js
+  enum "MaintenanceType" as F14 <<JavaScript enum object>> {
+    PREVENTIVE
+    CORRECTIVE
+  }
+  ' asset-maintenance-management/domain/model/maintenance-type.js
+  class "maintenance-type.js" as F15 <<Function module>> {
+    + isMaintenanceType(value : unknown) : boolean
+    + {field} maintenanceTypes : readonly string[]
+  }
+  ' asset-maintenance-management/domain/model/maintenance-description.js
+  class "MaintenanceDescription" as F11 <<Value Object>> {
+    + {field} {static} MAX_LENGTH : number
+    - {field} value : string
+    + constructor(value : string)
+    + {field} value : string {get}
+    + toString() : string
+  }
+  ' asset-maintenance-management/domain/model/maintenance-date-time.js
+  class "MaintenanceDateTime" as F10 <<Value Object>> {
+    - {field} value : Date
+    + constructor(value : string | Date)
+    + {field} value : Date {get}
+  }
+  ' asset-maintenance-management/domain/model/corrective-maintenance-details.js
+  class "CorrectiveMaintenanceDetails" as F2 <<Value Object>> {
+    + {field} {static} FAILURE_MAX_LENGTH : number
+    + {field} {static} CAUSE_MAX_LENGTH : number
+    + {field} {static} ACTION_MAX_LENGTH : number
+    - {field} failure : string
+    - {field} cause : string
+    - {field} actionTaken : string
+    - {field} downtimeMinutes : number
+    + constructor(\n      {failure, cause, actionTaken, downtimeMinutes} : { failure: string;\n        cause: string; actionTaken: string; downtimeMinutes: number; })
+    - {static} requiredText(value : any, maxLength : any, label : any) : string
+    + {field} failure : string {get}
+    + {field} cause : string {get}
+    + {field} actionTaken : string {get}
+    + {field} downtimeMinutes : number {get}
+  }
+  ' asset-maintenance-management/domain/model/technician-reference.js
+  class "TechnicianReference" as F17 <<Value Object>> {
+    + {field} {static} MAX_LENGTH : number
+    - {field} principalId : string
+    - {field} displayName : string
+    + constructor(displayName : string, principalId? : string)
+    + {field} principalId : string {get}
+    + {field} displayName : string {get}
+  }
+  ' asset-maintenance-management/domain/model/anomaly-reference.js
+  class "AnomalyReference" as F1 <<Value Object>> {
+    + {field} {static} MAX_LENGTH : number
+    - {field} anomalyId : string
+    + constructor(anomalyId : string)
+    + {field} anomalyId : string {get}
+  }
+}
+F9 "1" *-[#1F5FA8]- "1" F4 : <color:#1F5FA8>id</color>
+F9 "1" *-[#1F5FA8]- "1" F3 : <color:#1F5FA8>code</color>
+F9 "1" *-[#1F5FA8]- "1" F6 : <color:#1F5FA8>name</color>
+F9 "1" *-[#1F5FA8]- "1" F5 : <color:#1F5FA8>model</color>
+F9 .[#1F5FA8].> F8 : <color:#1F5FA8>calls</color>
+F9 "1" *-[#1F5FA8]- "1" F16 : <color:#1F5FA8>statusChangedAt</color>
+F13 "1" *-[#1F5FA8]- "1" F12 : <color:#1F5FA8>id</color>
+F13 "1" *-[#1F5FA8]- "1" F4 : <color:#1F5FA8>machineId</color>
+F13 .[#1F5FA8].> F14 : <color:#1F5FA8>reads</color>
+F13 .[#1F5FA8].> F15 : <color:#1F5FA8>calls</color>
+F13 "1" *-[#1F5FA8]- "1" F10 : <color:#1F5FA8>performedAt</color>
+F13 "1" *-[#1F5FA8]- "1" F11 : <color:#1F5FA8>description</color>
+F13 "1" *-[#1F5FA8]- "1" F17 : <color:#1F5FA8>responsible</color>
+F13 "1" *-[#1F5FA8]- "1" F1 : <color:#1F5FA8>anomalyReference</color>
+F13 "1" *-[#1F5FA8]- "1" F2 : <color:#1F5FA8>correctiveDetails</color>
+@enduml

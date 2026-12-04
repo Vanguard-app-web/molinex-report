@@ -1,0 +1,259 @@
+@startuml
+title Asset and Maintenance Management - Frontend - Presentation
+left to right direction
+set namespaceSeparator none
+hide circle
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 18
+skinparam ranksep 55
+skinparam linetype polyline
+' Members are extracted from source declarations; no method bodies or field initializers are included.
+' A reference box may be repeated next to each group that uses it, so that lines stay short and apart.
+package "Presentation - Machines" as G0 #DCEEF8 {
+  ' asset-maintenance-management/presentation/views/machine-list.vue
+  class "MachineList" as F26 <<Vue SFC / script setup>> {
+    + {field} store : useMaintenanceStore
+    + {field} machines : ShallowRef<any[], any[]>
+    + {field} errors : Ref<{ operation: string; message: string; }[], { operation: string; message: string; }[]>
+    + {field} machinesLoaded : Ref<boolean, boolean>
+    + {field} search : Ref<string, string>
+    + {field} loadErrors : ComputedRef<{ operation: string; message: string; }[]>
+    + {field} filteredMachines : ComputedRef<any[]>
+  }
+  ' asset-maintenance-management/presentation/views/machine-form.vue
+  class "MachineForm" as F25 <<Vue SFC / script setup>> {
+    + {field} router : RouterClassic
+    + {field} toast : ToastServiceMethods
+    + {field} store : useMaintenanceStore
+    + {field} errors : Ref<{ operation: string; message: string; }[], { operation: string; message: string; }[]>
+    + {field} form : { code: string; name: string; model: string; status: "OPERATIONAL"; statusChangedAt: Date; }
+    + {field} submitted : Ref<boolean, boolean>
+    + {field} saving : Ref<boolean, boolean>
+    + {field} saveErrors : ComputedRef<{ operation: string; message: string; }[]>
+    + {field} statusOptions : ComputedRef<{ value: "OPERATIONAL" | "REQUIRES_ATTENTION" |\n        "UNDER_MAINTENANCE" | "OUT_OF_SERVICE"; label: string; }[]>
+    + codeError() : string
+    + {field} fieldErrors : ComputedRef<{ code: string; name: string; model: string; status: string;\n        statusChangedAt: string; }>
+    + errorOf(field : any) : any
+    + save() : Promise<void>
+  }
+  ' asset-maintenance-management/presentation/components/machine-status-tag.vue
+  class "MachineStatusTag" as F23 <<Vue SFC / script setup>> {
+    + {field} props : { readonly status: string; }
+    + {field} appearance : { OPERATIONAL: { severity: string; icon: string; };\n        REQUIRES_ATTENTION: { severity: string; icon: string; };\n        UNDER_MAINTENANCE: { severity: string; icon: string; }; OUT_OF_SERVICE: { severity: string;\n        icon: string; }; }
+    + {field} style : ComputedRef<any>
+    + {field} props.status : string
+  }
+}
+package "Presentation - Maintenance Records" as G1 #DCEEF8 {
+  ' asset-maintenance-management/presentation/views/maintenance-history.vue
+  class "MaintenanceHistory" as F27 <<Vue SFC / script setup>> {
+    + {field} n : ComposerNumberFormatting<{ [x: string]: NumberFormat; }, string,\n        RemoveIndexSignature<{ [x: string]: NumberFormatOptions; }>, never, never, never>
+    + {field} route : RouteLocationNormalizedLoadedGeneric
+    + {field} router : RouterClassic
+    + {field} store : useMaintenanceStore
+    + {field} machines : ShallowRef<any[], any[]>
+    + {field} maintenanceRecords : ShallowRef<any[], any[]>
+    + {field} errors : Ref<{ operation: string; message: string; }[], { operation: string; message: string; }[]>
+    + {field} historyLoaded : Ref<boolean, boolean>
+    + {field} machineFilter : Ref<string, string>
+    + {field} typeFilter : Ref<any, any>
+    + {field} loadErrors : ComputedRef<{ operation: string; message: string; }[]>
+    + {field} selectedMachine : ComputedRef<any>
+    + {field} machineOptions : ComputedRef<{ value: any; label: string; }[]>
+    + {field} typeOptions : ComputedRef<{ value: "PREVENTIVE" | "CORRECTIVE"; label: string; }[]>
+    + {field} records : ComputedRef<any[]>
+    + {field} preventiveCount : ComputedRef<number>
+    + {field} correctiveCount : ComputedRef<number>
+    + {field} downtimeMinutes : ComputedRef<any>
+    + {field} newRecordQuery : ComputedRef<{ machineId: string; } | { machineId?: undefined; }>
+  }
+  ' asset-maintenance-management/presentation/views/maintenance-record-form.vue
+  class "MaintenanceRecordForm" as F28 <<Vue SFC / script setup>> {
+    + {field} props : { readonly type: string; }
+    + {field} route : RouteLocationNormalizedLoadedGeneric
+    + {field} router : RouterClassic
+    + {field} toast : ToastServiceMethods
+    + {field} store : useMaintenanceStore
+    + {field} machines : ShallowRef<any[], any[]>
+    + {field} errors : Ref<{ operation: string; message: string; }[], { operation: string; message: string; }[]>
+    + {field} machinesLoaded : Ref<boolean, boolean>
+    + {field} corrective : ComputedRef<boolean>
+    + {field} form : { machineId: any; performedAt: Date; responsible: string; description: string;\n        failure: string; cause: string; actionTaken: string; downtimeMinutes: any;\n        anomalyId: string; }
+    + {field} submitted : Ref<boolean, boolean>
+    + {field} saving : Ref<boolean, boolean>
+    + {field} saveErrors : ComputedRef<{ operation: string; message: string; }[]>
+    + {field} selectedMachine : ComputedRef<any>
+    + {field} machineOptions : ComputedRef<{ value: any; label: string; }[]>
+    + {field} fieldErrors : ComputedRef<object | object>
+    + errorOf(field : any) : any
+    + buildRecord() : MaintenanceRecord
+    + save() : Promise<void>
+    + {field} props.type : string
+  }
+  ' asset-maintenance-management/presentation/components/maintenance-type-tag.vue
+  class "MaintenanceTypeTag" as F24 <<Vue SFC / script setup>> {
+    + {field} props.type : string
+  }
+}
+package "Presentation - Routing" as G2 #DCEEF8 {
+  ' asset-maintenance-management/presentation/asset-maintenance-management.routes.js
+  class "asset-maintenance-management.routes.js" as F500 <<Route module>> {
+    - machineList() : Promise<Component>
+    - machineForm() : Promise<Component>
+    - maintenanceHistory() : Promise<Component>
+    - maintenanceRecordForm() : Promise<Component>
+    + {field} assetMaintenanceManagementRoutes : RouteRecordRaw[]
+  }
+}
+package "Application (reference)" as R0 #FFF4D6 {
+  ' asset-maintenance-management/application/maintenance.store.js
+  class "useMaintenanceStore" as F0x0 <<Pinia setup store>> #EEEEEE
+}
+package "Domain (reference)" as R1 #FFF4D6 {
+  ' asset-maintenance-management/domain/model/machine-status.js
+  enum "MachineStatus" as F7x0 <<JavaScript enum object>> #EEEEEE
+  ' asset-maintenance-management/domain/model/machine.entity.js
+  class "Machine" as F9x0 <<Aggregate Root>> #EEEEEE
+  ' asset-maintenance-management/domain/model/machine-status.js
+  class "machine-status.js" as F8x0 <<Function module>> #EEEEEE
+}
+package "Domain value objects (reference)" as H2 #FFF4D6 {
+  ' asset-maintenance-management/domain/model/machine-code.js
+  class "MachineCode" as F3x0 <<Value Object>> #EEEEEE
+  ' asset-maintenance-management/domain/model/machine-name.js
+  class "MachineName" as F6x0 <<Value Object>> #EEEEEE
+  ' asset-maintenance-management/domain/model/machine-model.js
+  class "MachineModel" as F5x0 <<Value Object>> #EEEEEE
+  ' asset-maintenance-management/domain/model/status-change-date-time.js
+  class "StatusChangeDateTime" as F16x0 <<Value Object>> #EEEEEE
+}
+F3x0 -[hidden] F6x0
+F6x0 -[hidden] F5x0
+F5x0 -[hidden] F16x0
+package "Shared - Presentation (reference)" as R3 #FFF4D6 {
+  ' shared/presentation/composables/use-form-validation.js
+  class "use-form-validation.js" as F189x0 <<Function module>> #EEEEEE
+  ' shared/presentation/components/form-field.vue
+  class "FormField" as F181x0 <<Vue SFC / script setup>> #EEEEEE
+  ' shared/presentation/composables/use-formatters.js
+  class "use-formatters.js" as F190x0 <<Function module>> #EEEEEE
+}
+package "Shared - Presentation components (reference)" as H6 #FFF4D6 {
+  ' shared/presentation/components/page-header.vue
+  class "PageHeader" as F186x0 <<Vue SFC / script setup>> #EEEEEE
+  ' shared/presentation/components/feedback-message.vue
+  class "FeedbackMessage" as F180x0 <<Vue SFC / script setup>> #EEEEEE
+  ' shared/presentation/components/link-button.vue
+  class "LinkButton" as F184x0 <<Vue SFC / script setup>> #EEEEEE
+}
+F186x0 -[hidden] F180x0
+F180x0 -[hidden] F184x0
+package "Shared - Presentation components (reference)" as H8 #FFF4D6 {
+  ' shared/presentation/components/metric-card.vue
+  class "MetricCard" as F185x0 <<Vue SFC / script setup>> #EEEEEE
+  ' shared/presentation/components/empty-state.vue
+  class "EmptyState" as F179x0 <<Vue SFC / script setup>> #EEEEEE
+}
+F185x0 -[hidden] F179x0
+package "Application (reference)" as R6 #FFF4D6 {
+  ' asset-maintenance-management/application/maintenance.store.js
+  class "useMaintenanceStore" as F0x1 <<Pinia setup store>> #EEEEEE
+}
+package "Domain (reference)" as R7 #FFF4D6 {
+  ' asset-maintenance-management/domain/model/maintenance-type.js
+  enum "MaintenanceType" as F14x1 <<JavaScript enum object>> #EEEEEE
+  ' asset-maintenance-management/domain/model/maintenance-record.entity.js
+  class "MaintenanceRecord" as F13x1 <<Aggregate Root>> #EEEEEE
+  ' asset-maintenance-management/domain/model/maintenance-type.js
+  class "maintenance-type.js" as F15x1 <<Function module>> #EEEEEE
+}
+package "Domain value objects (reference)" as H11 #FFF4D6 {
+  ' asset-maintenance-management/domain/model/machine-id.js
+  class "MachineId" as F4x1 <<Value Object>> #EEEEEE
+  ' asset-maintenance-management/domain/model/maintenance-date-time.js
+  class "MaintenanceDateTime" as F10x1 <<Value Object>> #EEEEEE
+  ' asset-maintenance-management/domain/model/maintenance-description.js
+  class "MaintenanceDescription" as F11x1 <<Value Object>> #EEEEEE
+  ' asset-maintenance-management/domain/model/technician-reference.js
+  class "TechnicianReference" as F17x1 <<Value Object>> #EEEEEE
+  ' asset-maintenance-management/domain/model/anomaly-reference.js
+  class "AnomalyReference" as F1x1 <<Value Object>> #EEEEEE
+  ' asset-maintenance-management/domain/model/corrective-maintenance-details.js
+  class "CorrectiveMaintenanceDetails" as F2x1 <<Value Object>> #EEEEEE
+}
+F4x1 -[hidden] F10x1
+F10x1 -[hidden] F11x1
+F11x1 -[hidden] F17x1
+F17x1 -[hidden] F1x1
+F1x1 -[hidden] F2x1
+package "Shared - Presentation (reference)" as R9 #FFF4D6 {
+  ' shared/presentation/composables/use-formatters.js
+  class "use-formatters.js" as F190x1 <<Function module>> #EEEEEE
+  ' shared/presentation/composables/use-form-validation.js
+  class "use-form-validation.js" as F189x1 <<Function module>> #EEEEEE
+  ' shared/presentation/components/form-field.vue
+  class "FormField" as F181x1 <<Vue SFC / script setup>> #EEEEEE
+}
+package "Shared - Presentation components (reference)" as H14 #FFF4D6 {
+  ' shared/presentation/components/metric-card.vue
+  class "MetricCard" as F185x1 <<Vue SFC / script setup>> #EEEEEE
+  ' shared/presentation/components/empty-state.vue
+  class "EmptyState" as F179x1 <<Vue SFC / script setup>> #EEEEEE
+}
+F185x1 -[hidden] F179x1
+package "Shared - Presentation components (reference)" as H15 #FFF4D6 {
+  ' shared/presentation/components/page-header.vue
+  class "PageHeader" as F186x1 <<Vue SFC / script setup>> #EEEEEE
+  ' shared/presentation/components/feedback-message.vue
+  class "FeedbackMessage" as F180x1 <<Vue SFC / script setup>> #EEEEEE
+  ' shared/presentation/components/link-button.vue
+  class "LinkButton" as F184x1 <<Vue SFC / script setup>> #EEEEEE
+}
+F186x1 -[hidden] F180x1
+F180x1 -[hidden] F184x1
+package "Domain (reference)" as R12 #FFF4D6 {
+  ' asset-maintenance-management/domain/model/maintenance-type.js
+  enum "MaintenanceType" as F14x2 <<JavaScript enum object>> #EEEEEE
+}
+F7x0 <.[#1E7B34]. F23 : <color:#1E7B34>reads</color>
+F14x1 <.[#0F7C8C]. F24 : <color:#0F7C8C>reads</color>
+F25 "1" -[#C0282D]-> "1" F0x0 : <color:#C0282D>store</color>
+F9x0 <.[#C0282D]. F25 : <color:#C0282D>calls</color>
+F25 .[#C0282D].> H2 : <color:#C0282D>creates</color>
+F7x0 <.[#C0282D]. F25 : <color:#C0282D>reads</color>
+F26 "1" -[#1F5FA8]-> "1" F0x0 : <color:#1F5FA8>store</color>
+F7x0 <.[#1F5FA8]. F26 : <color:#1F5FA8>reads</color>
+F26 .[#1F5FA8].> F23 : <color:#1F5FA8>renders</color>
+F0x1 "1" <-[#6F42A8]- "1" F27 : <color:#6F42A8>store</color>
+F14x1 <.[#6F42A8]. F27 : <color:#6F42A8>reads</color>
+F27 .[#6F42A8].> F24 : <color:#6F42A8>renders</color>
+F0x1 "1" <-[#B85C00]- "1" F28 : <color:#B85C00>store</color>
+F13x1 <.[#B85C00]. F28 : <color:#B85C00>returns</color>
+F14x1 <.[#B85C00]. F28 : <color:#B85C00>reads</color>
+F28 .[#B85C00].> H11 : <color:#B85C00>creates</color>
+F28 .[#B85C00].> F23 : <color:#B85C00>renders</color>
+F500 .[#A61B6B].> F14x2 : <color:#A61B6B>reads</color>
+F500 .[#A61B6B].> F26 : <color:#A61B6B>lazy loads</color>
+F500 .[#A61B6B].> F25 : <color:#A61B6B>lazy loads</color>
+F500 .[#A61B6B].> F27 : <color:#A61B6B>lazy loads</color>
+F500 .[#A61B6B].> F28 : <color:#A61B6B>lazy loads</color>
+F8x0 <.[#C0282D]. F25 : <color:#C0282D>reads</color>
+F189x0 <.[#C0282D]. F25 : <color:#C0282D>calls</color>
+F25 .[#C0282D].> H6 : <color:#C0282D>renders</color>
+F181x0 <.[#C0282D]. F25 : <color:#C0282D>renders</color>
+F190x0 <.[#1F5FA8]. F26 : <color:#1F5FA8>calls</color>
+F26 .[#1F5FA8].> H6 : <color:#1F5FA8>renders</color>
+H8 <.[#1F5FA8]. F26 : <color:#1F5FA8>renders</color>
+F15x1 <.[#6F42A8]. F27 : <color:#6F42A8>reads</color>
+F190x1 <.[#6F42A8]. F27 : <color:#6F42A8>calls</color>
+F27 .[#6F42A8].> H15 : <color:#6F42A8>renders</color>
+H14 <.[#6F42A8]. F27 : <color:#6F42A8>renders</color>
+F189x1 <.[#B85C00]. F28 : <color:#B85C00>calls</color>
+F28 .[#B85C00].> H15 : <color:#B85C00>renders</color>
+F181x1 <.[#B85C00]. F28 : <color:#B85C00>renders</color>
+@enduml

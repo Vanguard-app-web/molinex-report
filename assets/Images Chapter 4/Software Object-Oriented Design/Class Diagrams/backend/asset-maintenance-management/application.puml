@@ -1,0 +1,164 @@
+@startuml
+title Asset and Maintenance Management - Backend - Application
+left to right direction
+set namespaceSeparator none
+hide circle
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 18
+skinparam ranksep 55
+
+' Members are extracted from source declarations; no method bodies or field initializers are included.
+' A reference box may be repeated next to each group that uses it, so that lines stay short and apart.
+package "Application - Command Handling" as G0 #EAF3F8 {
+  ' AssetAndMaintenanceManagement/Application/CommandServices/IMaintenanceCommandService.cs
+  interface "IMaintenanceCommandService" as B0 <<Application Service>> {
+    + Handle(command : RegisterMachineCommand,\n      cancellationToken : CancellationToken)\n      : Task<Result<Machine>>
+    + Handle(command : RecordMaintenanceCommand,\n      cancellationToken : CancellationToken)\n      : Task<Result<MaintenanceRecord>>
+  }
+  ' AssetAndMaintenanceManagement/Application/Internal/CommandServices/MaintenanceCommandService.cs
+  class "MaintenanceCommandService" as B1 <<Application Service>> {
+    + MaintenanceCommandService(\n      machineRepository : IMachineRepository,\n      maintenanceRepository : IMaintenanceRecordRepository)
+    + Handle(command : RegisterMachineCommand,\n      cancellationToken : CancellationToken)\n      : Task<Result<Machine>>
+    + Handle(command : RecordMaintenanceCommand,\n      cancellationToken : CancellationToken)\n      : Task<Result<MaintenanceRecord>>
+  }
+}
+package "Application - Query Handling and ACL" as G1 #EAF3F8 {
+  ' AssetAndMaintenanceManagement/Application/QueryServices/IMaintenanceQueryService.cs
+  interface "IMaintenanceQueryService" as B5 <<Application Service>> {
+    + Handle(query : GetMachinesQuery,\n      cancellationToken : CancellationToken)\n      : Task<IEnumerable<Machine>>
+    + Handle(query : GetMachineByIdQuery,\n      cancellationToken : CancellationToken)\n      : Task<Machine?>
+    + Handle(query : GetMaintenanceRecordsQuery,\n      cancellationToken : CancellationToken)\n      : Task<IEnumerable<MaintenanceRecord>>
+    + Handle(query : GetMaintenanceRecordByIdQuery,\n      cancellationToken : CancellationToken)\n      : Task<MaintenanceRecord?>
+    + Handle(query : GetMaintenanceHistoryQuery,\n      cancellationToken : CancellationToken)\n      : Task<Result<IEnumerable<MaintenanceRecord>>>
+  }
+  ' AssetAndMaintenanceManagement/Application/Internal/QueryServices/MaintenanceQueryService.cs
+  class "MaintenanceQueryService" as B4 <<Application Service>> {
+    + MaintenanceQueryService(\n      machineRepository : IMachineRepository,\n      maintenanceRepository : IMaintenanceRecordRepository)
+    + Handle(query : GetMachinesQuery,\n      cancellationToken : CancellationToken)\n      : Task<IEnumerable<Machine>>
+    + Handle(query : GetMachineByIdQuery,\n      cancellationToken : CancellationToken)\n      : Task<Machine?>
+    + Handle(query : GetMaintenanceRecordsQuery,\n      cancellationToken : CancellationToken)\n      : Task<IEnumerable<MaintenanceRecord>>
+    + Handle(query : GetMaintenanceRecordByIdQuery,\n      cancellationToken : CancellationToken)\n      : Task<MaintenanceRecord?>
+    + Handle(query : GetMaintenanceHistoryQuery,\n      cancellationToken : CancellationToken)\n      : Task<Result<IEnumerable<MaintenanceRecord>>>
+  }
+  ' AssetAndMaintenanceManagement/Application/Internal/QueryServices/AssetContextFacade.cs
+  class "AssetContextFacade" as B3 <<Application Service>> {
+    + AssetContextFacade(machines : IMachineRepository)
+    + MachineExists(id : long,\n      cancellationToken : CancellationToken) : Task<bool>
+  }
+}
+package "Application - Event Handling" as G2 #EAF3F8 {
+  ' AssetAndMaintenanceManagement/Application/Internal/EventHandlers/MaintenanceEventHandlers.cs
+  class "MaintenanceEventHandlers" as B2 {
+    + MaintenanceEventHandlers(\n      logger : ILogger<MaintenanceEventHandlers>)
+    + Handle(domainEvent : MachineRegisteredEvent,\n      cancellationToken : CancellationToken) : Task
+    + Handle(domainEvent : MaintenanceRecordedEvent,\n      cancellationToken : CancellationToken) : Task
+  }
+}
+package "Cortex.Mediator (reference)" as R0 #FFF4D6 {
+  ' Cortex.Mediator (external library)
+  interface "IMediator" as FrameworkMediatorx0 <<Cortex.Mediator>> #EEEEEE
+}
+package "Domain (reference)" as R1 #FFF4D6 {
+  ' AssetAndMaintenanceManagement/Domain/Repositories/IMachineRepository.cs
+  interface "IMachineRepository" as B30x0 <<Repository>> #EEEEEE
+  ' AssetAndMaintenanceManagement/Domain/Repositories/IMaintenanceRecordRepository.cs
+  interface "IMaintenanceRecordRepository" as B31x0 <<Repository>> #EEEEEE
+}
+package "Domain commands (reference)" as H0 #FFF4D6 {
+  ' AssetAndMaintenanceManagement/Domain/Model/Commands/RegisterMachineCommand.cs
+  class "RegisterMachineCommand" as B9x0 <<Command>> #EEEEEE
+  ' AssetAndMaintenanceManagement/Domain/Model/Commands/RecordMaintenanceCommand.cs
+  class "RecordMaintenanceCommand" as B8x0 <<Command>> #EEEEEE
+}
+B9x0 -[hidden] B8x0
+package "Domain aggregates (reference)" as H1 #FFF4D6 {
+  ' AssetAndMaintenanceManagement/Domain/Model/Aggregates/Machine.cs
+  class "Machine" as B6x0 <<Aggregate Root>> #EEEEEE
+  ' AssetAndMaintenanceManagement/Domain/Model/Aggregates/MaintenanceRecord.cs
+  class "MaintenanceRecord" as B7x0 <<Aggregate Root>> #EEEEEE
+}
+B6x0 -[hidden] B7x0
+package "Shared - Application (reference)" as R4 #FFF4D6 {
+  ' Shared/Application/Model/Result.cs
+  class "Result<T>" as B336x0 #EEEEEE
+}
+package "Domain (reference)" as R5 #FFF4D6 {
+  ' AssetAndMaintenanceManagement/Domain/Repositories/IMachineRepository.cs
+  interface "IMachineRepository" as B30x1 <<Repository>> #EEEEEE
+  ' AssetAndMaintenanceManagement/Domain/Repositories/IMaintenanceRecordRepository.cs
+  interface "IMaintenanceRecordRepository" as B31x1 <<Repository>> #EEEEEE
+  ' AssetAndMaintenanceManagement/Domain/Model/ValueObjects/MachineId.cs
+  class "MachineId" as B20x1 <<Value Object>> #EEEEEE
+}
+package "Domain queries (reference)" as H4 #FFF4D6 {
+  ' AssetAndMaintenanceManagement/Domain/Model/Queries/MaintenanceQueries.cs
+  class "GetMachinesQuery" as B12x1 <<Query>> #EEEEEE
+  ' AssetAndMaintenanceManagement/Domain/Model/Queries/MaintenanceQueries.cs
+  class "GetMachineByIdQuery" as B13x1 <<Query>> #EEEEEE
+  ' AssetAndMaintenanceManagement/Domain/Model/Queries/MaintenanceQueries.cs
+  class "GetMaintenanceRecordsQuery" as B14x1 <<Query>> #EEEEEE
+  ' AssetAndMaintenanceManagement/Domain/Model/Queries/MaintenanceQueries.cs
+  class "GetMaintenanceRecordByIdQuery" as B15x1 <<Query>> #EEEEEE
+  ' AssetAndMaintenanceManagement/Domain/Model/Queries/MaintenanceQueries.cs
+  class "GetMaintenanceHistoryQuery" as B16x1 <<Query>> #EEEEEE
+}
+B12x1 -[hidden] B13x1
+B13x1 -[hidden] B14x1
+B14x1 -[hidden] B15x1
+B15x1 -[hidden] B16x1
+package "Domain aggregates (reference)" as H5 #FFF4D6 {
+  ' AssetAndMaintenanceManagement/Domain/Model/Aggregates/Machine.cs
+  class "Machine" as B6x1 <<Aggregate Root>> #EEEEEE
+  ' AssetAndMaintenanceManagement/Domain/Model/Aggregates/MaintenanceRecord.cs
+  class "MaintenanceRecord" as B7x1 <<Aggregate Root>> #EEEEEE
+}
+B6x1 -[hidden] B7x1
+package "Interfaces (reference)" as R8 #FFF4D6 {
+  ' AssetAndMaintenanceManagement/Interfaces/Acl/IAssetContextFacade.cs
+  interface "IAssetContextFacade" as B35x1 <<Published Facade>> #EEEEEE
+}
+package "Shared - Application (reference)" as R9 #FFF4D6 {
+  ' Shared/Application/Model/Result.cs
+  class "Result<T>" as B336x1 #EEEEEE
+}
+package "Domain events (reference)" as H7 #FFF4D6 {
+  ' AssetAndMaintenanceManagement/Domain/Model/Events/MaintenanceEvents.cs
+  class "MachineRegisteredEvent" as B10x2 <<Event>> #EEEEEE
+  ' AssetAndMaintenanceManagement/Domain/Model/Events/MaintenanceEvents.cs
+  class "MaintenanceRecordedEvent" as B11x2 <<Event>> #EEEEEE
+}
+B10x2 -[hidden] B11x2
+package "Shared - Application (reference)" as R11 #FFF4D6 {
+  ' Shared/Application/Internal/EventHandlers/IEventHandler.cs
+  interface "IEventHandler<in TEvent>" as B333x2 #EEEEEE
+}
+B0 .[#1F5FA8].> H1 : <color:#1F5FA8>returns</color>
+H0 <.[#1F5FA8]. B0 : <color:#1F5FA8>handles</color>
+B1 .[#C0282D].|> B0
+H0 <.[#C0282D]. B1 : <color:#C0282D>handles</color>
+B1 .[#C0282D].> H1 : <color:#C0282D>creates</color>
+B1 "1" -[#C0282D]-> "1" B30x0 : \n <color:#C0282D>machineRepository</color>
+B1 "1" -[#C0282D]-> "1" B31x0 : <color:#C0282D>maintenanceRepository</color>
+B333x2 <|.[#0F7C8C]. B2
+B2 .[#0F7C8C].> H7 : <color:#0F7C8C>handles</color>
+B3 .[#B85C00].|> B35x1
+B30x1 "1" <-[#B85C00]- "1" B3 : <color:#B85C00>machines</color>
+B4 .[#6F42A8].|> B5
+B30x1 "1" <-[#6F42A8]- "1" B4 : <color:#6F42A8>machineRepository</color>
+B31x1 "1" <-[#6F42A8]- "1" B4 : <color:#6F42A8>maintenanceRepository</color>
+H5 <.[#6F42A8]. B4 : <color:#6F42A8>returns</color>
+B4 .[#6F42A8].> H4 : <color:#6F42A8>handles</color>
+B20x1 <.[#6F42A8]. B4 : <color:#6F42A8>creates</color>
+H5 <.[#1E7B34]. B5 : <color:#1E7B34>returns</color>
+B5 .[#1E7B34].> H4 : <color:#1E7B34>handles</color>
+FrameworkMediatorx0 .[#C0282D].> B1 : <color:#C0282D>dispatches</color>
+B336x0 <.[#1F5FA8]. B0 : <color:#1F5FA8>returns</color>
+B336x0 <.[#C0282D]. B1 : <color:#C0282D>returns</color>
+B336x1 <.[#6F42A8]. B4 : <color:#6F42A8>returns</color>
+B336x1 <.[#1E7B34]. B5 : <color:#1E7B34>returns</color>
+@enduml
