@@ -1,0 +1,132 @@
+@startuml
+title Asset and Maintenance Management - Frontend - Infrastructure
+left to right direction
+set namespaceSeparator none
+hide circle
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 18
+skinparam ranksep 55
+
+' Members are extracted from source declarations; no method bodies or field initializers are included.
+' A reference box may be repeated next to each group that uses it, so that lines stay short and apart.
+package "Infrastructure - API Client" as G0 #F0E6FA {
+  ' asset-maintenance-management/infrastructure/maintenance-api.js
+  class "MaintenanceApi" as F22 <<API Client>> {
+    - {field} machinesEndpoint : BaseEndpoint
+    - {field} maintenanceRecordsEndpoint : BaseEndpoint
+    + constructor()
+    + getMachines()\n      : Promise<AxiosResponse<any, any, {}, any>>
+    + createMachine(\n      resource : any)\n      : Promise<AxiosResponse<any, any, {}, any>>
+    + getMaintenanceRecords()\n      : Promise<AxiosResponse<any, any, {}, any>>
+    + createMaintenanceRecord(\n      resource : any)\n      : Promise<AxiosResponse<any, any, {}, any>>
+    - {field} machinesEndpointPath : string
+    - {field} maintenanceRecordsEndpointPath : string
+  }
+}
+package "Infrastructure - Machine" as G1 #F0E6FA {
+  ' asset-maintenance-management/infrastructure/assemblers/machine.assembler.js
+  class "MachineAssembler" as F19 <<Assembler>> {
+    + {static} toEntityFromResource(\n      resource : MachineResource) : Machine
+    + {static} toResourceFromEntity(\n      entity : Machine) : MachineResource
+    + {static} toEntitiesFromResponse(\n      response : AxiosResponse<any, any, any, any>)\n      : Machine[]
+  }
+  ' asset-maintenance-management/infrastructure/assemblers/machine.assembler.js
+  interface "MachineResource" as F18 <<JSDoc contract>> {
+    + {field} id? : string
+    + {field} code : string
+    + {field} name : string
+    + {field} model : string
+    + {field} status : string
+    + {field} statusChangedAt : string
+  }
+}
+package "Infrastructure - Maintenance Record" as G2 #F0E6FA {
+  ' asset-maintenance-management/infrastructure/assemblers/maintenance-record.assembler.js
+  class "MaintenanceRecordAssembler" as F21 <<Assembler>> {
+    + {static} toEntityFromResource(\n      resource : MaintenanceRecordResource)\n      : MaintenanceRecord
+    + {static} toResourceFromEntity(\n      entity : MaintenanceRecord)\n      : MaintenanceRecordResource
+    + {static} toEntitiesFromResponse(\n      response : AxiosResponse<any, any, any, any>)\n      : MaintenanceRecord[]
+  }
+  ' asset-maintenance-management/infrastructure/assemblers/maintenance-record.assembler.js
+  interface "MaintenanceRecordResource" as F20 <<JSDoc contract>> {
+    + {field} id? : string
+    + {field} machineId : string
+    + {field} type : string
+    + {field} performedAt : string
+    + {field} description : string
+    + {field} technicianId : string|null
+    + {field} technicianName : string
+    + {field} anomalyId : string|null
+    + {field} failure : string|null
+    + {field} cause : string|null
+    + {field} actionTaken : string|null
+    + {field} downtimeMinutes : number|null
+  }
+}
+package "Shared - Infrastructure (reference)" as R0 #FFF4D6 {
+  ' shared/infrastructure/base-api.js
+  class "BaseApi" as F177x0 <<API Client>> #EEEEEE
+  ' shared/infrastructure/base-endpoint.js
+  class "BaseEndpoint" as F178x0 <<API Client>> #EEEEEE
+}
+package "Domain types (reference)" as H0 #FFF4D6 {
+  ' asset-maintenance-management/domain/model/machine.entity.js
+  class "Machine" as F9x1 <<Aggregate Root>> #EEEEEE
+  ' asset-maintenance-management/domain/model/machine-id.js
+  class "MachineId" as F4x1 <<Value Object>> #EEEEEE
+  ' asset-maintenance-management/domain/model/machine-code.js
+  class "MachineCode" as F3x1 <<Value Object>> #EEEEEE
+  ' asset-maintenance-management/domain/model/machine-name.js
+  class "MachineName" as F6x1 <<Value Object>> #EEEEEE
+  ' asset-maintenance-management/domain/model/machine-model.js
+  class "MachineModel" as F5x1 <<Value Object>> #EEEEEE
+  ' asset-maintenance-management/domain/model/status-change-date-time.js
+  class "StatusChangeDateTime" as F16x1 <<Value Object>> #EEEEEE
+}
+F9x1 -[hidden] F4x1
+F4x1 -[hidden] F3x1
+F3x1 -[hidden] F6x1
+F6x1 -[hidden] F5x1
+F5x1 -[hidden] F16x1
+package "Domain (reference)" as R2 #FFF4D6 {
+  ' asset-maintenance-management/domain/model/maintenance-type.js
+  enum "MaintenanceType" as F14x2 <<JavaScript enum object>> #EEEEEE
+}
+package "Domain types (reference)" as H1 #FFF4D6 {
+  ' asset-maintenance-management/domain/model/maintenance-record.entity.js
+  class "MaintenanceRecord" as F13x2 <<Aggregate Root>> #EEEEEE
+  ' asset-maintenance-management/domain/model/maintenance-record-id.js
+  class "MaintenanceRecordId" as F12x2 <<Value Object>> #EEEEEE
+  ' asset-maintenance-management/domain/model/machine-id.js
+  class "MachineId" as F4x2 <<Value Object>> #EEEEEE
+  ' asset-maintenance-management/domain/model/maintenance-date-time.js
+  class "MaintenanceDateTime" as F10x2 <<Value Object>> #EEEEEE
+  ' asset-maintenance-management/domain/model/maintenance-description.js
+  class "MaintenanceDescription" as F11x2 <<Value Object>> #EEEEEE
+  ' asset-maintenance-management/domain/model/technician-reference.js
+  class "TechnicianReference" as F17x2 <<Value Object>> #EEEEEE
+  ' asset-maintenance-management/domain/model/anomaly-reference.js
+  class "AnomalyReference" as F1x2 <<Value Object>> #EEEEEE
+  ' asset-maintenance-management/domain/model/corrective-maintenance-details.js
+  class "CorrectiveMaintenanceDetails" as F2x2 <<Value Object>> #EEEEEE
+}
+F13x2 -[hidden] F12x2
+F12x2 -[hidden] F4x2
+F4x2 -[hidden] F10x2
+F10x2 -[hidden] F11x2
+F11x2 -[hidden] F17x2
+F17x2 -[hidden] F1x2
+F1x2 -[hidden] F2x2
+F19 .[#C0282D].> F18 : <color:#C0282D>returns</color>
+F19 .[#C0282D].> H0 : <color:#C0282D>creates</color>
+F21 .[#6F42A8].> F20 : <color:#6F42A8>returns</color>
+F21 .[#6F42A8].> H1 : <color:#6F42A8>creates</color>
+F14x2 <.[#6F42A8]. F21 : <color:#6F42A8>reads</color>
+F22 -[#1F5FA8]-|> F177x0
+F22 "1" -[#1F5FA8]-> "1" F178x0 : <color:#1F5FA8>machinesEndpoint, maintenanceRecordsEndpoint</color>
+@enduml

@@ -2100,143 +2100,624 @@ La vista general representa los siete módulos implementados y el Shared Kernel.
 
 ### 4.7.1 Class Diagrams
 
-Los diagramas muestran los miembros y relaciones implementados por Bounded Context. En Vue se representan los componentes, stores y módulos de funciones; `any` identifica valores cuyo tipo no está declarado ni se puede inferir del JavaScript.
+Cada Bounded Context tiene un diagrama por capa: Domain, Application, Interfaces en el backend o Presentation en el frontend, e Infrastructure. Dentro de cada diagrama los tipos se agrupan por funcionalidad. En el frontend, Operational Intelligence y Reporting and Analytics usan un solo diagrama porque tienen tres tipos cada uno, y el Shared Kernel no tiene capa Application.
+
+Un tipo muestra sus miembros una sola vez, en el diagrama de su capa. Los recuadros amarillos marcados como `reference` traen, sin miembros, los tipos de otra capa o contexto que participan en una relación, y pueden repetirse junto a cada grupo que los usa. Cuando una flecha llega a un recuadro, vale para todos los tipos que contiene. El color de la línea identifica al tipo que la origina. Las líneas continuas son asociaciones o composiciones, rotuladas con el nombre del miembro y su multiplicidad; las discontinuas son dependencias nombradas con un verbo.
+
+En el frontend se representan componentes de Vue, stores de Pinia, módulos de funciones y de rutas, y las constantes de un módulo aparecen como atributos del tipo declarado en el mismo archivo. `any` identifica valores cuyo tipo no está declarado ni se puede inferir del JavaScript.
+
+En el backend, los usos de las clases de error y de validación que ocurren solo dentro de un método se anotan junto a la clase. Las interfaces publicadas pertenecen al Bounded Context proveedor; cada ACL permanece dentro del contexto consumidor. [Contratos y adaptadores implementados](docs/acl-design.md).
+
+<div style="page-break-after: always;"></div>
 
 #### Frontend Class Diagrams
 
-
 ##### Production Management Frontend
 
+###### Domain
+
+Las recepciones de materia prima, los lotes y los registros de producción son entidades con sus propios Value Objects. La cantidad recibida usa `Weight`, del Shared Kernel.
+
 <p align="center">
-  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend-production-management-class-diagram.svg" alt="Production Management Frontend Class Diagram" width="100%">
+  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend/production-management/domain.svg" alt="Production Management Frontend Domain Class Diagram" width="100%">
 </p>
 
-**Figura: Production Management Frontend Class Diagram. Fuente: elaboración propia en PlantUML.**
+**Figura: Production Management Frontend Domain Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+###### Application
+
+`useProductionStore` coordina la carga y el registro de datos: llama a `ProductionApi`, convierte las respuestas con los assemblers y traduce los fallos con `ApiErrorHandler`.
+
+<p align="center">
+  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend/production-management/application.svg" alt="Production Management Frontend Application Class Diagram" width="100%">
+</p>
+
+**Figura: Production Management Frontend Application Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+###### Presentation
+
+Las vistas se agrupan en resumen e historial, recepciones, lotes y registros. Comparten componentes y composables del Shared Kernel, leen el estado de `useProductionStore` y el módulo de rutas las carga bajo demanda.
+
+<p align="center">
+  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend/production-management/presentation.svg" alt="Production Management Frontend Presentation Class Diagram" width="100%">
+</p>
+
+**Figura: Production Management Frontend Presentation Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+###### Infrastructure
+
+`ProductionApi` hereda de `BaseApi` y usa `BaseEndpoint`. Cada assembler convierte entre el contrato de la API y la entidad del Domain.
+
+<p align="center">
+  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend/production-management/infrastructure.svg" alt="Production Management Frontend Infrastructure Class Diagram" width="100%">
+</p>
+
+**Figura: Production Management Frontend Infrastructure Class Diagram. Fuente: elaboración propia en PlantUML.**
 
 ##### Quality and Yield Control Frontend
 
+###### Domain
+
+La evaluación de calidad compone mediciones, porcentajes y rangos; las mermas y las referencias a registros y lotes de producción completan el modelo.
+
 <p align="center">
-  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend-quality-yield-control-class-diagram.svg" alt="Quality and Yield Control Frontend Class Diagram" width="100%">
+  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend/quality-yield-control/domain.svg" alt="Quality and Yield Control Frontend Domain Class Diagram" width="100%">
 </p>
 
-**Figura: Quality and Yield Control Frontend Class Diagram. Fuente: elaboración propia en PlantUML.**
+**Figura: Quality and Yield Control Frontend Domain Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+###### Application
+
+El store de calidad obtiene evaluaciones, mermas y referencias de producción mediante `QualityApi` y sus assemblers.
+
+<p align="center">
+  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend/quality-yield-control/application.svg" alt="Quality and Yield Control Frontend Application Class Diagram" width="100%">
+</p>
+
+**Figura: Quality and Yield Control Frontend Application Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+###### Presentation
+
+Las vistas de evaluaciones y mermas reutilizan el selector de procesos de producción y los componentes compartidos. Todas consultan `useQualityStore` y se cargan desde el módulo de rutas.
+
+<p align="center">
+  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend/quality-yield-control/presentation.svg" alt="Quality and Yield Control Frontend Presentation Class Diagram" width="100%">
+</p>
+
+**Figura: Quality and Yield Control Frontend Presentation Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+###### Infrastructure
+
+Además de los assemblers propios, `ProductionReferenceAssembler` traduce los datos de producción que este contexto solo lee.
+
+<p align="center">
+  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend/quality-yield-control/infrastructure.svg" alt="Quality and Yield Control Frontend Infrastructure Class Diagram" width="100%">
+</p>
+
+**Figura: Quality and Yield Control Frontend Infrastructure Class Diagram. Fuente: elaboración propia en PlantUML.**
 
 ##### Asset and Maintenance Management Frontend
 
+###### Domain
+
+`Machine` y `MaintenanceRecord` concentran las reglas del contexto, con Value Objects para códigos, fechas, descripciones y detalles del mantenimiento correctivo.
+
 <p align="center">
-  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend-asset-maintenance-management-class-diagram.svg" alt="Asset and Maintenance Management Frontend Class Diagram" width="100%">
+  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend/asset-maintenance-management/domain.svg" alt="Asset and Maintenance Management Frontend Domain Class Diagram" width="100%">
 </p>
 
-**Figura: Asset and Maintenance Management Frontend Class Diagram. Fuente: elaboración propia en PlantUML.**
+**Figura: Asset and Maintenance Management Frontend Domain Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+###### Application
+
+El store de mantenimiento sincroniza máquinas y registros con el backend a través de `MaintenanceApi` y sus assemblers.
+
+<p align="center">
+  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend/asset-maintenance-management/application.svg" alt="Asset and Maintenance Management Frontend Application Class Diagram" width="100%">
+</p>
+
+**Figura: Asset and Maintenance Management Frontend Application Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+###### Presentation
+
+Reúne la lista y el formulario de máquinas, el historial y el formulario de mantenimiento, las etiquetas de estado y tipo y el módulo de rutas.
+
+<p align="center">
+  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend/asset-maintenance-management/presentation.svg" alt="Asset and Maintenance Management Frontend Presentation Class Diagram" width="100%">
+</p>
+
+**Figura: Asset and Maintenance Management Frontend Presentation Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+###### Infrastructure
+
+`MaintenanceApi` consume los endpoints del contexto y los assemblers crean las entidades a partir de los contratos de máquinas y mantenimientos.
+
+<p align="center">
+  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend/asset-maintenance-management/infrastructure.svg" alt="Asset and Maintenance Management Frontend Infrastructure Class Diagram" width="100%">
+</p>
+
+**Figura: Asset and Maintenance Management Frontend Infrastructure Class Diagram. Fuente: elaboración propia en PlantUML.**
 
 ##### Operational Intelligence Frontend
 
+###### Presentation, Application and Infrastructure
+
+La vista de monitoreo usa `useOperationalStore`, que llama a `OperationalApi`, y consulta la sesión y los permisos de Identity and Access Management.
+
 <p align="center">
-  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend-operational-intelligence-class-diagram.svg" alt="Operational Intelligence Frontend Class Diagram" width="100%">
+  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend/operational-intelligence/all-layers.svg" alt="Operational Intelligence Frontend Class Diagram" width="100%">
 </p>
 
 **Figura: Operational Intelligence Frontend Class Diagram. Fuente: elaboración propia en PlantUML.**
 
 ##### Reporting and Analytics Frontend
 
+###### Presentation, Application and Infrastructure
+
+La vista de reportes, su store y `ReportApi` forman todo el contexto. La API hereda de `BaseApi`, del Shared Kernel.
+
 <p align="center">
-  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend-reporting-analytics-class-diagram.svg" alt="Reporting and Analytics Frontend Class Diagram" width="100%">
+  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend/reporting-analytics/all-layers.svg" alt="Reporting and Analytics Frontend Class Diagram" width="100%">
 </p>
 
 **Figura: Reporting and Analytics Frontend Class Diagram. Fuente: elaboración propia en PlantUML.**
 
 ##### Commercial Engagement Frontend
 
+###### Domain
+
+La consulta comercial guarda los datos de contacto en Value Objects. El plan, la propuesta de valor y el módulo de acceso por suscripción completan el modelo.
+
 <p align="center">
-  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend-commercial-engagement-class-diagram.svg" alt="Commercial Engagement Frontend Class Diagram" width="100%">
+  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend/commercial-engagement/domain.svg" alt="Commercial Engagement Frontend Domain Class Diagram" width="100%">
 </p>
 
-**Figura: Commercial Engagement Frontend Class Diagram. Fuente: elaboración propia en PlantUML.**
+**Figura: Commercial Engagement Frontend Domain Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+###### Application
+
+Tres stores separan el catálogo y las consultas, la compra de un plan y la suscripción activa, cada uno con su cliente de API.
+
+<p align="center">
+  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend/commercial-engagement/application.svg" alt="Commercial Engagement Frontend Application Class Diagram" width="100%">
+</p>
+
+**Figura: Commercial Engagement Frontend Application Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+###### Presentation
+
+Las vistas presentan la propuesta de valor y los planes, registran consultas y llevan la compra. Sus rutas son públicas y se cargan bajo demanda.
+
+<p align="center">
+  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend/commercial-engagement/presentation.svg" alt="Commercial Engagement Frontend Presentation Class Diagram" width="100%">
+</p>
+
+**Figura: Commercial Engagement Frontend Presentation Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+###### Infrastructure
+
+Tres clientes de API y los assemblers de consultas, planes y propuesta de valor aíslan al Domain del formato que devuelve el backend.
+
+<p align="center">
+  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend/commercial-engagement/infrastructure.svg" alt="Commercial Engagement Frontend Infrastructure Class Diagram" width="100%">
+</p>
+
+**Figura: Commercial Engagement Frontend Infrastructure Class Diagram. Fuente: elaboración propia en PlantUML.**
 
 ##### Identity and Access Management Frontend
 
+###### Domain
+
+Modela al usuario con su perfil y estado, los roles con sus permisos por defecto y la sesión autenticada con su token de acceso.
+
 <p align="center">
-  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend-identity-access-management-class-diagram.svg" alt="Identity and Access Management Frontend Class Diagram" width="100%">
+  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend/identity-access-management/domain.svg" alt="Identity and Access Management Frontend Domain Class Diagram" width="100%">
 </p>
 
-**Figura: Identity and Access Management Frontend Class Diagram. Fuente: elaboración propia en PlantUML.**
+**Figura: Identity and Access Management Frontend Domain Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+###### Application
+
+`useIamStore` ejecuta el inicio de sesión, el registro y la gestión de usuarios. Los comandos y los límites de longitud de la contraseña están en módulos separados.
+
+<p align="center">
+  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend/identity-access-management/application.svg" alt="Identity and Access Management Frontend Application Class Diagram" width="100%">
+</p>
+
+**Figura: Identity and Access Management Frontend Application Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+###### Presentation
+
+Separa las vistas de sesión y perfil, la administración de usuarios y el control de acceso, que decide qué enlaces mostrar según los permisos y la suscripción.
+
+<p align="center">
+  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend/identity-access-management/presentation.svg" alt="Identity and Access Management Frontend Presentation Class Diagram" width="100%">
+</p>
+
+**Figura: Identity and Access Management Frontend Presentation Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+###### Infrastructure
+
+`IamApi` se comunica con el backend, el interceptor adjunta el token a las peticiones y las reglas de acceso protegen la navegación. Los assemblers cubren inicio de sesión, registro y usuarios.
+
+<p align="center">
+  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend/identity-access-management/infrastructure.svg" alt="Identity and Access Management Frontend Infrastructure Class Diagram" width="100%">
+</p>
+
+**Figura: Identity and Access Management Frontend Infrastructure Class Diagram. Fuente: elaboración propia en PlantUML.**
 
 ##### Frontend Shared Kernel
 
+###### Domain
+
+`Weight` y las unidades de medida forman el modelo que comparten los contextos del frontend.
+
 <p align="center">
-  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend-shared-kernel-class-diagram.svg" alt="Frontend Shared Kernel Class Diagram" width="100%">
+  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend/shared-kernel/domain.svg" alt="Frontend Shared Kernel Domain Class Diagram" width="100%">
 </p>
 
-**Figura: Frontend Shared Kernel Class Diagram. Fuente: elaboración propia en PlantUML.**
+**Figura: Frontend Shared Kernel Domain Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+###### Presentation
+
+Contiene el layout y la navegación, los componentes reutilizables, los composables de formato y validación y el tema de PrimeVue. El layout consulta la sesión y la suscripción para armar el menú.
+
+<p align="center">
+  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend/shared-kernel/presentation.svg" alt="Frontend Shared Kernel Presentation Class Diagram" width="100%">
+</p>
+
+**Figura: Frontend Shared Kernel Presentation Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+###### Infrastructure
+
+`BaseApi` configura Axios e instala el interceptor de autenticación, `BaseEndpoint` ofrece las operaciones REST y `ApiErrorHandler` traduce los fallos a claves de mensaje.
+
+<p align="center">
+  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend/shared-kernel/infrastructure.svg" alt="Frontend Shared Kernel Infrastructure Class Diagram" width="100%">
+</p>
+
+**Figura: Frontend Shared Kernel Infrastructure Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+<div style="page-break-after: always;"></div>
 
 #### Backend Class Diagrams
 
-Las interfaces publicadas pertenecen al Bounded Context proveedor; cada ACL permanece dentro del contexto consumidor. [Contratos y adaptadores implementados](docs/acl-design.md).
-
-
 ##### Production Management Backend
 
+###### Domain
+
+Reúne los agregados de recepción de materia prima, lote y registro de producción con sus Value Objects, comandos, eventos y repositorios, además de las consultas y los errores. Las bases de agregados y repositorios vienen del Domain de Shared.
+
 <p align="center">
-  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend-production-management-class-diagram.svg" alt="Production Management Backend Class Diagram" width="100%">
+  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend/production-management/domain.svg" alt="Production Management Backend Domain Class Diagram" width="100%">
 </p>
 
-**Figura: Production Management Backend Class Diagram. Fuente: elaboración propia en PlantUML.**
+**Figura: Production Management Backend Domain Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+###### Application
+
+Los servicios de comandos y consultas, la fachada ACL y el manejador de eventos atienden los mensajes del Domain. El manejador publica el evento de integración que se declara en Interfaces.
+
+<p align="center">
+  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend/production-management/application.svg" alt="Production Management Backend Application Class Diagram" width="100%">
+</p>
+
+**Figura: Production Management Backend Application Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+###### Interfaces
+
+Cada controlador convierte los recursos REST en comandos mediante assemblers, los envía por `IMediator` y consulta con `IProductionQueryService`. El último grupo declara el contrato y el evento que consumen otros contextos.
+
+<p align="center">
+  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend/production-management/interfaces.svg" alt="Production Management Backend Interfaces Class Diagram" width="100%">
+</p>
+
+**Figura: Production Management Backend Interfaces Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+###### Infrastructure
+
+Los tres repositorios implementan las interfaces del Domain sobre `BaseRepository<TEntity>` y `AppDbContext`, y `ModelBuilderExtensions` configura el mapeo de los agregados.
+
+<p align="center">
+  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend/production-management/infrastructure.svg" alt="Production Management Backend Infrastructure Class Diagram" width="100%">
+</p>
+
+**Figura: Production Management Backend Infrastructure Class Diagram. Fuente: elaboración propia en PlantUML.**
 
 ##### Quality and Yield Control Backend
 
+###### Domain
+
+Distingue la evaluación de calidad, el registro de mermas y los modelos de lectura de composición y rendimiento. Las consultas y `QualityErrors` forman un grupo aparte.
+
 <p align="center">
-  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend-quality-yield-control-class-diagram.svg" alt="Quality and Yield Control Backend Class Diagram" width="100%">
+  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend/quality-yield-control/domain.svg" alt="Quality and Yield Control Backend Domain Class Diagram" width="100%">
 </p>
 
-**Figura: Quality and Yield Control Backend Class Diagram. Fuente: elaboración propia en PlantUML.**
+**Figura: Quality and Yield Control Backend Domain Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+###### Application
+
+`ExternalProductionService` consulta Production Management a través de `IProductionContextFacade` antes de registrar datos de calidad. Los servicios de consulta y la fachada publican resultados para otros contextos.
+
+<p align="center">
+  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend/quality-yield-control/application.svg" alt="Quality and Yield Control Backend Application Class Diagram" width="100%">
+</p>
+
+**Figura: Quality and Yield Control Backend Application Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+###### Interfaces
+
+Cuatro controladores atienden evaluaciones, mermas, composición del arroz e indicadores de rendimiento. Los assemblers convierten recursos y reportes, y `IQualityContextFacade` es el contrato publicado.
+
+<p align="center">
+  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend/quality-yield-control/interfaces.svg" alt="Quality and Yield Control Backend Interfaces Class Diagram" width="100%">
+</p>
+
+**Figura: Quality and Yield Control Backend Interfaces Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+###### Infrastructure
+
+Dos repositorios persisten evaluaciones y mermas, y la configuración de EF Core mapea los agregados con los conversores compartidos.
+
+<p align="center">
+  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend/quality-yield-control/infrastructure.svg" alt="Quality and Yield Control Backend Infrastructure Class Diagram" width="100%">
+</p>
+
+**Figura: Quality and Yield Control Backend Infrastructure Class Diagram. Fuente: elaboración propia en PlantUML.**
 
 ##### Asset and Maintenance Management Backend
 
+###### Domain
+
+Las máquinas y sus registros de mantenimiento son dos agregados, cada uno con identificadores, Value Objects, comandos, eventos y repositorio.
+
 <p align="center">
-  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend-asset-maintenance-management-class-diagram.svg" alt="Asset and Maintenance Management Backend Class Diagram" width="100%">
+  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend/asset-maintenance-management/domain.svg" alt="Asset and Maintenance Management Backend Domain Class Diagram" width="100%">
 </p>
 
-**Figura: Asset and Maintenance Management Backend Class Diagram. Fuente: elaboración propia en PlantUML.**
+**Figura: Asset and Maintenance Management Backend Domain Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+###### Application
+
+El servicio de comandos registra máquinas y mantenimientos, el de consultas resuelve las lecturas y `AssetContextFacade` implementa el contrato que consume Operational Intelligence.
+
+<p align="center">
+  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend/asset-maintenance-management/application.svg" alt="Asset and Maintenance Management Backend Application Class Diagram" width="100%">
+</p>
+
+**Figura: Asset and Maintenance Management Backend Application Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+###### Interfaces
+
+Los controladores de máquinas y de mantenimientos transforman recursos en comandos y arman las respuestas desde los agregados.
+
+<p align="center">
+  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend/asset-maintenance-management/interfaces.svg" alt="Asset and Maintenance Management Backend Interfaces Class Diagram" width="100%">
+</p>
+
+**Figura: Asset and Maintenance Management Backend Interfaces Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+###### Infrastructure
+
+Contiene los dos repositorios, el registro de dependencias del contexto y la configuración del modelo de datos.
+
+<p align="center">
+  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend/asset-maintenance-management/infrastructure.svg" alt="Asset and Maintenance Management Backend Infrastructure Class Diagram" width="100%">
+</p>
+
+**Figura: Asset and Maintenance Management Backend Infrastructure Class Diagram. Fuente: elaboración propia en PlantUML.**
 
 ##### Operational Intelligence Backend
 
+###### Domain
+
+Define las lecturas operativas y las alertas como agregados, junto con `IllustrativeRange`, que guarda umbrales de demostración, los comandos y el evento de lectura registrada.
+
 <p align="center">
-  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend-operational-intelligence-class-diagram.svg" alt="Operational Intelligence Backend Class Diagram" width="100%">
+  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend/operational-intelligence/domain.svg" alt="Operational Intelligence Backend Domain Class Diagram" width="100%">
 </p>
 
-**Figura: Operational Intelligence Backend Class Diagram. Fuente: elaboración propia en PlantUML.**
+**Figura: Operational Intelligence Backend Domain Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+###### Application
+
+`AssetLookup` consulta las máquinas del contexto de activos mediante `IAssetContextFacade`, y las notificaciones salen por el puerto `IOperationalNotificationAdapter`.
+
+<p align="center">
+  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend/operational-intelligence/application.svg" alt="Operational Intelligence Backend Application Class Diagram" width="100%">
+</p>
+
+**Figura: Operational Intelligence Backend Application Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+###### Interfaces
+
+`OperationalController` recibe lecturas, expone alertas y construye las respuestas con `OperationalResourceAssembler`.
+
+<p align="center">
+  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend/operational-intelligence/interfaces.svg" alt="Operational Intelligence Backend Interfaces Class Diagram" width="100%">
+</p>
+
+**Figura: Operational Intelligence Backend Interfaces Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+###### Infrastructure
+
+El repositorio guarda lecturas y alertas; el adaptador HTTP y el worker se encargan de enviar las notificaciones.
+
+<p align="center">
+  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend/operational-intelligence/infrastructure.svg" alt="Operational Intelligence Backend Infrastructure Class Diagram" width="100%">
+</p>
+
+**Figura: Operational Intelligence Backend Infrastructure Class Diagram. Fuente: elaboración propia en PlantUML.**
 
 ##### Reporting and Analytics Backend
 
+###### Domain
+
+El modelo tiene un solo agregado, `GeneratedReport`, con su comando de generación y su repositorio.
+
 <p align="center">
-  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend-reporting-analytics-class-diagram.svg" alt="Reporting and Analytics Backend Class Diagram" width="100%">
+  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend/reporting-analytics/domain.svg" alt="Reporting and Analytics Backend Domain Class Diagram" width="100%">
 </p>
 
-**Figura: Reporting and Analytics Backend Class Diagram. Fuente: elaboración propia en PlantUML.**
+**Figura: Reporting and Analytics Backend Domain Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+###### Application
+
+`ReportSources` reúne los datos de Production Management y de Quality and Yield Control por sus fachadas publicadas, y los servicios de comandos y consultas arman los reportes.
+
+<p align="center">
+  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend/reporting-analytics/application.svg" alt="Reporting and Analytics Backend Application Class Diagram" width="100%">
+</p>
+
+**Figura: Reporting and Analytics Backend Application Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+###### Interfaces
+
+`ReportsController` genera y consulta reportes, `ReportAdministratorAttribute` reserva el acceso al administrador y el assembler construye los recursos de respuesta.
+
+<p align="center">
+  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend/reporting-analytics/interfaces.svg" alt="Reporting and Analytics Backend Interfaces Class Diagram" width="100%">
+</p>
+
+**Figura: Reporting and Analytics Backend Interfaces Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+###### Infrastructure
+
+La persistencia consta del repositorio de reportes y su configuración sobre `AppDbContext`.
+
+<p align="center">
+  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend/reporting-analytics/infrastructure.svg" alt="Reporting and Analytics Backend Infrastructure Class Diagram" width="100%">
+</p>
+
+**Figura: Reporting and Analytics Backend Infrastructure Class Diagram. Fuente: elaboración propia en PlantUML.**
 
 ##### Commercial Engagement Backend
 
+###### Domain
+
+Las consultas comerciales y las compras de planes son agregados distintos. Los acompañan los comandos del flujo de pago, la definición de los planes y los errores del contexto.
+
 <p align="center">
-  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend-commercial-engagement-class-diagram.svg" alt="Commercial Engagement Backend Class Diagram" width="100%">
+  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend/commercial-engagement/domain.svg" alt="Commercial Engagement Backend Domain Class Diagram" width="100%">
 </p>
 
-**Figura: Commercial Engagement Backend Class Diagram. Fuente: elaboración propia en PlantUML.**
+**Figura: Commercial Engagement Backend Domain Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+###### Application
+
+Coordina consultas y compras: pide el pago por `ISubscriptionCheckout`, consulta cuentas de Identity and Access Management con `IamAccountLookup` e implementa las fachadas de compras pagadas y suscripciones.
+
+<p align="center">
+  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend/commercial-engagement/application.svg" alt="Commercial Engagement Backend Application Class Diagram" width="100%">
+</p>
+
+**Figura: Commercial Engagement Backend Application Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+###### Interfaces
+
+Los controladores cubren consultas, catálogo, compras, suscripción y el webhook de Stripe. `IPaidPurchaseFacade` e `ISubscriptionAccessFacade` son los contratos que usan otras partes del sistema.
+
+<p align="center">
+  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend/commercial-engagement/interfaces.svg" alt="Commercial Engagement Backend Interfaces Class Diagram" width="100%">
+</p>
+
+**Figura: Commercial Engagement Backend Interfaces Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+###### Infrastructure
+
+Además de los repositorios, `StripeSandboxCheckout` implementa el puerto de pago restringido a credenciales de prueba.
+
+<p align="center">
+  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend/commercial-engagement/infrastructure.svg" alt="Commercial Engagement Backend Infrastructure Class Diagram" width="100%">
+</p>
+
+**Figura: Commercial Engagement Backend Infrastructure Class Diagram. Fuente: elaboración propia en PlantUML.**
 
 ##### Identity and Access Management Backend
 
+###### Domain
+
+Define al usuario y al molino arrocero como agregados, los permisos por rol y los comandos y consultas de autenticación y gestión de miembros.
+
 <p align="center">
-  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend-identity-access-management-class-diagram.svg" alt="Identity and Access Management Backend Class Diagram" width="100%">
+  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend/identity-access-management/domain.svg" alt="Identity and Access Management Backend Domain Class Diagram" width="100%">
 </p>
 
-**Figura: Identity and Access Management Backend Class Diagram. Fuente: elaboración propia en PlantUML.**
+**Figura: Identity and Access Management Backend Domain Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+###### Application
+
+Los servicios autentican, registran y administran miembros. El hash y los tokens se piden por puertos, y la compra pagada se consulta a Commercial Engagement.
+
+<p align="center">
+  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend/identity-access-management/application.svg" alt="Identity and Access Management Backend Application Class Diagram" width="100%">
+</p>
+
+**Figura: Identity and Access Management Backend Application Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+###### Interfaces
+
+Tres controladores atienden la sesión, la gestión de miembros y el registro posterior al pago. `IIamContextFacade` expone la identidad a los demás contextos.
+
+<p align="center">
+  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend/identity-access-management/interfaces.svg" alt="Identity and Access Management Backend Interfaces Class Diagram" width="100%">
+</p>
+
+**Figura: Identity and Access Management Backend Interfaces Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+###### Infrastructure
+
+Implementa el hash con BCrypt, los tokens JWT y el middleware de autorización, junto con los repositorios de usuarios y molinos.
+
+<p align="center">
+  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend/identity-access-management/infrastructure.svg" alt="Identity and Access Management Backend Infrastructure Class Diagram" width="100%">
+</p>
+
+**Figura: Identity and Access Management Backend Infrastructure Class Diagram. Fuente: elaboración propia en PlantUML.**
 
 ##### Backend Shared Components
 
+###### Domain
+
+Agrupa las bases de agregados y eventos, Value Objects comunes como `Weight`, los errores, las validaciones y los contratos de repositorio que heredan los demás contextos.
+
 <p align="center">
-  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend-shared-components-class-diagram.svg" alt="Backend Shared Components Class Diagram" width="100%">
+  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend/shared-components/domain.svg" alt="Backend Shared Components Domain Class Diagram" width="100%">
 </p>
 
-**Figura: Backend Shared Components Class Diagram. Fuente: elaboración propia en PlantUML.**
+**Figura: Backend Shared Components Domain Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+###### Application
+
+Declara el molino de la petición actual, el resultado de las operaciones y los contratos para manejar eventos y guardar eventos de integración.
+
+<p align="center">
+  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend/shared-components/application.svg" alt="Backend Shared Components Application Class Diagram" width="100%">
+</p>
+
+**Figura: Backend Shared Components Application Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+###### Interfaces
+
+`ProblemDetailsFactory` traduce los errores del Domain a respuestas Problem Details con mensajes localizados.
+
+<p align="center">
+  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend/shared-components/interfaces.svg" alt="Backend Shared Components Interfaces Class Diagram" width="100%">
+</p>
+
+**Figura: Backend Shared Components Interfaces Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+###### Infrastructure
+
+Implementa la persistencia con EF Core, el outbox y los interceptores, los comportamientos de Cortex.Mediator y la configuración de la API, incluido el manejo global de excepciones.
+
+<p align="center">
+  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend/shared-components/infrastructure.svg" alt="Backend Shared Components Infrastructure Class Diagram" width="100%">
+</p>
+
+**Figura: Backend Shared Components Infrastructure Class Diagram. Fuente: elaboración propia en PlantUML.**
+
 
 ## 4.8 Database Design
 

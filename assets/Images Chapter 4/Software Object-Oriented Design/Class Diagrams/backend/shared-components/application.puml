@@ -1,0 +1,60 @@
+@startuml
+title Shared Components - Backend - Application
+left to right direction
+set namespaceSeparator none
+hide circle
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 18
+skinparam ranksep 55
+
+' Members are extracted from source declarations; no method bodies or field initializers are included.
+' A reference box may be repeated next to each group that uses it, so that lines stay short and apart.
+package "Application" #EAF3F8 {
+  ' Shared/Application/Context/ICurrentMillContext.cs
+  interface "ICurrentMillContext" as B331 {
+    + {field} MillId : long?
+  }
+  ' Shared/Application/Context/ICurrentMillContext.cs
+  interface "ICurrentMillContextAccessor" as B332 {
+    + Set(millId : long) : void
+    + Clear() : void
+  }
+  ' Shared/Application/Model/Result.cs
+  interface "IOperationResult" as B335 {
+    + {field} IsSuccess : bool
+    + {field} IsFailure : bool
+    + {field} Error : Error
+  }
+  ' Shared/Application/Model/Result.cs
+  class "Result<T>" as B336 {
+    - Result(isSuccess : bool, value : T?,\n      error : Error)
+    + {field} Value : T?
+    + {field} IsSuccess : bool
+    + {field} IsFailure : bool
+    + {field} Error : Error
+    + {static} Success(value : T) : Result<T>
+    + {static} Failure(error : Error) : Result<T>
+    + Match<TResult>(\n      onSuccess : Func<T, TResult>,\n      onFailure : Func<Error, TResult>)\n      : TResult
+  }
+  ' Shared/Application/Internal/EventHandlers/IEventHandler.cs
+  interface "IEventHandler<in TEvent>" as B333 {
+  }
+  ' Shared/Application/Internal/OutboundServices/IIntegrationEventOutbox.cs
+  interface "IIntegrationEventOutbox" as B334 <<Port>> {
+    + EnqueueAsync<TEvent>(\n      integrationEvent : TEvent,\n      cancellationToken : CancellationToken = default)\n      : Task
+  }
+}
+package "Domain (reference)" as R0 #FFF4D6 {
+  ' Shared/Domain/Model/Errors/Error.cs
+  class "Error" as B517x1 <<Errors>> #EEEEEE
+}
+B332 .[#C0282D].|> B331
+B336 .[#6F42A8].|> B335
+B335 "1" -[#1E7B34]-> "1" B517x1 : <color:#1E7B34>Error</color>
+B336 "1" -[#6F42A8]-> "1" B517x1 : <color:#6F42A8>Error</color>
+@enduml

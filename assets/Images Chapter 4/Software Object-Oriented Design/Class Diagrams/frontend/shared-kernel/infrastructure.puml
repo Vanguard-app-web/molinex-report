@@ -1,0 +1,50 @@
+@startuml
+title Shared Kernel - Frontend - Infrastructure
+top to bottom direction
+set namespaceSeparator none
+hide circle
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 18
+skinparam ranksep 55
+
+' Members are extracted from source declarations; no method bodies or field initializers are included.
+' A reference box may be repeated next to each group that uses it, so that lines stay short and apart.
+package "Infrastructure - HTTP" as G0 #F0E6FA {
+  ' shared/infrastructure/base-api.js
+  class "BaseApi" as F177 <<API Client>> {
+    - {field} http : AxiosInstance
+    + constructor()
+    + {field} http : AxiosInstance {get}
+    - configureInterceptors() : void
+    - {field} platformApi : string
+  }
+  ' shared/infrastructure/base-endpoint.js
+  class "BaseEndpoint" as F178 <<API Client>> {
+    + constructor(baseApi : BaseApi,\n      endpointPath : string)
+    + getAll()\n      : Promise<AxiosResponse<any, any, {}, any>>
+    + getById(\n      id : any)\n      : Promise<AxiosResponse<any, any, {}, any>>
+    + create(\n      resource : any)\n      : Promise<AxiosResponse<any, any, {}, any>>
+    + update(id : any,\n      resource : any)\n      : Promise<AxiosResponse<any, any, {}, any>>
+    + delete(\n      id : any)\n      : Promise<AxiosResponse<any, any, {}, any>>
+    + {field} http : AxiosInstance
+    + {field} endpointPath : string
+  }
+  ' shared/infrastructure/api-error-handler.js
+  class "ApiErrorHandler" as F176 <<API Client>> {
+    + {static} toMessages(\n      error : unknown) : string[]
+    - {field} messageKeyByErrorCode : object
+  }
+}
+package "Identity and Access Management - Infrastructure (reference)" as R0 #FFF4D6 {
+  ' iam/infrastructure/iam-interceptor.js
+  class "iamInterceptor" as F93x0 <<JavaScript object>> #EEEEEE
+}
+F177 .[#1F5FA8].> F176 : <color:#1F5FA8>calls</color>
+F177 .[#1F5FA8].> F93x0 : <color:#1F5FA8>calls</color>
+F178 .[#C0282D].> F177 : <color:#C0282D>receives</color>
+@enduml

@@ -1,0 +1,298 @@
+@startuml
+title Quality and Yield Control - Backend - Domain
+left to right direction
+set namespaceSeparator none
+hide circle
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 18
+skinparam ranksep 55
+
+' Members are extracted from source declarations; no method bodies or field initializers are included.
+' A reference box may be repeated next to each group that uses it, so that lines stay short and apart.
+package "Domain - Quality Assessment" as G0 #E8F4D4 {
+  ' QualityAndYieldControl/Domain/Model/Aggregates/QualityAssessment.cs
+  class "QualityAssessment" as B258 <<Aggregate Root>> {
+    - QualityAssessment()
+    - {field} _measurements : List<QualityMeasurement>
+    + QualityAssessment(\n      command : RecordQualityAssessmentCommand)
+    + {field} Id : QualityAssessmentId {get; private set;}
+    + {field} ProductionRecordId : ProductionRecordId {get;\n        private set;}
+    + {field} AssessedAt : DateTime {get; private set;}
+    + {field} Measurements : IReadOnlyCollection<QualityMeasurement>
+    + MeasurementValue(\n      indicator : QualityIndicator) : decimal?
+    + HasValidGrainComposition() : bool
+    - RecordMeasurement(\n      measurement : QualityMeasurement) : void
+  }
+  ' QualityAndYieldControl/Domain/Model/ValueObjects/QualityAssessmentId.cs
+  class "QualityAssessmentId" as B278 <<Value Object>> {
+    + {field} Value : long
+    + ToString() : string
+  }
+  ' QualityAndYieldControl/Domain/Model/ValueObjects/QualityMeasurement.cs
+  class "QualityMeasurement" as B281 <<Value Object>> {
+    - QualityMeasurement()
+    + QualityMeasurement(\n      indicator : QualityIndicator,\n      value : Percentage,\n      expectedRange : QualityRange)
+    + {field} Indicator : QualityIndicator {get; private set;}
+    + {field} Value : Percentage {get; private set;}
+    + {field} ExpectedRange : QualityRange {get; private set;}
+    + IsOutsideExpectedRange() : bool
+    + {static} From(indicator : string?,\n      value : decimal,\n      expectedMinimum : decimal,\n      expectedMaximum : decimal)\n      : QualityMeasurement
+  }
+  ' QualityAndYieldControl/Domain/Model/ValueObjects/QualityIndicator.cs
+  enum "QualityIndicator" as B279 <<Value Object>> {
+    WholeGrainPercentage
+    BrokenGrainPercentage
+    YieldPercentage
+  }
+  ' QualityAndYieldControl/Domain/Model/ValueObjects/QualityIndicator.cs
+  class "QualityIndicatorExtensions" as B280 <<Value Object>> {
+    + {static} ToCode(\n      this indicator : QualityIndicator)\n      : string
+    + {static} FromCode(\n      code : string?) : QualityIndicator
+  }
+  ' QualityAndYieldControl/Domain/Model/ValueObjects/QualityRange.cs
+  class "QualityRange" as B282 <<Value Object>> {
+    + QualityRange(minimum : Percentage,\n      maximum : Percentage)
+    + {field} Minimum : Percentage
+    + {field} Maximum : Percentage
+    + Contains(value : Percentage) : bool
+  }
+  ' QualityAndYieldControl/Domain/Model/ValueObjects/Percentage.cs
+  class "Percentage" as B275 <<Value Object>> {
+    + {field} {static} Minimum : decimal
+    + {field} {static} Maximum : decimal
+    + Percentage(value : decimal)
+    + {field} Value : decimal
+  }
+  ' QualityAndYieldControl/Domain/Model/Commands/RecordQualityAssessmentCommand.cs
+  class "RecordQualityAssessmentCommand" as B261 <<Command>> {
+    + {field} ProductionRecordId : long
+    + {field} Measurements : IReadOnlyCollection<QualityMeasurementData>
+    + {field} AssessedAt : DateTime
+  }
+  ' QualityAndYieldControl/Domain/Model/Commands/RecordQualityAssessmentCommand.cs
+  class "QualityMeasurementData" as B260 <<record>> {
+    + {field} Indicator : string
+    + {field} Value : decimal
+    + {field} ExpectedMinimum : decimal
+    + {field} ExpectedMaximum : decimal
+  }
+  ' QualityAndYieldControl/Domain/Model/Events/QualityEvents.cs
+  class "QualityAssessmentRecordedEvent" as B263 <<Event>> {
+    + {field} AssessmentId : QualityAssessmentId
+    + {field} ProductionRecordId : ProductionRecordId
+  }
+  ' QualityAndYieldControl/Domain/Repositories/IQualityAssessmentRepository.cs
+  interface "IQualityAssessmentRepository" as B284 <<Repository>> {
+    + ListAsync(\n      productionRecordId : ProductionRecordId?,\n      cancellationToken : CancellationToken = default)\n      : Task<IEnumerable<QualityAssessment>>
+    + ListByProductionRecordsAsync(\n      productionRecordIds : IReadOnlyCollection<ProductionRecordId>,\n      cancellationToken : CancellationToken = default)\n      : Task<IReadOnlyList<QualityAssessment>>
+  }
+}
+package "Domain - Waste Record" as G1 #E8F4D4 {
+  ' QualityAndYieldControl/Domain/Model/Aggregates/WasteRecord.cs
+  class "WasteRecord" as B259 <<Aggregate Root>> {
+    - WasteRecord()
+    + WasteRecord(command : RecordWasteCommand)
+    + {field} Id : WasteRecordId {get; private set;}
+    + {field} ProductionRecordId : ProductionRecordId {get;\n        private set;}
+    + {field} Quantity : Weight {get; private set;}
+    + {field} BaseWeight : Weight? {get; private set;}
+    + {field} RecordedAt : DateTime {get; private set;}
+    + {field} Percentage : Percentage?
+    + CalculatePercentage() : Percentage?
+  }
+  ' QualityAndYieldControl/Domain/Model/ValueObjects/WasteRecordId.cs
+  class "WasteRecordId" as B283 <<Value Object>> {
+    + {field} Value : long
+    + ToString() : string
+  }
+  ' QualityAndYieldControl/Domain/Model/ValueObjects/ProductionRecordId.cs
+  class "ProductionRecordId" as B276 <<Value Object>> {
+    + {field} Value : long
+    + ToString() : string
+  }
+  ' QualityAndYieldControl/Domain/Model/ValueObjects/ProductionRecordReference.cs
+  class "ProductionRecordReference" as B277 <<Value Object>> {
+    + {field} Id : ProductionRecordId
+    + {field} ProductionBatchId : long
+    + {field} ProcessedWeight : Weight
+    + {field} StartedAt : DateTime
+  }
+  ' QualityAndYieldControl/Domain/Model/Commands/RecordWasteCommand.cs
+  class "RecordWasteCommand" as B262 <<Command>> {
+    + {field} ProductionRecordId : long
+    + {field} QuantityValue : decimal
+    + {field} QuantityUnit : string
+    + {field} BaseWeightValue : decimal?
+    + {field} BaseWeightUnit : string?
+    + {field} RecordedAt : DateTime
+  }
+  ' QualityAndYieldControl/Domain/Model/Events/QualityEvents.cs
+  class "WasteRecordedEvent" as B264 <<Event>> {
+    + {field} WasteRecordId : WasteRecordId
+    + {field} ProductionRecordId : ProductionRecordId
+  }
+  ' QualityAndYieldControl/Domain/Repositories/IWasteRecordRepository.cs
+  interface "IWasteRecordRepository" as B285 <<Repository>> {
+    + ListAsync(\n      productionRecordId : ProductionRecordId?,\n      cancellationToken : CancellationToken = default)\n      : Task<IEnumerable<WasteRecord>>
+    + ListByProductionRecordsAsync(\n      productionRecordIds : IReadOnlyCollection<ProductionRecordId>,\n      cancellationToken : CancellationToken = default)\n      : Task<IReadOnlyList<WasteRecord>>
+  }
+}
+package "Domain - Read Models" as G2 #E8F4D4 {
+  ' QualityAndYieldControl/Domain/Model/ReadModels/RiceComposition.cs
+  class "RiceComposition" as B271 <<record>> {
+    + {field} ProductionRecordId : ProductionRecordId
+    + {field} WholeGrainPercentage : decimal
+    + {field} BrokenGrainPercentage : decimal
+    + {field} AssessedAt : DateTime
+  }
+  ' QualityAndYieldControl/Domain/Model/ReadModels/RiceComposition.cs
+  class "RiceCompositionReport" as B272 <<record>> {
+    + {field} BatchId : long
+    + {field} Compositions : IReadOnlyList<RiceComposition>
+    + {field} Available : bool
+  }
+  ' QualityAndYieldControl/Domain/Model/ReadModels/YieldIndicators.cs
+  class "YieldIndicator" as B273 <<record>> {
+    + {field} ProductionRecordId : ProductionRecordId
+    + {field} YieldPercentage : decimal?
+    + {field} WastePercentages : IReadOnlyList<decimal?>
+    + {field} Available : bool
+  }
+  ' QualityAndYieldControl/Domain/Model/ReadModels/YieldIndicators.cs
+  class "YieldIndicatorsReport" as B274 <<record>> {
+    + {field} From : DateTime?
+    + {field} To : DateTime?
+    + {field} Indicators : IReadOnlyList<YieldIndicator>
+  }
+}
+package "Domain - Queries and Errors" as G3 #E8F4D4 {
+  ' QualityAndYieldControl/Domain/Model/Queries/QualityQueries.cs
+  class "GetQualityAssessmentByIdQuery" as B265 <<Query>> {
+    + {field} Id : long
+  }
+  ' QualityAndYieldControl/Domain/Model/Queries/QualityQueries.cs
+  class "GetQualityAssessmentsQuery" as B266 <<Query>> {
+    + {field} ProductionRecordId : long?
+  }
+  ' QualityAndYieldControl/Domain/Model/Queries/QualityQueries.cs
+  class "GetRiceCompositionQuery" as B270 <<Query>> {
+    + {field} BatchId : long
+  }
+  ' QualityAndYieldControl/Domain/Model/Queries/QualityQueries.cs
+  class "GetWasteRecordByIdQuery" as B267 <<Query>> {
+    + {field} Id : long
+  }
+  ' QualityAndYieldControl/Domain/Model/Queries/QualityQueries.cs
+  class "GetWasteRecordsQuery" as B268 <<Query>> {
+    + {field} ProductionRecordId : long?
+  }
+  ' QualityAndYieldControl/Domain/Model/Queries/QualityQueries.cs
+  class "GetYieldIndicatorsQuery" as B269 <<Query>> {
+    + {field} ProductionRecordId : long?
+    + {field} From : DateTime?
+    + {field} To : DateTime?
+  }
+  ' QualityAndYieldControl/Domain/Model/Errors/QualityErrors.cs
+  class "QualityErrors" as B510 <<Errors>> {
+    + {field} {static} AssessmentNotFound : Error
+    + {field} {static} WasteRecordNotFound : Error
+    + {field} {static} ProductionRecordNotFound : Error
+    + {field} {static} ProductionBatchNotFound : Error
+    + {field} {static} InvalidPercentage : Error
+    + {field} {static} InvalidQualityRange : Error
+    + {field} {static} InvalidIndicator : Error
+    + {field} {static} MeasurementsRequired : Error
+    + {field} {static} DuplicateIndicator : Error
+    + {field} {static} GrainCompositionExceeded : Error
+    + {field} {static} InvalidAssessmentDate : Error
+    + {field} {static} InvalidWasteDate : Error
+    + {field} {static} InvalidBaseWeight : Error
+    + {field} {static} WasteExceedsBaseWeight : Error
+  }
+}
+note bottom of B510
+  Used inside method bodies by:
+  Percentage, QualityAssessment
+  QualityAssessmentsController, QualityCommandService
+  QualityIndicatorExtensions, QualityQueryService
+  QualityRange, WasteRecord
+  WasteRecordsController
+end note
+package "Shared - Domain (reference)" as R0 #FFF4D6 {
+  ' Shared/Domain/Model/Aggregates/AuditableAggregateRoot.cs
+  abstract class "AuditableAggregateRoot" as B338x0 <<Base Aggregate>> #EEEEEE
+  ' Shared/Domain/Model/Events/IEvent.cs
+  interface "IEvent" as B341x0 <<Event>> #EEEEEE
+  ' Shared/Domain/Model/ValueObjects/IEntityId.cs
+  interface "IEntityId<out T>" as B343x0 <<Value Object>> #EEEEEE
+  ' Shared/Domain/Repositories/IBaseRepository.cs
+  interface "IBaseRepository<TEntity>" as B347x0 <<Repository>> #EEEEEE
+}
+package "Shared - Domain (reference)" as R1 #FFF4D6 {
+  ' Shared/Domain/Model/Aggregates/AuditableAggregateRoot.cs
+  abstract class "AuditableAggregateRoot" as B338x1 <<Base Aggregate>> #EEEEEE
+  ' Shared/Domain/Model/ValueObjects/Weight.cs
+  class "Weight" as B346x1 <<Value Object>> #EEEEEE
+  ' Shared/Domain/Model/Events/IEvent.cs
+  interface "IEvent" as B341x1 <<Event>> #EEEEEE
+  ' Shared/Domain/Model/ValueObjects/IEntityId.cs
+  interface "IEntityId<out T>" as B343x1 <<Value Object>> #EEEEEE
+  ' Shared/Domain/Repositories/IBaseRepository.cs
+  interface "IBaseRepository<TEntity>" as B347x1 <<Repository>> #EEEEEE
+}
+package "Shared - Domain (reference)" as R2 #FFF4D6 {
+  ' Shared/Domain/Model/Errors/Error.cs
+  class "Error" as B517x3 <<Errors>> #EEEEEE
+}
+B258 -[#1F5FA8]-|> B338x0
+B258 "1" *-[#1F5FA8]- "0..*" B281 : <color:#1F5FA8>_measurements, Measurements</color>
+B258 .[#1F5FA8].> B261 : <color:#1F5FA8>receives</color>
+B258 "1" *-[#1F5FA8]- "1" B278 : <color:#1F5FA8>Id</color>
+B258 "1" *-[#1F5FA8]- "1" B276 : <color:#1F5FA8>ProductionRecordId</color>
+B258 .[#1F5FA8].> B279 : <color:#1F5FA8>receives</color>
+B258 .[#1F5FA8].> B263 : <color:#1F5FA8>raises</color>
+B258 .[#1F5FA8].> B275 : <color:#1F5FA8>uses</color>
+B259 -[#6F42A8]-|> B338x1
+B259 .[#6F42A8].> B262 : <color:#6F42A8>receives</color>
+B259 "1" *-[#6F42A8]- "1" B283 : <color:#6F42A8>Id</color>
+B259 "1" *-[#6F42A8]- "1" B276 : <color:#6F42A8>ProductionRecordId</color>
+B259 "1" *-[#6F42A8]- "1" B346x1 : <color:#6F42A8>Quantity, BaseWeight</color>
+B259 "1" *-[#6F42A8]- "0..1" B275 : <color:#6F42A8>Percentage</color>
+B259 .[#6F42A8].> B264 : <color:#6F42A8>raises</color>
+B261 .[#5D4037].> B258 : <color:#5D4037>returns</color>
+B261 "1" -[#5D4037]-> "0..*" B260 : <color:#5D4037>Measurements</color>
+B262 .[#5D4037].> B259 : <color:#5D4037>returns</color>
+B263 .[#C0282D].|> B341x0
+B263 "1" -[#C0282D]-> "1" B278 : <color:#C0282D>AssessmentId</color>
+B263 "1" -[#C0282D]-> "1" B276 : <color:#C0282D>ProductionRecordId</color>
+B264 .[#1F5FA8].|> B341x1
+B264 "1" -[#1F5FA8]-> "1" B283 : <color:#1F5FA8>WasteRecordId</color>
+B264 "1" -[#1F5FA8]-> "1" B276 : <color:#1F5FA8>ProductionRecordId</color>
+B271 "1" -[#1E7B34]-> "1" B276 : <color:#1E7B34>ProductionRecordId</color>
+B272 "1" -[#6F42A8]-> "0..*" B271 : <color:#6F42A8>Compositions</color>
+B273 "1" -[#B85C00]-> "1" B276 : <color:#B85C00>ProductionRecordId</color>
+B274 "1" -[#0F7C8C]-> "0..*" B273 : <color:#0F7C8C>Indicators</color>
+B276 .[#0F7C8C].|> B343x1
+B277 "1" *-[#A61B6B]- "1" B276 : <color:#A61B6B>Id</color>
+B277 "1" *-[#A61B6B]- "1" B346x1 : <color:#A61B6B>ProcessedWeight</color>
+B278 .[#C0282D].|> B343x0
+B280 .[#B85C00].> B279 : <color:#B85C00>converts</color>
+B281 "1" -[#1E7B34]-> "1" B279 : <color:#1E7B34>Indicator</color>
+B281 "1" *-[#1E7B34]- "1" B275 : <color:#1E7B34>Value</color>
+B281 "1" *-[#1E7B34]- "1" B282 : <color:#1E7B34>ExpectedRange</color>
+B281 .[#1E7B34].> B280 : <color:#1E7B34>calls</color>
+B282 "1" *-[#0F7C8C]- "1" B275 : <color:#0F7C8C>Minimum, Maximum</color>
+B283 .[#B85C00].|> B343x1
+B284 .[#1E7B34].|> B347x0
+B284 .[#1E7B34].> B258 : <color:#1E7B34>returns</color>
+B284 .[#1E7B34].> B276 : <color:#1E7B34>receives</color>
+B285 .[#C0282D].|> B347x1
+B285 .[#C0282D].> B259 : <color:#C0282D>returns</color>
+B285 .[#C0282D].> B276 : <color:#C0282D>receives</color>
+B510 "1" -[#B85C00]-> "14" B517x3 : <color:#B85C00>declares</color>
+@enduml

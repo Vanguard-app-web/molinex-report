@@ -1,0 +1,125 @@
+@startuml
+title Asset and Maintenance Management - Backend - Infrastructure
+left to right direction
+set namespaceSeparator none
+hide circle
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 18
+skinparam ranksep 55
+skinparam linetype polyline
+' Members are extracted from source declarations; no method bodies or field initializers are included.
+' A reference box may be repeated next to each group that uses it, so that lines stay short and apart.
+package "Infrastructure - Repositories" as G0 #F0E6FA {
+  ' AssetAndMaintenanceManagement/Infrastructure/Persistence/EntityFrameworkCore/Repositories/MachineRepository.cs
+  class "MachineRepository" as B33 <<Repository>> {
+    + MachineRepository(context : AppDbContext)
+    + ExistsByCodeAsync(code : MachineCode,\n      cancellationToken : CancellationToken = default)\n      : Task<bool>
+    + ListAsync(\n      cancellationToken : CancellationToken = default)\n      : Task<IEnumerable<Machine>>
+  }
+  ' AssetAndMaintenanceManagement/Infrastructure/Persistence/EntityFrameworkCore/Repositories/MaintenanceRecordRepository.cs
+  class "MaintenanceRecordRepository" as B34 <<Repository>> {
+    + MaintenanceRecordRepository(\n      context : AppDbContext)
+    + ListAsync(machineId : MachineId?,\n      newestFirst : bool,\n      cancellationToken : CancellationToken = default)\n      : Task<IEnumerable<MaintenanceRecord>>
+  }
+}
+package "Infrastructure - Configuration" as G1 #F0E6FA {
+  ' AssetAndMaintenanceManagement/Infrastructure/Persistence/EntityFrameworkCore/Configuration/Extensions/ModelBuilderExtensions.cs
+  class "ModelBuilderExtensions" as B501 <<Configuration>> {
+    + {static} ApplyAssetAndMaintenanceConfiguration(\n      this builder : ModelBuilder) : void
+  }
+  ' AssetAndMaintenanceManagement/Infrastructure/Configuration/ServiceCollectionExtensions.cs
+  class "ServiceCollectionExtensions" as B32 {
+    + {static} AddAssetAndMaintenanceManagement(\n      this services : IServiceCollection)\n      : IServiceCollection
+  }
+}
+package "Domain (reference)" as R0 #FFF4D6 {
+  ' AssetAndMaintenanceManagement/Domain/Repositories/IMachineRepository.cs
+  interface "IMachineRepository" as B30x0 <<Repository>> #EEEEEE
+  ' AssetAndMaintenanceManagement/Domain/Model/Aggregates/Machine.cs
+  class "Machine" as B6x0 <<Aggregate Root>> #EEEEEE
+  ' AssetAndMaintenanceManagement/Domain/Model/ValueObjects/MachineCode.cs
+  class "MachineCode" as B19x0 <<Value Object>> #EEEEEE
+  ' AssetAndMaintenanceManagement/Domain/Repositories/IMaintenanceRecordRepository.cs
+  interface "IMaintenanceRecordRepository" as B31x0 <<Repository>> #EEEEEE
+  ' AssetAndMaintenanceManagement/Domain/Model/Aggregates/MaintenanceRecord.cs
+  class "MaintenanceRecord" as B7x0 <<Aggregate Root>> #EEEEEE
+  ' AssetAndMaintenanceManagement/Domain/Model/ValueObjects/MachineId.cs
+  class "MachineId" as B20x0 <<Value Object>> #EEEEEE
+}
+package "Shared - Infrastructure (reference)" as R1 #FFF4D6 {
+  ' Shared/Infrastructure/Persistence/EntityFrameworkCore/Repositories/BaseRepository.cs
+  abstract class "BaseRepository<TEntity>" as B358x0 <<Repository>> #EEEEEE
+  ' Shared/Infrastructure/Persistence/EntityFrameworkCore/Configuration/AppDbContext.cs
+  class "AppDbContext" as B352x0 #EEEEEE
+}
+package "Domain value objects (reference)" as H4 #FFF4D6 {
+  ' AssetAndMaintenanceManagement/Domain/Model/ValueObjects/MachineStatus.cs
+  class "MachineStatusExtensions" as B24x1 <<Value Object>> #EEEEEE
+  ' AssetAndMaintenanceManagement/Domain/Model/ValueObjects/MaintenanceType.cs
+  class "MaintenanceTypeExtensions" as B28x1 <<Value Object>> #EEEEEE
+}
+B24x1 -[hidden] B28x1
+package "Domain aggregates (reference)" as H5 #FFF4D6 {
+  ' AssetAndMaintenanceManagement/Domain/Model/Aggregates/Machine.cs
+  class "Machine" as B6x1 <<Aggregate Root>> #EEEEEE
+  ' AssetAndMaintenanceManagement/Domain/Model/Aggregates/MaintenanceRecord.cs
+  class "MaintenanceRecord" as B7x1 <<Aggregate Root>> #EEEEEE
+}
+B6x1 -[hidden] B7x1
+package "Domain value objects (reference)" as H6 #FFF4D6 {
+  ' AssetAndMaintenanceManagement/Domain/Model/ValueObjects/AnomalyReference.cs
+  class "AnomalyReference" as B17x1 <<Value Object>> #EEEEEE
+  ' AssetAndMaintenanceManagement/Domain/Model/ValueObjects/MachineCode.cs
+  class "MachineCode" as B19x1 <<Value Object>> #EEEEEE
+  ' AssetAndMaintenanceManagement/Domain/Model/ValueObjects/MachineId.cs
+  class "MachineId" as B20x1 <<Value Object>> #EEEEEE
+  ' AssetAndMaintenanceManagement/Domain/Model/ValueObjects/MachineModel.cs
+  class "MachineModel" as B21x1 <<Value Object>> #EEEEEE
+  ' AssetAndMaintenanceManagement/Domain/Model/ValueObjects/MachineName.cs
+  class "MachineName" as B22x1 <<Value Object>> #EEEEEE
+  ' AssetAndMaintenanceManagement/Domain/Model/ValueObjects/MaintenanceDescription.cs
+  class "MaintenanceDescription" as B25x1 <<Value Object>> #EEEEEE
+  ' AssetAndMaintenanceManagement/Domain/Model/ValueObjects/MaintenanceRecordId.cs
+  class "MaintenanceRecordId" as B26x1 <<Value Object>> #EEEEEE
+}
+B17x1 -[hidden] B19x1
+B19x1 -[hidden] B20x1
+B20x1 -[hidden] B21x1
+B21x1 -[hidden] B22x1
+B22x1 -[hidden] B25x1
+B25x1 -[hidden] B26x1
+package "Domain value objects (reference)" as H7 #FFF4D6 {
+  ' AssetAndMaintenanceManagement/Domain/Model/ValueObjects/CorrectiveMaintenanceDetails.cs
+  class "CorrectiveMaintenanceDetails" as B18x1 <<Value Object>> #EEEEEE
+  ' AssetAndMaintenanceManagement/Domain/Model/ValueObjects/TechnicianReference.cs
+  class "TechnicianReference" as B29x1 <<Value Object>> #EEEEEE
+}
+B18x1 -[hidden] B29x1
+package "Shared - Infrastructure (reference)" as R6 #FFF4D6 {
+  ' Shared/Infrastructure/Persistence/EntityFrameworkCore/Configuration/ValueConverters/StronglyTypedIdConverter.cs
+  class "StronglyTypedIdConverter<TId, TValue>" as B529x1 #EEEEEE
+  ' Shared/Infrastructure/Persistence/EntityFrameworkCore/Configuration/AppDbContext.cs
+  class "AppDbContext" as B352x1 #EEEEEE
+}
+B358x0 <|-[#1F5FA8]- B33
+B33 .[#1F5FA8].|> B30x0
+B33 .[#1F5FA8].> B6x0 : <color:#1F5FA8>returns</color>
+B352x0 "1" <-[#1F5FA8]- "1" B33 : <color:#1F5FA8>context</color>
+B33 .[#1F5FA8].> B19x0 : <color:#1F5FA8>receives</color>
+B358x0 <|-[#C0282D]- B34
+B34 .[#C0282D].|> B31x0
+B34 .[#C0282D].> B7x0 : <color:#C0282D>returns</color>
+B352x0 "1" <-[#C0282D]- "1" B34 : <color:#C0282D>context</color>
+B34 .[#C0282D].> B20x0 : <color:#C0282D>receives</color>
+H5 <.[#1E7B34]. B501 : <color:#1E7B34>configures</color>
+B501 .[#1E7B34].> H6 : <color:#1E7B34>creates</color>
+H7 <.[#1E7B34]. B501 : <color:#1E7B34>uses</color>
+H4 <.[#1E7B34]. B501 : <color:#1E7B34>calls</color>
+B529x1 <.[#1E7B34]. B501 : <color:#1E7B34>creates</color>
+B352x1 .[#1E7B34].> B501 : <color:#1E7B34>applies</color>
+@enduml

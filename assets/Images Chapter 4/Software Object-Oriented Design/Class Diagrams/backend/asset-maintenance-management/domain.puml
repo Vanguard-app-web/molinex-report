@@ -1,0 +1,280 @@
+@startuml
+title Asset and Maintenance Management - Backend - Domain
+left to right direction
+set namespaceSeparator none
+hide circle
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 18
+skinparam ranksep 55
+
+' Members are extracted from source declarations; no method bodies or field initializers are included.
+' A reference box may be repeated next to each group that uses it, so that lines stay short and apart.
+package "Domain - Machine" as G0 #E8F4D4 {
+  ' AssetAndMaintenanceManagement/Domain/Model/Aggregates/Machine.cs
+  class "Machine" as B6 <<Aggregate Root>> {
+    - Machine()
+    + Machine(command : RegisterMachineCommand)
+    + {field} Id : MachineId {get; private set;}
+    + {field} Code : MachineCode {get; private set;}
+    + {field} Name : MachineName {get; private set;}
+    + {field} Model : MachineModel {get; private set;}
+    + {field} Status : MachineStatus {get; private set;}
+    + {field} StatusChangedAt : DateTime {get; private set;}
+  }
+  ' AssetAndMaintenanceManagement/Domain/Model/ValueObjects/MachineId.cs
+  class "MachineId" as B20 <<Value Object>> {
+    + {field} Value : long
+    + ToString() : string
+  }
+  ' AssetAndMaintenanceManagement/Domain/Model/ValueObjects/MachineCode.cs
+  class "MachineCode" as B19 <<Value Object>> {
+    + {field} {static} MaxLength : int
+    + MachineCode(value : string?)
+    + {field} Value : string
+  }
+  ' AssetAndMaintenanceManagement/Domain/Model/ValueObjects/MachineName.cs
+  class "MachineName" as B22 <<Value Object>> {
+    + {field} {static} MaxLength : int
+    + MachineName(value : string?)
+    + {field} Value : string
+  }
+  ' AssetAndMaintenanceManagement/Domain/Model/ValueObjects/MachineModel.cs
+  class "MachineModel" as B21 <<Value Object>> {
+    + {field} {static} MaxLength : int
+    + MachineModel(value : string?)
+    + {field} Value : string
+  }
+  ' AssetAndMaintenanceManagement/Domain/Model/ValueObjects/MachineStatus.cs
+  enum "MachineStatus" as B23 <<Value Object>> {
+    Operational
+    RequiresAttention
+    UnderMaintenance
+    OutOfService
+  }
+  ' AssetAndMaintenanceManagement/Domain/Model/ValueObjects/MachineStatus.cs
+  class "MachineStatusExtensions" as B24 <<Value Object>> {
+    + {static} ToCode(this status : MachineStatus) : string
+    + {static} FromCode(code : string?) : MachineStatus
+  }
+  ' AssetAndMaintenanceManagement/Domain/Model/Commands/RegisterMachineCommand.cs
+  class "RegisterMachineCommand" as B9 <<Command>> {
+    + {field} Code : string
+    + {field} Name : string
+    + {field} Model : string
+    + {field} Status : string
+    + {field} StatusChangedAt : DateTime?
+  }
+  ' AssetAndMaintenanceManagement/Domain/Model/Events/MaintenanceEvents.cs
+  class "MachineRegisteredEvent" as B10 <<Event>> {
+    + {field} MachineId : MachineId
+    + {field} MachineCode : string
+  }
+  ' AssetAndMaintenanceManagement/Domain/Repositories/IMachineRepository.cs
+  interface "IMachineRepository" as B30 <<Repository>> {
+    + ExistsByCodeAsync(code : MachineCode,\n      cancellationToken : CancellationToken = default)\n      : Task<bool>
+    + ListAsync(\n      cancellationToken : CancellationToken = default)\n      : Task<IEnumerable<Machine>>
+  }
+}
+package "Domain - Maintenance Record" as G1 #E8F4D4 {
+  ' AssetAndMaintenanceManagement/Domain/Model/Aggregates/MaintenanceRecord.cs
+  class "MaintenanceRecord" as B7 <<Aggregate Root>> {
+    - MaintenanceRecord()
+    + MaintenanceRecord(command : RecordMaintenanceCommand)
+    + {field} Id : MaintenanceRecordId {get; private set;}
+    + {field} MachineId : MachineId {get; private set;}
+    + {field} Type : MaintenanceType {get; private set;}
+    + {field} PerformedAt : DateTime {get; private set;}
+    + {field} Description : MaintenanceDescription {get; private set;}
+    + {field} Responsible : TechnicianReference {get; private set;}
+    + {field} AnomalyReference : AnomalyReference? {get; private set;}
+    + {field} CorrectiveDetails : CorrectiveMaintenanceDetails? {get;\n        private set;}
+  }
+  ' AssetAndMaintenanceManagement/Domain/Model/ValueObjects/MaintenanceRecordId.cs
+  class "MaintenanceRecordId" as B26 <<Value Object>> {
+    + {field} Value : long
+    + ToString() : string
+  }
+  ' AssetAndMaintenanceManagement/Domain/Model/ValueObjects/MaintenanceType.cs
+  enum "MaintenanceType" as B27 <<Value Object>> {
+    Preventive
+    Corrective
+  }
+  ' AssetAndMaintenanceManagement/Domain/Model/ValueObjects/MaintenanceType.cs
+  class "MaintenanceTypeExtensions" as B28 <<Value Object>> {
+    + {static} ToCode(this type : MaintenanceType) : string
+    + {static} FromCode(code : string?) : MaintenanceType
+  }
+  ' AssetAndMaintenanceManagement/Domain/Model/ValueObjects/MaintenanceDescription.cs
+  class "MaintenanceDescription" as B25 <<Value Object>> {
+    + {field} {static} MaxLength : int
+    + MaintenanceDescription(value : string?)
+    + {field} Value : string
+  }
+  ' AssetAndMaintenanceManagement/Domain/Model/ValueObjects/CorrectiveMaintenanceDetails.cs
+  class "CorrectiveMaintenanceDetails" as B18 <<Value Object>> {
+    + {field} {static} FailureMaxLength : int
+    + {field} {static} CauseMaxLength : int
+    + {field} {static} ActionTakenMaxLength : int
+    + CorrectiveMaintenanceDetails(failure : string?,\n      cause : string?, actionTaken : string?,\n      downtimeMinutes : int)
+    + {field} Failure : string
+    + {field} Cause : string
+    + {field} ActionTaken : string
+    + {field} DowntimeMinutes : int
+  }
+  ' AssetAndMaintenanceManagement/Domain/Model/ValueObjects/TechnicianReference.cs
+  class "TechnicianReference" as B29 <<Value Object>> {
+    + {field} {static} MaxLength : int
+    + TechnicianReference(displayName : string?,\n      principalId : string?)
+    + {field} DisplayName : string
+    + {field} PrincipalId : string?
+  }
+  ' AssetAndMaintenanceManagement/Domain/Model/ValueObjects/AnomalyReference.cs
+  class "AnomalyReference" as B17 <<Value Object>> {
+    + {field} {static} MaxLength : int
+    + AnomalyReference(anomalyId : string?)
+    + {field} AnomalyId : string
+  }
+  ' AssetAndMaintenanceManagement/Domain/Model/Commands/RecordMaintenanceCommand.cs
+  class "RecordMaintenanceCommand" as B8 <<Command>> {
+    + {field} MachineId : long
+    + {field} Type : string
+    + {field} PerformedAt : DateTime
+    + {field} Description : string
+    + {field} TechnicianId : string?
+    + {field} TechnicianName : string
+    + {field} AnomalyId : string?
+    + {field} Failure : string?
+    + {field} Cause : string?
+    + {field} ActionTaken : string?
+    + {field} DowntimeMinutes : int?
+  }
+  ' AssetAndMaintenanceManagement/Domain/Model/Events/MaintenanceEvents.cs
+  class "MaintenanceRecordedEvent" as B11 <<Event>> {
+    + {field} RecordId : MaintenanceRecordId
+    + {field} MachineId : MachineId
+    + {field} Type : string
+  }
+  ' AssetAndMaintenanceManagement/Domain/Repositories/IMaintenanceRecordRepository.cs
+  interface "IMaintenanceRecordRepository" as B31 <<Repository>> {
+    + ListAsync(machineId : MachineId?, newestFirst : bool,\n      cancellationToken : CancellationToken = default)\n      : Task<IEnumerable<MaintenanceRecord>>
+  }
+}
+package "Domain - Queries and Errors" as G2 #E8F4D4 {
+  ' AssetAndMaintenanceManagement/Domain/Model/Queries/MaintenanceQueries.cs
+  class "GetMachineByIdQuery" as B13 <<Query>> {
+    + {field} Id : long
+  }
+  ' AssetAndMaintenanceManagement/Domain/Model/Queries/MaintenanceQueries.cs
+  class "GetMachinesQuery" as B12 <<Query>> {
+  }
+  ' AssetAndMaintenanceManagement/Domain/Model/Queries/MaintenanceQueries.cs
+  class "GetMaintenanceHistoryQuery" as B16 <<Query>> {
+    + {field} MachineId : long
+  }
+  ' AssetAndMaintenanceManagement/Domain/Model/Queries/MaintenanceQueries.cs
+  class "GetMaintenanceRecordByIdQuery" as B15 <<Query>> {
+    + {field} Id : long
+  }
+  ' AssetAndMaintenanceManagement/Domain/Model/Queries/MaintenanceQueries.cs
+  class "GetMaintenanceRecordsQuery" as B14 <<Query>> {
+    + {field} MachineId : long?
+  }
+  ' AssetAndMaintenanceManagement/Domain/Model/Errors/MaintenanceErrors.cs
+  class "MaintenanceErrors" as B500 <<Errors>> {
+    + {field} {static} MachineNotFound : Error
+    + {field} {static} RecordNotFound : Error
+    + {field} {static} DuplicateMachineCode : Error
+    + {field} {static} InvalidMachineCode : Error
+    + {field} {static} InvalidMachineName : Error
+    + {field} {static} InvalidMachineModel : Error
+    + {field} {static} InvalidMachineStatus : Error
+    + {field} {static} StatusChangeDateRequired : Error
+    + {field} {static} InvalidMaintenanceType : Error
+    + {field} {static} InvalidMaintenanceDate : Error
+    + {field} {static} InvalidDescription : Error
+    + {field} {static} InvalidTechnician : Error
+    + {field} {static} InvalidAnomalyReference : Error
+    + {field} {static} CorrectiveDetailsRequired : Error
+    + {field} {static} InvalidDowntime : Error
+    + {field} {static} PreventiveWithFailureDetails : Error
+  }
+}
+note bottom of B500
+  Used inside method bodies by:
+  AnomalyReference, CorrectiveMaintenanceDetails
+  Machine, MachineCode
+  MachineModel, MachineName
+  MachineStatusExtensions, MachinesController
+  MaintenanceCommandService, MaintenanceDescription
+  MaintenanceQueryService, MaintenanceRecord
+  MaintenanceRecordsController, MaintenanceTypeExtensions
+  TechnicianReference
+end note
+package "Shared - Domain (reference)" as R0 #FFF4D6 {
+  ' Shared/Domain/Model/Aggregates/AuditableAggregateRoot.cs
+  abstract class "AuditableAggregateRoot" as B338x0 <<Base Aggregate>> #EEEEEE
+  ' Shared/Domain/Model/Events/IEvent.cs
+  interface "IEvent" as B341x0 <<Event>> #EEEEEE
+  ' Shared/Domain/Model/ValueObjects/IEntityId.cs
+  interface "IEntityId<out T>" as B343x0 <<Value Object>> #EEEEEE
+  ' Shared/Domain/Repositories/IBaseRepository.cs
+  interface "IBaseRepository<TEntity>" as B347x0 <<Repository>> #EEEEEE
+}
+package "Shared - Domain (reference)" as R1 #FFF4D6 {
+  ' Shared/Domain/Model/Aggregates/AuditableAggregateRoot.cs
+  abstract class "AuditableAggregateRoot" as B338x1 <<Base Aggregate>> #EEEEEE
+  ' Shared/Domain/Model/Events/IEvent.cs
+  interface "IEvent" as B341x1 <<Event>> #EEEEEE
+  ' Shared/Domain/Model/ValueObjects/IEntityId.cs
+  interface "IEntityId<out T>" as B343x1 <<Value Object>> #EEEEEE
+  ' Shared/Domain/Repositories/IBaseRepository.cs
+  interface "IBaseRepository<TEntity>" as B347x1 <<Repository>> #EEEEEE
+}
+package "Shared - Domain (reference)" as R2 #FFF4D6 {
+  ' Shared/Domain/Model/Errors/Error.cs
+  class "Error" as B517x2 <<Errors>> #EEEEEE
+}
+B6 -[#1F5FA8]-|> B338x0
+B6 .[#1F5FA8].> B9 : <color:#1F5FA8>receives</color>
+B6 "1" *-[#1F5FA8]- "1" B20 : <color:#1F5FA8>Id</color>
+B6 "1" *-[#1F5FA8]- "1" B19 : <color:#1F5FA8>Code</color>
+B6 "1" *-[#1F5FA8]- "1" B22 : <color:#1F5FA8>Name</color>
+B6 "1" *-[#1F5FA8]- "1" B21 : <color:#1F5FA8>Model</color>
+B6 "1" -[#1F5FA8]-> "1" B23 : <color:#1F5FA8>Status</color>
+B6 .[#1F5FA8].> B24 : <color:#1F5FA8>calls</color>
+B6 .[#1F5FA8].> B10 : <color:#1F5FA8>raises</color>
+B7 -[#1E7B34]-|> B338x1
+B7 .[#1E7B34].> B8 : <color:#1E7B34>receives</color>
+B7 "1" *-[#1E7B34]- "1" B26 : <color:#1E7B34>Id</color>
+B7 "1" *-[#1E7B34]- "1" B20 : <color:#1E7B34>MachineId</color>
+B7 "1" -[#1E7B34]-> "1" B27 : <color:#1E7B34>Type</color>
+B7 "1" *-[#1E7B34]- "1" B25 : <color:#1E7B34>Description</color>
+B7 "1" *-[#1E7B34]- "1" B29 : <color:#1E7B34>Responsible</color>
+B7 "1" *-[#1E7B34]- "0..1" B17 : <color:#1E7B34>AnomalyReference</color>
+B7 "1" *-[#1E7B34]- "0..1" B18 : <color:#1E7B34>CorrectiveDetails</color>
+B7 .[#1E7B34].> B28 : <color:#1E7B34>calls</color>
+B7 .[#1E7B34].> B11 : <color:#1E7B34>raises</color>
+B8 .[#1E7B34].> B7 : <color:#1E7B34>returns</color>
+B9 .[#5D4037].> B6 : <color:#5D4037>returns</color>
+B10 .[#1F5FA8].|> B341x0
+B10 "1" -[#1F5FA8]-> "1" B20 : <color:#1F5FA8>MachineId</color>
+B11 .[#6F42A8].|> B341x1
+B11 "1" -[#6F42A8]-> "1" B26 : <color:#6F42A8>RecordId</color>
+B11 "1" -[#6F42A8]-> "1" B20 : <color:#6F42A8>MachineId</color>
+B20 .[#C0282D].|> B343x0
+B24 .[#A61B6B].> B23 : <color:#A61B6B>converts</color>
+B26 .[#6F42A8].|> B343x1
+B28 .[#0F7C8C].> B27 : <color:#0F7C8C>converts</color>
+B30 .[#C0282D].|> B347x0
+B30 .[#C0282D].> B6 : <color:#C0282D>returns</color>
+B30 .[#C0282D].> B19 : <color:#C0282D>receives</color>
+B31 .[#B85C00].|> B347x1
+B31 .[#B85C00].> B7 : <color:#B85C00>returns</color>
+B31 .[#B85C00].> B20 : <color:#B85C00>receives</color>
+B500 "1" -[#1E7B34]-> "16" B517x2 : <color:#1E7B34>declares</color>
+@enduml

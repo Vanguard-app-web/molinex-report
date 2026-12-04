@@ -1,0 +1,210 @@
+@startuml
+title Commercial Engagement - Frontend - Presentation
+left to right direction
+set namespaceSeparator none
+hide circle
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 24
+skinparam ranksep 75
+skinparam linetype polyline
+' Members are extracted from source declarations; no method bodies or field initializers are included.
+' A reference box may be repeated next to each group that uses it, so that lines stay short and apart.
+package "Presentation - Offer" as G0 #DCEEF8 {
+  ' commercial-engagement/presentation/views/value-proposition.vue
+  class "ValueProposition" as F60 <<Vue SFC / script setup>> {
+    + {field} store : useCommercialStore
+    + {field} valueProposition : ShallowRef<any, any>
+    + {field} valuePropositionLoaded : Ref<boolean, boolean>
+    + {field} errors : Ref<{ operation: string;\n        message: string; }[],\n        { operation: string; message: string;\n        }[]>
+    + {field} loadErrors : ComputedRef<{ operation: string;\n        message: string; }[]>
+    + {field} loading : ComputedRef<boolean>
+  }
+  ' commercial-engagement/presentation/views/plan-catalog.vue
+  class "PlanCatalog" as F58 <<Vue SFC / script setup>> {
+    + {field} store : useCommercialStore
+    + {field} iam : useIamStore
+    + {field} subscription : useSubscriptionStore
+    + {field} employee : ComputedRef<boolean>
+    + {field} canCheckout : ComputedRef<boolean>
+    + {field} plans : ShallowRef<any[], any[]>
+    + {field} plansLoaded : Ref<boolean, boolean>
+    + {field} errors : Ref<{ operation: string;\n        message: string; }[],\n        { operation: string; message: string;\n        }[]>
+    + {field} loadErrors : ComputedRef<{ operation: string;\n        message: string; }[]>
+    + {field} loading : ComputedRef<boolean>
+  }
+}
+package "Presentation - Inquiry and Purchase" as G1 #DCEEF8 {
+  ' commercial-engagement/presentation/views/commercial-inquiry-form.vue
+  class "CommercialInquiryForm" as F57 <<Vue SFC / script setup>> {
+    + {field} store : useCommercialStore
+    + {field} submitting : Ref<boolean, boolean>
+    + {field} errors : Ref<{ operation: string;\n        message: string; }[],\n        { operation: string; message: string;\n        }[]>
+    + blankForm()\n      : { fullName: string; email: string;\n        phone: string; companyName: string;\n        message: string; }
+    + {field} form : { fullName: string;\n        email: string; phone: string;\n        companyName: string; message: string;\n        }
+    + {field} submitted : Ref<boolean, boolean>
+    + {field} confirmation : ShallowRef<any, any>
+    + {field} saveErrors : ComputedRef<{ operation: string;\n        message: string; }[]>
+    + emailError() : string
+    + phoneError() : string
+    + {field} fieldErrors : ComputedRef<{ fullName: string;\n        companyName: string; email: string;\n        phone: string; message: string; }>
+    + errorOf(field : any) : any
+    + toDraft() : CommercialInquiry
+    + send() : Promise<void>
+    + sendAnother() : void
+  }
+  ' commercial-engagement/presentation/views/purchase.vue
+  class "Purchase" as F59 <<Vue SFC / script setup>> {
+    + {field} route : RouteLocationNormalizedLoadedGeneric
+    + {field} router : RouterClassic
+    + {field} store : usePurchaseStore
+    + {field} catalog : useCommercialStore
+    + {field} iam : useIamStore
+    + {field} subscription : useSubscriptionStore
+    + {field} email : Ref<any, any>
+    + {field} plan : Ref<string, string>
+    + {field} token : Ref<string, string>
+    + {field} purchaseId : Ref<any, any>
+    + {field} fullName : Ref<string, string>
+    + {field} password : Ref<string, string>
+    + {field} millName : Ref<string, string>
+    + {field} millLocation : Ref<string, string>
+    + {field} timer : any
+    + {field} disposed : boolean
+    + {field} returning : ComputedRef<boolean>
+    + {field} canPurchase : ComputedRef<any>
+    + {field} canCheckout : ComputedRef<boolean>
+    + {field} needsToken : ComputedRef<boolean>
+    + {field} currentPurchase : ComputedRef<any>
+    + {field} knownStates : string[]
+    + {field} stateLabel : ComputedRef<string>
+    + refresh() : Promise<void>
+    + downloadRecovery() : void
+    + register() : Promise<void>
+  }
+}
+package "Presentation - Routing" as G2 #DCEEF8 {
+  ' commercial-engagement/presentation/commercial-engagement.routes.js
+  class "commercial-engagement.routes.js" as F501 <<Route module>> {
+    - valueProposition() : Promise<Component>
+    - planCatalog() : Promise<Component>
+    - commercialInquiryForm() : Promise<Component>
+    - purchase() : Promise<Component>
+    + {field} commercialEngagementRoutes : RouteRecordRaw[]
+  }
+}
+package "Application (reference)" as R0 #FFF4D6 {
+  ' commercial-engagement/application/commercial.store.js
+  class "useCommercialStore" as F29x0 <<Pinia setup store>> #EEEEEE
+  ' commercial-engagement/application/subscription.store.js
+  class "useSubscriptionStore" as F31x0 <<Pinia setup store>> #EEEEEE
+}
+package "Identity and Access Management - Application (reference)" as R1 #FFF4D6 {
+  ' iam/application/iam.store.js
+  class "useIamStore" as F61x0 <<Pinia setup store>> #EEEEEE
+}
+package "Identity and Access Management - Domain (reference)" as R2 #FFF4D6 {
+  ' iam/domain/model/permission.js
+  enum "Permission" as F72x0 <<JavaScript enum object>> #EEEEEE
+}
+package "Shared - Presentation components (reference)" as H1 #FFF4D6 {
+  ' shared/presentation/components/page-header.vue
+  class "PageHeader" as F186x0 <<Vue SFC / script setup>> #EEEEEE
+  ' shared/presentation/components/feedback-message.vue
+  class "FeedbackMessage" as F180x0 <<Vue SFC / script setup>> #EEEEEE
+  ' shared/presentation/components/empty-state.vue
+  class "EmptyState" as F179x0 <<Vue SFC / script setup>> #EEEEEE
+  ' shared/presentation/components/link-button.vue
+  class "LinkButton" as F184x0 <<Vue SFC / script setup>> #EEEEEE
+}
+F186x0 -[hidden] F180x0
+F180x0 -[hidden] F179x0
+F179x0 -[hidden] F184x0
+package "Application (reference)" as R4 #FFF4D6 {
+  ' commercial-engagement/application/commercial.store.js
+  class "useCommercialStore" as F29x1 <<Pinia setup store>> #EEEEEE
+  ' commercial-engagement/application/purchase.store.js
+  class "usePurchaseStore" as F30x1 <<Pinia setup store>> #EEEEEE
+  ' commercial-engagement/application/subscription.store.js
+  class "useSubscriptionStore" as F31x1 <<Pinia setup store>> #EEEEEE
+}
+package "Domain (reference)" as R5 #FFF4D6 {
+  ' commercial-engagement/domain/model/commercial-inquiry.entity.js
+  class "CommercialInquiry" as F33x1 <<Aggregate Root>> #EEEEEE
+}
+package "Domain value objects (reference)" as H2 #FFF4D6 {
+  ' commercial-engagement/domain/model/contact-information.js
+  class "ContactInformation" as F35x1 <<Value Object>> #EEEEEE
+  ' commercial-engagement/domain/model/full-name.js
+  class "FullName" as F37x1 <<Value Object>> #EEEEEE
+  ' commercial-engagement/domain/model/email-address.js
+  class "EmailAddress" as F36x1 <<Value Object>> #EEEEEE
+  ' commercial-engagement/domain/model/phone-number.js
+  class "PhoneNumber" as F39x1 <<Value Object>> #EEEEEE
+  ' commercial-engagement/domain/model/company-name.js
+  class "CompanyName" as F34x1 <<Value Object>> #EEEEEE
+  ' commercial-engagement/domain/model/inquiry-message.js
+  class "InquiryMessage" as F38x1 <<Value Object>> #EEEEEE
+}
+F35x1 -[hidden] F37x1
+F37x1 -[hidden] F36x1
+F36x1 -[hidden] F39x1
+F39x1 -[hidden] F34x1
+F34x1 -[hidden] F38x1
+package "Identity and Access Management - Application (reference)" as R7 #FFF4D6 {
+  ' iam/application/iam.store.js
+  class "useIamStore" as F61x1 <<Pinia setup store>> #EEEEEE
+}
+package "Identity and Access Management - Domain (reference)" as R8 #FFF4D6 {
+  ' iam/domain/model/permission.js
+  enum "Permission" as F72x1 <<JavaScript enum object>> #EEEEEE
+}
+package "Shared - Presentation (reference)" as R9 #FFF4D6 {
+  ' shared/presentation/components/page-header.vue
+  class "PageHeader" as F186x1 <<Vue SFC / script setup>> #EEEEEE
+}
+package "Shared - Presentation function modules (reference)" as H5 #FFF4D6 {
+  ' shared/presentation/composables/use-formatters.js
+  class "use-formatters.js" as F190x1 <<Function module>> #EEEEEE
+  ' shared/presentation/composables/use-form-validation.js
+  class "use-form-validation.js" as F189x1 <<Function module>> #EEEEEE
+}
+F190x1 -[hidden] F189x1
+package "Shared - Presentation components (reference)" as H6 #FFF4D6 {
+  ' shared/presentation/components/form-field.vue
+  class "FormField" as F181x1 <<Vue SFC / script setup>> #EEEEEE
+  ' shared/presentation/components/feedback-message.vue
+  class "FeedbackMessage" as F180x1 <<Vue SFC / script setup>> #EEEEEE
+  ' shared/presentation/components/link-button.vue
+  class "LinkButton" as F184x1 <<Vue SFC / script setup>> #EEEEEE
+}
+F181x1 -[hidden] F180x1
+F180x1 -[hidden] F184x1
+F29x1 "1" <-[#1E7B34]- "1" F57 : <color:#1E7B34>store</color>
+F33x1 <.[#1E7B34]. F57 : <color:#1E7B34>returns</color>
+F57 .[#1E7B34].> H2 : <color:#1E7B34>creates</color>
+F29x0 "1" <-[#C0282D]- "1" F58 : <color:#C0282D>store</color>
+F61x0 "1" <-[#C0282D]- "1" F58 : <color:#C0282D>iam</color>
+F72x0 <.[#C0282D]. F58 : <color:#C0282D>reads</color>
+F31x0 "1" <-[#C0282D]- "1" F58 : <color:#C0282D>subscription</color>
+F30x1 "1" <-[#6F42A8]- "1" F59 : <color:#6F42A8>store</color>
+F31x1 "1" <-[#6F42A8]- "1" F59 : <color:#6F42A8>subscription</color>
+F29x1 "1" <-[#6F42A8]- "1" F59 : <color:#6F42A8>catalog</color>
+F61x1 "1" <-[#6F42A8]- "1" F59 : <color:#6F42A8>iam</color>
+F59 .[#6F42A8].> F72x1 : <color:#6F42A8>reads</color>
+F29x0 "1" <-[#1F5FA8]- "1" F60 : <color:#1F5FA8>store</color>
+F501 .[#B85C00].> F60 : <color:#B85C00>lazy loads</color>
+F501 .[#B85C00].> F58 : <color:#B85C00>lazy loads</color>
+F501 .[#B85C00].> F57 : <color:#B85C00>lazy loads</color>
+F501 .[#B85C00].> F59 : <color:#B85C00>lazy loads</color>
+F57 .[#1E7B34].> H5 : <color:#1E7B34>calls</color>
+F186x1 <.[#1E7B34]. F57 : <color:#1E7B34>renders</color>
+H6 <.[#1E7B34]. F57 : <color:#1E7B34>renders</color>
+F58 .[#C0282D].> H1 : <color:#C0282D>renders</color>
+F186x1 <.[#6F42A8]. F59 : <color:#6F42A8>renders</color>
+F60 .[#1F5FA8].> H1 : <color:#1F5FA8>renders</color>
+@enduml

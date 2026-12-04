@@ -1,0 +1,194 @@
+@startuml
+title Identity and Access Management - Backend - Domain
+left to right direction
+set namespaceSeparator none
+hide circle
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 18
+skinparam ranksep 55
+skinparam linetype polyline
+' Members are extracted from source declarations; no method bodies or field initializers are included.
+' A reference box may be repeated next to each group that uses it, so that lines stay short and apart.
+package "Domain" #E8F4D4 {
+  ' IdentityAndAccessManagement/Domain/Model/Aggregates/User.cs
+  class "User" as B125 <<Aggregate Root>> {
+    - User()
+    - User(email : EmailAddress,\n      passwordHash : string, role : string)
+    + {field} {static} AdministratorRole : string
+    + {field} FullName : string {get; private set;}
+    + {field} JobTitle : string {get; private set;}
+    + {field} PhoneNumber : string {get; private set;}
+    + {field} MillId : long {get; private set;}
+    + {field} Status : string
+    + {field} TokenVersion : int {get; private set;}
+    + EndSessions() : void
+    + {field} {static} Roles : string[]
+    + {static} Register(email : EmailAddress,\n      hash : string, fullName : string,\n      role : string, millId : long) : User
+    + UpdateProfile(name : string, job : string,\n      phone : string) : void
+    + AssignRole(role : string) : void
+    + {field} Id : UserId {get; private set;}
+    + {field} Email : EmailAddress {get; private set;}
+    + {field} PasswordHash : string {get; private set;}
+    + {field} Role : string {get; private set;}
+    + {field} Active : bool {get; private set;}
+    + {static} RegisterAdministrator(\n      email : EmailAddress,\n      passwordHash : string) : User
+  }
+  ' IdentityAndAccessManagement/Domain/Model/ValueObjects/UserId.cs
+  class "UserId" as B140 <<Value Object>> {
+    + {field} Value : long
+    + ToString() : string
+  }
+  ' IdentityAndAccessManagement/Domain/Model/ValueObjects/EmailAddress.cs
+  class "EmailAddress" as B138 <<Value Object>> {
+    + {field} {static} MaxLength : int
+    + EmailAddress(address : string?)
+    + {field} Address : string
+  }
+  ' IdentityAndAccessManagement/Domain/Model/ValueObjects/RolePermissions.cs
+  class "RolePermissions" as B139 <<Value Object>> {
+    + {static} For(role : string) : string[]
+  }
+  ' IdentityAndAccessManagement/Domain/Model/ValueObjects/AuthenticatedUser.cs
+  class "AuthenticatedUser" as B137 <<Value Object>> {
+    + {field} User : User
+    + {field} Token : string
+  }
+  ' IdentityAndAccessManagement/Domain/Model/Events/UserRegisteredEvent.cs
+  class "UserRegisteredEvent" as B133 <<Event>> {
+    + {field} UserId : UserId
+    + {field} Role : string
+  }
+  ' IdentityAndAccessManagement/Domain/Repositories/IUserRepository.cs
+  interface "IUserRepository" as B142 <<Repository>> {
+    + FindByEmailAsync(email : EmailAddress,\n      cancellationToken : CancellationToken = default)\n      : Task<User?>
+    + ListAsync(\n      cancellationToken : CancellationToken = default)\n      : Task<IReadOnlyList<User>>
+    + ListByMillAsNoTrackingAsync(millId : long,\n      cancellationToken : CancellationToken = default)\n      : Task<IReadOnlyList<User>>
+    + FindByIdAndMillAsNoTrackingAsync(id : long,\n      millId : long,\n      cancellationToken : CancellationToken = default)\n      : Task<User?>
+    + AnyAsync(\n      cancellationToken : CancellationToken = default)\n      : Task<bool>
+  }
+  ' IdentityAndAccessManagement/Domain/Model/Aggregates/RiceMill.cs
+  class "RiceMill" as B124 <<Aggregate Root>> {
+    - RiceMill()
+    + {field} Id : long {get; private set;}
+    + {field} Name : string {get; private set;}
+    + {field} Location : string {get; private set;}
+    + RiceMill(id : long, name : string,\n      location : string)
+  }
+  ' IdentityAndAccessManagement/Domain/Repositories/IRiceMillRepository.cs
+  interface "IRiceMillRepository" as B141 <<Repository>> {
+    + Add(mill : RiceMill,\n      t : CancellationToken) : Task
+    + Find(id : long,\n      t : CancellationToken) : Task<RiceMill?>
+  }
+  ' IdentityAndAccessManagement/Domain/Model/Errors/IamErrors.cs
+  class "IamErrors" as B504 <<Errors>> {
+    + {field} {static} InvalidCredentials : Error
+    + {field} {static} InvalidUserData : Error
+    + {field} {static} AdministratorAlreadyRegistered : Error
+  }
+  ' IdentityAndAccessManagement/Domain/Model/Commands/RegisterAdministratorCommand.cs
+  class "RegisterAdministratorCommand" as B130 <<Command>> {
+    + {field} Email : string
+    + {field} Password : string
+  }
+  ' IdentityAndAccessManagement/Domain/Model/Commands/RegisterPaidAdministratorCommand.cs
+  class "RegisterPaidAdministratorCommand" as B131 <<Command>> {
+    + {field} PurchaseId : Guid
+    + {field} PurchaseToken : string
+    + {field} Password : string
+    + {field} FullName : string
+    + {field} MillName : string
+    + {field} MillLocation : string
+  }
+  ' IdentityAndAccessManagement/Domain/Model/Commands/ManageUserCommands.cs
+  class "RegisterMemberCommand" as B126 <<Command>> {
+    + {field} Email : string
+    + {field} Password : string
+    + {field} FullName : string
+    + {field} Role : string
+    + {field} MillId : long
+    + {field} JobTitle : string
+    + {field} PhoneNumber : string
+  }
+  ' IdentityAndAccessManagement/Domain/Model/Commands/ManageUserCommands.cs
+  class "UpdateMemberCommand" as B127 <<Command>> {
+    + {field} UserId : long
+    + {field} FullName : string
+    + {field} JobTitle : string
+    + {field} PhoneNumber : string
+  }
+  ' IdentityAndAccessManagement/Domain/Model/Commands/ManageUserCommands.cs
+  class "AssignMemberRoleCommand" as B128 <<Command>> {
+    + {field} UserId : long
+    + {field} Role : string
+  }
+  ' IdentityAndAccessManagement/Domain/Model/Commands/SignInCommand.cs
+  class "SignInCommand" as B132 <<Command>> {
+    + {field} Email : string
+    + {field} Password : string
+  }
+  ' IdentityAndAccessManagement/Domain/Model/Commands/ManageUserCommands.cs
+  class "EndUserSessionCommand" as B129 <<Command>> {
+    + {field} UserId : long
+  }
+  ' IdentityAndAccessManagement/Domain/Model/Queries/GetUserByIdQuery.cs
+  class "GetUserByIdQuery" as B134 <<Query>> {
+    + {field} Id : long
+  }
+  ' IdentityAndAccessManagement/Domain/Model/Queries/MembershipQueries.cs
+  class "GetUserByIdForMillQuery" as B136 <<Query>> {
+    + {field} UserId : long
+    + {field} MillId : long
+  }
+  ' IdentityAndAccessManagement/Domain/Model/Queries/MembershipQueries.cs
+  class "GetUsersByMillQuery" as B135 <<Query>> {
+    + {field} MillId : long
+  }
+}
+note bottom of B504
+  Used inside method bodies by:
+  EmailAddress, User
+  UserCommandService
+end note
+package "Shared - Domain (reference)" as R0 #FFF4D6 {
+  ' Shared/Domain/Model/Aggregates/AuditableAggregateRoot.cs
+  abstract class "AuditableAggregateRoot" as B338x0 <<Base Aggregate>> #EEEEEE
+  ' Shared/Domain/Model/Events/IEvent.cs
+  interface "IEvent" as B341x0 <<Event>> #EEEEEE
+  ' Shared/Domain/Model/ValueObjects/IEntityId.cs
+  interface "IEntityId<out T>" as B343x0 <<Value Object>> #EEEEEE
+  ' Shared/Domain/Repositories/IBaseRepository.cs
+  interface "IBaseRepository<TEntity>" as B347x0 <<Repository>> #EEEEEE
+}
+package "Shared - Domain (reference)" as R1 #FFF4D6 {
+  ' Shared/Domain/Model/Aggregates/AuditableAggregateRoot.cs
+  abstract class "AuditableAggregateRoot" as B338x1 <<Base Aggregate>> #EEEEEE
+  ' Shared/Domain/Model/Errors/Error.cs
+  class "Error" as B517x1 <<Errors>> #EEEEEE
+}
+B124 -[#5D4037]-|> B338x1
+B125 -[#1F5FA8]-|> B338x0
+B125 "1" *-[#1F5FA8]- "1" B138 : <color:#1F5FA8>Email</color>
+B125 "1" *-[#1F5FA8]- "1" B140 : <color:#1F5FA8>Id</color>
+B125 .[#1F5FA8].> B133 : <color:#1F5FA8>raises</color>
+B126 .[#B85C00].> B125 : <color:#B85C00>returns</color>
+B127 .[#0F7C8C].> B125 : <color:#0F7C8C>returns</color>
+B128 .[#A61B6B].> B125 : <color:#A61B6B>returns</color>
+B129 .[#1F5FA8].> B125 : <color:#1F5FA8>returns</color>
+B130 .[#1E7B34].> B125 : <color:#1E7B34>returns</color>
+B131 .[#6F42A8].> B125 : <color:#6F42A8>returns</color>
+B132 .[#5D4037].> B137 : <color:#5D4037>returns</color>
+B133 .[#0F7C8C].|> B341x0
+B133 "1" -[#0F7C8C]-> "1" B140 : <color:#0F7C8C>UserId</color>
+B137 "1" -[#B85C00]-> "1" B125 : <color:#B85C00>User</color>
+B140 .[#C0282D].|> B343x0
+B141 .[#1F5FA8].> B124 : <color:#1F5FA8>returns</color>
+B142 .[#A61B6B].|> B347x0
+B142 .[#A61B6B].> B125 : <color:#A61B6B>returns</color>
+B142 .[#A61B6B].> B138 : <color:#A61B6B>receives</color>
+B504 "1" -[#C0282D]-> "1" B517x1 : <color:#C0282D>InvalidCredentials (+2)</color>
+@enduml

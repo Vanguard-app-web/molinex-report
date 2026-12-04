@@ -1,0 +1,183 @@
+@startuml
+title Identity and Access Management - Frontend - Domain
+top to bottom direction
+set namespaceSeparator none
+hide circle
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 18
+skinparam ranksep 55
+skinparam linetype polyline
+' Members are extracted from source declarations; no method bodies or field initializers are included.
+' A reference box may be repeated next to each group that uses it, so that lines stay short and apart.
+package "Domain" #E8F4D4 {
+  ' iam/domain/model/user.entity.js
+  class "User" as F81 <<Aggregate Root>> {
+    - {field} id : UserId
+    - {field} email : EmailAddress
+    - {field} profile : UserProfile
+    - {field} role : Role
+    - {field} status : string
+    + constructor(\n      {id, email, profile, role,\n        status} : { id: UserId;\n        email: EmailAddress;\n        profile: UserProfile; role: Role;\n        status: string; })
+    + {field} id : UserId {get}
+    + {field} email : EmailAddress {get}
+    + {field} profile : UserProfile {get}
+    + {field} role : Role {get}
+    + {field} status : string {get}
+    + assignRole(role : Role) : void
+    + updateProfile(profile : UserProfile) : void
+  }
+  ' iam/domain/model/user-id.js
+  class "UserId" as F79 <<Value Object>> {
+    - {field} value : string
+    + constructor(value : string | number)
+    + {field} value : string {get}
+    + equals(other : UserId) : boolean
+    + toString() : string
+  }
+  ' iam/domain/model/user-profile.js
+  class "UserProfile" as F80 <<Value Object>> {
+    - {field} fullName : FullName
+    - {field} jobTitle : JobTitle
+    - {field} phoneNumber : PhoneNumber
+    + constructor(\n      {fullName, jobTitle = new JobTitle(),\n        phoneNumber = new PhoneNumber()} : { fullName: FullName;\n        jobTitle?: JobTitle;\n        phoneNumber?: PhoneNumber; })
+    + {field} fullName : FullName {get}
+    + {field} jobTitle : JobTitle {get}
+    + {field} phoneNumber : PhoneNumber {get}
+  }
+  ' iam/domain/model/full-name.js
+  class "FullName" as F70 <<Value Object>> {
+    + {field} {static} MAX_LENGTH : number
+    - {field} value : string
+    + constructor(value : string)
+    + {field} value : string {get}
+    + toString() : string
+  }
+  ' iam/domain/model/job-title.js
+  class "JobTitle" as F71 <<Value Object>> {
+    + {field} {static} MAX_LENGTH : number
+    - {field} value : string
+    + constructor(value? : string)
+    + {field} value : string {get}
+    + isEmpty() : boolean
+    + toString() : string
+  }
+  ' iam/domain/model/phone-number.js
+  class "PhoneNumber" as F74 <<Value Object>> {
+    - {field} {static} CHARACTERS : RegExp
+    - {field} value : string
+    + constructor(value? : string)
+    + {static} isValid(value : unknown) : boolean
+    + {field} value : string {get}
+    + isEmpty() : boolean
+    + toString() : string
+  }
+  ' iam/domain/model/email-address.js
+  class "EmailAddress" as F69 <<Value Object>> {
+    + {field} {static} MAX_LENGTH : number
+    - {field} {static} PATTERN : RegExp
+    - {field} value : string
+    + constructor(value : string)
+    + {static} isValid(value : unknown) : boolean
+    + {field} value : string {get}
+    + isValid() : boolean
+    + equals(other : EmailAddress) : boolean
+    + toString() : string
+  }
+  ' iam/domain/model/account-status.js
+  enum "AccountStatus" as F66 <<JavaScript enum object>> {
+    ACTIVE
+    INACTIVE
+    LOCKED
+  }
+  ' iam/domain/model/account-status.js
+  class "account-status.js" as F67 <<Function module>> {
+    + isAccountStatus(value : unknown) : boolean
+    + {field} accountStatuses : readonly string[]
+  }
+  ' iam/domain/model/role.js
+  class "Role" as F78 <<Value Object>> {
+    - {field} type : string
+    - {field} permissions : readonly string[]
+    + constructor(type : string,\n      permissions : string[])
+    + {static} of(type : string) : Role
+    + {static} fromResource(type : string,\n      permissions : string[]) : Role
+    + {field} type : string {get}
+    + {field} permissions : readonly string[] {get}
+    + allows(permission : string) : boolean
+    + equals(other : Role) : boolean
+  }
+  ' iam/domain/model/role-type.js
+  enum "RoleType" as F76 <<JavaScript enum object>> {
+    ADMINISTRATOR
+    MAINTENANCE_TECHNICIAN
+    PRODUCTION_OPERATOR
+  }
+  ' iam/domain/model/role-type.js
+  class "role-type.js" as F77 <<Function module>> {
+    + isRoleType(value : unknown) : boolean
+    + {field} roleTypes : readonly string[]
+  }
+  ' iam/domain/model/permission.js
+  enum "Permission" as F72 <<JavaScript enum object>> {
+    MANAGE_USERS
+    MANAGE_PRODUCTION
+    MANAGE_MAINTENANCE
+    VIEW_OPERATIONAL_INFORMATION
+    VIEW_REPORTS
+  }
+  ' iam/domain/model/permission.js
+  class "permission.js" as F73 <<Function module>> {
+    + isPermission(value : unknown) : boolean
+    + {field} permissions : readonly string[]
+  }
+  ' iam/domain/model/role-permissions.js
+  class "rolePermissions" as F75 <<JavaScript object>> {
+    + {field} [RoleType.ADMINISTRATOR] : readonly ("MANAGE_USERS" |\n        "VIEW_OPERATIONAL_INFORMATION" |\n        "VIEW_REPORTS")[]
+    + {field} [RoleType.MAINTENANCE_TECHNICIAN] : readonly ("MANAGE_MAINTENANCE" |\n        "VIEW_OPERATIONAL_INFORMATION")[]
+    + {field} [RoleType.PRODUCTION_OPERATOR] : readonly ("MANAGE_PRODUCTION" |\n        "VIEW_OPERATIONAL_INFORMATION")[]
+    + {field} DEFAULT_SIGN_UP_ROLE : string
+  }
+  ' iam/domain/model/authenticated-session.js
+  class "AuthenticatedSession" as F68 <<Value Object>> {
+    - {field} userId : UserId
+    - {field} token : AccessToken
+    - {field} role : Role
+    + constructor(\n      {userId, token,\n        role} : { userId: UserId;\n        token: AccessToken; role: Role; })
+    + {field} userId : UserId {get}
+    + {field} token : AccessToken {get}
+    + {field} role : Role {get}
+    + isAuthenticated() : boolean
+    + allows(permission : string) : boolean
+    + withRole(role : Role) : AuthenticatedSession
+  }
+  ' iam/domain/model/access-token.js
+  class "AccessToken" as F65 <<Value Object>> {
+    - {field} value : string
+    + constructor(value : string)
+    + {field} value : string {get}
+    + toString() : string
+    + toJSON() : string
+  }
+}
+F68 "1" *-[#5D4037]- "1" F79 : <color:#5D4037>userId</color>
+F68 "1" *-[#5D4037]- "1" F65 : <color:#5D4037>token</color>
+F68 "1" *-[#5D4037]- "1" F78 : <color:#5D4037>role</color>
+F75 .[#A61B6B].> F76 : <color:#A61B6B>reads</color>
+F75 .[#A61B6B].> F72 : <color:#A61B6B>reads</color>
+F78 .[#C0282D].> F77 : <color:#C0282D>calls</color>
+F78 .[#C0282D].> F73 : <color:#C0282D>calls</color>
+F78 .[#C0282D].> F75 : <color:#C0282D>reads</color>
+F80 "1" *-[#1E7B34]- "1" F70 : <color:#1E7B34>fullName</color>
+F80 "1" *-[#1E7B34]- "1" F71 : <color:#1E7B34>jobTitle</color>
+F80 "1" *-[#1E7B34]- "1" F74 : <color:#1E7B34>phoneNumber</color>
+F81 "1" *-[#1F5FA8]- "1" F79 : <color:#1F5FA8>id</color>
+F81 "1" *-[#1F5FA8]- "1" F69 : <color:#1F5FA8>email</color>
+F81 "1" *-[#1F5FA8]- "1" F80 : <color:#1F5FA8>profile</color>
+F81 "1" *-[#1F5FA8]- "1" F78 : <color:#1F5FA8>role</color>
+F81 .[#1F5FA8].> F67 : <color:#1F5FA8>calls</color>
+@enduml

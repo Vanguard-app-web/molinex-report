@@ -1,0 +1,232 @@
+@startuml
+title Production Management - Backend - Application
+left to right direction
+set namespaceSeparator none
+hide circle
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 18
+skinparam ranksep 55
+skinparam linetype polyline
+' Members are extracted from source declarations; no method bodies or field initializers are included.
+' A reference box may be repeated next to each group that uses it, so that lines stay short and apart.
+package "Application - Command Handling" as G0 #EAF3F8 {
+  ' ProductionManagement/Application/CommandServices/IProductionCommandService.cs
+  interface "IProductionCommandService" as B190 <<Application Service>> {
+    + Handle(command : RecordRawMaterialReceptionCommand,\n      cancellationToken : CancellationToken)\n      : Task<Result<RawMaterialReception>>
+    + Handle(command : RegisterProductionBatchCommand,\n      cancellationToken : CancellationToken)\n      : Task<Result<ProductionBatch>>
+    + Handle(command : RecordProductionInformationCommand,\n      cancellationToken : CancellationToken)\n      : Task<Result<ProductionRecord>>
+    + Handle(command : UpdateProductionInformationCommand,\n      cancellationToken : CancellationToken)\n      : Task<Result<ProductionRecord>>
+  }
+  ' ProductionManagement/Application/Internal/CommandServices/ProductionCommandService.cs
+  class "ProductionCommandService" as B191 <<Application Service>> {
+    + ProductionCommandService(\n      receptionRepository : IRawMaterialReceptionRepository,\n      batchRepository : IProductionBatchRepository,\n      recordRepository : IProductionRecordRepository,\n      outbox : IIntegrationEventOutbox,\n      timeProvider : TimeProvider)
+    + Handle(command : RecordRawMaterialReceptionCommand,\n      cancellationToken : CancellationToken)\n      : Task<Result<RawMaterialReception>>
+    + Handle(command : RegisterProductionBatchCommand,\n      cancellationToken : CancellationToken)\n      : Task<Result<ProductionBatch>>
+    + Handle(command : RecordProductionInformationCommand,\n      cancellationToken : CancellationToken)\n      : Task<Result<ProductionRecord>>
+    + Handle(command : UpdateProductionInformationCommand,\n      cancellationToken : CancellationToken)\n      : Task<Result<ProductionRecord>>
+  }
+}
+package "Application - Query Handling and ACL" as G1 #EAF3F8 {
+  ' ProductionManagement/Application/QueryServices/IProductionQueryService.cs
+  interface "IProductionQueryService" as B194 <<Application Service>> {
+    + Handle(query : GetAllRawMaterialReceptionsQuery,\n      cancellationToken : CancellationToken)\n      : Task<IEnumerable<RawMaterialReception>>
+    + Handle(query : GetRawMaterialReceptionByIdQuery,\n      cancellationToken : CancellationToken)\n      : Task<RawMaterialReception?>
+    + Handle(query : GetProductionBatchesQuery,\n      cancellationToken : CancellationToken)\n      : Task<IEnumerable<ProductionBatch>>
+    + Handle(query : GetProductionBatchByIdQuery,\n      cancellationToken : CancellationToken)\n      : Task<ProductionBatch?>
+    + Handle(query : GetProductionRecordByIdQuery,\n      cancellationToken : CancellationToken)\n      : Task<ProductionRecord?>
+    + Handle(query : GetProductionRecordsQuery,\n      cancellationToken : CancellationToken)\n      : Task<Result<IEnumerable<ProductionRecord>>>
+    + Handle(query : GetProductionHistoryQuery,\n      cancellationToken : CancellationToken)\n      : Task<Result<IEnumerable<ProductionRecord>>>
+  }
+  ' ProductionManagement/Application/Internal/QueryServices/ProductionQueryService.cs
+  class "ProductionQueryService" as B193 <<Application Service>> {
+    + ProductionQueryService(\n      receptionRepository : IRawMaterialReceptionRepository,\n      batchRepository : IProductionBatchRepository,\n      recordRepository : IProductionRecordRepository)
+    + Handle(query : GetAllRawMaterialReceptionsQuery,\n      cancellationToken : CancellationToken)\n      : Task<IEnumerable<RawMaterialReception>>
+    + Handle(query : GetRawMaterialReceptionByIdQuery,\n      cancellationToken : CancellationToken)\n      : Task<RawMaterialReception?>
+    + Handle(query : GetProductionBatchesQuery,\n      cancellationToken : CancellationToken)\n      : Task<IEnumerable<ProductionBatch>>
+    + Handle(query : GetProductionBatchByIdQuery,\n      cancellationToken : CancellationToken)\n      : Task<ProductionBatch?>
+    + Handle(query : GetProductionRecordByIdQuery,\n      cancellationToken : CancellationToken)\n      : Task<ProductionRecord?>
+    + Handle(query : GetProductionRecordsQuery,\n      cancellationToken : CancellationToken)\n      : Task<Result<IEnumerable<ProductionRecord>>>
+    + Handle(query : GetProductionHistoryQuery,\n      cancellationToken : CancellationToken)\n      : Task<Result<IEnumerable<ProductionRecord>>>
+    - ListRecords(batchId : long?, from : DateTime?,\n      to : DateTime?, newestFirst : bool,\n      cancellationToken : CancellationToken)\n      : Task<Result<IEnumerable<ProductionRecord>>>
+    - {static} ToUtc(value : DateTime?) : DateTime?
+  }
+  ' ProductionManagement/Application/Acl/ProductionContextFacade.cs
+  class "ProductionContextFacade" as B189 {
+    + ProductionContextFacade(\n      queryService : IProductionQueryService)
+    + ExistsProductionRecordById(productionRecordId : long,\n      cancellationToken : CancellationToken) : Task<bool>
+    + ExistsProductionBatchById(productionBatchId : long,\n      cancellationToken : CancellationToken) : Task<bool>
+    + FetchProductionRecordById(productionRecordId : long,\n      cancellationToken : CancellationToken)\n      : Task<ProductionRecordSummary?>
+    + FetchProductionRecords(productionBatchId : long?,\n      from : DateTime?, to : DateTime?,\n      cancellationToken : CancellationToken)\n      : Task<IReadOnlyList<ProductionRecordSummary>>
+    - {static} ToSummary(\n      record : ProductionRecord) : ProductionRecordSummary
+  }
+}
+package "Application - Event Handling" as G2 #EAF3F8 {
+  ' ProductionManagement/Application/Internal/EventHandlers/ProductionEventHandlers.cs
+  class "ProductionEventHandlers" as B192 {
+    + ProductionEventHandlers(\n      logger : ILogger<ProductionEventHandlers>)
+    + Handle(domainEvent : RawMaterialReceptionRecordedEvent,\n      cancellationToken : CancellationToken) : Task
+    + Handle(domainEvent : ProductionBatchRegisteredEvent,\n      cancellationToken : CancellationToken) : Task
+    + Handle(domainEvent : ProductionInformationRecordedEvent,\n      cancellationToken : CancellationToken) : Task
+    + Handle(domainEvent : ProductionInformationUpdatedEvent,\n      cancellationToken : CancellationToken) : Task
+  }
+}
+package "Cortex.Mediator (reference)" as R0 #FFF4D6 {
+  ' Cortex.Mediator (external library)
+  interface "IMediator" as FrameworkMediatorx0 <<Cortex.Mediator>> #EEEEEE
+}
+package "Domain (reference)" as R1 #FFF4D6 {
+  ' ProductionManagement/Domain/Repositories/IRawMaterialReceptionRepository.cs
+  interface "IRawMaterialReceptionRepository" as B226x0 <<Repository>> #EEEEEE
+  ' ProductionManagement/Domain/Repositories/IProductionBatchRepository.cs
+  interface "IProductionBatchRepository" as B224x0 <<Repository>> #EEEEEE
+  ' ProductionManagement/Domain/Repositories/IProductionRecordRepository.cs
+  interface "IProductionRecordRepository" as B225x0 <<Repository>> #EEEEEE
+}
+package "Domain commands (reference)" as H0 #FFF4D6 {
+  ' ProductionManagement/Domain/Model/Commands/RecordRawMaterialReceptionCommand.cs
+  class "RecordRawMaterialReceptionCommand" as B199x0 <<Command>> #EEEEEE
+  ' ProductionManagement/Domain/Model/Commands/RegisterProductionBatchCommand.cs
+  class "RegisterProductionBatchCommand" as B200x0 <<Command>> #EEEEEE
+  ' ProductionManagement/Domain/Model/Commands/RecordProductionInformationCommand.cs
+  class "RecordProductionInformationCommand" as B198x0 <<Command>> #EEEEEE
+  ' ProductionManagement/Domain/Model/Commands/UpdateProductionInformationCommand.cs
+  class "UpdateProductionInformationCommand" as B201x0 <<Command>> #EEEEEE
+}
+B199x0 -[hidden] B200x0
+B200x0 -[hidden] B198x0
+B198x0 -[hidden] B201x0
+package "Domain aggregates (reference)" as H1 #FFF4D6 {
+  ' ProductionManagement/Domain/Model/Aggregates/RawMaterialReception.cs
+  class "RawMaterialReception" as B197x0 <<Aggregate Root>> #EEEEEE
+  ' ProductionManagement/Domain/Model/Aggregates/ProductionBatch.cs
+  class "ProductionBatch" as B195x0 <<Aggregate Root>> #EEEEEE
+  ' ProductionManagement/Domain/Model/Aggregates/ProductionRecord.cs
+  class "ProductionRecord" as B196x0 <<Aggregate Root>> #EEEEEE
+}
+B197x0 -[hidden] B195x0
+B195x0 -[hidden] B196x0
+package "Interfaces (reference)" as R4 #FFF4D6 {
+  ' ProductionManagement/Interfaces/Events/ProductionBatchRegisteredIntegrationEvent.cs
+  class "ProductionBatchRegisteredIntegrationEvent" as B232x0 <<Event>> #EEEEEE
+}
+package "Shared - Application (reference)" as R5 #FFF4D6 {
+  ' Shared/Application/Internal/OutboundServices/IIntegrationEventOutbox.cs
+  interface "IIntegrationEventOutbox" as B334x0 <<Port>> #EEEEEE
+  ' Shared/Application/Model/Result.cs
+  class "Result<T>" as B336x0 #EEEEEE
+}
+package "Domain (reference)" as R6 #FFF4D6 {
+  ' ProductionManagement/Domain/Model/Aggregates/ProductionRecord.cs
+  class "ProductionRecord" as B196x1 <<Aggregate Root>> #EEEEEE
+  ' ProductionManagement/Domain/Repositories/IRawMaterialReceptionRepository.cs
+  interface "IRawMaterialReceptionRepository" as B226x1 <<Repository>> #EEEEEE
+  ' ProductionManagement/Domain/Repositories/IProductionBatchRepository.cs
+  interface "IProductionBatchRepository" as B224x1 <<Repository>> #EEEEEE
+  ' ProductionManagement/Domain/Repositories/IProductionRecordRepository.cs
+  interface "IProductionRecordRepository" as B225x1 <<Repository>> #EEEEEE
+}
+package "Domain queries (reference)" as H4 #FFF4D6 {
+  ' ProductionManagement/Domain/Model/Queries/ProductionQueries.cs
+  class "GetProductionRecordByIdQuery" as B210x1 <<Query>> #EEEEEE
+  ' ProductionManagement/Domain/Model/Queries/ProductionQueries.cs
+  class "GetProductionBatchByIdQuery" as B209x1 <<Query>> #EEEEEE
+  ' ProductionManagement/Domain/Model/Queries/ProductionQueries.cs
+  class "GetProductionRecordsQuery" as B211x1 <<Query>> #EEEEEE
+}
+B210x1 -[hidden] B209x1
+B209x1 -[hidden] B211x1
+package "Domain value objects (reference)" as H6 #FFF4D6 {
+  ' ProductionManagement/Domain/Model/ValueObjects/RawMaterialReceptionId.cs
+  class "RawMaterialReceptionId" as B222x1 <<Value Object>> #EEEEEE
+  ' ProductionManagement/Domain/Model/ValueObjects/ProductionBatchId.cs
+  class "ProductionBatchId" as B215x1 <<Value Object>> #EEEEEE
+}
+B222x1 -[hidden] B215x1
+package "Domain queries (reference)" as H7 #FFF4D6 {
+  ' ProductionManagement/Domain/Model/Queries/ProductionQueries.cs
+  class "GetAllRawMaterialReceptionsQuery" as B206x1 <<Query>> #EEEEEE
+  ' ProductionManagement/Domain/Model/Queries/ProductionQueries.cs
+  class "GetRawMaterialReceptionByIdQuery" as B207x1 <<Query>> #EEEEEE
+  ' ProductionManagement/Domain/Model/Queries/ProductionQueries.cs
+  class "GetProductionBatchesQuery" as B208x1 <<Query>> #EEEEEE
+  ' ProductionManagement/Domain/Model/Queries/ProductionQueries.cs
+  class "GetProductionHistoryQuery" as B212x1 <<Query>> #EEEEEE
+}
+B206x1 -[hidden] B207x1
+B207x1 -[hidden] B208x1
+B208x1 -[hidden] B212x1
+package "Domain aggregates (reference)" as H8 #FFF4D6 {
+  ' ProductionManagement/Domain/Model/Aggregates/RawMaterialReception.cs
+  class "RawMaterialReception" as B197x1 <<Aggregate Root>> #EEEEEE
+  ' ProductionManagement/Domain/Model/Aggregates/ProductionBatch.cs
+  class "ProductionBatch" as B195x1 <<Aggregate Root>> #EEEEEE
+}
+B197x1 -[hidden] B195x1
+package "Interfaces (reference)" as R11 #FFF4D6 {
+  ' ProductionManagement/Interfaces/Acl/IProductionContextFacade.cs
+  interface "IProductionContextFacade" as B230x1 <<Published Facade>> #EEEEEE
+  ' ProductionManagement/Interfaces/Acl/ProductionRecordSummary.cs
+  class "ProductionRecordSummary" as B231x1 <<Read Contract>> #EEEEEE
+}
+package "Shared - Application (reference)" as R12 #FFF4D6 {
+  ' Shared/Application/Model/Result.cs
+  class "Result<T>" as B336x1 #EEEEEE
+}
+package "Domain events (reference)" as H11 #FFF4D6 {
+  ' ProductionManagement/Domain/Model/Events/ProductionEvents.cs
+  class "RawMaterialReceptionRecordedEvent" as B202x2 <<Event>> #EEEEEE
+  ' ProductionManagement/Domain/Model/Events/ProductionEvents.cs
+  class "ProductionBatchRegisteredEvent" as B203x2 <<Event>> #EEEEEE
+  ' ProductionManagement/Domain/Model/Events/ProductionEvents.cs
+  class "ProductionInformationRecordedEvent" as B204x2 <<Event>> #EEEEEE
+  ' ProductionManagement/Domain/Model/Events/ProductionEvents.cs
+  class "ProductionInformationUpdatedEvent" as B205x2 <<Event>> #EEEEEE
+}
+B202x2 -[hidden] B203x2
+B203x2 -[hidden] B204x2
+B204x2 -[hidden] B205x2
+package "Shared - Application (reference)" as R14 #FFF4D6 {
+  ' Shared/Application/Internal/EventHandlers/IEventHandler.cs
+  interface "IEventHandler<in TEvent>" as B333x2 #EEEEEE
+}
+B189 .[#B85C00].|> B230x1
+B189 "1" -[#B85C00]-> "1" B194 : <color:#B85C00>queryService</color>
+B189 .[#B85C00].> B231x1 : <color:#B85C00>creates</color>
+B189 .[#B85C00].> B196x1 : <color:#B85C00>receives</color>
+B189 .[#B85C00].> H4 : <color:#B85C00>creates</color>
+H1 <.[#1F5FA8]. B190 : <color:#1F5FA8>returns</color>
+B190 .[#1F5FA8].> H0 : <color:#1F5FA8>handles</color>
+B191 .[#C0282D].|> B190
+B191 .[#C0282D].> H0 : <color:#C0282D>handles</color>
+H1 <.[#C0282D]. B191 : <color:#C0282D>creates</color>
+B226x0 "1" <-[#C0282D]- "1" B191 : <color:#C0282D>receptionRepository</color>
+B224x0 "1" <-[#C0282D]- "1" B191 : <color:#C0282D>batchRepository</color>
+B225x0 "1" <-[#C0282D]- "1" B191 : <color:#C0282D>recordRepository</color>
+B191 "1" -[#C0282D]-> "1" B334x0 : <color:#C0282D>outbox</color>
+B232x0 <.[#C0282D]. B191 : <color:#C0282D>publishes</color>
+B333x2 <|.[#0F7C8C]. B192
+B192 .[#0F7C8C].> H11 : <color:#0F7C8C>handles</color>
+B193 .[#6F42A8].|> B194
+B193 "1" -[#6F42A8]-> "1" B226x1 : <color:#6F42A8>receptionRepository</color>
+B193 "1" -[#6F42A8]-> "1" B224x1 : <color:#6F42A8>batchRepository</color>
+B193 "1" -[#6F42A8]-> "1" B225x1 : <color:#6F42A8>recordRepository</color>
+H8 <.[#6F42A8]. B193 : <color:#6F42A8>returns</color>
+H7 <.[#6F42A8]. B193 : <color:#6F42A8>handles</color>
+B193 .[#6F42A8].> H4 : <color:#6F42A8>handles</color>
+B193 .[#6F42A8].> B196x1 : <color:#6F42A8>returns</color>
+H6 <.[#6F42A8]. B193 : <color:#6F42A8>creates</color>
+H8 <.[#1E7B34]. B194 : <color:#1E7B34>returns</color>
+H7 <.[#1E7B34]. B194 : <color:#1E7B34>handles</color>
+B194 .[#1E7B34].> H4 : <color:#1E7B34>handles</color>
+B194 .[#1E7B34].> B196x1 : <color:#1E7B34>returns</color>
+FrameworkMediatorx0 .[#C0282D].> B191 : <color:#C0282D>dispatches</color>
+B190 .[#1F5FA8].> B336x0 : <color:#1F5FA8>returns</color>
+B191 .[#C0282D].> B336x0 : <color:#C0282D>returns</color>
+B336x1 <.[#6F42A8]. B193 : <color:#6F42A8>returns</color>
+B336x1 <.[#1E7B34]. B194 : <color:#1E7B34>returns</color>
+@enduml

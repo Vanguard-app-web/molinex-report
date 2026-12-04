@@ -1,0 +1,62 @@
+@startuml
+title Reporting and Analytics - Frontend - All Layers
+top to bottom direction
+set namespaceSeparator none
+hide circle
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 18
+skinparam ranksep 55
+
+' Members are extracted from source declarations; no method bodies or field initializers are included.
+' A reference box may be repeated next to each group that uses it, so that lines stay short and apart.
+package "Application" as G0 #EAF3F8 {
+  ' reporting-and-analytics/application/report.store.js
+  class "useReportStore" as F170 <<Pinia setup store>> {
+    - {field} api : ReportApi
+    + {field} summary : Ref<any, any>
+    + {field} reports : Ref<any[], any[]>
+    + {field} busy : Ref<boolean, boolean>
+    + {field} error : Ref<string, string>
+    - run(work : any) : Promise<void>
+    - load(from : any, to : any) : Promise<void>
+    + refresh(from : any, to : any) : Promise<void>
+    + generate(from : any, to : any) : Promise<void>
+  }
+}
+package "Presentation" as G1 #DCEEF8 {
+  ' reporting-and-analytics/presentation/report-overview.vue
+  class "ReportOverview" as F172 <<Vue SFC / script setup>> {
+    + {field} store : useReportStore
+    + {field} filters : Ref<any, any>
+    + {field} today : Date
+    + {field} firstDay : Date
+    + {field} from : Ref<string, string>
+    + {field} to : Ref<string, string>
+    + {field} trendMaximum : ComputedRef<any>
+    + period() : string[]
+    + refresh() : Promise<void>
+    + generate() : Promise<void>
+    + download() : void
+  }
+}
+package "Infrastructure" as G2 #F0E6FA {
+  ' reporting-and-analytics/infrastructure/report-api.js
+  class "ReportApi" as F171 <<API Client>> {
+    + summary(from : any, to : any) : Promise<AxiosResponse<any, any, {}, { from: any; to: any; }>>
+    + list() : Promise<AxiosResponse<any, any, {}, any>>
+    + generate(from : any, to : any) : Promise<AxiosResponse<any, { from: any; to: any; }, {}, any>>
+  }
+}
+package "Shared - Infrastructure (reference)" as R0 #FFF4D6 {
+  ' shared/infrastructure/base-api.js
+  class "BaseApi" as F177x2 <<API Client>> #EEEEEE
+}
+F170 "1" -[#1F5FA8]-> "1" F171 : <color:#1F5FA8>api</color>
+F171 -[#1E7B34]-|> F177x2
+F172 "1" -[#C0282D]-> "1" F170 : <color:#C0282D>store</color>
+@enduml

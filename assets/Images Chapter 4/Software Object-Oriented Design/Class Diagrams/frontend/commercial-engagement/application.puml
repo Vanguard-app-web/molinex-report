@@ -1,0 +1,119 @@
+@startuml
+title Commercial Engagement - Frontend - Application
+left to right direction
+set namespaceSeparator none
+hide circle
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 18
+skinparam ranksep 55
+
+' Members are extracted from source declarations; no method bodies or field initializers are included.
+' A reference box may be repeated next to each group that uses it, so that lines stay short and apart.
+package "Application" #EAF3F8 {
+  ' commercial-engagement/application/commercial.store.js
+  class "useCommercialStore" as F29 <<Pinia setup store>> {
+    + {field} plans : ShallowRef<any[], any[]>
+    + {field} valueProposition : ShallowRef<any, any>
+    + {field} inquiry : ShallowRef<any, any>
+    + {field} plansLoaded : Ref<boolean, boolean>
+    + {field} valuePropositionLoaded : Ref<boolean, boolean>
+    + {field} submitting : Ref<boolean, boolean>
+    + {field} errors : Ref<{ operation: string; message: string; }[], { operation: string; message: string; }[]>
+    - addErrors(operation : any, messages : any) : void
+    + clearErrors(operation : any) : void
+    + hasErrors(operation : any) : boolean
+    + fetchPlans() : Promise<void>
+    + fetchValueProposition() : Promise<void>
+    + submitInquiry(draft : CommercialInquiry) : Promise<CommercialInquiry>
+    + resetInquiry() : void
+  }
+  ' commercial-engagement/application/purchase.store.js
+  class "usePurchaseStore" as F30 <<Pinia setup store>> {
+    - {field} api : PurchaseApi
+    + {field} purchase : Ref<any, any>
+    + {field} started : Ref<any, any>
+    + {field} error : Ref<string, string>
+    + {field} busy : Ref<boolean, boolean>
+    + {field} recoveryPersisted : Ref<boolean, boolean>
+    - {field} memoryRecovery : any
+    + saved() : any
+    - remember(value : any) : void
+    - forget() : void
+    - run(work : any) : Promise<any>
+    + start(email : any, plan : any) : Promise<any>
+    + refresh(id : any, token : any) : Promise<any>
+    + register(\n      {password, fullName, millName, millLocation} : { password: any; fullName: any; millName: any;\n        millLocation: any; })\n      : Promise<any>
+  }
+  ' commercial-engagement/application/subscription.store.js
+  class "useSubscriptionStore" as F31 <<Pinia setup store>> {
+    - {field} api : SubscriptionApi
+    + {field} access : Ref<any, any>
+    + {field} owner : Ref<any, any>
+    + {field} loaded : Ref<boolean, boolean>
+    + {field} busy : Ref<boolean, boolean>
+    + {field} error : Ref<string, string>
+    + {field} active : ComputedRef<boolean>
+    - {field} checked : number
+    - {field} generation : number
+    - {field} loading : any
+    + clear() : void
+    + load(userId : any, force? : boolean) : any
+  }
+}
+package "Domain (reference)" as R0 #FFF4D6 {
+  ' commercial-engagement/domain/model/commercial-inquiry.entity.js
+  class "CommercialInquiry" as F33x0 <<Aggregate Root>> #EEEEEE
+}
+package "Infrastructure (reference)" as R1 #FFF4D6 {
+  ' commercial-engagement/infrastructure/commercial-api.js
+  class "CommercialApi" as F54x0 <<API Client>> #EEEEEE
+}
+package "Infrastructure assemblers (reference)" as H1 #FFF4D6 {
+  ' commercial-engagement/infrastructure/assemblers/plan.assembler.js
+  class "PlanAssembler" as F51x0 <<Assembler>> #EEEEEE
+  ' commercial-engagement/infrastructure/assemblers/value-proposition.assembler.js
+  class "ValuePropositionAssembler" as F53x0 <<Assembler>> #EEEEEE
+  ' commercial-engagement/infrastructure/assemblers/commercial-inquiry.assembler.js
+  class "CommercialInquiryAssembler" as F49x0 <<Assembler>> #EEEEEE
+}
+F51x0 -[hidden] F53x0
+F53x0 -[hidden] F49x0
+package "Shared - Infrastructure (reference)" as R3 #FFF4D6 {
+  ' shared/infrastructure/api-error-handler.js
+  class "ApiErrorHandler" as F176x0 <<API Client>> #EEEEEE
+}
+package "Infrastructure (reference)" as R4 #FFF4D6 {
+  ' commercial-engagement/infrastructure/purchase-api.js
+  class "PurchaseApi" as F55x1 <<API Client>> #EEEEEE
+}
+package "Shared - Infrastructure (reference)" as R5 #FFF4D6 {
+  ' shared/infrastructure/api-error-handler.js
+  class "ApiErrorHandler" as F176x1 <<API Client>> #EEEEEE
+}
+package "Domain (reference)" as R6 #FFF4D6 {
+  ' commercial-engagement/domain/model/subscription-access.js
+  class "subscription-access.js" as F46x2 <<Function module>> #EEEEEE
+}
+package "Infrastructure (reference)" as R7 #FFF4D6 {
+  ' commercial-engagement/infrastructure/subscription-api.js
+  class "SubscriptionApi" as F56x2 <<API Client>> #EEEEEE
+}
+package "Shared - Infrastructure (reference)" as R8 #FFF4D6 {
+  ' shared/infrastructure/api-error-handler.js
+  class "ApiErrorHandler" as F176x2 <<API Client>> #EEEEEE
+}
+F29 .[#1F5FA8].> F54x0 : <color:#1F5FA8>creates</color>
+F29 .[#1F5FA8].> H1 : <color:#1F5FA8>calls</color>
+F29 .[#1F5FA8].> F176x0 : <color:#1F5FA8>calls</color>
+F30 "1" -[#C0282D]-> "1" F55x1 : <color:#C0282D>api</color>
+F30 .[#C0282D].> F176x1 : <color:#C0282D>calls</color>
+F31 "1" -[#1E7B34]-> "1" F56x2 : <color:#1E7B34>api</color>
+F31 .[#1E7B34].> F46x2 : <color:#1E7B34>calls</color>
+F31 .[#1E7B34].> F176x2 : <color:#1E7B34>calls</color>
+F29 .[#1F5FA8].> F33x0 : <color:#1F5FA8>returns</color>
+@enduml

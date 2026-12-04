@@ -1,0 +1,323 @@
+@startuml
+title Identity and Access Management - Backend - Application
+left to right direction
+set namespaceSeparator none
+hide circle
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 30
+skinparam ranksep 90
+
+' Members are extracted from source declarations; no method bodies or field initializers are included.
+' A reference box may be repeated next to each group that uses it, so that lines stay short and apart.
+package "Application - Command Handling" as G0 #EAF3F8 {
+  ' IdentityAndAccessManagement/Application/CommandServices/IUserCommandService.cs
+  interface "IUserCommandService" as B112 <<Application Service>> {
+    + Handle(command : SignInCommand,\n      cancellationToken : CancellationToken) : Task<Result<AuthenticatedUser>>
+    + Handle(command : RegisterAdministratorCommand,\n      cancellationToken : CancellationToken) : Task<Result<User>>
+  }
+  ' IdentityAndAccessManagement/Application/Internal/CommandServices/UserCommandService.cs
+  class "UserCommandService" as B115 <<Application Service>> {
+    + UserCommandService(userRepository : IUserRepository,\n      hashingService : IHashingService, tokenService : ITokenService)
+    + {field} {static} MinimumPasswordLength : int
+    + Handle(command : SignInCommand,\n      cancellationToken : CancellationToken) : Task<Result<AuthenticatedUser>>
+    + Handle(command : RegisterAdministratorCommand,\n      cancellationToken : CancellationToken) : Task<Result<User>>
+  }
+  ' IdentityAndAccessManagement/Application/CommandServices/IMembershipCommandService.cs
+  interface "IMembershipCommandService" as B111 <<Application Service>> {
+    + Handle(command : RegisterMemberCommand,\n      token : CancellationToken) : Task<Result<User>>
+    + Handle(command : UpdateMemberCommand,\n      token : CancellationToken) : Task<Result<User>>
+    + Handle(command : AssignMemberRoleCommand,\n      token : CancellationToken) : Task<Result<User>>
+    + Handle(command : EndUserSessionCommand,\n      token : CancellationToken) : Task<Result<User>>
+  }
+  ' IdentityAndAccessManagement/Application/Internal/CommandServices/MembershipCommandService.cs
+  class "MembershipCommandService" as B113 <<Application Service>> {
+    + MembershipCommandService(users : IUserRepository, hashing : IHashingService)
+    - {field} {static} Missing : Error
+    + Handle(c : RegisterMemberCommand, t : CancellationToken) : Task<Result<User>>
+    + Handle(c : UpdateMemberCommand, t : CancellationToken) : Task<Result<User>>
+    + Handle(c : AssignMemberRoleCommand,\n      t : CancellationToken) : Task<Result<User>>
+    + Handle(c : EndUserSessionCommand, t : CancellationToken) : Task<Result<User>>
+  }
+  ' IdentityAndAccessManagement/Application/Internal/CommandServices/PaidAdministratorCommandService.cs
+  class "PaidAdministratorCommandService" as B114 <<Application Service>> {
+    + PaidAdministratorCommandService(paid : IPaidPurchaseService,\n      users : IUserRepository, mills : IRiceMillRepository,\n      hashing : IHashingService, currentMill : ICurrentMillContextAccessor)
+    + Handle(c : RegisterPaidAdministratorCommand,\n      t : CancellationToken) : Task<Result<User>>
+  }
+}
+package "Application - Query Handling and ACL" as G1 #EAF3F8 {
+  ' IdentityAndAccessManagement/Application/QueryServices/IUserQueryService.cs
+  interface "IUserQueryService" as B123 <<Application Service>> {
+    + Handle(query : GetUserByIdQuery,\n      cancellationToken : CancellationToken) : Task<User?>
+    + Handle(query : GetUsersByMillQuery,\n      cancellationToken : CancellationToken) : Task<IReadOnlyList<User>>
+    + Handle(query : GetUserByIdForMillQuery,\n      cancellationToken : CancellationToken) : Task<User?>
+  }
+  ' IdentityAndAccessManagement/Application/Internal/QueryServices/UserQueryService.cs
+  class "UserQueryService" as B121 <<Application Service>> {
+    + UserQueryService(userRepository : IUserRepository)
+    + Handle(query : GetUserByIdQuery,\n      cancellationToken : CancellationToken) : Task<User?>
+    + Handle(query : GetUsersByMillQuery,\n      cancellationToken : CancellationToken) : Task<IReadOnlyList<User>>
+    + Handle(query : GetUserByIdForMillQuery,\n      cancellationToken : CancellationToken) : Task<User?>
+  }
+  ' IdentityAndAccessManagement/Application/Internal/QueryServices/IamContextFacade.cs
+  class "IamContextFacade" as B120 <<Application Service>> {
+    + IamContextFacade(users : IUserRepository)
+    + AccountExists(email : string,\n      cancellationToken : CancellationToken) : Task<bool>
+  }
+}
+package "Application - Outbound Services and Events" as G2 #EAF3F8 {
+  ' IdentityAndAccessManagement/Application/Internal/OutboundServices/IHashingService.cs
+  interface "IHashingService" as B117 <<Port>> {
+    + HashPassword(password : string) : string
+    + VerifyPassword(password : string, passwordHash : string) : bool
+  }
+  ' IdentityAndAccessManagement/Application/Internal/OutboundServices/ITokenService.cs
+  interface "ITokenService" as B118 <<Port>> {
+    + GenerateToken(user : User) : string
+    + ValidateToken(token : string) : Task<long?>
+  }
+  ' IdentityAndAccessManagement/Application/OutboundServices/IPaidPurchaseService.cs
+  interface "IPaidPurchaseService" as B122 <<Port>> {
+    + Email(purchaseId : Guid, token : string,\n      t : CancellationToken) : Task<string?>
+    + Claim(purchaseId : Guid, token : string, millId : long,\n      t : CancellationToken) : Task
+  }
+  ' IdentityAndAccessManagement/Application/Internal/OutboundServices/PaidPurchaseService.cs
+  class "PaidPurchaseService" as B119 <<ACL Adapter>> {
+    + PaidPurchaseService(facade : IPaidPurchaseFacade)
+    + Email(id : Guid, token : string, t : CancellationToken) : Task<string?>
+    + Claim(id : Guid, token : string, mill : long, t : CancellationToken) : Task
+  }
+  ' IdentityAndAccessManagement/Application/Internal/EventHandlers/UserRegisteredEventHandler.cs
+  class "UserRegisteredEventHandler" as B116 {
+    + UserRegisteredEventHandler(logger : ILogger<UserRegisteredEventHandler>)
+    + Handle(domainEvent : UserRegisteredEvent,\n      cancellationToken : CancellationToken) : Task
+  }
+}
+package "Cortex.Mediator (reference)" as R0 #FFF4D6 {
+  ' Cortex.Mediator (external library)
+  interface "IMediator" as FrameworkMediatorx0 <<Cortex.Mediator>> #EEEEEE
+}
+package "Domain (reference)" as R1 #FFF4D6 {
+  ' IdentityAndAccessManagement/Domain/Repositories/IUserRepository.cs
+  interface "IUserRepository" as B142x0 <<Repository>> #EEEEEE
+  ' IdentityAndAccessManagement/Domain/Repositories/IRiceMillRepository.cs
+  interface "IRiceMillRepository" as B141x0 <<Repository>> #EEEEEE
+}
+package "Domain commands (reference)" as H0 #FFF4D6 {
+  ' IdentityAndAccessManagement/Domain/Model/Commands/SignInCommand.cs
+  class "SignInCommand" as B132x0y0 <<Command>> #EEEEEE
+  ' IdentityAndAccessManagement/Domain/Model/Commands/RegisterAdministratorCommand.cs
+  class "RegisterAdministratorCommand" as B130x0y0 <<Command>> #EEEEEE
+}
+B132x0y0 -[hidden] B130x0y0
+package "Domain types (reference)" as H1 #FFF4D6 {
+  ' IdentityAndAccessManagement/Domain/Model/ValueObjects/AuthenticatedUser.cs
+  class "AuthenticatedUser" as B137x0y0 <<Value Object>> #EEEEEE
+  ' IdentityAndAccessManagement/Domain/Model/Aggregates/User.cs
+  class "User" as B125x0y0 <<Aggregate Root>> #EEEEEE
+}
+B137x0y0 -[hidden] B125x0y0
+package "Domain (reference)" as R4 #FFF4D6 {
+  ' IdentityAndAccessManagement/Domain/Model/Aggregates/User.cs
+  class "User" as B125x0y1 <<Aggregate Root>> #EEEEEE
+}
+package "Domain value objects (reference)" as H2 #FFF4D6 {
+  ' IdentityAndAccessManagement/Domain/Model/ValueObjects/AuthenticatedUser.cs
+  class "AuthenticatedUser" as B137x0y1 <<Value Object>> #EEEEEE
+  ' IdentityAndAccessManagement/Domain/Model/ValueObjects/EmailAddress.cs
+  class "EmailAddress" as B138x0y1 <<Value Object>> #EEEEEE
+}
+B137x0y1 -[hidden] B138x0y1
+package "Domain commands (reference)" as H3 #FFF4D6 {
+  ' IdentityAndAccessManagement/Domain/Model/Commands/SignInCommand.cs
+  class "SignInCommand" as B132x0y1 <<Command>> #EEEEEE
+  ' IdentityAndAccessManagement/Domain/Model/Commands/RegisterAdministratorCommand.cs
+  class "RegisterAdministratorCommand" as B130x0y1 <<Command>> #EEEEEE
+}
+B132x0y1 -[hidden] B130x0y1
+package "Domain (reference)" as R7 #FFF4D6 {
+  ' IdentityAndAccessManagement/Domain/Model/Aggregates/User.cs
+  class "User" as B125x0y2 <<Aggregate Root>> #EEEEEE
+}
+package "Domain commands (reference)" as H5 #FFF4D6 {
+  ' IdentityAndAccessManagement/Domain/Model/Commands/ManageUserCommands.cs
+  class "RegisterMemberCommand" as B126x0y2 <<Command>> #EEEEEE
+  ' IdentityAndAccessManagement/Domain/Model/Commands/ManageUserCommands.cs
+  class "UpdateMemberCommand" as B127x0y2 <<Command>> #EEEEEE
+  ' IdentityAndAccessManagement/Domain/Model/Commands/ManageUserCommands.cs
+  class "AssignMemberRoleCommand" as B128x0y2 <<Command>> #EEEEEE
+  ' IdentityAndAccessManagement/Domain/Model/Commands/ManageUserCommands.cs
+  class "EndUserSessionCommand" as B129x0y2 <<Command>> #EEEEEE
+}
+B126x0y2 -[hidden] B127x0y2
+B127x0y2 -[hidden] B128x0y2
+B128x0y2 -[hidden] B129x0y2
+package "Domain (reference)" as R9 #FFF4D6 {
+  ' IdentityAndAccessManagement/Domain/Model/Aggregates/User.cs
+  class "User" as B125x0y3 <<Aggregate Root>> #EEEEEE
+  ' IdentityAndAccessManagement/Domain/Model/ValueObjects/EmailAddress.cs
+  class "EmailAddress" as B138x0y3 <<Value Object>> #EEEEEE
+}
+package "Domain commands (reference)" as H8 #FFF4D6 {
+  ' IdentityAndAccessManagement/Domain/Model/Commands/ManageUserCommands.cs
+  class "RegisterMemberCommand" as B126x0y3 <<Command>> #EEEEEE
+  ' IdentityAndAccessManagement/Domain/Model/Commands/ManageUserCommands.cs
+  class "UpdateMemberCommand" as B127x0y3 <<Command>> #EEEEEE
+  ' IdentityAndAccessManagement/Domain/Model/Commands/ManageUserCommands.cs
+  class "AssignMemberRoleCommand" as B128x0y3 <<Command>> #EEEEEE
+  ' IdentityAndAccessManagement/Domain/Model/Commands/ManageUserCommands.cs
+  class "EndUserSessionCommand" as B129x0y3 <<Command>> #EEEEEE
+}
+B126x0y3 -[hidden] B127x0y3
+B127x0y3 -[hidden] B128x0y3
+B128x0y3 -[hidden] B129x0y3
+package "Domain (reference)" as R11 #FFF4D6 {
+  ' IdentityAndAccessManagement/Domain/Model/Commands/RegisterPaidAdministratorCommand.cs
+  class "RegisterPaidAdministratorCommand" as B131x0y4 <<Command>> #EEEEEE
+  ' IdentityAndAccessManagement/Domain/Model/Aggregates/User.cs
+  class "User" as B125x0y4 <<Aggregate Root>> #EEEEEE
+}
+package "Domain types (reference)" as H10 #FFF4D6 {
+  ' IdentityAndAccessManagement/Domain/Model/ValueObjects/EmailAddress.cs
+  class "EmailAddress" as B138x0y4 <<Value Object>> #EEEEEE
+  ' IdentityAndAccessManagement/Domain/Model/Aggregates/RiceMill.cs
+  class "RiceMill" as B124x0y4 <<Aggregate Root>> #EEEEEE
+}
+B138x0y4 -[hidden] B124x0y4
+package "Shared - Application (reference)" as R13 #FFF4D6 {
+  ' Shared/Application/Context/ICurrentMillContext.cs
+  interface "ICurrentMillContextAccessor" as B332x0 #EEEEEE
+}
+package "Shared - Application (reference)" as R14 #FFF4D6 {
+  ' Shared/Application/Model/Result.cs
+  class "Result<T>" as B336x0y0 #EEEEEE
+}
+package "Shared - Application (reference)" as R15 #FFF4D6 {
+  ' Shared/Application/Model/Result.cs
+  class "Result<T>" as B336x0y1 #EEEEEE
+}
+package "Shared - Application (reference)" as R16 #FFF4D6 {
+  ' Shared/Application/Model/Result.cs
+  class "Result<T>" as B336x0y2 #EEEEEE
+}
+package "Shared - Application (reference)" as R17 #FFF4D6 {
+  ' Shared/Application/Model/Result.cs
+  class "Result<T>" as B336x0y3 #EEEEEE
+}
+package "Shared - Application (reference)" as R18 #FFF4D6 {
+  ' Shared/Application/Model/Result.cs
+  class "Result<T>" as B336x0y4 #EEEEEE
+}
+package "Shared - Domain (reference)" as R19 #FFF4D6 {
+  ' Shared/Domain/Model/Errors/Error.cs
+  class "Error" as B517x0 <<Errors>> #EEEEEE
+}
+package "Domain (reference)" as R20 #FFF4D6 {
+  ' IdentityAndAccessManagement/Domain/Repositories/IUserRepository.cs
+  interface "IUserRepository" as B142x1 <<Repository>> #EEEEEE
+}
+package "Domain (reference)" as R21 #FFF4D6 {
+  ' IdentityAndAccessManagement/Domain/Model/Aggregates/User.cs
+  class "User" as B125x1y5 <<Aggregate Root>> #EEEEEE
+}
+package "Domain queries (reference)" as H18 #FFF4D6 {
+  ' IdentityAndAccessManagement/Domain/Model/Queries/GetUserByIdQuery.cs
+  class "GetUserByIdQuery" as B134x1y5 <<Query>> #EEEEEE
+  ' IdentityAndAccessManagement/Domain/Model/Queries/MembershipQueries.cs
+  class "GetUsersByMillQuery" as B135x1y5 <<Query>> #EEEEEE
+  ' IdentityAndAccessManagement/Domain/Model/Queries/MembershipQueries.cs
+  class "GetUserByIdForMillQuery" as B136x1y5 <<Query>> #EEEEEE
+}
+B134x1y5 -[hidden] B135x1y5
+B135x1y5 -[hidden] B136x1y5
+package "Domain (reference)" as R23 #FFF4D6 {
+  ' IdentityAndAccessManagement/Domain/Model/Aggregates/User.cs
+  class "User" as B125x1y6 <<Aggregate Root>> #EEEEEE
+}
+package "Domain queries (reference)" as H20 #FFF4D6 {
+  ' IdentityAndAccessManagement/Domain/Model/Queries/GetUserByIdQuery.cs
+  class "GetUserByIdQuery" as B134x1y6 <<Query>> #EEEEEE
+  ' IdentityAndAccessManagement/Domain/Model/Queries/MembershipQueries.cs
+  class "GetUsersByMillQuery" as B135x1y6 <<Query>> #EEEEEE
+  ' IdentityAndAccessManagement/Domain/Model/Queries/MembershipQueries.cs
+  class "GetUserByIdForMillQuery" as B136x1y6 <<Query>> #EEEEEE
+}
+B134x1y6 -[hidden] B135x1y6
+B135x1y6 -[hidden] B136x1y6
+package "Domain (reference)" as R25 #FFF4D6 {
+  ' IdentityAndAccessManagement/Domain/Model/ValueObjects/EmailAddress.cs
+  class "EmailAddress" as B138x1y7 <<Value Object>> #EEEEEE
+}
+package "Interfaces (reference)" as R26 #FFF4D6 {
+  ' IdentityAndAccessManagement/Interfaces/Acl/IIamContextFacade.cs
+  interface "IIamContextFacade" as B152x1 <<Published Facade>> #EEEEEE
+}
+package "Commercial Engagement - Interfaces (reference)" as R27 #FFF4D6 {
+  ' CommercialEngagement/Interfaces/Acl/IPaidPurchaseFacade.cs
+  interface "IPaidPurchaseFacade" as B91x2y11 <<Published Facade>> #EEEEEE
+}
+package "Domain (reference)" as R28 #FFF4D6 {
+  ' IdentityAndAccessManagement/Domain/Model/Aggregates/User.cs
+  class "User" as B125x2y9 <<Aggregate Root>> #EEEEEE
+}
+package "Domain (reference)" as R29 #FFF4D6 {
+  ' IdentityAndAccessManagement/Domain/Model/Events/UserRegisteredEvent.cs
+  class "UserRegisteredEvent" as B133x2y12 <<Event>> #EEEEEE
+}
+package "Shared - Application (reference)" as R30 #FFF4D6 {
+  ' Shared/Application/Internal/EventHandlers/IEventHandler.cs
+  interface "IEventHandler<in TEvent>" as B333x2 #EEEEEE
+}
+B111 .[#1E7B34].> B125x0y2 : <color:#1E7B34>returns</color>
+B111 .[#1E7B34].> H5 : <color:#1E7B34>handles</color>
+B112 .[#1F5FA8].> H1 : <color:#1F5FA8>returns</color>
+H0 <.[#1F5FA8]. B112 : <color:#1F5FA8>handles</color>
+B113 .[#6F42A8].|> B111
+H8 <.[#6F42A8]. B113 : <color:#6F42A8>handles</color>
+B125x0y3 <.[#6F42A8]. B113 : <color:#6F42A8>returns</color>
+B113 "1" -[#6F42A8]-> "1" B142x0 : <color:#6F42A8>users</color>
+B113 "1" -[#6F42A8]-> "1" B117 : <color:#6F42A8>hashing</color>
+B138x0y3 <.[#6F42A8]. B113 : <color:#6F42A8>creates</color>
+B114 .[#B85C00].> B131x0y4 : <color:#B85C00>handles</color>
+B114 .[#B85C00].> B125x0y4 : <color:#B85C00>returns</color>
+B114 "1" -[#B85C00]-> "1" B122 : <color:#B85C00>paid</color>
+B114 "1" -[#B85C00]-> "1" B142x0 : <color:#B85C00>users</color>
+B114 "1" -[#B85C00]-> "1" B141x0 : <color:#B85C00>mills</color>
+B114 "1" -[#B85C00]-> "1" B117 : <color:#B85C00>hashing</color>
+B332x0 "1" <-[#B85C00]- "1" B114 : <color:#B85C00>currentMill</color>
+H10 <.[#B85C00]. B114 : <color:#B85C00>creates</color>
+B115 .[#C0282D].|> B112
+B115 .[#C0282D].> H3 : <color:#C0282D>handles</color>
+H2 <.[#C0282D]. B115 : <color:#C0282D>creates</color>
+B125x0y1 <.[#C0282D]. B115 : <color:#C0282D>returns</color>
+B115 "1" -[#C0282D]-> "1" B142x0 : <color:#C0282D>userRepository</color>
+B115 "1" -[#C0282D]-> "1" B117 : <color:#C0282D>hashingService</color>
+B115 "1" -[#C0282D]-> "1" B118 : <color:#C0282D>tokenService</color>
+B333x2 <|.[#B85C00]. B116
+B116 .[#B85C00].> B133x2y12 : <color:#B85C00>handles</color>
+B125x2y9 <.[#C0282D]. B118 : <color:#C0282D>receives</color>
+B119 .[#6F42A8].|> B122
+B119 .[#6F42A8].> B91x2y11 : <color:#6F42A8>receives</color>
+B120 .[#5D4037].|> B152x1
+B120 "1" -[#5D4037]-> "1" B142x1 : <color:#5D4037>users</color>
+B138x1y7 <.[#5D4037]. B120 : <color:#5D4037>creates</color>
+B121 .[#A61B6B].|> B123
+B121 "1" -[#A61B6B]-> "1" B142x1 : <color:#A61B6B>userRepository</color>\n 
+B121 .[#A61B6B].> B125x1y6 : <color:#A61B6B>returns</color>
+H20 <.[#A61B6B]. B121 : <color:#A61B6B>handles</color>
+B125x1y5 <.[#0F7C8C]. B123 : <color:#0F7C8C>returns</color>
+B123 .[#0F7C8C].> H18 : <color:#0F7C8C>handles</color>
+FrameworkMediatorx0 .[#6F42A8].> B113 : <color:#6F42A8>dispatches</color>
+FrameworkMediatorx0 .[#B85C00].> B114 : <color:#B85C00>dispatches</color>
+FrameworkMediatorx0 .[#C0282D].> B115 : <color:#C0282D>dispatches</color>
+B111 .[#1E7B34].> B336x0y2 : <color:#1E7B34>returns</color>
+B112 .[#1F5FA8].> B336x0y0 : <color:#1F5FA8>returns</color>
+B336x0y3 <.[#6F42A8]. B113 : <color:#6F42A8>returns</color>
+B517x0 "1" <-[#6F42A8]- "1" B113 : <color:#6F42A8>Missing</color>
+B114 .[#B85C00].> B336x0y4 : <color:#B85C00>returns</color>
+B336x0y1 <.[#C0282D]. B115 : <color:#C0282D>returns</color>
+@enduml

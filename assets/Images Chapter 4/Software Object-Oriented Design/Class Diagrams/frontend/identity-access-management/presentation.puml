@@ -1,0 +1,362 @@
+@startuml
+title Identity and Access Management - Frontend - Presentation
+left to right direction
+set namespaceSeparator none
+hide circle
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 18
+skinparam ranksep 55
+skinparam linetype polyline
+' Members are extracted from source declarations; no method bodies or field initializers are included.
+' A reference box may be repeated next to each group that uses it, so that lines stay short and apart.
+package "Presentation - Sign In and Session" as G0 #DCEEF8 {
+  ' iam/presentation/views/sign-in-form.vue
+  class "SignInForm" as F104 <<Vue SFC / script setup>> {
+    + {field} route : RouteLocationNormalizedLoadedGeneric
+    + {field} router : RouterClassic
+    + {field} toast : ToastServiceMethods
+    + {field} store : useIamStore
+    + {field} errors : Ref<{ operation: string; message: string; }[],\n        { operation: string; message: string; }[]>
+    + {field} form : { email: string; password: string; }
+    + {field} submitted : Ref<boolean, boolean>
+    + {field} signingIn : Ref<boolean, boolean>
+    + {field} reason : ComputedRef<string | string[]>
+    + {field} signInErrors : ComputedRef<{ operation: string; message: string; }[]>
+    + {field} fieldErrors : ComputedRef<{ email: string; password: string; }>
+    + errorOf(field : any) : any
+    + signIn() : Promise<void>
+  }
+  ' iam/presentation/components/authentication-section.vue
+  class "AuthenticationSection" as F96 <<Vue SFC / script setup>> {
+    + {field} store : useIamStore
+    + {field} signingOut : Ref<boolean, boolean>
+    + {field} user : ComputedRef<any>
+    + {field} displayName : ComputedRef<any>
+    + signOut() : Promise<void>
+  }
+  ' iam/presentation/views/profile-view.vue
+  class "ProfileView" as F102 <<Vue SFC / script setup>> {
+    + {field} toast : ToastServiceMethods
+    + {field} store : useIamStore
+    + {field} currentUser : ShallowRef<any, any>
+    + {field} errors : Ref<{ operation: string; message: string; }[],\n        { operation: string; message: string; }[]>
+    + {field} form : { fullName: string; jobTitle: string; phoneNumber: string; }
+    + {field} submitted : Ref<boolean, boolean>
+    + {field} saving : Ref<boolean, boolean>
+    + {field} saveErrors : ComputedRef<{ operation: string; message: string; }[]>
+    + phoneError() : string
+    + {field} fieldErrors : ComputedRef<{ fullName: string; jobTitle: string;\n        phoneNumber: string; }>
+    + errorOf(field : any) : any
+    + fillFrom(user : any) : void
+    + save() : Promise<void>
+  }
+  ' iam/presentation/views/access-denied.vue
+  class "AccessDenied" as F101 <<Vue SFC / script setup>> {
+    + {field} route : RouteLocationNormalizedLoadedGeneric
+    + {field} store : useIamStore
+    + {field} attemptedPath : string
+  }
+  ' iam/presentation/composables/use-session-end-redirect.js
+  class "use-session-end-redirect.js" as F100 <<Function module>> {
+    + useSessionEndRedirect() : void
+    - {field} iam : useIamStore
+    - {field} router : Router
+  }
+}
+package "Presentation - User Administration" as G1 #DCEEF8 {
+  ' iam/presentation/views/user-list.vue
+  class "UserList" as F106 <<Vue SFC / script setup>> {
+    + {field} store : useIamStore
+    + {field} users : ShallowRef<any[], any[]>
+    + {field} errors : Ref<{ operation: string; message: string; }[],\n        { operation: string; message: string; }[]>
+    + {field} usersLoaded : Ref<boolean, boolean>
+    + {field} search : Ref<string, string>
+    + {field} loadErrors : ComputedRef<{ operation: string; message: string; }[]>
+    + {field} rows : ComputedRef<{ id: any; fullName: any; email: any;\n        jobTitle: any; role: any; status: any; }[]>
+    + {field} filteredRows : ComputedRef<{ id: any; fullName: any; email: any;\n        jobTitle: any; role: any; status: any; }[]>
+    + {field} activeCount : ComputedRef<number>
+  }
+  ' iam/presentation/views/user-form.vue
+  class "UserForm" as F105 <<Vue SFC / script setup>> {
+    + {field} props : { readonly mode: string; }
+    + {field} route : RouteLocationNormalizedLoadedGeneric
+    + {field} router : RouterClassic
+    + {field} toast : ToastServiceMethods
+    + {field} store : useIamStore
+    + {field} errors : Ref<{ operation: string; message: string; }[],\n        { operation: string; message: string; }[]>
+    + {field} usersLoaded : Ref<boolean, boolean>
+    + {field} isSignUp : boolean
+    + {field} isEdit : boolean
+    + {field} operation : "update-profile" | "sign-up" | "register-user"
+    + {field} form : { email: string; password: string; fullName: string;\n        jobTitle: string; phoneNumber: string; role: "PRODUCTION_OPERATOR"; }
+    + {field} submitted : Ref<boolean, boolean>
+    + {field} saving : Ref<boolean, boolean>
+    + {field} userToEdit : ComputedRef<any>
+    + {field} saveErrors : ComputedRef<{ operation: string; message: string; }[]>
+    + {field} loadErrors : ComputedRef<{ operation: string; message: string; }[]>
+    + {field} roleOptions : ComputedRef<{ value: "ADMINISTRATOR" |\n        "MAINTENANCE_TECHNICIAN" | "PRODUCTION_OPERATOR"; label: string; }[]>
+    + {field} selectedRole : ComputedRef<Role>
+    + {field} loadingUser : ComputedRef<boolean>
+    + {field} userMissing : ComputedRef<boolean>
+    + passwordError() : string
+    + phoneError() : string
+    + emailError() : string
+    + {field} fieldErrors : ComputedRef<{ jobTitle?: string; phoneNumber?: string;\n        fullName: string; email?: string; password?: string; }>
+    + errorOf(field : any) : any
+    + fillFrom(user : any) : void
+    + save() : Promise<void>
+    + {field} props.mode : string
+  }
+  ' iam/presentation/views/role-assignment-form.vue
+  class "RoleAssignmentForm" as F103 <<Vue SFC / script setup>> {
+    + {field} route : RouteLocationNormalizedLoadedGeneric
+    + {field} router : RouterClassic
+    + {field} toast : ToastServiceMethods
+    + {field} store : useIamStore
+    + {field} errors : Ref<{ operation: string; message: string; }[],\n        { operation: string; message: string; }[]>
+    + {field} usersLoaded : Ref<boolean, boolean>
+    + {field} selectedType : Ref<any, any>
+    + {field} saving : Ref<boolean, boolean>
+    + {field} user : ComputedRef<any>
+    + {field} loadErrors : ComputedRef<{ operation: string; message: string; }[]>
+    + {field} saveErrors : ComputedRef<{ operation: string; message: string; }[]>
+    + {field} loading : ComputedRef<boolean>
+    + {field} missing : ComputedRef<boolean>
+    + {field} roleOptions : ComputedRef<{ value: "ADMINISTRATOR" |\n        "MAINTENANCE_TECHNICIAN" | "PRODUCTION_OPERATOR"; label: string; }[]>
+    + {field} selectedRole : ComputedRef<Role>
+    + {field} unchanged : ComputedRef<boolean>
+    + save() : Promise<void>
+  }
+  ' iam/presentation/components/account-status-tag.vue
+  class "AccountStatusTag" as F95 <<Vue SFC / script setup>> {
+    + {field} props : { readonly status: string; }
+    + {field} appearance : { ACTIVE: { severity: string; icon: string; };\n        INACTIVE: { severity: string; icon: string; };\n        LOCKED: { severity: string; icon: string; }; }
+    + {field} style : ComputedRef<any>
+    + {field} props.status : string
+  }
+  ' iam/presentation/components/role-tag.vue
+  class "RoleTag" as F98 <<Vue SFC / script setup>> {
+    + {field} props : { readonly role: string; }
+    + {field} appearance : { ADMINISTRATOR: { severity: string; icon: string; };\n        MAINTENANCE_TECHNICIAN: { severity: string; icon: string; };\n        PRODUCTION_OPERATOR: { severity: string; icon: string; }; }
+    + {field} style : ComputedRef<any>
+    + {field} props.role : string
+  }
+  ' iam/presentation/components/permission-list.vue
+  class "PermissionList" as F97 <<Vue SFC / script setup>> {
+    + {field} props.permissions : Array<any>
+    + {field} props.labelledBy : string
+  }
+}
+package "Presentation - Access Control and Routing" as G2 #DCEEF8 {
+  ' iam/presentation/composables/use-access-control.js
+  class "use-access-control.js" as F99 <<Function module>> {
+    + useAccessControl(\n      )\n      : { session: ComputedRef<any>; can: (permission: string) => any;\n        canOffer: (location: RouteLocationRaw) => any; }
+    - {field} iam : useIamStore
+    - {field} router : Router
+    - {field} subscription : useSubscriptionStore
+    + {field} session : ComputedRef<any>
+    + can(permission : string) : any
+    + canOffer(location : RouteLocationRaw) : boolean
+  }
+  ' iam/presentation/iam.routes.js
+  class "iam.routes.js" as F502 <<Route module>> {
+    - signInForm() : Promise<Component>
+    - userForm() : Promise<Component>
+    - userList() : Promise<Component>
+    - roleAssignmentForm() : Promise<Component>
+    - profileView() : Promise<Component>
+    - accessDenied() : Promise<Component>
+    + {field} iamRoutes : RouteRecordRaw[]
+  }
+}
+package "Application (reference)" as R0 #FFF4D6 {
+  ' iam/application/iam.store.js
+  class "useIamStore" as F61x0 <<Pinia setup store>> #EEEEEE
+  ' iam/application/sign-in.command.js
+  class "SignInCommand" as F63x0 #EEEEEE
+}
+package "Domain (reference)" as R1 #FFF4D6 {
+  ' iam/domain/model/email-address.js
+  class "EmailAddress" as F69x0 <<Value Object>> #EEEEEE
+}
+package "Domain value objects (reference)" as H1 #FFF4D6 {
+  ' iam/domain/model/full-name.js
+  class "FullName" as F70x0 <<Value Object>> #EEEEEE
+  ' iam/domain/model/job-title.js
+  class "JobTitle" as F71x0 <<Value Object>> #EEEEEE
+  ' iam/domain/model/phone-number.js
+  class "PhoneNumber" as F74x0 <<Value Object>> #EEEEEE
+  ' iam/domain/model/user-profile.js
+  class "UserProfile" as F80x0 <<Value Object>> #EEEEEE
+}
+F70x0 -[hidden] F71x0
+F71x0 -[hidden] F74x0
+F74x0 -[hidden] F80x0
+package "Infrastructure (reference)" as R3 #FFF4D6 {
+  ' iam/infrastructure/authentication.guard.js
+  class "authentication.guard.js" as F91x0 <<Function module>> #EEEEEE
+}
+package "Shared - Presentation (reference)" as R4 #FFF4D6 {
+  ' shared/presentation/components/link-button.vue
+  class "LinkButton" as F184x0 <<Vue SFC / script setup>> #EEEEEE
+  ' shared/presentation/composables/use-form-validation.js
+  class "use-form-validation.js" as F189x0 <<Function module>> #EEEEEE
+}
+package "Shared - Presentation components (reference)" as H6 #FFF4D6 {
+  ' shared/presentation/components/page-header.vue
+  class "PageHeader" as F186x0 <<Vue SFC / script setup>> #EEEEEE
+  ' shared/presentation/components/form-field.vue
+  class "FormField" as F181x0 <<Vue SFC / script setup>> #EEEEEE
+  ' shared/presentation/components/feedback-message.vue
+  class "FeedbackMessage" as F180x0 <<Vue SFC / script setup>> #EEEEEE
+}
+F186x0 -[hidden] F181x0
+F181x0 -[hidden] F180x0
+package "Application (reference)" as R6 #FFF4D6 {
+  ' iam/application/iam.store.js
+  class "useIamStore" as F61x1 <<Pinia setup store>> #EEEEEE
+  ' iam/application/password-policy.js
+  class "password-policy.js" as F505x1 <<Constant module>> #EEEEEE
+}
+package "Application types (reference)" as H7 #FFF4D6 {
+  ' iam/application/sign-up.command.js
+  class "SignUpCommand" as F64x1 #EEEEEE
+  ' iam/application/register-user.command.js
+  class "RegisterUserCommand" as F62x1 #EEEEEE
+}
+F64x1 -[hidden] F62x1
+package "Domain (reference)" as R8 #FFF4D6 {
+  ' iam/domain/model/account-status.js
+  enum "AccountStatus" as F66x1 <<JavaScript enum object>> #EEEEEE
+  ' iam/domain/model/role-type.js
+  enum "RoleType" as F76x1 <<JavaScript enum object>> #EEEEEE
+  ' iam/domain/model/role.js
+  class "Role" as F78x1 <<Value Object>> #EEEEEE
+  ' iam/domain/model/email-address.js
+  class "EmailAddress" as F69x1 <<Value Object>> #EEEEEE
+  ' iam/domain/model/role-type.js
+  class "role-type.js" as F77x1 <<Function module>> #EEEEEE
+  ' iam/domain/model/role-permissions.js
+  class "rolePermissions" as F75x1 <<JavaScript object>> #EEEEEE
+}
+package "Domain value objects (reference)" as H11 #FFF4D6 {
+  ' iam/domain/model/full-name.js
+  class "FullName" as F70x1 <<Value Object>> #EEEEEE
+  ' iam/domain/model/job-title.js
+  class "JobTitle" as F71x1 <<Value Object>> #EEEEEE
+  ' iam/domain/model/phone-number.js
+  class "PhoneNumber" as F74x1 <<Value Object>> #EEEEEE
+  ' iam/domain/model/user-profile.js
+  class "UserProfile" as F80x1 <<Value Object>> #EEEEEE
+}
+F70x1 -[hidden] F71x1
+F71x1 -[hidden] F74x1
+F74x1 -[hidden] F80x1
+package "Shared - Presentation (reference)" as R10 #FFF4D6 {
+  ' shared/presentation/components/form-field.vue
+  class "FormField" as F181x1 <<Vue SFC / script setup>> #EEEEEE
+  ' shared/presentation/composables/use-form-validation.js
+  class "use-form-validation.js" as F189x1 <<Function module>> #EEEEEE
+  ' shared/presentation/components/metric-card.vue
+  class "MetricCard" as F185x1 <<Vue SFC / script setup>> #EEEEEE
+}
+package "Shared - Presentation components (reference)" as H16 #FFF4D6 {
+  ' shared/presentation/components/page-header.vue
+  class "PageHeader" as F186x1 <<Vue SFC / script setup>> #EEEEEE
+  ' shared/presentation/components/feedback-message.vue
+  class "FeedbackMessage" as F180x1 <<Vue SFC / script setup>> #EEEEEE
+  ' shared/presentation/components/empty-state.vue
+  class "EmptyState" as F179x1 <<Vue SFC / script setup>> #EEEEEE
+  ' shared/presentation/components/link-button.vue
+  class "LinkButton" as F184x1 <<Vue SFC / script setup>> #EEEEEE
+}
+F186x1 -[hidden] F180x1
+F180x1 -[hidden] F179x1
+F179x1 -[hidden] F184x1
+package "Application (reference)" as R12 #FFF4D6 {
+  ' iam/application/iam.store.js
+  class "useIamStore" as F61x2 <<Pinia setup store>> #EEEEEE
+}
+package "Commercial Engagement - Application (reference)" as R13 #FFF4D6 {
+  ' commercial-engagement/application/subscription.store.js
+  class "useSubscriptionStore" as F31x2 <<Pinia setup store>> #EEEEEE
+}
+package "Commercial Engagement - Domain (reference)" as R14 #FFF4D6 {
+  ' commercial-engagement/domain/model/subscription-access.js
+  class "subscription-access.js" as F46x2 <<Function module>> #EEEEEE
+}
+package "Domain (reference)" as R15 #FFF4D6 {
+  ' iam/domain/model/permission.js
+  enum "Permission" as F72x2 <<JavaScript enum object>> #EEEEEE
+}
+package "Infrastructure (reference)" as R16 #FFF4D6 {
+  ' iam/infrastructure/access-rules.js
+  class "access-rules.js" as F82x2 <<Function module>> #EEEEEE
+}
+F95 .[#1F5FA8].> F66x1 : <color:#1F5FA8>reads</color>
+F61x0 "1" <-[#C0282D]- "1" F96 : <color:#C0282D>store</color>
+F96 .[#C0282D].> F98 : <color:#C0282D>renders</color>
+F98 .[#C0282D].> F76x1 : <color:#C0282D>reads</color>
+F99 "1" -[#6F42A8]-> "1" F61x2 : <color:#6F42A8>iam</color>
+F99 .[#6F42A8].> F82x2 : <color:#6F42A8>calls</color>
+F31x2 "1" <-[#6F42A8]- "1" F99 : <color:#6F42A8>subscription</color>
+F99 .[#6F42A8].> F46x2 : <color:#6F42A8>calls</color>
+F61x0 "1" <-[#B85C00]- "1" F100 : <color:#B85C00>iam</color>
+F61x0 "1" <-[#6F42A8]- "1" F101 : <color:#6F42A8>store</color>
+F61x0 "1" <-[#1E7B34]- "1" F102 : <color:#1E7B34>store</color>
+F102 .[#1E7B34].> H1 : <color:#1E7B34>creates</color>
+F102 .[#1E7B34].> F97 : <color:#1E7B34>renders</color>
+F102 .[#1E7B34].> F98 : <color:#1E7B34>renders</color>
+F102 .[#1E7B34].> F95 : <color:#1E7B34>renders</color>
+F61x1 "1" <-[#5D4037]- "1" F103 : <color:#5D4037>store</color>
+F103 "1" -[#5D4037]-> "1" F78x1 : <color:#5D4037>selectedRole</color>
+F103 .[#5D4037].> F97 : <color:#5D4037>renders</color>
+F103 .[#5D4037].> F98 : <color:#5D4037>renders</color>
+F103 .[#5D4037].> F95 : <color:#5D4037>renders</color>
+F61x0 "1" <-[#1F5FA8]- "1" F104 : <color:#1F5FA8>store</color>
+F63x0 <.[#1F5FA8]. F104 : <color:#1F5FA8>creates</color>
+F69x0 <.[#1F5FA8]. F104 : <color:#1F5FA8>calls</color>
+F61x1 "1" <-[#A61B6B]- "1" F105 : <color:#A61B6B>store</color>
+F105 .[#A61B6B].> H7 : <color:#A61B6B>creates</color>
+F105 .[#A61B6B].> F69x1 : <color:#A61B6B>calls</color>
+H11 <.[#A61B6B]. F105 : <color:#A61B6B>creates</color>
+F105 "1" -[#A61B6B]-> "1" F78x1 : <color:#A61B6B>selectedRole</color>
+F105 .[#A61B6B].> F76x1 : <color:#A61B6B>reads</color>
+F105 .[#A61B6B].> F97 : <color:#A61B6B>renders</color>
+F61x1 "1" <-[#0F7C8C]- "1" F106 : <color:#0F7C8C>store</color>
+F106 .[#0F7C8C].> F66x1 : <color:#0F7C8C>reads</color>
+F106 .[#0F7C8C].> F98 : <color:#0F7C8C>renders</color>
+F106 .[#0F7C8C].> F95 : <color:#0F7C8C>renders</color>
+F96 .[#C0282D].> F184x0 : <color:#C0282D>renders</color>
+F72x2 <.[#B85C00]. F502 : <color:#B85C00>reads</color>
+F502 .[#B85C00].> F104 : <color:#B85C00>lazy loads</color>
+F502 .[#B85C00].> F105 : <color:#B85C00>lazy loads</color>
+F502 .[#B85C00].> F106 : <color:#B85C00>lazy loads</color>
+F502 .[#B85C00].> F103 : <color:#B85C00>lazy loads</color>
+F502 .[#B85C00].> F102 : <color:#B85C00>lazy loads</color>
+F502 .[#B85C00].> F101 : <color:#B85C00>lazy loads</color>
+F101 .[#6F42A8].> F91x0 : <color:#6F42A8>uses</color>
+F101 .[#6F42A8].> F184x0 : <color:#6F42A8>renders</color>
+F102 .[#1E7B34].> F189x0 : <color:#1E7B34>calls</color>
+H6 <.[#1E7B34]. F102 : <color:#1E7B34>renders</color>
+F103 .[#5D4037].> F77x1 : <color:#5D4037>reads</color>
+H16 <.[#5D4037]. F103 : <color:#5D4037>renders</color>
+F103 .[#5D4037].> F181x1 : <color:#5D4037>renders</color>
+F104 .[#1F5FA8].> F91x0 : <color:#1F5FA8>uses</color>
+F104 .[#1F5FA8].> F189x0 : <color:#1F5FA8>calls</color>
+H6 <.[#1F5FA8]. F104 : <color:#1F5FA8>renders</color>
+F104 .[#1F5FA8].> F184x0 : <color:#1F5FA8>renders</color>
+F505x1 <.[#A61B6B]. F105 : <color:#A61B6B>reads</color>
+F105 .[#A61B6B].> F77x1 : <color:#A61B6B>reads</color>
+F105 .[#A61B6B].> F75x1 : <color:#A61B6B>reads</color>
+F105 .[#A61B6B].> F189x1 : <color:#A61B6B>calls</color>
+H16 <.[#A61B6B]. F105 : <color:#A61B6B>renders</color>
+F105 .[#A61B6B].> F181x1 : <color:#A61B6B>renders</color>
+H16 <.[#0F7C8C]. F106 : <color:#0F7C8C>renders</color>
+F106 .[#0F7C8C].> F185x1 : <color:#0F7C8C>renders</color>
+@enduml

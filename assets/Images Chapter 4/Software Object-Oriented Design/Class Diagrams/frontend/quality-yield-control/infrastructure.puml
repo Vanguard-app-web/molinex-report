@@ -1,0 +1,145 @@
+@startuml
+title Quality and Yield Control - Frontend - Infrastructure
+left to right direction
+set namespaceSeparator none
+hide circle
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 18
+skinparam ranksep 55
+skinparam linetype polyline
+' Members are extracted from source declarations; no method bodies or field initializers are included.
+' A reference box may be repeated next to each group that uses it, so that lines stay short and apart.
+package "Infrastructure - API Client" as G0 #F0E6FA {
+  ' quality-yield-control/infrastructure/quality-api.js
+  class "QualityApi" as F164 <<API Client>> {
+    - {field} assessmentsEndpoint : BaseEndpoint
+    - {field} wasteEndpoint : BaseEndpoint
+    - {field} productionRecordsEndpoint : BaseEndpoint
+    - {field} productionBatchesEndpoint : BaseEndpoint
+    + constructor()
+    + getAssessments()\n      : Promise<AxiosResponse<any, any, {}, any>>
+    + createAssessment(\n      resource : any)\n      : Promise<AxiosResponse<any, any, {}, any>>
+    + getWasteRecords()\n      : Promise<AxiosResponse<any, any, {}, any>>
+    + createWasteRecord(\n      resource : any)\n      : Promise<AxiosResponse<any, any, {}, any>>
+    + getProductionRecordReferences()\n      : Promise<AxiosResponse<any, any, {}, any>>
+    + getProductionBatchReferences()\n      : Promise<AxiosResponse<any, any, {}, any>>
+    - {field} qualityAssessmentsEndpointPath : string
+    - {field} wasteRecordsEndpointPath : string
+    - {field} productionRecordsEndpointPath : string
+    - {field} productionBatchesEndpointPath : string
+  }
+}
+package "Infrastructure - Quality Assessment" as G1 #F0E6FA {
+  ' quality-yield-control/infrastructure/assemblers/quality-assessment.assembler.js
+  class "QualityAssessmentAssembler" as F161 <<Assembler>> {
+    + {static} toEntityFromResource(\n      resource : QualityAssessmentResource)\n      : QualityAssessment
+    + {static} toResourceFromEntity(\n      entity : QualityAssessment)\n      : QualityAssessmentResource
+    + {static} toEntitiesFromResponse(\n      response : AxiosResponse<any, any, any, any>)\n      : QualityAssessment[]
+  }
+  ' quality-yield-control/infrastructure/assemblers/quality-assessment.assembler.js
+  interface "QualityAssessmentResource" as F160 <<JSDoc contract>> {
+    + {field} id? : string
+    + {field} productionRecordId : string
+    + {field} measurements : {indicator: string, value: number,\n        expectedMinimum: number, expectedMaximum: number}[]
+    + {field} assessedAt : string
+  }
+}
+package "Infrastructure - Waste Record" as G2 #F0E6FA {
+  ' quality-yield-control/infrastructure/assemblers/waste-record.assembler.js
+  class "WasteRecordAssembler" as F163 <<Assembler>> {
+    + {static} toEntityFromResource(\n      resource : WasteRecordResource) : WasteRecord
+    + {static} toResourceFromEntity(\n      entity : WasteRecord) : WasteRecordResource
+    + {static} toEntitiesFromResponse(\n      response : AxiosResponse<any, any, any, any>)\n      : WasteRecord[]
+  }
+  ' quality-yield-control/infrastructure/assemblers/waste-record.assembler.js
+  interface "WasteRecordResource" as F162 <<JSDoc contract>> {
+    + {field} id? : string
+    + {field} productionRecordId : string
+    + {field} quantityValue : number
+    + {field} quantityUnit : string
+    + {field} baseWeightValue : number|null
+    + {field} baseWeightUnit : string|null
+    + {field} percentage : number|null
+    + {field} recordedAt : string
+  }
+}
+package "Infrastructure - Production References" as G3 #F0E6FA {
+  ' quality-yield-control/infrastructure/assemblers/production-reference.assembler.js
+  class "ProductionReferenceAssembler" as F159 <<Assembler>> {
+    + {static} toRecordModelFromResource(\n      resource : { id: string; batchId: string;\n        processName: string; processedWeight: number;\n        unit: string; startedAt: string; })\n      : ProductionRecordReference
+    + {static} toBatchModelFromResource(\n      resource : { id: string; code: string; })\n      : ProductionBatchReference
+    + {static} toRecordModelsFromResponse(\n      response : AxiosResponse<any, any, any, any>)\n      : ProductionRecordReference[]
+    + {static} toBatchModelsFromResponse(\n      response : AxiosResponse<any, any, any, any>)\n      : ProductionBatchReference[]
+  }
+}
+package "Shared - Infrastructure (reference)" as R0 #FFF4D6 {
+  ' shared/infrastructure/base-api.js
+  class "BaseApi" as F177x0 <<API Client>> #EEEEEE
+  ' shared/infrastructure/base-endpoint.js
+  class "BaseEndpoint" as F178x0 <<API Client>> #EEEEEE
+}
+package "Domain types (reference)" as H0 #FFF4D6 {
+  ' quality-yield-control/domain/model/quality-assessment.entity.js
+  class "QualityAssessment" as F152x1 <<Aggregate Root>> #EEEEEE
+  ' quality-yield-control/domain/model/quality-assessment-id.js
+  class "QualityAssessmentId" as F151x1 <<Value Object>> #EEEEEE
+  ' quality-yield-control/domain/model/production-record-id.js
+  class "ProductionRecordId" as F149x1 <<Value Object>> #EEEEEE
+  ' quality-yield-control/domain/model/quality-measurement.js
+  class "QualityMeasurement" as F155x1 <<Value Object>> #EEEEEE
+  ' quality-yield-control/domain/model/quality-range.js
+  class "QualityRange" as F156x1 <<Value Object>> #EEEEEE
+  ' quality-yield-control/domain/model/percentage.js
+  class "Percentage" as F147x1 <<Value Object>> #EEEEEE
+  ' quality-yield-control/domain/model/assessment-date-time.js
+  class "AssessmentDateTime" as F146x1 <<Value Object>> #EEEEEE
+}
+F152x1 -[hidden] F151x1
+F151x1 -[hidden] F149x1
+F149x1 -[hidden] F155x1
+F155x1 -[hidden] F156x1
+F156x1 -[hidden] F147x1
+F147x1 -[hidden] F146x1
+package "Domain types (reference)" as H1 #FFF4D6 {
+  ' quality-yield-control/domain/model/waste-record.entity.js
+  class "WasteRecord" as F158x2 <<Aggregate Root>> #EEEEEE
+  ' quality-yield-control/domain/model/waste-record-id.js
+  class "WasteRecordId" as F157x2 <<Value Object>> #EEEEEE
+  ' quality-yield-control/domain/model/production-record-id.js
+  class "ProductionRecordId" as F149x2 <<Value Object>> #EEEEEE
+}
+F158x2 -[hidden] F157x2
+F157x2 -[hidden] F149x2
+package "Shared - Domain (reference)" as R3 #FFF4D6 {
+  ' shared/domain/model/weight.js
+  class "Weight" as F175x2 <<Value Object>> #EEEEEE
+}
+package "Domain types (reference)" as H3 #FFF4D6 {
+  ' quality-yield-control/domain/model/production-record-reference.js
+  class "ProductionRecordReference" as F150x3 <<Domain Model>> #EEEEEE
+  ' quality-yield-control/domain/model/production-batch-reference.js
+  class "ProductionBatchReference" as F148x3 <<Domain Model>> #EEEEEE
+  ' quality-yield-control/domain/model/production-record-id.js
+  class "ProductionRecordId" as F149x3 <<Value Object>> #EEEEEE
+}
+F150x3 -[hidden] F148x3
+F148x3 -[hidden] F149x3
+package "Shared - Domain (reference)" as R5 #FFF4D6 {
+  ' shared/domain/model/weight.js
+  class "Weight" as F175x3 <<Value Object>> #EEEEEE
+}
+F159 .[#0F7C8C].> H3 : <color:#0F7C8C>creates</color>
+F175x3 <.[#0F7C8C]. F159 : <color:#0F7C8C>creates</color>
+F161 .[#C0282D].> F160 : <color:#C0282D>returns</color>
+F161 .[#C0282D].> H0 : <color:#C0282D>creates</color>
+F163 .[#6F42A8].> F162 : <color:#6F42A8>returns</color>
+F163 .[#6F42A8].> H1 : <color:#6F42A8>creates</color>
+F175x2 <.[#6F42A8]. F163 : <color:#6F42A8>creates</color>
+F164 -[#1F5FA8]-|> F177x0
+F164 "1" -[#1F5FA8]-> "1" F178x0 : <color:#1F5FA8>assessmentsEndpoint (+3)</color>
+@enduml

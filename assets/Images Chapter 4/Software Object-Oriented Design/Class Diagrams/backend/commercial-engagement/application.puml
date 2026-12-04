@@ -1,0 +1,252 @@
+@startuml
+title Commercial Engagement - Backend - Application
+left to right direction
+set namespaceSeparator none
+hide circle
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 18
+skinparam ranksep 55
+skinparam linetype polyline
+' Members are extracted from source declarations; no method bodies or field initializers are included.
+' A reference box may be repeated next to each group that uses it, so that lines stay short and apart.
+package "Application - Command Handling" as G0 #EAF3F8 {
+  ' CommercialEngagement/Application/CommandServices/ICommercialCommandService.cs
+  interface "ICommercialCommandService" as B47 <<Application Service>> {
+    + Handle(command : SubmitCommercialInquiryCommand,\n      cancellationToken : CancellationToken)\n      : Task<Result<CommercialInquiry>>
+  }
+  ' CommercialEngagement/Application/Internal/CommandServices/CommercialCommandService.cs
+  class "CommercialCommandService" as B49 <<Application Service>> {
+    + CommercialCommandService(\n      inquiryRepository : ICommercialInquiryRepository,\n      timeProvider : TimeProvider)
+    + Handle(command : SubmitCommercialInquiryCommand,\n      cancellationToken : CancellationToken)\n      : Task<Result<CommercialInquiry>>
+  }
+  ' CommercialEngagement/Application/CommandServices/IPlanPurchaseCommandService.cs
+  interface "IPlanPurchaseCommandService" as B48 <<Application Service>> {
+    + Handle(c : StartPlanPurchaseCommand,\n      t : CancellationToken) : Task<Result<StartedPurchase>>
+    + Handle(c : ConfirmPlanPaymentCommand,\n      t : CancellationToken) : Task<Result<bool>>
+    + Handle(c : FailPlanPaymentCommand,\n      t : CancellationToken) : Task<Result<bool>>
+    + Handle(c : ReconcileSubscriptionCommand,\n      t : CancellationToken) : Task<Result<bool>>
+  }
+  ' CommercialEngagement/Application/Internal/CommandServices/PlanPurchaseCommandService.cs
+  class "PlanPurchaseCommandService" as B50 <<Application Service>> {
+    + PlanPurchaseCommandService(\n      purchases : IPlanPurchaseRepository,\n      checkout : ISubscriptionCheckout,\n      accounts : IAccountLookup,\n      currentMill : ICurrentMillContextAccessor? = null)
+    + Handle(command : StartPlanPurchaseCommand,\n      cancellationToken : CancellationToken)\n      : Task<Result<StartedPurchase>>
+    + Handle(command : ConfirmPlanPaymentCommand,\n      cancellationToken : CancellationToken)\n      : Task<Result<bool>>
+    + Handle(command : FailPlanPaymentCommand,\n      cancellationToken : CancellationToken)\n      : Task<Result<bool>>
+    + Handle(command : ReconcileSubscriptionCommand,\n      cancellationToken : CancellationToken)\n      : Task<Result<bool>>
+    - UsePurchaseMill(purchase : PlanPurchase) : void
+  }
+}
+package "Application - Query Handling" as G1 #EAF3F8 {
+  ' CommercialEngagement/Application/QueryServices/ICommercialQueryService.cs
+  interface "ICommercialQueryService" as B62 <<Application Service>> {
+    + Handle(query : GetCommercialInquiryByIdQuery,\n      cancellationToken : CancellationToken)\n      : Task<CommercialInquiry?>
+  }
+  ' CommercialEngagement/Application/Internal/QueryServices/CommercialQueryService.cs
+  class "CommercialQueryService" as B57 <<Application Service>> {
+    + CommercialQueryService(\n      inquiryRepository : ICommercialInquiryRepository)
+    + Handle(query : GetCommercialInquiryByIdQuery,\n      cancellationToken : CancellationToken)\n      : Task<CommercialInquiry?>
+  }
+  ' CommercialEngagement/Application/QueryServices/IPlanCatalogQueryService.cs
+  interface "IPlanCatalogQueryService" as B63 <<Application Service>> {
+    + GetPlans() : IReadOnlyList<PlanDefinition>
+  }
+  ' CommercialEngagement/Application/Internal/QueryServices/PlanCatalogQueryService.cs
+  class "PlanCatalogQueryService" as B58 <<Application Service>> {
+    + GetPlans() : IReadOnlyList<PlanDefinition>
+  }
+  ' CommercialEngagement/Application/QueryServices/IPlanPurchaseQueryService.cs
+  interface "IPlanPurchaseQueryService" as B64 <<Application Service>> {
+    + FindRecoverable(id : Guid, recoveryToken : string,\n      cancellationToken : CancellationToken)\n      : Task<PlanPurchase?>
+  }
+  ' CommercialEngagement/Application/Internal/QueryServices/PlanPurchaseQueryService.cs
+  class "PlanPurchaseQueryService" as B59 <<Application Service>> {
+    + PlanPurchaseQueryService(\n      purchases : IPlanPurchaseRepository)
+    + FindRecoverable(id : Guid, recoveryToken : string,\n      cancellationToken : CancellationToken)\n      : Task<PlanPurchase?>
+  }
+}
+package "Application - Facades and Events" as G2 #EAF3F8 {
+  ' CommercialEngagement/Application/Internal/OutboundServices/PaidPurchaseFacade.cs
+  class "PaidPurchaseFacade" as B56 <<ACL Adapter>> {
+    + PaidPurchaseFacade(purchases : IPlanPurchaseRepository)
+    + GetPurchaserEmail(id : Guid, token : string,\n      t : CancellationToken) : Task<string?>
+    + Claim(id : Guid, token : string, millId : long,\n      t : CancellationToken) : Task
+  }
+  ' CommercialEngagement/Application/Internal/QueryServices/SubscriptionAccessFacade.cs
+  class "SubscriptionAccessFacade" as B60 <<Application Service>> {
+    + SubscriptionAccessFacade(\n      purchases : IPlanPurchaseRepository)
+    + GetAccess(mill : long,\n      t : CancellationToken) : Task<SubscriptionAccess>
+  }
+  ' CommercialEngagement/Application/Internal/EventHandlers/CommercialInquirySubmittedEventHandler.cs
+  class "CommercialInquirySubmittedEventHandler" as B51 {
+    + CommercialInquirySubmittedEventHandler(\n      logger : ILogger<CommercialInquirySubmittedEventHandler>)
+    + Handle(domainEvent : CommercialInquirySubmittedEvent,\n      cancellationToken : CancellationToken) : Task
+  }
+}
+package "Application - Outbound Services" as G3 #EAF3F8 {
+  ' CommercialEngagement/Application/Internal/OutboundServices/ISubscriptionCheckout.cs
+  interface "ISubscriptionCheckout" as B55 <<Port>> {
+    + Create(purchaseId : Guid, email : string, plan : string,\n      cancellationToken : CancellationToken)\n      : Task<CheckoutResult>
+    + SubscriptionEnd(subscriptionId : string,\n      cancellationToken : CancellationToken)\n      : Task<DateTime>
+    + SubscriptionStatus(subscriptionId : string,\n      cancellationToken : CancellationToken)\n      : Task<SubscriptionSnapshot>
+    + Verify(body : string, signature : string) : bool
+  }
+  ' CommercialEngagement/Application/Internal/OutboundServices/ISubscriptionCheckout.cs
+  class "CheckoutResult" as B53 <<record>> {
+    + {field} Id : string
+    + {field} Url : string
+  }
+  ' CommercialEngagement/Application/Internal/OutboundServices/ISubscriptionCheckout.cs
+  class "SubscriptionSnapshot" as B54 <<record>> {
+    + {field} Id : string
+    + {field} Status : string
+    + {field} CurrentPeriodEnd : DateTime?
+  }
+  ' CommercialEngagement/Application/OutboundServices/IAccountLookup.cs
+  interface "IAccountLookup" as B61 <<Port>> {
+    + Exists(email : string,\n      cancellationToken : CancellationToken) : Task<bool>
+  }
+  ' CommercialEngagement/Application/Internal/OutboundServices/IamAccountLookup.cs
+  class "IamAccountLookup" as B52 <<ACL Adapter>> {
+    + IamAccountLookup(iam : IIamContextFacade)
+    + Exists(email : string,\n      cancellationToken : CancellationToken) : Task<bool>
+  }
+}
+package "Cortex.Mediator (reference)" as R0 #FFF4D6 {
+  ' Cortex.Mediator (external library)
+  interface "IMediator" as FrameworkMediatorx0 <<Cortex.Mediator>> #EEEEEE
+}
+package "Domain (reference)" as R1 #FFF4D6 {
+  ' CommercialEngagement/Domain/Model/Aggregates/CommercialInquiry.cs
+  class "CommercialInquiry" as B65x0 <<Aggregate Root>> #EEEEEE
+  ' CommercialEngagement/Domain/Model/Commands/SubmitCommercialInquiryCommand.cs
+  class "SubmitCommercialInquiryCommand" as B73x0 <<Command>> #EEEEEE
+  ' CommercialEngagement/Domain/Model/Commands/PurchaseCommands.cs
+  class "StartedPurchase" as B68x0 <<record>> #EEEEEE
+  ' CommercialEngagement/Domain/Repositories/ICommercialInquiryRepository.cs
+  interface "ICommercialInquiryRepository" as B85x0 <<Repository>> #EEEEEE
+  ' CommercialEngagement/Domain/Repositories/IPlanPurchaseRepository.cs
+  interface "IPlanPurchaseRepository" as B86x0 <<Repository>> #EEEEEE
+  ' CommercialEngagement/Domain/Model/Aggregates/PlanPurchase.cs
+  class "PlanPurchase" as B66x0 <<Aggregate Root>> #EEEEEE
+  ' CommercialEngagement/Domain/Model/ValueObjects/PlanDefinition.cs
+  class "PlanDefinition" as B81x0 <<Value Object>> #EEEEEE
+}
+package "Domain commands (reference)" as H2 #FFF4D6 {
+  ' CommercialEngagement/Domain/Model/Commands/PurchaseCommands.cs
+  class "StartPlanPurchaseCommand" as B67x0 <<Command>> #EEEEEE
+  ' CommercialEngagement/Domain/Model/Commands/PurchaseCommands.cs
+  class "ConfirmPlanPaymentCommand" as B69x0 <<Command>> #EEEEEE
+  ' CommercialEngagement/Domain/Model/Commands/PurchaseCommands.cs
+  class "FailPlanPaymentCommand" as B71x0 <<Command>> #EEEEEE
+  ' CommercialEngagement/Domain/Model/Commands/PurchaseCommands.cs
+  class "ReconcileSubscriptionCommand" as B72x0 <<Command>> #EEEEEE
+}
+B67x0 -[hidden] B69x0
+B69x0 -[hidden] B71x0
+B71x0 -[hidden] B72x0
+package "Domain types (reference)" as H6 #FFF4D6 {
+  ' CommercialEngagement/Domain/Model/ValueObjects/PurchaseState.cs
+  enum "PurchaseState" as B83x0 <<Value Object>> #EEEEEE
+  ' CommercialEngagement/Domain/Model/Commands/PurchaseCommands.cs
+  enum "CheckoutFailureReason" as B70x0 #EEEEEE
+}
+B83x0 -[hidden] B70x0
+package "Shared - Application (reference)" as R4 #FFF4D6 {
+  ' Shared/Application/Context/ICurrentMillContext.cs
+  interface "ICurrentMillContextAccessor" as B332x0 #EEEEEE
+  ' Shared/Application/Model/Result.cs
+  class "Result<T>" as B336x0 #EEEEEE
+}
+package "Domain (reference)" as R5 #FFF4D6 {
+  ' CommercialEngagement/Domain/Repositories/ICommercialInquiryRepository.cs
+  interface "ICommercialInquiryRepository" as B85x1 <<Repository>> #EEEEEE
+  ' CommercialEngagement/Domain/Model/Aggregates/CommercialInquiry.cs
+  class "CommercialInquiry" as B65x1 <<Aggregate Root>> #EEEEEE
+  ' CommercialEngagement/Domain/Model/Queries/GetCommercialInquiryByIdQuery.cs
+  class "GetCommercialInquiryByIdQuery" as B77x1 <<Query>> #EEEEEE
+  ' CommercialEngagement/Domain/Model/ValueObjects/PlanDefinition.cs
+  class "PlanDefinition" as B81x1 <<Value Object>> #EEEEEE
+  ' CommercialEngagement/Domain/Repositories/IPlanPurchaseRepository.cs
+  interface "IPlanPurchaseRepository" as B86x1 <<Repository>> #EEEEEE
+  ' CommercialEngagement/Domain/Model/Aggregates/PlanPurchase.cs
+  class "PlanPurchase" as B66x1 <<Aggregate Root>> #EEEEEE
+}
+package "Domain (reference)" as R6 #FFF4D6 {
+  ' CommercialEngagement/Domain/Model/Events/CommercialInquirySubmittedEvent.cs
+  class "CommercialInquirySubmittedEvent" as B74x2 <<Event>> #EEEEEE
+  ' CommercialEngagement/Domain/Repositories/IPlanPurchaseRepository.cs
+  interface "IPlanPurchaseRepository" as B86x2 <<Repository>> #EEEEEE
+  ' CommercialEngagement/Domain/Model/ValueObjects/PurchaseState.cs
+  enum "PurchaseState" as B83x2 <<Value Object>> #EEEEEE
+}
+package "Interfaces (reference)" as R7 #FFF4D6 {
+  ' CommercialEngagement/Interfaces/Acl/IPaidPurchaseFacade.cs
+  interface "IPaidPurchaseFacade" as B91x2 <<Published Facade>> #EEEEEE
+  ' CommercialEngagement/Interfaces/Acl/ISubscriptionAccessFacade.cs
+  interface "ISubscriptionAccessFacade" as B93x2 <<Published Facade>> #EEEEEE
+  ' CommercialEngagement/Interfaces/Acl/ISubscriptionAccessFacade.cs
+  class "SubscriptionAccess" as B92x2 <<Read Contract>> #EEEEEE
+}
+package "Shared - Application (reference)" as R8 #FFF4D6 {
+  ' Shared/Application/Internal/EventHandlers/IEventHandler.cs
+  interface "IEventHandler<in TEvent>" as B333x2 #EEEEEE
+}
+package "Identity and Access Management - Interfaces (reference)" as R9 #FFF4D6 {
+  ' IdentityAndAccessManagement/Interfaces/Acl/IIamContextFacade.cs
+  interface "IIamContextFacade" as B152x3 <<Published Facade>> #EEEEEE
+}
+B47 .[#1F5FA8].> B65x0 : <color:#1F5FA8>returns</color>
+B47 .[#1F5FA8].> B73x0 : <color:#1F5FA8>handles</color>
+B48 .[#1E7B34].> B68x0 : <color:#1E7B34>returns</color>
+H2 <.[#1E7B34]. B48 : <color:#1E7B34>handles</color>
+B49 .[#C0282D].|> B47
+B49 .[#C0282D].> B73x0 : <color:#C0282D>handles</color>
+B49 .[#C0282D].> B65x0 : <color:#C0282D>creates</color>
+B49 "1" -[#C0282D]-> "1" B85x0 : <color:#C0282D>inquiryRepository</color>
+B50 .[#6F42A8].|> B48
+H2 <.[#6F42A8]. B50 : <color:#6F42A8>handles</color>
+B50 .[#6F42A8].> B68x0 : <color:#6F42A8>creates</color>
+B50 "1" -[#6F42A8]-> "1" B86x0 : <color:#6F42A8>purchases</color>
+B50 "1" -[#6F42A8]-> "1" B55 : <color:#6F42A8>checkout</color>
+B50 "1" -[#6F42A8]-> "1" B61 : <color:#6F42A8>accounts</color>
+B332x0 "1" <-[#6F42A8]- "1" B50 : <color:#6F42A8>currentMill</color>
+B50 .[#6F42A8].> B66x0 : <color:#6F42A8>creates</color>
+B50 .[#6F42A8].> B81x0 : <color:#6F42A8>calls</color>
+H6 <.[#6F42A8]. B50 : <color:#6F42A8>uses</color>
+B51 .[#B85C00].|> B333x2
+B51 .[#B85C00].> B74x2 : <color:#B85C00>handles</color>
+B52 .[#C0282D].|> B61
+B52 .[#C0282D].> B152x3 : <color:#C0282D>receives</color>
+B55 .[#0F7C8C].> B53 : <color:#0F7C8C>returns</color>
+B55 .[#0F7C8C].> B54 : <color:#0F7C8C>returns</color>
+B91x2 <|.[#1E7B34]. B56
+B56 .[#1E7B34].> B86x2 : <color:#1E7B34>receives</color>
+B56 .[#1E7B34].> B83x2 : <color:#1E7B34>uses</color>
+B57 .[#0F7C8C].|> B62
+B57 "1" -[#0F7C8C]-> "1" B85x1 : <color:#0F7C8C>inquiryRepository</color>
+B57 .[#0F7C8C].> B65x1 : <color:#0F7C8C>returns</color>
+B57 .[#0F7C8C].> B77x1 : <color:#0F7C8C>handles</color>
+B58 .[#5D4037].|> B63
+B58 .[#5D4037].> B81x1 : <color:#5D4037>returns</color>
+B59 .[#C0282D].|> B64
+B59 "1" -[#C0282D]-> "1" B86x1 : <color:#C0282D>purchases</color>
+B59 .[#C0282D].> B66x1 : <color:#C0282D>returns</color>
+B93x2 <|.[#6F42A8]. B60
+B60 "1" -[#6F42A8]-> "1" B86x2 : <color:#6F42A8>purchases</color>
+B92x2 <.[#6F42A8]. B60 : <color:#6F42A8>returns</color>
+B62 .[#B85C00].> B65x1 : <color:#B85C00>returns</color>
+B62 .[#B85C00].> B77x1 : <color:#B85C00>handles</color>
+B63 .[#A61B6B].> B81x1 : <color:#A61B6B>returns</color>
+B64 .[#1F5FA8].> B66x1 : <color:#1F5FA8>returns</color>
+FrameworkMediatorx0 .[#C0282D].> B49 : <color:#C0282D>dispatches</color>
+FrameworkMediatorx0 .[#6F42A8].> B50 : <color:#6F42A8>dispatches</color>
+B336x0 <.[#1F5FA8]. B47 : <color:#1F5FA8>returns</color>
+B336x0 <.[#1E7B34]. B48 : <color:#1E7B34>returns</color>
+B336x0 <.[#C0282D]. B49 : <color:#C0282D>returns</color>
+B336x0 <.[#6F42A8]. B50 : <color:#6F42A8>returns</color>
+@enduml

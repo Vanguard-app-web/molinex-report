@@ -1,0 +1,89 @@
+@startuml
+title Quality and Yield Control - Frontend - Application
+left to right direction
+set namespaceSeparator none
+hide circle
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 18
+skinparam ranksep 55
+
+' Members are extracted from source declarations; no method bodies or field initializers are included.
+' A reference box may be repeated next to each group that uses it, so that lines stay short and apart.
+package "Application - Quality Store" as G0 #EAF3F8 {
+  ' quality-yield-control/application/quality.store.js
+  class "useQualityStore" as F145 <<Pinia setup store>> {
+    + {field} assessments : ShallowRef<any[], any[]>
+    + {field} wasteRecords : ShallowRef<any[], any[]>
+    + {field} productionRecords : ShallowRef<any[], any[]>
+    + {field} productionBatches : ShallowRef<any[], any[]>
+    + {field} errors : Ref<{ operation: string; message: string;\n        }[], { operation: string; message: string; }[]>
+    + {field} assessmentsLoaded : Ref<boolean, boolean>
+    + {field} wasteRecordsLoaded : Ref<boolean, boolean>
+    + {field} referencesLoaded : Ref<boolean, boolean>
+    + {field} assessmentsCount : ComputedRef<number>
+    + {field} wasteRecordsCount : ComputedRef<number>
+    - {field} productionRecordsById : ComputedRef<Map<any, any>>
+    - {field} productionBatchesById : ComputedRef<Map<any, any>>
+    + {field} averageWholeGrain : ComputedRef<number>
+    + {field} averageBrokenGrain : ComputedRef<number>
+    + {field} averageYield : ComputedRef<number>
+    - averageOf(indicator : any) : number
+    - addErrors(operation : any, messages : any) : void
+    + clearErrors(operation : any) : void
+    + hasErrors(operation : any) : boolean
+    + productionRecordById(id : any) : ProductionRecordReference
+    + productionBatchById(id : any) : ProductionBatchReference
+    + fetchAssessments() : Promise<void>
+    + fetchWasteRecords() : Promise<void>
+    + fetchProductionReferences() : Promise<void>
+    + fetchQualityData() : Promise<[void, void, void]>
+    + recordAssessment(\n      assessment : QualityAssessment)\n      : Promise<QualityAssessment>
+    + recordWaste(\n      wasteRecord : WasteRecord) : Promise<WasteRecord>
+  }
+}
+package "Domain (reference)" as R0 #FFF4D6 {
+  ' quality-yield-control/domain/model/quality-indicator.js
+  enum "QualityIndicator" as F153x0 <<JavaScript enum object>> #EEEEEE
+}
+package "Domain types (reference)" as H1 #FFF4D6 {
+  ' quality-yield-control/domain/model/production-record-reference.js
+  class "ProductionRecordReference" as F150x0 <<Domain Model>> #EEEEEE
+  ' quality-yield-control/domain/model/production-batch-reference.js
+  class "ProductionBatchReference" as F148x0 <<Domain Model>> #EEEEEE
+  ' quality-yield-control/domain/model/quality-assessment.entity.js
+  class "QualityAssessment" as F152x0 <<Aggregate Root>> #EEEEEE
+  ' quality-yield-control/domain/model/waste-record.entity.js
+  class "WasteRecord" as F158x0 <<Aggregate Root>> #EEEEEE
+}
+F150x0 -[hidden] F148x0
+F148x0 -[hidden] F152x0
+F152x0 -[hidden] F158x0
+package "Infrastructure (reference)" as R2 #FFF4D6 {
+  ' quality-yield-control/infrastructure/quality-api.js
+  class "QualityApi" as F164x0 <<API Client>> #EEEEEE
+}
+package "Infrastructure assemblers (reference)" as H2 #FFF4D6 {
+  ' quality-yield-control/infrastructure/assemblers/quality-assessment.assembler.js
+  class "QualityAssessmentAssembler" as F161x0 <<Assembler>> #EEEEEE
+  ' quality-yield-control/infrastructure/assemblers/waste-record.assembler.js
+  class "WasteRecordAssembler" as F163x0 <<Assembler>> #EEEEEE
+  ' quality-yield-control/infrastructure/assemblers/production-reference.assembler.js
+  class "ProductionReferenceAssembler" as F159x0 <<Assembler>> #EEEEEE
+}
+F161x0 -[hidden] F163x0
+F163x0 -[hidden] F159x0
+package "Shared - Infrastructure (reference)" as R4 #FFF4D6 {
+  ' shared/infrastructure/api-error-handler.js
+  class "ApiErrorHandler" as F176x0 <<API Client>> #EEEEEE
+}
+F145 .[#1F5FA8].> F164x0 : <color:#1F5FA8>creates</color>
+F145 .[#1F5FA8].> H2 : <color:#1F5FA8>calls</color>
+F145 .[#1F5FA8].> F153x0 : <color:#1F5FA8>reads</color>
+F145 .[#1F5FA8].> F176x0 : <color:#1F5FA8>calls</color>
+F145 .[#1F5FA8].> H1 : <color:#1F5FA8>returns</color>
+@enduml

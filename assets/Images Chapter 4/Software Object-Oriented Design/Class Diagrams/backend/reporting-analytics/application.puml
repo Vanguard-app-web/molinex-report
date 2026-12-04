@@ -1,0 +1,166 @@
+@startuml
+title Reporting and Analytics - Backend - Application
+left to right direction
+set namespaceSeparator none
+hide circle
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 18
+skinparam ranksep 55
+
+' Members are extracted from source declarations; no method bodies or field initializers are included.
+' A reference box may be repeated next to each group that uses it, so that lines stay short and apart.
+package "Application - Command Handling" as G0 #EAF3F8 {
+  ' ReportingAndAnalytics/Application/CommandServices/IReportCommandService.cs
+  interface "IReportCommandService" as B309 <<Application Service>> {
+    + Handle(command : GenerateReportCommand,\n      cancellationToken : CancellationToken)\n      : Task<Result<GeneratedReport>>
+  }
+  ' ReportingAndAnalytics/Application/Internal/CommandServices/ReportCommandService.cs
+  class "ReportCommandService" as B310 <<Application Service>> {
+    + ReportCommandService(query : IReportQueryService,\n      reports : IReportRepository)
+    + Handle(command : GenerateReportCommand,\n      cancellationToken : CancellationToken)\n      : Task<Result<GeneratedReport>>
+  }
+}
+package "Application - Query Handling" as G1 #EAF3F8 {
+  ' ReportingAndAnalytics/Application/QueryServices/IReportQueryService.cs
+  interface "IReportQueryService" as B318 <<Application Service>> {
+    + Summary(from : DateTime, to : DateTime,\n      cancellationToken : CancellationToken)\n      : Task<Result<ReportSummary>>
+    + List(\n      cancellationToken : CancellationToken)\n      : Task<IReadOnlyList<GeneratedReport>>
+  }
+  ' ReportingAndAnalytics/Application/Internal/QueryServices/ReportQueryService.cs
+  class "ReportQueryService" as B312 <<Application Service>> {
+    + ReportQueryService(sources : IReportSources,\n      reports : IReportRepository)
+    + Summary(from : DateTime, to : DateTime,\n      cancellationToken : CancellationToken)\n      : Task<Result<ReportSummary>>
+    + List(\n      cancellationToken : CancellationToken)\n      : Task<IReadOnlyList<GeneratedReport>>
+  }
+  ' ReportingAndAnalytics/Application/QueryServices/IReportQueryService.cs
+  class "ReportSummary" as B317 <<Application Service>> {
+    + {field} From : DateTime
+    + {field} To : DateTime
+    + {field} Records : int
+    + {field} ProcessedKilograms : decimal
+    + {field} QualityAssessments : int
+    + {field} WasteKilograms : decimal
+    + {field} WastePercentage : decimal?
+    + {field} Trends : TrendPoint[]
+  }
+  ' ReportingAndAnalytics/Application/QueryServices/IReportQueryService.cs
+  class "TrendPoint" as B316 <<Application Service>> {
+    + {field} Date : DateTime
+    + {field} Records : int
+    + {field} ProcessedKilograms : decimal
+  }
+}
+package "Application - Report Sources" as G2 #EAF3F8 {
+  ' ReportingAndAnalytics/Application/OutboundServices/IReportSources.cs
+  interface "IReportSources" as B315 <<Port>> {
+    + Production(from : DateTime, to : DateTime,\n      cancellationToken : CancellationToken)\n      : Task<IReadOnlyList<ProductionPoint>>
+    + Quality(productionRecordIds : long[],\n      cancellationToken : CancellationToken)\n      : Task<QualityTotals>
+  }
+  ' ReportingAndAnalytics/Application/Internal/OutboundServices/ReportSources.cs
+  class "ReportSources" as B311 <<ACL Adapter>> {
+    + ReportSources(production : IProductionContextFacade,\n      quality : IQualityContextFacade)
+    + Production(from : DateTime, to : DateTime,\n      cancellationToken : CancellationToken)\n      : Task<IReadOnlyList<ProductionPoint>>
+    + Quality(productionRecordIds : long[],\n      cancellationToken : CancellationToken)\n      : Task<QualityTotals>
+  }
+  ' ReportingAndAnalytics/Application/OutboundServices/IReportSources.cs
+  class "ProductionPoint" as B313 <<record>> {
+    + {field} Id : long
+    + {field} Date : DateTime
+    + {field} Kilograms : decimal
+  }
+  ' ReportingAndAnalytics/Application/OutboundServices/IReportSources.cs
+  class "QualityTotals" as B314 <<record>> {
+    + {field} Assessments : int
+    + {field} WasteKilograms : decimal
+  }
+}
+package "Cortex.Mediator (reference)" as R0 #FFF4D6 {
+  ' Cortex.Mediator (external library)
+  interface "IMediator" as FrameworkMediatorx0 <<Cortex.Mediator>> #EEEEEE
+}
+package "Domain (reference)" as R1 #FFF4D6 {
+  ' ReportingAndAnalytics/Domain/Repositories/IReportRepository.cs
+  interface "IReportRepository" as B321x0 <<Repository>> #EEEEEE
+}
+package "Domain (reference)" as R2 #FFF4D6 {
+  ' ReportingAndAnalytics/Domain/Model/Aggregates/GeneratedReport.cs
+  class "GeneratedReport" as B319x0y0 <<Aggregate Root>> #EEEEEE
+  ' ReportingAndAnalytics/Domain/Model/Commands/GenerateReportCommand.cs
+  class "GenerateReportCommand" as B320x0y0 <<Command>> #EEEEEE
+}
+package "Domain (reference)" as R3 #FFF4D6 {
+  ' ReportingAndAnalytics/Domain/Model/Commands/GenerateReportCommand.cs
+  class "GenerateReportCommand" as B320x0y1 <<Command>> #EEEEEE
+  ' ReportingAndAnalytics/Domain/Model/Aggregates/GeneratedReport.cs
+  class "GeneratedReport" as B319x0y1 <<Aggregate Root>> #EEEEEE
+}
+package "Shared - Application (reference)" as R4 #FFF4D6 {
+  ' Shared/Application/Model/Result.cs
+  class "Result<T>" as B336x0y0 #EEEEEE
+}
+package "Shared - Application (reference)" as R5 #FFF4D6 {
+  ' Shared/Application/Model/Result.cs
+  class "Result<T>" as B336x0y1 #EEEEEE
+}
+package "Domain (reference)" as R6 #FFF4D6 {
+  ' ReportingAndAnalytics/Domain/Repositories/IReportRepository.cs
+  interface "IReportRepository" as B321x1 <<Repository>> #EEEEEE
+}
+package "Domain (reference)" as R7 #FFF4D6 {
+  ' ReportingAndAnalytics/Domain/Model/Aggregates/GeneratedReport.cs
+  class "GeneratedReport" as B319x1y2 <<Aggregate Root>> #EEEEEE
+}
+package "Domain (reference)" as R8 #FFF4D6 {
+  ' ReportingAndAnalytics/Domain/Model/Aggregates/GeneratedReport.cs
+  class "GeneratedReport" as B319x1y3 <<Aggregate Root>> #EEEEEE
+}
+package "Shared - Application (reference)" as R9 #FFF4D6 {
+  ' Shared/Application/Model/Result.cs
+  class "Result<T>" as B336x1y2 #EEEEEE
+}
+package "Shared - Application (reference)" as R10 #FFF4D6 {
+  ' Shared/Application/Model/Result.cs
+  class "Result<T>" as B336x1y3 #EEEEEE
+}
+package "Production Management - Interfaces (reference)" as R11 #FFF4D6 {
+  ' ProductionManagement/Interfaces/Acl/IProductionContextFacade.cs
+  interface "IProductionContextFacade" as B230x2y7 <<Published Facade>> #EEEEEE
+}
+package "Quality and Yield Control - Interfaces (reference)" as R12 #FFF4D6 {
+  ' QualityAndYieldControl/Interfaces/Acl/IQualityContextFacade.cs
+  interface "IQualityContextFacade" as B289x2y7 <<Published Facade>> #EEEEEE
+}
+B309 .[#1F5FA8].> B319x0y0 : <color:#1F5FA8>returns</color>
+B309 .[#1F5FA8].> B320x0y0 : <color:#1F5FA8>handles</color>
+B310 .[#C0282D].|> B309
+B310 .[#C0282D].> B320x0y1 : <color:#C0282D>handles</color>
+B310 .[#C0282D].> B319x0y1 : <color:#C0282D>creates</color>
+B310 "1" -[#C0282D]-> "1" B318 : <color:#C0282D>query</color>
+B310 "1" -[#C0282D]-> "1" B321x0 : <color:#C0282D>reports</color>
+B311 .[#5D4037].|> B315
+B311 .[#5D4037].> B230x2y7 : <color:#5D4037>receives</color>
+B311 .[#5D4037].> B289x2y7 : <color:#5D4037>receives</color>
+B311 .[#5D4037].> B313 : <color:#5D4037>creates</color>
+B311 .[#5D4037].> B314 : <color:#5D4037>creates</color>
+B312 .[#6F42A8].|> B318
+B312 "1" -[#6F42A8]-> "1" B315 : <color:#6F42A8>sources</color>
+B312 "1" -[#6F42A8]-> "1" B321x1 : <color:#6F42A8>reports</color>
+B312 .[#6F42A8].> B317 : <color:#6F42A8>creates</color>
+B312 .[#6F42A8].> B319x1y3 : <color:#6F42A8>returns</color>
+B312 .[#6F42A8].> B316 : <color:#6F42A8>creates</color>
+B315 .[#A61B6B].> B313 : <color:#A61B6B>returns</color>
+B315 .[#A61B6B].> B314 : <color:#A61B6B>returns</color>
+B317 "1" -[#B85C00]-> "0..*" B316 : <color:#B85C00>Trends</color>
+B318 .[#1E7B34].> B317 : <color:#1E7B34>returns</color>
+B318 .[#1E7B34].> B319x1y2 : <color:#1E7B34>returns</color>
+FrameworkMediatorx0 .[#C0282D].> B310 : <color:#C0282D>dispatches</color>
+B309 .[#1F5FA8].> B336x0y0 : <color:#1F5FA8>returns</color>
+B310 .[#C0282D].> B336x0y1 : <color:#C0282D>returns</color>
+B312 .[#6F42A8].> B336x1y3 : <color:#6F42A8>returns</color>
+B318 .[#1E7B34].> B336x1y2 : <color:#1E7B34>returns</color>
+@enduml
