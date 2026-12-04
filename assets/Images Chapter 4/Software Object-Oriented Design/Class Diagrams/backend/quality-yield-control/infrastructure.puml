@@ -1,0 +1,108 @@
+@startuml
+title Quality and Yield Control - Backend - Infrastructure
+left to right direction
+set namespaceSeparator none
+hide circle
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 18
+skinparam ranksep 55
+skinparam linetype polyline
+' Members are extracted from source declarations; no method bodies or field initializers are included.
+' A reference box may be repeated next to each group that uses it, so that lines stay short and apart.
+package "Infrastructure - Repositories" as G0 #F0E6FA {
+  ' QualityAndYieldControl/Infrastructure/Persistence/EntityFrameworkCore/Repositories/QualityAssessmentRepository.cs
+  class "QualityAssessmentRepository" as B286 <<Repository>> {
+    + QualityAssessmentRepository(context : AppDbContext)
+    + ListAsync(productionRecordId : ProductionRecordId?,\n      cancellationToken : CancellationToken = default)\n      : Task<IEnumerable<QualityAssessment>>
+    + ListByProductionRecordsAsync(\n      productionRecordIds : IReadOnlyCollection<ProductionRecordId>,\n      cancellationToken : CancellationToken = default)\n      : Task<IReadOnlyList<QualityAssessment>>
+  }
+  ' QualityAndYieldControl/Infrastructure/Persistence/EntityFrameworkCore/Repositories/WasteRecordRepository.cs
+  class "WasteRecordRepository" as B287 <<Repository>> {
+    + WasteRecordRepository(context : AppDbContext)
+    + ListAsync(productionRecordId : ProductionRecordId?,\n      cancellationToken : CancellationToken = default)\n      : Task<IEnumerable<WasteRecord>>
+    + ListByProductionRecordsAsync(\n      productionRecordIds : IReadOnlyCollection<ProductionRecordId>,\n      cancellationToken : CancellationToken = default)\n      : Task<IReadOnlyList<WasteRecord>>
+  }
+}
+package "Infrastructure - Persistence Configuration" as G1 #F0E6FA {
+  ' QualityAndYieldControl/Infrastructure/Persistence/EntityFrameworkCore/Configuration/Extensions/ModelBuilderExtensions.cs
+  class "ModelBuilderExtensions" as B511 <<Configuration>> {
+    + {static} ApplyQualityAndYieldControlConfiguration(\n      this builder : ModelBuilder) : void
+  }
+}
+package "Domain (reference)" as R0 #FFF4D6 {
+  ' QualityAndYieldControl/Domain/Repositories/IQualityAssessmentRepository.cs
+  interface "IQualityAssessmentRepository" as B284x0 <<Repository>> #EEEEEE
+  ' QualityAndYieldControl/Domain/Model/Aggregates/QualityAssessment.cs
+  class "QualityAssessment" as B258x0 <<Aggregate Root>> #EEEEEE
+  ' QualityAndYieldControl/Domain/Model/ValueObjects/ProductionRecordId.cs
+  class "ProductionRecordId" as B276x0 <<Value Object>> #EEEEEE
+  ' QualityAndYieldControl/Domain/Repositories/IWasteRecordRepository.cs
+  interface "IWasteRecordRepository" as B285x0 <<Repository>> #EEEEEE
+  ' QualityAndYieldControl/Domain/Model/Aggregates/WasteRecord.cs
+  class "WasteRecord" as B259x0 <<Aggregate Root>> #EEEEEE
+}
+package "Shared - Infrastructure (reference)" as R1 #FFF4D6 {
+  ' Shared/Infrastructure/Persistence/EntityFrameworkCore/Repositories/BaseRepository.cs
+  abstract class "BaseRepository<TEntity>" as B358x0 <<Repository>> #EEEEEE
+  ' Shared/Infrastructure/Persistence/EntityFrameworkCore/Configuration/AppDbContext.cs
+  class "AppDbContext" as B352x0 #EEEEEE
+}
+package "Domain (reference)" as R2 #FFF4D6 {
+  ' QualityAndYieldControl/Domain/Model/ValueObjects/QualityIndicator.cs
+  class "QualityIndicatorExtensions" as B280x1 <<Value Object>> #EEEEEE
+  ' QualityAndYieldControl/Domain/Model/ValueObjects/QualityMeasurement.cs
+  class "QualityMeasurement" as B281x1 <<Value Object>> #EEEEEE
+}
+package "Domain aggregates (reference)" as H4 #FFF4D6 {
+  ' QualityAndYieldControl/Domain/Model/Aggregates/QualityAssessment.cs
+  class "QualityAssessment" as B258x1 <<Aggregate Root>> #EEEEEE
+  ' QualityAndYieldControl/Domain/Model/Aggregates/WasteRecord.cs
+  class "WasteRecord" as B259x1 <<Aggregate Root>> #EEEEEE
+}
+B258x1 -[hidden] B259x1
+package "Domain value objects (reference)" as H5 #FFF4D6 {
+  ' QualityAndYieldControl/Domain/Model/ValueObjects/Percentage.cs
+  class "Percentage" as B275x1 <<Value Object>> #EEEEEE
+  ' QualityAndYieldControl/Domain/Model/ValueObjects/ProductionRecordId.cs
+  class "ProductionRecordId" as B276x1 <<Value Object>> #EEEEEE
+  ' QualityAndYieldControl/Domain/Model/ValueObjects/QualityAssessmentId.cs
+  class "QualityAssessmentId" as B278x1 <<Value Object>> #EEEEEE
+  ' QualityAndYieldControl/Domain/Model/ValueObjects/WasteRecordId.cs
+  class "WasteRecordId" as B283x1 <<Value Object>> #EEEEEE
+}
+B275x1 -[hidden] B276x1
+B276x1 -[hidden] B278x1
+B278x1 -[hidden] B283x1
+package "Shared - Domain (reference)" as R5 #FFF4D6 {
+  ' Shared/Domain/Model/ValueObjects/MeasurementUnit.cs
+  class "MeasurementUnitExtensions" as B345x1 <<Value Object>> #EEEEEE
+}
+package "Shared - Infrastructure (reference)" as R6 #FFF4D6 {
+  ' Shared/Infrastructure/Persistence/EntityFrameworkCore/Configuration/ValueConverters/StronglyTypedIdConverter.cs
+  class "StronglyTypedIdConverter<TId, TValue>" as B529x1 #EEEEEE
+  ' Shared/Infrastructure/Persistence/EntityFrameworkCore/Configuration/AppDbContext.cs
+  class "AppDbContext" as B352x1 #EEEEEE
+}
+B358x0 <|-[#1F5FA8]- B286
+B286 .[#1F5FA8].|> B284x0
+B286 .[#1F5FA8].> B258x0 : <color:#1F5FA8>returns</color>
+B352x0 "1" <-[#1F5FA8]- "1" B286 : <color:#1F5FA8>context</color>
+B286 .[#1F5FA8].> B276x0 : <color:#1F5FA8>receives</color>
+B358x0 <|-[#C0282D]- B287
+B287 .[#C0282D].|> B285x0
+B287 .[#C0282D].> B259x0 : <color:#C0282D>returns</color>
+B352x0 "1" <-[#C0282D]- "1" B287 : <color:#C0282D>context</color>
+B287 .[#C0282D].> B276x0 : <color:#C0282D>receives</color>
+H4 <.[#1E7B34]. B511 : <color:#1E7B34>configures</color>
+B511 .[#1E7B34].> H5 : <color:#1E7B34>creates</color>
+B280x1 <.[#1E7B34]. B511 : <color:#1E7B34>calls</color>
+B281x1 <.[#1E7B34]. B511 : <color:#1E7B34>uses</color>
+B345x1 <.[#1E7B34]. B511 : <color:#1E7B34>calls</color>
+B511 .[#1E7B34].> B529x1 : <color:#1E7B34>creates</color>
+B352x1 .[#1E7B34].> B511 : <color:#1E7B34>applies</color>
+@enduml

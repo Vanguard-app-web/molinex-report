@@ -1,0 +1,169 @@
+@startuml
+title Quality and Yield Control - Frontend - Domain
+left to right direction
+set namespaceSeparator none
+hide circle
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 18
+skinparam ranksep 55
+
+' Members are extracted from source declarations; no method bodies or field initializers are included.
+' A reference box may be repeated next to each group that uses it, so that lines stay short and apart.
+package "Domain" #E8F4D4 {
+  ' quality-yield-control/domain/model/quality-assessment.entity.js
+  class "QualityAssessment" as F152 <<Aggregate Root>> {
+    - {field} id : QualityAssessmentId
+    - {field} productionRecordId : ProductionRecordId
+    - {field} measurements : readonly QualityMeasurement[]
+    - {field} assessedAt : AssessmentDateTime
+    + constructor(\n      {id = null, productionRecordId,\n        measurements,\n        assessedAt} : { id?: QualityAssessmentId |\n        null;\n        productionRecordId: ProductionRecordId;\n        measurements: QualityMeasurement[];\n        assessedAt: AssessmentDateTime; })
+    + {static} record(\n      {productionRecordId, measurements,\n        assessedAt} : { productionRecordId: ProductionRecordId;\n        measurements: QualityMeasurement[];\n        assessedAt: AssessmentDateTime; })\n      : QualityAssessment
+    + {field} id : QualityAssessmentId {get}
+    + {field} productionRecordId : ProductionRecordId {get}
+    + {field} measurements : readonly QualityMeasurement[] {get}
+    + {field} assessedAt : AssessmentDateTime {get}
+    + measurementValue(\n      indicator : string) : number
+    + hasValidPercentages() : boolean
+  }
+  ' quality-yield-control/domain/model/quality-assessment-id.js
+  class "QualityAssessmentId" as F151 <<Value Object>> {
+    - {field} value : string
+    + constructor(value : string | number)
+    + {field} value : string {get}
+    + equals(\n      other : QualityAssessmentId) : boolean
+    + toString() : string
+  }
+  ' quality-yield-control/domain/model/quality-measurement.js
+  class "QualityMeasurement" as F155 <<Value Object>> {
+    - {field} indicator : string
+    - {field} value : Percentage
+    - {field} expectedRange : QualityRange
+    + constructor(indicator : string,\n      value : Percentage,\n      expectedRange : QualityRange)
+    + {field} indicator : string {get}
+    + {field} value : Percentage {get}
+    + {field} expectedRange : QualityRange {get}
+    + isOutsideExpectedRange() : boolean
+  }
+  ' quality-yield-control/domain/model/quality-range.js
+  class "QualityRange" as F156 <<Value Object>> {
+    - {field} minimum : Percentage
+    - {field} maximum : Percentage
+    + constructor(minimum : Percentage,\n      maximum : Percentage)
+    + {static} fullScale() : QualityRange
+    + {field} minimum : Percentage {get}
+    + {field} maximum : Percentage {get}
+    + contains(value : Percentage) : boolean
+  }
+  ' quality-yield-control/domain/model/quality-indicator.js
+  enum "QualityIndicator" as F153 <<JavaScript enum object>> {
+    WHOLE_GRAIN_PERCENTAGE
+    BROKEN_GRAIN_PERCENTAGE
+    YIELD_PERCENTAGE
+  }
+  ' quality-yield-control/domain/model/quality-indicator.js
+  class "quality-indicator.js" as F154 <<Function module>> {
+    + isQualityIndicator(\n      value : unknown) : boolean
+    + {field} qualityIndicators : readonly string[]
+  }
+  ' quality-yield-control/domain/model/percentage.js
+  class "Percentage" as F147 <<Value Object>> {
+    + {field} {static} MINIMUM : number
+    + {field} {static} MAXIMUM : number
+    - {field} value : number
+    + constructor(value : number)
+    + {static} isValid(value : unknown) : boolean
+    + {field} value : number {get}
+  }
+  ' quality-yield-control/domain/model/assessment-date-time.js
+  class "AssessmentDateTime" as F146 <<Value Object>> {
+    - {field} value : Date
+    + constructor(value : string | Date)
+    + {field} value : Date {get}
+  }
+  ' quality-yield-control/domain/model/waste-record.entity.js
+  class "WasteRecord" as F158 <<Aggregate Root>> {
+    - {field} id : WasteRecordId
+    - {field} productionRecordId : ProductionRecordId
+    - {field} quantity : Weight
+    - {field} baseWeight : Weight
+    - {field} percentage : Percentage
+    - {field} recordedAt : Date
+    + constructor(\n      {id = null, productionRecordId,\n        quantity, baseWeight = null,\n        recordedAt} : { id?: WasteRecordId |\n        null;\n        productionRecordId: ProductionRecordId;\n        quantity: Weight;\n        baseWeight?: Weight | null;\n        recordedAt: Date; })
+    + {static} record(\n      {productionRecordId, quantity,\n        baseWeight = null,\n        recordedAt} : { productionRecordId: ProductionRecordId;\n        quantity: Weight;\n        baseWeight?: Weight | null;\n        recordedAt: Date; })\n      : WasteRecord
+    + {field} id : WasteRecordId {get}
+    + {field} productionRecordId : ProductionRecordId {get}
+    + {field} quantity : Weight {get}
+    + {field} baseWeight : Weight {get}
+    + {field} percentage : Percentage {get}
+    + {field} recordedAt : Date {get}
+    + calculatePercentage() : Percentage
+  }
+  ' quality-yield-control/domain/model/waste-record-id.js
+  class "WasteRecordId" as F157 <<Value Object>> {
+    - {field} value : string
+    + constructor(value : string | number)
+    + {field} value : string {get}
+    + equals(other : WasteRecordId) : boolean
+    + toString() : string
+  }
+  ' quality-yield-control/domain/model/production-record-reference.js
+  class "ProductionRecordReference" as F150 <<Domain Model>> {
+    - {field} id : ProductionRecordId
+    - {field} batchId : string
+    - {field} processName : string
+    - {field} processedWeight : Weight
+    - {field} startedAt : Date
+    + constructor(\n      {id, batchId, processName,\n        processedWeight,\n        startedAt} : { id: ProductionRecordId;\n        batchId: string; processName: string;\n        processedWeight: Weight;\n        startedAt: Date; })
+    + {field} id : ProductionRecordId {get}
+    + {field} batchId : string {get}
+    + {field} processName : string {get}
+    + {field} processedWeight : Weight {get}
+    + {field} startedAt : Date {get}
+  }
+  ' quality-yield-control/domain/model/production-record-id.js
+  class "ProductionRecordId" as F149 <<Value Object>> {
+    - {field} value : string
+    + constructor(value : string | number)
+    + {field} value : string {get}
+    + equals(other : ProductionRecordId) : boolean
+    + toString() : string
+  }
+  ' quality-yield-control/domain/model/production-batch-reference.js
+  class "ProductionBatchReference" as F148 <<Domain Model>> {
+    - {field} id : string
+    - {field} code : string
+    + constructor(\n      {id, code} : { id: string; code: string; })
+    + {field} id : string {get}
+    + {field} code : string {get}
+  }
+}
+package "Shared - Domain (reference)" as R0 #FFF4D6 {
+  ' shared/domain/model/weight.js
+  class "Weight" as F175x1 <<Value Object>> #EEEEEE
+}
+package "Shared - Domain (reference)" as R1 #FFF4D6 {
+  ' shared/domain/model/weight.js
+  class "Weight" as F175x2 <<Value Object>> #EEEEEE
+}
+F150 "1" *-[#1E7B34]- "1" F175x2 : <color:#1E7B34>processedWeight</color>
+F150 "1" *-[#1E7B34]- "1" F149 : <color:#1E7B34>id</color>
+F152 "1" *-[#1F5FA8]- "1" F151 : <color:#1F5FA8>id</color>
+F152 "1" *-[#1F5FA8]- "1" F149 : <color:#1F5FA8>productionRecordId</color>
+F152 "1" *-[#1F5FA8]- "0..*" F155 : <color:#1F5FA8>measurements</color>
+F152 "1" *-[#1F5FA8]- "1" F146 : <color:#1F5FA8>assessedAt</color>
+F152 .[#1F5FA8].> F153 : <color:#1F5FA8>reads</color>
+F152 .[#1F5FA8].> F147 : <color:#1F5FA8>uses</color>
+F155 "1" *-[#1E7B34]- "1" F147 : <color:#1E7B34>value</color>
+F155 "1" *-[#1E7B34]- "1" F156 : <color:#1E7B34>expectedRange</color>
+F155 .[#1E7B34].> F154 : <color:#1E7B34>calls</color>
+F156 "1" *-[#6F42A8]- "1" F147 : <color:#6F42A8>minimum, maximum</color>
+F158 "1" *-[#1F5FA8]- "1" F175x1 : <color:#1F5FA8>quantity, baseWeight</color>
+F158 "1" *-[#1F5FA8]- "1" F157 : <color:#1F5FA8>id</color>
+F158 "1" *-[#1F5FA8]- "1" F149 : <color:#1F5FA8>productionRecordId</color>
+F158 "1" *-[#1F5FA8]- "1" F147 : <color:#1F5FA8>percentage</color>
+@enduml

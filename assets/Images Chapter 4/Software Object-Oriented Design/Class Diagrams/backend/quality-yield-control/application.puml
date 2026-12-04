@@ -1,0 +1,239 @@
+@startuml
+title Quality and Yield Control - Backend - Application
+left to right direction
+set namespaceSeparator none
+hide circle
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 21
+skinparam ranksep 70
+skinparam linetype polyline
+' Members are extracted from source declarations; no method bodies or field initializers are included.
+' A reference box may be repeated next to each group that uses it, so that lines stay short and apart.
+package "Application - Command Handling" as G0 #EAF3F8 {
+  ' QualityAndYieldControl/Application/CommandServices/IQualityCommandService.cs
+  interface "IQualityCommandService" as B250 <<Application Service>> {
+    + Handle(command : RecordQualityAssessmentCommand,\n      cancellationToken : CancellationToken) : Task<Result<QualityAssessment>>
+    + Handle(command : RecordWasteCommand,\n      cancellationToken : CancellationToken) : Task<Result<WasteRecord>>
+  }
+  ' QualityAndYieldControl/Application/Internal/CommandServices/QualityCommandService.cs
+  class "QualityCommandService" as B251 <<Application Service>> {
+    + QualityCommandService(assessmentRepository : IQualityAssessmentRepository,\n      wasteRepository : IWasteRecordRepository,\n      externalProductionService : IExternalProductionService)
+    + Handle(command : RecordQualityAssessmentCommand,\n      cancellationToken : CancellationToken) : Task<Result<QualityAssessment>>
+    + Handle(command : RecordWasteCommand,\n      cancellationToken : CancellationToken) : Task<Result<WasteRecord>>
+  }
+  ' QualityAndYieldControl/Application/OutboundServices/Acl/IExternalProductionService.cs
+  interface "IExternalProductionService" as B256 <<Port>> {
+    + ExistsProductionRecord(productionRecordId : ProductionRecordId,\n      cancellationToken : CancellationToken) : Task<bool>
+    + ExistsProductionBatch(productionBatchId : long,\n      cancellationToken : CancellationToken) : Task<bool>
+    + FetchProductionRecord(productionRecordId : ProductionRecordId,\n      cancellationToken : CancellationToken) : Task<ProductionRecordReference?>
+    + FetchProductionRecords(productionBatchId : long?, from : DateTime?, to : DateTime?,\n      cancellationToken : CancellationToken)\n      : Task<IReadOnlyList<ProductionRecordReference>>
+  }
+  ' QualityAndYieldControl/Application/Internal/OutboundServices/Acl/ExternalProductionService.cs
+  class "ExternalProductionService" as B253 <<ACL Adapter>> {
+    + ExternalProductionService(productionContextFacade : IProductionContextFacade)
+    + ExistsProductionRecord(productionRecordId : ProductionRecordId,\n      cancellationToken : CancellationToken) : Task<bool>
+    + ExistsProductionBatch(productionBatchId : long,\n      cancellationToken : CancellationToken) : Task<bool>
+    + FetchProductionRecord(productionRecordId : ProductionRecordId,\n      cancellationToken : CancellationToken) : Task<ProductionRecordReference?>
+    + FetchProductionRecords(productionBatchId : long?, from : DateTime?, to : DateTime?,\n      cancellationToken : CancellationToken)\n      : Task<IReadOnlyList<ProductionRecordReference>>
+    - {static} ToReference(summary : ProductionRecordSummary) : ProductionRecordReference
+  }
+}
+package "Application - Query Handling and ACL" as G1 #EAF3F8 {
+  ' QualityAndYieldControl/Application/QueryServices/IQualityQueryService.cs
+  interface "IQualityQueryService" as B257 <<Application Service>> {
+    + Handle(query : GetQualityAssessmentByIdQuery,\n      cancellationToken : CancellationToken) : Task<QualityAssessment?>
+    + Handle(query : GetQualityAssessmentsQuery,\n      cancellationToken : CancellationToken) : Task<IEnumerable<QualityAssessment>>
+    + Handle(query : GetWasteRecordByIdQuery,\n      cancellationToken : CancellationToken) : Task<WasteRecord?>
+    + Handle(query : GetWasteRecordsQuery,\n      cancellationToken : CancellationToken) : Task<IEnumerable<WasteRecord>>
+    + Handle(query : GetYieldIndicatorsQuery,\n      cancellationToken : CancellationToken) : Task<Result<YieldIndicatorsReport>>
+    + Handle(query : GetRiceCompositionQuery,\n      cancellationToken : CancellationToken) : Task<Result<RiceCompositionReport>>
+  }
+  ' QualityAndYieldControl/Application/Internal/QueryServices/QualityQueryService.cs
+  class "QualityQueryService" as B255 <<Application Service>> {
+    + QualityQueryService(assessmentRepository : IQualityAssessmentRepository,\n      wasteRepository : IWasteRecordRepository,\n      externalProductionService : IExternalProductionService)
+    + Handle(query : GetQualityAssessmentByIdQuery,\n      cancellationToken : CancellationToken) : Task<QualityAssessment?>
+    + Handle(query : GetQualityAssessmentsQuery,\n      cancellationToken : CancellationToken) : Task<IEnumerable<QualityAssessment>>
+    + Handle(query : GetWasteRecordByIdQuery,\n      cancellationToken : CancellationToken) : Task<WasteRecord?>
+    + Handle(query : GetWasteRecordsQuery,\n      cancellationToken : CancellationToken) : Task<IEnumerable<WasteRecord>>
+    + Handle(query : GetYieldIndicatorsQuery,\n      cancellationToken : CancellationToken) : Task<Result<YieldIndicatorsReport>>
+    + Handle(query : GetRiceCompositionQuery,\n      cancellationToken : CancellationToken) : Task<Result<RiceCompositionReport>>
+    - {static} ToRecordId(value : long?) : ProductionRecordId?
+    - {static} StartedWithin(record : ProductionRecordReference, from : DateTime?,\n      to : DateTime?) : bool
+  }
+  ' QualityAndYieldControl/Application/Internal/QueryServices/QualityContextFacade.cs
+  class "QualityContextFacade" as B254 <<Application Service>> {
+    + QualityContextFacade(qualityAssessmentRepository : IQualityAssessmentRepository,\n      wasteRecordRepository : IWasteRecordRepository)
+    + Summarize(productionRecordIds : long[],\n      cancellationToken : CancellationToken) : Task<QualitySnapshot>
+  }
+}
+package "Application - Event Handling" as G2 #EAF3F8 {
+  ' QualityAndYieldControl/Application/Internal/EventHandlers/QualityEventHandlers.cs
+  class "QualityEventHandlers" as B252 {
+    + QualityEventHandlers(logger : ILogger<QualityEventHandlers>)
+    + Handle(domainEvent : QualityAssessmentRecordedEvent,\n      cancellationToken : CancellationToken) : Task
+    + Handle(domainEvent : WasteRecordedEvent,\n      cancellationToken : CancellationToken) : Task
+  }
+}
+package "Cortex.Mediator (reference)" as R0 #FFF4D6 {
+  ' Cortex.Mediator (external library)
+  interface "IMediator" as FrameworkMediatorx0 <<Cortex.Mediator>> #EEEEEE
+}
+package "Domain (reference)" as R1 #FFF4D6 {
+  ' QualityAndYieldControl/Domain/Repositories/IQualityAssessmentRepository.cs
+  interface "IQualityAssessmentRepository" as B284x0 <<Repository>> #EEEEEE
+  ' QualityAndYieldControl/Domain/Repositories/IWasteRecordRepository.cs
+  interface "IWasteRecordRepository" as B285x0 <<Repository>> #EEEEEE
+  ' QualityAndYieldControl/Domain/Model/ValueObjects/ProductionRecordId.cs
+  class "ProductionRecordId" as B276x0 <<Value Object>> #EEEEEE
+  ' QualityAndYieldControl/Domain/Model/ValueObjects/ProductionRecordReference.cs
+  class "ProductionRecordReference" as B277x0 <<Value Object>> #EEEEEE
+}
+package "Domain commands (reference)" as H0 #FFF4D6 {
+  ' QualityAndYieldControl/Domain/Model/Commands/RecordQualityAssessmentCommand.cs
+  class "RecordQualityAssessmentCommand" as B261x0 <<Command>> #EEEEEE
+  ' QualityAndYieldControl/Domain/Model/Commands/RecordWasteCommand.cs
+  class "RecordWasteCommand" as B262x0 <<Command>> #EEEEEE
+}
+B261x0 -[hidden] B262x0
+package "Domain aggregates (reference)" as H1 #FFF4D6 {
+  ' QualityAndYieldControl/Domain/Model/Aggregates/QualityAssessment.cs
+  class "QualityAssessment" as B258x0 <<Aggregate Root>> #EEEEEE
+  ' QualityAndYieldControl/Domain/Model/Aggregates/WasteRecord.cs
+  class "WasteRecord" as B259x0 <<Aggregate Root>> #EEEEEE
+}
+B258x0 -[hidden] B259x0
+package "Production Management - Interfaces types (reference)" as H4 #FFF4D6 {
+  ' ProductionManagement/Interfaces/Acl/IProductionContextFacade.cs
+  interface "IProductionContextFacade" as B230x0 <<Published Facade>> #EEEEEE
+  ' ProductionManagement/Interfaces/Acl/ProductionRecordSummary.cs
+  class "ProductionRecordSummary" as B231x0 <<Read Contract>> #EEEEEE
+}
+B230x0 -[hidden] B231x0
+package "Shared - Application (reference)" as R5 #FFF4D6 {
+  ' Shared/Application/Model/Result.cs
+  class "Result<T>" as B336x0 #EEEEEE
+}
+package "Shared - Domain (reference)" as R6 #FFF4D6 {
+  ' Shared/Domain/Model/ValueObjects/Weight.cs
+  class "Weight" as B346x0 <<Value Object>> #EEEEEE
+}
+package "Domain (reference)" as R7 #FFF4D6 {
+  ' QualityAndYieldControl/Domain/Repositories/IQualityAssessmentRepository.cs
+  interface "IQualityAssessmentRepository" as B284x1 <<Repository>> #EEEEEE
+  ' QualityAndYieldControl/Domain/Repositories/IWasteRecordRepository.cs
+  interface "IWasteRecordRepository" as B285x1 <<Repository>> #EEEEEE
+  ' QualityAndYieldControl/Domain/Model/ValueObjects/ProductionRecordId.cs
+  class "ProductionRecordId" as B276x1 <<Value Object>> #EEEEEE
+  ' QualityAndYieldControl/Domain/Model/ValueObjects/ProductionRecordReference.cs
+  class "ProductionRecordReference" as B277x1 <<Value Object>> #EEEEEE
+  ' QualityAndYieldControl/Domain/Model/ValueObjects/QualityIndicator.cs
+  enum "QualityIndicator" as B279x1 <<Value Object>> #EEEEEE
+}
+package "Domain queries (reference)" as H10 #FFF4D6 {
+  ' QualityAndYieldControl/Domain/Model/Queries/QualityQueries.cs
+  class "GetQualityAssessmentByIdQuery" as B265x1 <<Query>> #EEEEEE
+  ' QualityAndYieldControl/Domain/Model/Queries/QualityQueries.cs
+  class "GetQualityAssessmentsQuery" as B266x1 <<Query>> #EEEEEE
+  ' QualityAndYieldControl/Domain/Model/Queries/QualityQueries.cs
+  class "GetWasteRecordByIdQuery" as B267x1 <<Query>> #EEEEEE
+  ' QualityAndYieldControl/Domain/Model/Queries/QualityQueries.cs
+  class "GetWasteRecordsQuery" as B268x1 <<Query>> #EEEEEE
+  ' QualityAndYieldControl/Domain/Model/Queries/QualityQueries.cs
+  class "GetYieldIndicatorsQuery" as B269x1 <<Query>> #EEEEEE
+  ' QualityAndYieldControl/Domain/Model/Queries/QualityQueries.cs
+  class "GetRiceCompositionQuery" as B270x1 <<Query>> #EEEEEE
+}
+B265x1 -[hidden] B266x1
+B266x1 -[hidden] B267x1
+B267x1 -[hidden] B268x1
+B268x1 -[hidden] B269x1
+B269x1 -[hidden] B270x1
+package "Domain aggregates (reference)" as H12 #FFF4D6 {
+  ' QualityAndYieldControl/Domain/Model/Aggregates/QualityAssessment.cs
+  class "QualityAssessment" as B258x1 <<Aggregate Root>> #EEEEEE
+  ' QualityAndYieldControl/Domain/Model/Aggregates/WasteRecord.cs
+  class "WasteRecord" as B259x1 <<Aggregate Root>> #EEEEEE
+}
+B258x1 -[hidden] B259x1
+package "Domain types (reference)" as H8 #FFF4D6 {
+  ' QualityAndYieldControl/Domain/Model/ReadModels/YieldIndicators.cs
+  class "YieldIndicator" as B273x1 <<record>> #EEEEEE
+  ' QualityAndYieldControl/Domain/Model/ReadModels/RiceComposition.cs
+  class "RiceComposition" as B271x1 <<record>> #EEEEEE
+}
+B273x1 -[hidden] B271x1
+package "Domain types (reference)" as H9 #FFF4D6 {
+  ' QualityAndYieldControl/Domain/Model/ReadModels/YieldIndicators.cs
+  class "YieldIndicatorsReport" as B274x1 <<record>> #EEEEEE
+  ' QualityAndYieldControl/Domain/Model/ReadModels/RiceComposition.cs
+  class "RiceCompositionReport" as B272x1 <<record>> #EEEEEE
+}
+B274x1 -[hidden] B272x1
+package "Interfaces (reference)" as R12 #FFF4D6 {
+  ' QualityAndYieldControl/Interfaces/Acl/IQualityContextFacade.cs
+  interface "IQualityContextFacade" as B289x1 <<Published Facade>> #EEEEEE
+  ' QualityAndYieldControl/Interfaces/Acl/IQualityContextFacade.cs
+  class "QualitySnapshot" as B288x1 <<Read Contract>> #EEEEEE
+}
+package "Shared - Application (reference)" as R13 #FFF4D6 {
+  ' Shared/Application/Model/Result.cs
+  class "Result<T>" as B336x1 #EEEEEE
+}
+package "Domain events (reference)" as H16 #FFF4D6 {
+  ' QualityAndYieldControl/Domain/Model/Events/QualityEvents.cs
+  class "QualityAssessmentRecordedEvent" as B263x2 <<Event>> #EEEEEE
+  ' QualityAndYieldControl/Domain/Model/Events/QualityEvents.cs
+  class "WasteRecordedEvent" as B264x2 <<Event>> #EEEEEE
+}
+B263x2 -[hidden] B264x2
+package "Shared - Application (reference)" as R15 #FFF4D6 {
+  ' Shared/Application/Internal/EventHandlers/IEventHandler.cs
+  interface "IEventHandler<in TEvent>" as B333x2 #EEEEEE
+}
+H1 <.[#1F5FA8]. B250 : <color:#1F5FA8>returns</color>
+H0 <.[#1F5FA8]. B250 : <color:#1F5FA8>handles</color>
+B251 .[#C0282D].|> B250
+H0 <.[#C0282D]. B251 : <color:#C0282D>handles</color>
+H1 <.[#C0282D]. B251 : <color:#C0282D>creates</color>
+B251 "1" -[#C0282D]-> "1" B284x0 : <color:#C0282D>assessmentRepository</color>
+B251 "1" -[#C0282D]-> "1" B285x0 : <color:#C0282D>wasteRepository</color>
+B251 "1" -[#C0282D]-> "1" B256 : <color:#C0282D>externalProductionService</color>
+B333x2 <|.[#5D4037]. B252
+B252 .[#5D4037].> H16 : <color:#5D4037>handles</color>
+B253 .[#6F42A8].|> B256
+B253 .[#6F42A8].> H4 : <color:#6F42A8>receives</color>
+B253 .[#6F42A8].> B276x0 : <color:#6F42A8>creates</color>
+B253 .[#6F42A8].> B277x0 : <color:#6F42A8>creates</color>
+B253 .[#6F42A8].> B346x0 : <color:#6F42A8>calls</color>
+B254 .[#A61B6B].|> B289x1
+B284x1 "1" <-[#A61B6B]- "1" B254 : <color:#A61B6B>qualityAssessmentRepository</color>
+B285x1 "1" <-[#A61B6B]- "1" B254 : <color:#A61B6B>wasteRecordRepository</color>
+B254 .[#A61B6B].> B288x1 : <color:#A61B6B>creates</color>
+B276x1 <.[#A61B6B]. B254 : <color:#A61B6B>creates</color>
+B255 .[#0F7C8C].|> B257
+B284x1 "1" <-[#0F7C8C]- "1" B255 : <color:#0F7C8C>assessmentRepository</color>
+B285x1 "1" <-[#0F7C8C]- "1" B255 : <color:#0F7C8C>wasteRepository</color>
+B255 "1" -[#0F7C8C]-> "1" B256 : <color:#0F7C8C>externalProductionService</color>
+H12 <.[#0F7C8C]. B255 : <color:#0F7C8C>returns</color>
+B255 .[#0F7C8C].> H10 : <color:#0F7C8C>handles</color>
+H9 <.[#0F7C8C]. B255 : <color:#0F7C8C>creates</color>
+B276x1 <.[#0F7C8C]. B255 : <color:#0F7C8C>creates</color>
+B277x1 <.[#0F7C8C]. B255 : <color:#0F7C8C>receives</color>
+B255 .[#0F7C8C].> H8 : <color:#0F7C8C>creates</color>
+B279x1 <.[#0F7C8C]. B255 : <color:#0F7C8C>uses</color>
+B256 .[#1E7B34].> B276x0 : <color:#1E7B34>receives</color>
+B256 .[#1E7B34].> B277x0 : <color:#1E7B34>returns</color>
+H12 <.[#B85C00]. B257 : <color:#B85C00>returns</color>
+B257 .[#B85C00].> H10 : <color:#B85C00>handles</color>
+H9 <.[#B85C00]. B257 : <color:#B85C00>returns</color>
+FrameworkMediatorx0 .[#C0282D].> B251 : <color:#C0282D>dispatches</color>
+B336x0 <.[#1F5FA8]. B250 : <color:#1F5FA8>returns</color>
+B336x0 <.[#C0282D]. B251 : <color:#C0282D>returns</color>
+B336x1 <.[#0F7C8C]. B255 : <color:#0F7C8C>returns</color>
+B336x1 <.[#B85C00]. B257 : <color:#B85C00>returns</color>
+@enduml
