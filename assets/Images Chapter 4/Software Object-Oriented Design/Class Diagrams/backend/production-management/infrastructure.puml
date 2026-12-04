@@ -1,0 +1,137 @@
+@startuml
+title Production Management - Backend - Infrastructure
+left to right direction
+set namespaceSeparator none
+hide circle
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 18
+skinparam ranksep 55
+skinparam linetype polyline
+' Members are extracted from source declarations; no method bodies or field initializers are included.
+' A reference box may be repeated next to each group that uses it, so that lines stay short and apart.
+package "Infrastructure - Repositories" as G0 #F0E6FA {
+  ' ProductionManagement/Infrastructure/Persistence/EntityFrameworkCore/Repositories/RawMaterialReceptionRepository.cs
+  class "RawMaterialReceptionRepository" as B229 <<Repository>> {
+    + RawMaterialReceptionRepository(\n      context : AppDbContext)
+    + ListAsync(\n      cancellationToken : CancellationToken = default)\n      : Task<IEnumerable<RawMaterialReception>>
+  }
+  ' ProductionManagement/Infrastructure/Persistence/EntityFrameworkCore/Repositories/ProductionBatchRepository.cs
+  class "ProductionBatchRepository" as B227 <<Repository>> {
+    + ProductionBatchRepository(\n      context : AppDbContext)
+    + ExistsByCodeAsync(code : BatchCode,\n      cancellationToken : CancellationToken = default)\n      : Task<bool>
+    + ListAsync(\n      receptionId : RawMaterialReceptionId?,\n      cancellationToken : CancellationToken = default)\n      : Task<IEnumerable<ProductionBatch>>
+  }
+  ' ProductionManagement/Infrastructure/Persistence/EntityFrameworkCore/Repositories/ProductionRecordRepository.cs
+  class "ProductionRecordRepository" as B228 <<Repository>> {
+    + ProductionRecordRepository(\n      context : AppDbContext)
+    + ListAsync(batchId : ProductionBatchId?,\n      startedFrom : DateTime?,\n      startedTo : DateTime?,\n      newestFirst : bool,\n      cancellationToken : CancellationToken = default)\n      : Task<IEnumerable<ProductionRecord>>
+  }
+}
+package "Infrastructure - Persistence Configuration" as G1 #F0E6FA {
+  ' ProductionManagement/Infrastructure/Persistence/EntityFrameworkCore/Configuration/Extensions/ModelBuilderExtensions.cs
+  class "ModelBuilderExtensions" as B508 <<Configuration>> {
+    - {field} {static} CaseInsensitiveCollation : string
+    + {static} ApplyProductionManagementConfiguration(\n      this builder : ModelBuilder) : void
+  }
+}
+package "Domain (reference)" as R0 #FFF4D6 {
+  ' ProductionManagement/Domain/Repositories/IProductionBatchRepository.cs
+  interface "IProductionBatchRepository" as B224x0 <<Repository>> #EEEEEE
+  ' ProductionManagement/Domain/Model/Aggregates/ProductionBatch.cs
+  class "ProductionBatch" as B195x0 <<Aggregate Root>> #EEEEEE
+  ' ProductionManagement/Domain/Repositories/IProductionRecordRepository.cs
+  interface "IProductionRecordRepository" as B225x0 <<Repository>> #EEEEEE
+  ' ProductionManagement/Domain/Model/Aggregates/ProductionRecord.cs
+  class "ProductionRecord" as B196x0 <<Aggregate Root>> #EEEEEE
+  ' ProductionManagement/Domain/Model/ValueObjects/ProductionBatchId.cs
+  class "ProductionBatchId" as B215x0 <<Value Object>> #EEEEEE
+  ' ProductionManagement/Domain/Repositories/IRawMaterialReceptionRepository.cs
+  interface "IRawMaterialReceptionRepository" as B226x0 <<Repository>> #EEEEEE
+  ' ProductionManagement/Domain/Model/Aggregates/RawMaterialReception.cs
+  class "RawMaterialReception" as B197x0 <<Aggregate Root>> #EEEEEE
+}
+package "Domain value objects (reference)" as H0 #FFF4D6 {
+  ' ProductionManagement/Domain/Model/ValueObjects/BatchCode.cs
+  class "BatchCode" as B213x0 <<Value Object>> #EEEEEE
+  ' ProductionManagement/Domain/Model/ValueObjects/RawMaterialReceptionId.cs
+  class "RawMaterialReceptionId" as B222x0 <<Value Object>> #EEEEEE
+}
+B213x0 -[hidden] B222x0
+package "Shared - Infrastructure (reference)" as R2 #FFF4D6 {
+  ' Shared/Infrastructure/Persistence/EntityFrameworkCore/Repositories/BaseRepository.cs
+  abstract class "BaseRepository<TEntity>" as B358x0 <<Repository>> #EEEEEE
+  ' Shared/Infrastructure/Persistence/EntityFrameworkCore/Configuration/AppDbContext.cs
+  class "AppDbContext" as B352x0 #EEEEEE
+}
+package "Domain (reference)" as R3 #FFF4D6 {
+  ' ProductionManagement/Domain/Model/ValueObjects/ProductionStatus.cs
+  class "ProductionStatusExtensions" as B221x1 <<Value Object>> #EEEEEE
+}
+package "Domain aggregates (reference)" as H6 #FFF4D6 {
+  ' ProductionManagement/Domain/Model/Aggregates/ProductionBatch.cs
+  class "ProductionBatch" as B195x1 <<Aggregate Root>> #EEEEEE
+  ' ProductionManagement/Domain/Model/Aggregates/ProductionRecord.cs
+  class "ProductionRecord" as B196x1 <<Aggregate Root>> #EEEEEE
+  ' ProductionManagement/Domain/Model/Aggregates/RawMaterialReception.cs
+  class "RawMaterialReception" as B197x1 <<Aggregate Root>> #EEEEEE
+}
+B195x1 -[hidden] B196x1
+B196x1 -[hidden] B197x1
+package "Domain value objects (reference)" as H7 #FFF4D6 {
+  ' ProductionManagement/Domain/Model/ValueObjects/BatchCode.cs
+  class "BatchCode" as B213x1 <<Value Object>> #EEEEEE
+  ' ProductionManagement/Domain/Model/ValueObjects/MaterialOrigin.cs
+  class "MaterialOrigin" as B214x1 <<Value Object>> #EEEEEE
+  ' ProductionManagement/Domain/Model/ValueObjects/ProductionBatchId.cs
+  class "ProductionBatchId" as B215x1 <<Value Object>> #EEEEEE
+  ' ProductionManagement/Domain/Model/ValueObjects/ProductionProcessName.cs
+  class "ProductionProcessName" as B218x1 <<Value Object>> #EEEEEE
+  ' ProductionManagement/Domain/Model/ValueObjects/ProductionRecordId.cs
+  class "ProductionRecordId" as B219x1 <<Value Object>> #EEEEEE
+  ' ProductionManagement/Domain/Model/ValueObjects/RawMaterialReceptionId.cs
+  class "RawMaterialReceptionId" as B222x1 <<Value Object>> #EEEEEE
+  ' ProductionManagement/Domain/Model/ValueObjects/Supplier.cs
+  class "Supplier" as B223x1 <<Value Object>> #EEEEEE
+}
+B213x1 -[hidden] B214x1
+B214x1 -[hidden] B215x1
+B215x1 -[hidden] B218x1
+B218x1 -[hidden] B219x1
+B219x1 -[hidden] B222x1
+B222x1 -[hidden] B223x1
+package "Shared - Domain (reference)" as R6 #FFF4D6 {
+  ' Shared/Domain/Model/ValueObjects/MeasurementUnit.cs
+  class "MeasurementUnitExtensions" as B345x1 <<Value Object>> #EEEEEE
+}
+package "Shared - Infrastructure (reference)" as R7 #FFF4D6 {
+  ' Shared/Infrastructure/Persistence/EntityFrameworkCore/Configuration/ValueConverters/StronglyTypedIdConverter.cs
+  class "StronglyTypedIdConverter<TId, TValue>" as B529x1 #EEEEEE
+  ' Shared/Infrastructure/Persistence/EntityFrameworkCore/Configuration/AppDbContext.cs
+  class "AppDbContext" as B352x1 #EEEEEE
+}
+B358x0 <|-[#C0282D]- B227
+B227 .[#C0282D].|> B224x0
+B227 .[#C0282D].> B195x0 : <color:#C0282D>returns</color>
+B352x0 "1" <-[#C0282D]- "1" B227 : <color:#C0282D>context</color>
+H0 <.[#C0282D]. B227 : <color:#C0282D>receives</color>
+B358x0 <|-[#1E7B34]- B228
+B228 .[#1E7B34].|> B225x0
+B228 .[#1E7B34].> B196x0 : <color:#1E7B34>returns</color>
+B352x0 "1" <-[#1E7B34]- "1" B228 : <color:#1E7B34>context</color>
+B228 .[#1E7B34].> B215x0 : <color:#1E7B34>receives</color>
+B358x0 <|-[#1F5FA8]- B229
+B229 .[#1F5FA8].|> B226x0
+B229 .[#1F5FA8].> B197x0 : <color:#1F5FA8>returns</color>
+B352x0 "1" <-[#1F5FA8]- "1" B229 : <color:#1F5FA8>context</color>
+H6 <.[#6F42A8]. B508 : <color:#6F42A8>configures</color>
+B508 .[#6F42A8].> H7 : <color:#6F42A8>creates</color>
+B221x1 <.[#6F42A8]. B508 : <color:#6F42A8>calls</color>
+B345x1 <.[#6F42A8]. B508 : <color:#6F42A8>calls</color>
+B529x1 <.[#6F42A8]. B508 : <color:#6F42A8>creates</color>
+B352x1 .[#6F42A8].> B508 : <color:#6F42A8>applies</color>
+@enduml

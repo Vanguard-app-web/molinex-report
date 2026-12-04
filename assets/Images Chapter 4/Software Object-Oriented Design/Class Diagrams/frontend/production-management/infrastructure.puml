@@ -1,0 +1,162 @@
+@startuml
+title Production Management - Frontend - Infrastructure
+left to right direction
+set namespaceSeparator none
+hide circle
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 18
+skinparam ranksep 55
+
+' Members are extracted from source declarations; no method bodies or field initializers are included.
+' A reference box may be repeated next to each group that uses it, so that lines stay short and apart.
+package "Infrastructure - API Client" as G0 #F0E6FA {
+  ' production-management/infrastructure/production-api.js
+  class "ProductionApi" as F133 <<API Client>> {
+    - {field} rawMaterialReceptionsEndpoint : BaseEndpoint
+    - {field} productionBatchesEndpoint : BaseEndpoint
+    - {field} productionRecordsEndpoint : BaseEndpoint
+    + constructor()
+    + getReceptions()\n      : Promise<AxiosResponse<any, any, {}, any>>
+    + createReception(\n      resource : any)\n      : Promise<AxiosResponse<any, any, {}, any>>
+    + getBatches() : Promise<AxiosResponse<any, any, {}, any>>
+    + createBatch(\n      resource : any)\n      : Promise<AxiosResponse<any, any, {}, any>>
+    + getProductionRecords()\n      : Promise<AxiosResponse<any, any, {}, any>>
+    + createProductionRecord(\n      resource : any)\n      : Promise<AxiosResponse<any, any, {}, any>>
+    + updateProductionRecord(\n      resource : any)\n      : Promise<AxiosResponse<any, any, {}, any>>
+    - {field} rawMaterialReceptionsEndpointPath : string
+    - {field} productionBatchesEndpointPath : string
+    - {field} productionRecordsEndpointPath : string
+  }
+}
+package "Infrastructure - Raw Material Reception" as G1 #F0E6FA {
+  ' production-management/infrastructure/assemblers/raw-material-reception.assembler.js
+  class "RawMaterialReceptionAssembler" as F132 <<Assembler>> {
+    + {static} toEntityFromResource(\n      resource : RawMaterialReceptionResource)\n      : RawMaterialReception
+    + {static} toResourceFromEntity(\n      entity : RawMaterialReception)\n      : RawMaterialReceptionResource
+    + {static} toEntitiesFromResponse(\n      response : AxiosResponse<any, any, any, any>)\n      : RawMaterialReception[]
+  }
+  ' production-management/infrastructure/assemblers/raw-material-reception.assembler.js
+  interface "RawMaterialReceptionResource" as F131 <<JSDoc contract>> {
+    + {field} id? : string
+    + {field} receivedAt : string
+    + {field} supplier : string
+    + {field} origin : string
+    + {field} quantity : number
+    + {field} unit : string
+  }
+}
+package "Infrastructure - Production Batch" as G2 #F0E6FA {
+  ' production-management/infrastructure/assemblers/production-batch.assembler.js
+  class "ProductionBatchAssembler" as F128 <<Assembler>> {
+    + {static} toEntityFromResource(\n      resource : ProductionBatchResource) : ProductionBatch
+    + {static} toResourceFromEntity(\n      entity : ProductionBatch) : ProductionBatchResource
+    + {static} toEntitiesFromResponse(\n      response : AxiosResponse<any, any, any, any>)\n      : ProductionBatch[]
+  }
+  ' production-management/infrastructure/assemblers/production-batch.assembler.js
+  interface "ProductionBatchResource" as F127 <<JSDoc contract>> {
+    + {field} id? : string
+    + {field} code : string
+    + {field} receptionId : string
+    + {field} registeredAt : string
+  }
+}
+package "Infrastructure - Production Record" as G3 #F0E6FA {
+  ' production-management/infrastructure/assemblers/production-record.assembler.js
+  class "ProductionRecordAssembler" as F130 <<Assembler>> {
+    + {static} toEntityFromResource(\n      resource : ProductionRecordResource)\n      : ProductionRecord
+    + {static} toResourceFromEntity(\n      entity : ProductionRecord) : ProductionRecordResource
+    + {static} toEntitiesFromResponse(\n      response : AxiosResponse<any, any, any, any>)\n      : ProductionRecord[]
+  }
+  ' production-management/infrastructure/assemblers/production-record.assembler.js
+  interface "ProductionRecordResource" as F129 <<JSDoc contract>> {
+    + {field} id? : string
+    + {field} batchId : string
+    + {field} processName : string
+    + {field} processedWeight : number
+    + {field} unit : string
+    + {field} startedAt : string
+    + {field} finishedAt : string|null
+    + {field} status : string
+  }
+}
+package "Shared - Infrastructure (reference)" as R0 #FFF4D6 {
+  ' shared/infrastructure/base-api.js
+  class "BaseApi" as F177x0 <<API Client>> #EEEEEE
+  ' shared/infrastructure/base-endpoint.js
+  class "BaseEndpoint" as F178x0 <<API Client>> #EEEEEE
+}
+package "Domain types (reference)" as H0 #FFF4D6 {
+  ' production-management/domain/model/raw-material-reception.entity.js
+  class "RawMaterialReception" as F124x1 <<Aggregate Root>> #EEEEEE
+  ' production-management/domain/model/raw-material-reception-id.js
+  class "RawMaterialReceptionId" as F123x1 <<Value Object>> #EEEEEE
+  ' production-management/domain/model/reception-date-time.js
+  class "ReceptionDateTime" as F125x1 <<Value Object>> #EEEEEE
+  ' production-management/domain/model/supplier.js
+  class "Supplier" as F126x1 <<Value Object>> #EEEEEE
+  ' production-management/domain/model/material-origin.js
+  class "MaterialOrigin" as F113x1 <<Value Object>> #EEEEEE
+}
+F124x1 -[hidden] F123x1
+F123x1 -[hidden] F125x1
+F125x1 -[hidden] F126x1
+F126x1 -[hidden] F113x1
+package "Shared - Domain (reference)" as R2 #FFF4D6 {
+  ' shared/domain/model/weight.js
+  class "Weight" as F175x1 <<Value Object>> #EEEEEE
+}
+package "Domain types (reference)" as H2 #FFF4D6 {
+  ' production-management/domain/model/production-batch.entity.js
+  class "ProductionBatch" as F115x2 <<Aggregate Root>> #EEEEEE
+  ' production-management/domain/model/production-batch-id.js
+  class "ProductionBatchId" as F114x2 <<Value Object>> #EEEEEE
+  ' production-management/domain/model/batch-code.js
+  class "BatchCode" as F111x2 <<Value Object>> #EEEEEE
+  ' production-management/domain/model/raw-material-reception-id.js
+  class "RawMaterialReceptionId" as F123x2 <<Value Object>> #EEEEEE
+  ' production-management/domain/model/batch-registration-date-time.js
+  class "BatchRegistrationDateTime" as F112x2 <<Value Object>> #EEEEEE
+}
+F115x2 -[hidden] F114x2
+F114x2 -[hidden] F111x2
+F111x2 -[hidden] F123x2
+F123x2 -[hidden] F112x2
+package "Domain types (reference)" as H3 #FFF4D6 {
+  ' production-management/domain/model/production-record.entity.js
+  class "ProductionRecord" as F120x3 <<Aggregate Root>> #EEEEEE
+  ' production-management/domain/model/production-record-id.js
+  class "ProductionRecordId" as F119x3 <<Value Object>> #EEEEEE
+  ' production-management/domain/model/production-batch-id.js
+  class "ProductionBatchId" as F114x3 <<Value Object>> #EEEEEE
+  ' production-management/domain/model/production-details.js
+  class "ProductionDetails" as F116x3 <<Value Object>> #EEEEEE
+  ' production-management/domain/model/production-process-name.js
+  class "ProductionProcessName" as F118x3 <<Value Object>> #EEEEEE
+  ' production-management/domain/model/production-period.js
+  class "ProductionPeriod" as F117x3 <<Value Object>> #EEEEEE
+}
+F120x3 -[hidden] F119x3
+F119x3 -[hidden] F114x3
+F114x3 -[hidden] F116x3
+F116x3 -[hidden] F118x3
+F118x3 -[hidden] F117x3
+package "Shared - Domain (reference)" as R5 #FFF4D6 {
+  ' shared/domain/model/weight.js
+  class "Weight" as F175x3 <<Value Object>> #EEEEEE
+}
+F128 .[#6F42A8].> F127 : <color:#6F42A8>returns</color>
+F128 .[#6F42A8].> H2 : <color:#6F42A8>creates</color>
+F130 .[#0F7C8C].> F129 : <color:#0F7C8C>returns</color>
+F130 .[#0F7C8C].> H3 : <color:#0F7C8C>creates</color>
+F175x3 <.[#0F7C8C]. F130 : <color:#0F7C8C>creates</color>
+F132 .[#C0282D].> F131 : <color:#C0282D>returns</color>
+F132 .[#C0282D].> H0 : <color:#C0282D>creates</color>
+F175x1 <.[#C0282D]. F132 : <color:#C0282D>creates</color>
+F133 -[#1F5FA8]-|> F177x0
+F133 "1" -[#1F5FA8]-> "1" F178x0 : <color:#1F5FA8>rawMaterialReceptionsEndpoint (+2)</color>
+@enduml

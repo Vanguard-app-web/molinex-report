@@ -1,0 +1,281 @@
+@startuml
+title Production Management - Backend - Interfaces
+left to right direction
+set namespaceSeparator none
+hide circle
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 18
+skinparam ranksep 55
+
+' Members are extracted from source declarations; no method bodies or field initializers are included.
+' A reference box may be repeated next to each group that uses it, so that lines stay short and apart.
+package "Interfaces - Raw Material Receptions" as G0 #DCEEF8 {
+  ' ProductionManagement/Interfaces/Rest/RawMaterialReceptionsController.cs
+  class "RawMaterialReceptionsController" as B235 <<REST Controller>> {
+    + RawMaterialReceptionsController(mediator : IMediator,\n      queryService : IProductionQueryService,\n      problemDetailsFactory : ProblemDetailsFactory)
+    + CreateRawMaterialReception(\n      resource : CreateRawMaterialReceptionResource,\n      cancellationToken : CancellationToken,\n      acceptLanguage : string? = null) : Task<IActionResult>
+    + GetAllRawMaterialReceptions(\n      cancellationToken : CancellationToken,\n      acceptLanguage : string? = null) : Task<IActionResult>
+    + GetRawMaterialReceptionById(id : long,\n      cancellationToken : CancellationToken,\n      acceptLanguage : string? = null) : Task<IActionResult>
+  }
+  ' ProductionManagement/Interfaces/Rest/Resources/RawMaterialReceptionResources.cs
+  class "CreateRawMaterialReceptionResource" as B241 <<HTTP Resource>> {
+    + {field} ReceivedAt : DateTime
+    + {field} Supplier : string
+    + {field} Origin : string
+    + {field} Quantity : decimal
+    + {field} Unit : string
+  }
+  ' ProductionManagement/Interfaces/Rest/Resources/RawMaterialReceptionResources.cs
+  class "RawMaterialReceptionResource" as B242 <<HTTP Resource>> {
+    + {field} Id : long
+    + {field} ReceivedAt : DateTime
+    + {field} Supplier : string
+    + {field} Origin : string
+    + {field} Quantity : decimal
+    + {field} Unit : string
+  }
+  ' ProductionManagement/Interfaces/Rest/Transform/ProductionCommandAssemblers.cs
+  class "RecordRawMaterialReceptionCommandFromResourceAssembler" as B243 <<Assembler>> {
+    + {static} ToCommandFromResource(\n      resource : CreateRawMaterialReceptionResource)\n      : RecordRawMaterialReceptionCommand
+  }
+  ' ProductionManagement/Interfaces/Rest/Transform/ProductionResourceAssemblers.cs
+  class "RawMaterialReceptionResourceFromEntityAssembler" as B247 <<Assembler>> {
+    + {static} ToResourceFromEntity(\n      entity : RawMaterialReception)\n      : RawMaterialReceptionResource
+  }
+}
+package "Interfaces - Production Batches" as G1 #DCEEF8 {
+  ' ProductionManagement/Interfaces/Rest/ProductionBatchesController.cs
+  class "ProductionBatchesController" as B233 <<REST Controller>> {
+    + ProductionBatchesController(mediator : IMediator,\n      queryService : IProductionQueryService,\n      problemDetailsFactory : ProblemDetailsFactory)
+    + CreateProductionBatch(\n      resource : CreateProductionBatchResource,\n      cancellationToken : CancellationToken,\n      acceptLanguage : string? = null) : Task<IActionResult>
+    + GetProductionBatches(receptionId : long?,\n      cancellationToken : CancellationToken,\n      acceptLanguage : string? = null) : Task<IActionResult>
+    + GetProductionBatchById(id : long,\n      cancellationToken : CancellationToken,\n      acceptLanguage : string? = null) : Task<IActionResult>
+  }
+  ' ProductionManagement/Interfaces/Rest/Resources/ProductionBatchResources.cs
+  class "CreateProductionBatchResource" as B236 <<HTTP Resource>> {
+    + {field} Code : string
+    + {field} ReceptionId : long
+    + {field} RegisteredAt : DateTime
+  }
+  ' ProductionManagement/Interfaces/Rest/Resources/ProductionBatchResources.cs
+  class "ProductionBatchResource" as B237 <<HTTP Resource>> {
+    + {field} Id : long
+    + {field} Code : string
+    + {field} ReceptionId : long
+    + {field} RegisteredAt : DateTime
+  }
+  ' ProductionManagement/Interfaces/Rest/Transform/ProductionCommandAssemblers.cs
+  class "RegisterProductionBatchCommandFromResourceAssembler" as B244 <<Assembler>> {
+    + {static} ToCommandFromResource(\n      resource : CreateProductionBatchResource)\n      : RegisterProductionBatchCommand
+  }
+  ' ProductionManagement/Interfaces/Rest/Transform/ProductionResourceAssemblers.cs
+  class "ProductionBatchResourceFromEntityAssembler" as B248 <<Assembler>> {
+    + {static} ToResourceFromEntity(\n      entity : ProductionBatch) : ProductionBatchResource
+  }
+}
+package "Interfaces - Production Records" as G2 #DCEEF8 {
+  ' ProductionManagement/Interfaces/Rest/ProductionRecordsController.cs
+  class "ProductionRecordsController" as B234 <<REST Controller>> {
+    + ProductionRecordsController(mediator : IMediator,\n      queryService : IProductionQueryService,\n      problemDetailsFactory : ProblemDetailsFactory)
+    + CreateProductionRecord(\n      resource : CreateProductionRecordResource,\n      cancellationToken : CancellationToken,\n      acceptLanguage : string? = null) : Task<IActionResult>
+    + UpdateProductionRecord(id : long,\n      resource : UpdateProductionRecordResource,\n      cancellationToken : CancellationToken,\n      acceptLanguage : string? = null) : Task<IActionResult>
+    + GetProductionRecords(batchId : long?,\n      cancellationToken : CancellationToken,\n      acceptLanguage : string? = null) : Task<IActionResult>
+    + GetProductionHistory(from : DateTime?, to : DateTime?,\n      cancellationToken : CancellationToken,\n      acceptLanguage : string? = null) : Task<IActionResult>
+    + GetProductionRecordById(id : long,\n      cancellationToken : CancellationToken,\n      acceptLanguage : string? = null) : Task<IActionResult>
+  }
+  ' ProductionManagement/Interfaces/Rest/Resources/ProductionRecordResources.cs
+  class "CreateProductionRecordResource" as B238 <<HTTP Resource>> {
+    + {field} BatchId : long
+    + {field} ProcessName : string
+    + {field} ProcessedWeight : decimal
+    + {field} Unit : string
+    + {field} StartedAt : DateTime
+    + {field} FinishedAt : DateTime?
+    + {field} Status : string
+  }
+  ' ProductionManagement/Interfaces/Rest/Resources/ProductionRecordResources.cs
+  class "UpdateProductionRecordResource" as B239 <<HTTP Resource>> {
+    + {field} BatchId : long
+    + {field} ProcessName : string
+    + {field} ProcessedWeight : decimal
+    + {field} Unit : string
+    + {field} StartedAt : DateTime
+    + {field} FinishedAt : DateTime?
+    + {field} Status : string
+  }
+  ' ProductionManagement/Interfaces/Rest/Resources/ProductionRecordResources.cs
+  class "ProductionRecordResource" as B240 <<HTTP Resource>> {
+    + {field} Id : long
+    + {field} BatchId : long
+    + {field} ProcessName : string
+    + {field} ProcessedWeight : decimal
+    + {field} Unit : string
+    + {field} StartedAt : DateTime
+    + {field} FinishedAt : DateTime?
+    + {field} Status : string
+  }
+  ' ProductionManagement/Interfaces/Rest/Transform/ProductionCommandAssemblers.cs
+  class "RecordProductionInformationCommandFromResourceAssembler" as B245 <<Assembler>> {
+    + {static} ToCommandFromResource(\n      resource : CreateProductionRecordResource)\n      : RecordProductionInformationCommand
+  }
+  ' ProductionManagement/Interfaces/Rest/Transform/ProductionCommandAssemblers.cs
+  class "UpdateProductionInformationCommandFromResourceAssembler" as B246 <<Assembler>> {
+    + {static} ToCommandFromResource(recordId : long,\n      resource : UpdateProductionRecordResource)\n      : UpdateProductionInformationCommand
+  }
+  ' ProductionManagement/Interfaces/Rest/Transform/ProductionResourceAssemblers.cs
+  class "ProductionRecordResourceFromEntityAssembler" as B249 <<Assembler>> {
+    + {static} ToResourceFromEntity(\n      entity : ProductionRecord) : ProductionRecordResource
+  }
+}
+package "Interfaces - ACL and Integration Events" as G3 #DCEEF8 {
+  ' ProductionManagement/Interfaces/Acl/IProductionContextFacade.cs
+  interface "IProductionContextFacade" as B230 <<Published Facade>> {
+    + ExistsProductionRecordById(productionRecordId : long,\n      cancellationToken : CancellationToken) : Task<bool>
+    + ExistsProductionBatchById(productionBatchId : long,\n      cancellationToken : CancellationToken) : Task<bool>
+    + FetchProductionRecordById(productionRecordId : long,\n      cancellationToken : CancellationToken)\n      : Task<ProductionRecordSummary?>
+    + FetchProductionRecords(productionBatchId : long?,\n      from : DateTime?, to : DateTime?,\n      cancellationToken : CancellationToken)\n      : Task<IReadOnlyList<ProductionRecordSummary>>
+  }
+  ' ProductionManagement/Interfaces/Acl/ProductionRecordSummary.cs
+  class "ProductionRecordSummary" as B231 <<Read Contract>> {
+    + {field} ProductionRecordId : long
+    + {field} ProductionBatchId : long
+    + {field} ProcessedWeightValue : decimal
+    + {field} ProcessedWeightUnit : string
+    + {field} StartedAt : DateTime
+  }
+  ' ProductionManagement/Interfaces/Events/ProductionBatchRegisteredIntegrationEvent.cs
+  class "ProductionBatchRegisteredIntegrationEvent" as B232 <<Event>> {
+    + {field} BatchCode : string
+    + {field} ReceptionId : long
+    + {field} RegisteredAt : DateTime
+  }
+}
+package "Application (reference)" as R0 #FFF4D6 {
+  ' ProductionManagement/Application/QueryServices/IProductionQueryService.cs
+  interface "IProductionQueryService" as B194x0 <<Application Service>> #EEEEEE
+}
+package "Cortex.Mediator (reference)" as R1 #FFF4D6 {
+  ' Cortex.Mediator (external library)
+  interface "IMediator" as FrameworkMediatorx0 <<Cortex.Mediator>> #EEEEEE
+}
+package "Domain (reference)" as R2 #FFF4D6 {
+  ' ProductionManagement/Domain/Model/Commands/RecordRawMaterialReceptionCommand.cs
+  class "RecordRawMaterialReceptionCommand" as B199x0 <<Command>> #EEEEEE
+  ' ProductionManagement/Domain/Model/Aggregates/RawMaterialReception.cs
+  class "RawMaterialReception" as B197x0 <<Aggregate Root>> #EEEEEE
+}
+package "Domain queries (reference)" as H0 #FFF4D6 {
+  ' ProductionManagement/Domain/Model/Queries/ProductionQueries.cs
+  class "GetAllRawMaterialReceptionsQuery" as B206x0 <<Query>> #EEEEEE
+  ' ProductionManagement/Domain/Model/Queries/ProductionQueries.cs
+  class "GetRawMaterialReceptionByIdQuery" as B207x0 <<Query>> #EEEEEE
+}
+B206x0 -[hidden] B207x0
+package "Shared - Interfaces (reference)" as R4 #FFF4D6 {
+  ' Shared/Interfaces/Rest/ProblemDetails/ProblemDetailsFactory.cs
+  class "ProblemDetailsFactory" as B531x0 <<Problem Details>> #EEEEEE
+}
+package "Application (reference)" as R5 #FFF4D6 {
+  ' ProductionManagement/Application/QueryServices/IProductionQueryService.cs
+  interface "IProductionQueryService" as B194x1 <<Application Service>> #EEEEEE
+}
+package "Cortex.Mediator (reference)" as R6 #FFF4D6 {
+  ' Cortex.Mediator (external library)
+  interface "IMediator" as FrameworkMediatorx1 <<Cortex.Mediator>> #EEEEEE
+}
+package "Domain (reference)" as R7 #FFF4D6 {
+  ' ProductionManagement/Domain/Model/Commands/RegisterProductionBatchCommand.cs
+  class "RegisterProductionBatchCommand" as B200x1 <<Command>> #EEEEEE
+  ' ProductionManagement/Domain/Model/Aggregates/ProductionBatch.cs
+  class "ProductionBatch" as B195x1 <<Aggregate Root>> #EEEEEE
+}
+package "Domain queries (reference)" as H3 #FFF4D6 {
+  ' ProductionManagement/Domain/Model/Queries/ProductionQueries.cs
+  class "GetProductionBatchesQuery" as B208x1 <<Query>> #EEEEEE
+  ' ProductionManagement/Domain/Model/Queries/ProductionQueries.cs
+  class "GetProductionBatchByIdQuery" as B209x1 <<Query>> #EEEEEE
+}
+B208x1 -[hidden] B209x1
+package "Shared - Interfaces (reference)" as R9 #FFF4D6 {
+  ' Shared/Interfaces/Rest/ProblemDetails/ProblemDetailsFactory.cs
+  class "ProblemDetailsFactory" as B531x1 <<Problem Details>> #EEEEEE
+}
+package "Application (reference)" as R10 #FFF4D6 {
+  ' ProductionManagement/Application/QueryServices/IProductionQueryService.cs
+  interface "IProductionQueryService" as B194x2 <<Application Service>> #EEEEEE
+}
+package "Cortex.Mediator (reference)" as R11 #FFF4D6 {
+  ' Cortex.Mediator (external library)
+  interface "IMediator" as FrameworkMediatorx2 <<Cortex.Mediator>> #EEEEEE
+}
+package "Domain (reference)" as R12 #FFF4D6 {
+  ' ProductionManagement/Domain/Model/Commands/RecordProductionInformationCommand.cs
+  class "RecordProductionInformationCommand" as B198x2 <<Command>> #EEEEEE
+  ' ProductionManagement/Domain/Model/Commands/UpdateProductionInformationCommand.cs
+  class "UpdateProductionInformationCommand" as B201x2 <<Command>> #EEEEEE
+  ' ProductionManagement/Domain/Model/Aggregates/ProductionRecord.cs
+  class "ProductionRecord" as B196x2 <<Aggregate Root>> #EEEEEE
+}
+package "Domain queries (reference)" as H6 #FFF4D6 {
+  ' ProductionManagement/Domain/Model/Queries/ProductionQueries.cs
+  class "GetProductionRecordsQuery" as B211x2 <<Query>> #EEEEEE
+  ' ProductionManagement/Domain/Model/Queries/ProductionQueries.cs
+  class "GetProductionHistoryQuery" as B212x2 <<Query>> #EEEEEE
+  ' ProductionManagement/Domain/Model/Queries/ProductionQueries.cs
+  class "GetProductionRecordByIdQuery" as B210x2 <<Query>> #EEEEEE
+}
+B211x2 -[hidden] B212x2
+B212x2 -[hidden] B210x2
+package "Shared - Interfaces (reference)" as R14 #FFF4D6 {
+  ' Shared/Interfaces/Rest/ProblemDetails/ProblemDetailsFactory.cs
+  class "ProblemDetailsFactory" as B531x2 <<Problem Details>> #EEEEEE
+}
+package "Shared - Domain (reference)" as R15 #FFF4D6 {
+  ' Shared/Domain/Model/Events/IIntegrationEvent.cs
+  interface "IIntegrationEvent" as B342x3 <<Event>> #EEEEEE
+}
+B230 .[#C0282D].> B231 : <color:#C0282D>returns</color>
+B232 .[#6F42A8].|> B342x3
+B233 "1" -[#0F7C8C]-> "1" B194x1 : <color:#0F7C8C>queryService</color>
+B233 .[#0F7C8C].> B236 : <color:#0F7C8C>receives</color>
+B233 .[#0F7C8C].> B244 : <color:#0F7C8C>calls</color>
+B233 .[#0F7C8C].> B248 : <color:#0F7C8C>calls</color>
+H3 <.[#0F7C8C]. B233 : <color:#0F7C8C>creates</color>
+B234 "1" -[#1E7B34]-> "1" B194x2 : <color:#1E7B34>queryService</color>
+B234 .[#1E7B34].> B238 : <color:#1E7B34>receives</color>
+B234 .[#1E7B34].> B239 : <color:#1E7B34>receives</color>
+B234 .[#1E7B34].> B245 : <color:#1E7B34>calls</color>
+B234 .[#1E7B34].> B249 : <color:#1E7B34>calls</color>
+B234 .[#1E7B34].> B246 : <color:#1E7B34>calls</color>
+H6 <.[#1E7B34]. B234 : <color:#1E7B34>creates</color>
+B235 "1" -[#1F5FA8]-> "1" B194x0 : <color:#1F5FA8>queryService</color>
+B235 .[#1F5FA8].> B241 : <color:#1F5FA8>receives</color>
+B235 .[#1F5FA8].> B243 : <color:#1F5FA8>calls</color>
+B235 .[#1F5FA8].> B247 : <color:#1F5FA8>calls</color>
+H0 <.[#1F5FA8]. B235 : <color:#1F5FA8>creates</color>
+B243 .[#6F42A8].> B199x0 : <color:#6F42A8>returns</color>
+B243 .[#6F42A8].> B241 : <color:#6F42A8>receives</color>
+B244 .[#1F5FA8].> B200x1 : <color:#1F5FA8>returns</color>
+B244 .[#1F5FA8].> B236 : <color:#1F5FA8>receives</color>
+B245 .[#A61B6B].> B198x2 : <color:#A61B6B>returns</color>
+B245 .[#A61B6B].> B238 : <color:#A61B6B>receives</color>
+B246 .[#5D4037].> B201x2 : <color:#5D4037>returns</color>
+B246 .[#5D4037].> B239 : <color:#5D4037>receives</color>
+B247 .[#B85C00].> B242 : <color:#B85C00>returns</color>
+B247 .[#B85C00].> B197x0 : <color:#B85C00>receives</color>
+B248 .[#C0282D].> B237 : <color:#C0282D>returns</color>
+B248 .[#C0282D].> B195x1 : <color:#C0282D>receives</color>
+B249 .[#1F5FA8].> B240 : <color:#1F5FA8>returns</color>
+B249 .[#1F5FA8].> B196x2 : <color:#1F5FA8>receives</color>
+FrameworkMediatorx1 "1" <-[#0F7C8C]- "1" B233 : <color:#0F7C8C>mediator</color>
+FrameworkMediatorx2 "1" <-[#1E7B34]- "1" B234 : <color:#1E7B34>mediator</color>
+FrameworkMediatorx0 "1" <-[#1F5FA8]- "1" B235 : <color:#1F5FA8>mediator</color>
+B233 "1" -[#0F7C8C]-> "1" B531x1 : <color:#0F7C8C>problemDetailsFactory</color>
+B234 "1" -[#1E7B34]-> "1" B531x2 : <color:#1E7B34>problemDetailsFactory</color>
+B235 "1" -[#1F5FA8]-> "1" B531x0 : <color:#1F5FA8>problemDetailsFactory</color>
+@enduml

@@ -1,0 +1,482 @@
+@startuml
+title Production Management - Frontend - Presentation
+left to right direction
+set namespaceSeparator none
+hide circle
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 18
+skinparam ranksep 55
+skinparam linetype polyline
+' Members are extracted from source declarations; no method bodies or field initializers are included.
+' A reference box may be repeated next to each group that uses it, so that lines stay short and apart.
+package "Presentation - Overview and History" as G0 #DCEEF8 {
+  ' production-management/presentation/views/production-overview.vue
+  class "ProductionOverview" as F140 <<Vue SFC / script setup>> {
+    + {field} RECENT_ACTIVITY_LIMIT : 6
+    + {field} n : ComposerNumberFormatting<{ [x: string]: NumberFormat;\n        }, string,\n        RemoveIndexSignature<{ [x: string]: NumberFormatOptions;\n        }>, never, never, never>
+    + {field} store : useProductionStore
+    + {field} receptions : ShallowRef<any[], any[]>
+    + {field} batches : ShallowRef<any[], any[]>
+    + {field} productionRecords : ShallowRef<any[], any[]>
+    + {field} errors : Ref<{ operation: string; message: string;\n        }[], { operation: string; message: string; }[]>
+    + {field} receptionsLoaded : Ref<boolean, boolean>
+    + {field} batchesLoaded : Ref<boolean, boolean>
+    + {field} recordsLoaded : Ref<boolean, boolean>
+    + {field} receptionsCount : ComputedRef<number>
+    + {field} batchesCount : ComputedRef<number>
+    + {field} productionRecordsCount : ComputedRef<number>
+    + {field} recordsByBatchId : ComputedRef<Map<any, any>>
+    + {field} loaded : ComputedRef<boolean>
+    + {field} loadErrors : ComputedRef<{ operation: string;\n        message: string; }[]>
+    + {field} todayKey : string
+    + {field} receivedToday : ComputedRef<number>
+    + {field} registeredToday : ComputedRef<number>
+    + {field} inProgress : ComputedRef<number>
+    + {field} linkedBatches : ComputedRef<number>
+    + {field} traceability : ComputedRef<number>
+    + {field} recentActivity : ComputedRef<{ key: string;\n        icon: string; occurredAt: any; title: any;\n        detail: string; }[]>
+  }
+  ' production-management/presentation/views/production-history.vue
+  class "ProductionHistory" as F139 <<Vue SFC / script setup>> {
+    + {field} n : ComposerNumberFormatting<{ [x: string]: NumberFormat;\n        }, string,\n        RemoveIndexSignature<{ [x: string]: NumberFormatOptions;\n        }>, never, never, never>
+    + {field} store : useProductionStore
+    + {field} batches : ShallowRef<any[], any[]>
+    + {field} productionRecords : ShallowRef<any[], any[]>
+    + {field} errors : Ref<{ operation: string; message: string;\n        }[], { operation: string; message: string; }[]>
+    + {field} recordsLoaded : Ref<boolean, boolean>
+    + {field} dateFrom : Ref<any, any>
+    + {field} dateTo : Ref<any, any>
+    + {field} batchFilter : Ref<any, any>
+    + {field} statusFilter : Ref<any, any>
+    + {field} loadErrors : ComputedRef<{ operation: string;\n        message: string; }[]>
+    + {field} batchOptions : ComputedRef<{ value: any; label: any; }[]>
+    + {field} statusOptions : ComputedRef<{ value: "REGISTERED" |\n        "IN_PROGRESS" | "COMPLETED"; label: string; }[]>
+    + {field} fromKey : ComputedRef<string>
+    + {field} toKey : ComputedRef<string>
+    + {field} invalidPeriod : ComputedRef<boolean>
+    + {field} filteredRecords : ComputedRef<any[]>
+    + {field} historyByDay : ComputedRef<{ key: any; date: any;\n        records: any; }[]>
+    + {field} processedKilograms : ComputedRef<any>
+    + {field} completedCount : ComputedRef<number>
+    + {field} batchCount : ComputedRef<number>
+    + clearFilters() : void
+  }
+}
+package "Presentation - Receptions" as G1 #DCEEF8 {
+  ' production-management/presentation/views/raw-material-reception-list.vue
+  class "RawMaterialReceptionList" as F144 <<Vue SFC / script setup>> {
+    + {field} store : useProductionStore
+    + {field} receptions : ShallowRef<any[], any[]>
+    + {field} batches : ShallowRef<any[], any[]>
+    + {field} errors : Ref<{ operation: string; message: string;\n        }[], { operation: string; message: string; }[]>
+    + {field} receptionsLoaded : Ref<boolean, boolean>
+    + {field} receptionsCount : ComputedRef<number>
+    + {field} search : Ref<string, string>
+    + {field} loadErrors : ComputedRef<{ operation: string;\n        message: string; }[]>
+    + {field} todayKey : string
+    + {field} receivedToday : ComputedRef<number>
+    + {field} supplierCount : ComputedRef<number>
+    + {field} rows : ComputedRef<{ id: any; receivedAt: any;\n        supplier: any; origin: any; quantity: any;\n        quantityInKilograms: any; batches: any; }[]>
+    + {field} filteredRows : ComputedRef<{ id: any;\n        receivedAt: any; supplier: any; origin: any;\n        quantity: any; quantityInKilograms: any;\n        batches: any; }[]>
+  }
+  ' production-management/presentation/views/raw-material-reception-form.vue
+  class "RawMaterialReceptionForm" as F143 <<Vue SFC / script setup>> {
+    + {field} router : RouterClassic
+    + {field} toast : ToastServiceMethods
+    + {field} store : useProductionStore
+    + {field} errors : Ref<{ operation: string; message: string;\n        }[], { operation: string; message: string; }[]>
+    + {field} form : { receivedAt: Date; supplier: string;\n        origin: string; quantity: any; unit: "KILOGRAM"; }
+    + {field} submitted : Ref<boolean, boolean>
+    + {field} saving : Ref<boolean, boolean>
+    + {field} unitOptions : ComputedRef<{ value: "KILOGRAM" |\n        "METRIC_TON"; label: string; }[]>
+    + {field} saveErrors : ComputedRef<{ operation: string;\n        message: string; }[]>
+    + {field} fieldErrors : ComputedRef<{ receivedAt: string;\n        supplier: string; origin: string; quantity: string;\n        }>
+    + errorOf(field : any) : any
+    + save() : Promise<void>
+  }
+}
+package "Presentation - Batches" as G2 #DCEEF8 {
+  ' production-management/presentation/views/production-batch-list.vue
+  class "ProductionBatchList" as F138 <<Vue SFC / script setup>> {
+    + {field} store : useProductionStore
+    + {field} batches : ShallowRef<any[], any[]>
+    + {field} errors : Ref<{ operation: string; message: string;\n        }[], { operation: string; message: string; }[]>
+    + {field} batchesLoaded : Ref<boolean, boolean>
+    + {field} batchesCount : ComputedRef<number>
+    + {field} recordsByBatchId : ComputedRef<Map<any, any>>
+    + {field} search : Ref<string, string>
+    + {field} loadErrors : ComputedRef<{ operation: string;\n        message: string; }[]>
+    + {field} todayKey : string
+    + {field} registeredToday : ComputedRef<number>
+    + {field} batchesInProcess : ComputedRef<number>
+    + {field} rows : ComputedRef<{ id: any; code: any;\n        receptionId: any; origin: any; supplier: any;\n        receivedQuantity: any; registeredAt: any;\n        processes: any; }[]>
+    + {field} filteredRows : ComputedRef<{ id: any; code: any;\n        receptionId: any; origin: any; supplier: any;\n        receivedQuantity: any; registeredAt: any;\n        processes: any; }[]>
+  }
+  ' production-management/presentation/views/production-batch-form.vue
+  class "ProductionBatchForm" as F137 <<Vue SFC / script setup>> {
+    + {field} route : RouteLocationNormalizedLoadedGeneric
+    + {field} router : RouterClassic
+    + {field} toast : ToastServiceMethods
+    + {field} store : useProductionStore
+    + {field} receptions : ShallowRef<any[], any[]>
+    + {field} errors : Ref<{ operation: string; message: string;\n        }[], { operation: string; message: string; }[]>
+    + {field} receptionsLoaded : Ref<boolean, boolean>
+    + {field} form : { code: string; receptionId: any; registeredAt: Date; }
+    + {field} submitted : Ref<boolean, boolean>
+    + {field} saving : Ref<boolean, boolean>
+    + {field} saveErrors : ComputedRef<{ operation: string;\n        message: string; }[]>
+    + {field} receptionOptions : ComputedRef<{ value: any; label: string; }[]>
+    + {field} selectedReception : ComputedRef<any>
+    + codeError() : string
+    + {field} fieldErrors : ComputedRef<{ code: string;\n        receptionId: string; registeredAt: string; }>
+    + errorOf(field : any) : any
+    + save() : Promise<void>
+  }
+  ' production-management/presentation/components/production-traceability.vue
+  class "ProductionTraceability" as F136 <<Vue SFC / script setup>> {
+    + {field} props : { readonly [x: string]: any; }
+    + {field} sortedReceptions : ComputedRef<any[]>
+    + {field} batchesByReceptionId : ComputedRef<Map<any, any>>
+    + {field} unlinkedBatches : ComputedRef<any>
+    + {field} props.receptions : RawMaterialReception[]
+    + {field} props.batches : ProductionBatch[]
+    + {field} props.recordsByBatchId : Map<string, ProductionRecord[]>
+  }
+  ' production-management/presentation/components/production-process-flow.vue
+  class "ProductionProcessFlow" as F134 <<Vue SFC / script setup>> {
+    + {field} props.batch : ProductionBatch
+    + {field} props.records : ProductionRecord[]
+  }
+}
+package "Presentation - Records" as G3 #DCEEF8 {
+  ' production-management/presentation/views/production-record-list.vue
+  class "ProductionRecordList" as F142 <<Vue SFC / script setup>> {
+    + {field} route : RouteLocationNormalizedLoadedGeneric
+    + {field} router : RouterClassic
+    + {field} store : useProductionStore
+    + {field} batches : ShallowRef<any[], any[]>
+    + {field} productionRecords : ShallowRef<any[], any[]>
+    + {field} errors : Ref<{ operation: string; message: string;\n        }[], { operation: string; message: string; }[]>
+    + {field} recordsLoaded : Ref<boolean, boolean>
+    + {field} batchFilter : Ref<string, string>
+    + {field} statusFilter : Ref<any, any>
+    + {field} loadErrors : ComputedRef<{ operation: string;\n        message: string; }[]>
+    + {field} batchOptions : ComputedRef<{ value: any; label: any; }[]>
+    + {field} statusOptions : ComputedRef<{ value: "REGISTERED" |\n        "IN_PROGRESS" | "COMPLETED"; label: string; }[]>
+    + {field} rows : ComputedRef<{ id: any; batchCode: any;\n        processName: any; processedWeight: any;\n        processedKilograms: any; startedAt: any;\n        finishedAt: any; status: any; }[]>
+    + clearFilters() : void
+  }
+  ' production-management/presentation/views/production-record-form.vue
+  class "ProductionRecordForm" as F141 <<Vue SFC / script setup>> {
+    + {field} route : RouteLocationNormalizedLoadedGeneric
+    + {field} router : RouterClassic
+    + {field} toast : ToastServiceMethods
+    + {field} store : useProductionStore
+    + {field} batches : ShallowRef<any[], any[]>
+    + {field} errors : Ref<{ operation: string; message: string;\n        }[], { operation: string; message: string; }[]>
+    + {field} batchesLoaded : Ref<boolean, boolean>
+    + {field} recordsLoaded : Ref<boolean, boolean>
+    + {field} editing : ComputedRef<boolean>
+    + {field} operation : ComputedRef<"update-production-record" |\n        "register-production-record">
+    + {field} existingRecord : ComputedRef<any>
+    + {field} recordNotFound : ComputedRef<boolean>
+    + {field} form : { batchId: any; processName: string;\n        processedWeight: any; unit: "KILOGRAM";\n        startedAt: Date; finishedAt: any;\n        status: "REGISTERED"; }
+    + {field} submitted : Ref<boolean, boolean>
+    + {field} saving : Ref<boolean, boolean>
+    + {field} saveErrors : ComputedRef<{ operation: string;\n        message: string; }[]>
+    + {field} batchOptions : ComputedRef<{ value: any; label: any; }[]>
+    + {field} unitOptions : ComputedRef<{ value: "KILOGRAM" |\n        "METRIC_TON"; label: string; }[]>
+    + {field} statusOptions : ComputedRef<{ value: "REGISTERED" |\n        "IN_PROGRESS" | "COMPLETED"; label: string; }[]>
+    + finishError() : string
+    + {field} fieldErrors : ComputedRef<{ batchId: string;\n        processName: string; processedWeight: string;\n        startedAt: string; finishedAt: string; }>
+    + errorOf(field : any) : any
+    + save() : Promise<void>
+  }
+  ' production-management/presentation/components/production-status-tag.vue
+  class "ProductionStatusTag" as F135 <<Vue SFC / script setup>> {
+    + {field} props : { readonly status: string; }
+    + {field} appearance : { REGISTERED: { severity: string;\n        icon: string; }; IN_PROGRESS: { severity: string;\n        icon: string; }; COMPLETED: { severity: string;\n        icon: string; }; }
+    + {field} style : ComputedRef<any>
+    + {field} props.status : string
+  }
+}
+package "Presentation - Routing" as G4 #DCEEF8 {
+  ' production-management/presentation/production-management.routes.js
+  class "production-management.routes.js" as F503 <<Route module>> {
+    - productionOverview() : Promise<Component>
+    - rawMaterialReceptionList() : Promise<Component>
+    - rawMaterialReceptionForm() : Promise<Component>
+    - productionBatchList() : Promise<Component>
+    - productionBatchForm() : Promise<Component>
+    - productionRecordList() : Promise<Component>
+    - productionRecordForm() : Promise<Component>
+    - productionHistory() : Promise<Component>
+    + {field} productionManagementRoutes : RouteRecordRaw[]
+  }
+}
+package "Application (reference)" as R0 #FFF4D6 {
+  ' production-management/application/production.store.js
+  class "useProductionStore" as F110x0 <<Pinia setup store>> #EEEEEE
+}
+package "Domain (reference)" as R1 #FFF4D6 {
+  ' production-management/domain/model/production-status.js
+  enum "ProductionStatus" as F121x0 <<JavaScript enum object>> #EEEEEE
+  ' production-management/domain/model/production-status.js
+  class "production-status.js" as F122x0 <<Function module>> #EEEEEE
+}
+package "Shared - Presentation (reference)" as R2 #FFF4D6 {
+  ' shared/presentation/composables/use-formatters.js
+  class "use-formatters.js" as F190x0 <<Function module>> #EEEEEE
+  ' shared/presentation/components/empty-state.vue
+  class "EmptyState" as F179x0 <<Vue SFC / script setup>> #EEEEEE
+}
+package "Shared - Presentation components (reference)" as H4 #FFF4D6 {
+  ' shared/presentation/components/page-header.vue
+  class "PageHeader" as F186x0 <<Vue SFC / script setup>> #EEEEEE
+  ' shared/presentation/components/metric-card.vue
+  class "MetricCard" as F185x0 <<Vue SFC / script setup>> #EEEEEE
+  ' shared/presentation/components/feedback-message.vue
+  class "FeedbackMessage" as F180x0 <<Vue SFC / script setup>> #EEEEEE
+  ' shared/presentation/components/link-button.vue
+  class "LinkButton" as F184x0 <<Vue SFC / script setup>> #EEEEEE
+}
+F186x0 -[hidden] F185x0
+F185x0 -[hidden] F180x0
+F180x0 -[hidden] F184x0
+package "Application (reference)" as R4 #FFF4D6 {
+  ' production-management/application/production.store.js
+  class "useProductionStore" as F110x1 <<Pinia setup store>> #EEEEEE
+}
+package "Domain (reference)" as R5 #FFF4D6 {
+  ' production-management/domain/model/raw-material-reception.entity.js
+  class "RawMaterialReception" as F124x1 <<Aggregate Root>> #EEEEEE
+}
+package "Domain value objects (reference)" as H6 #FFF4D6 {
+  ' production-management/domain/model/reception-date-time.js
+  class "ReceptionDateTime" as F125x1 <<Value Object>> #EEEEEE
+  ' production-management/domain/model/supplier.js
+  class "Supplier" as F126x1 <<Value Object>> #EEEEEE
+  ' production-management/domain/model/material-origin.js
+  class "MaterialOrigin" as F113x1 <<Value Object>> #EEEEEE
+}
+F125x1 -[hidden] F126x1
+F126x1 -[hidden] F113x1
+package "Shared - Domain (reference)" as R7 #FFF4D6 {
+  ' shared/domain/model/weight.js
+  class "Weight" as F175x1 <<Value Object>> #EEEEEE
+}
+package "Shared - Domain types (reference)" as H8 #FFF4D6 {
+  ' shared/domain/model/measurement-unit.js
+  enum "MeasurementUnit" as F173x1 <<JavaScript enum object>> #EEEEEE
+  ' shared/domain/model/measurement-unit.js
+  class "measurement-unit.js" as F174x1 <<Function module>> #EEEEEE
+}
+F173x1 -[hidden] F174x1
+package "Shared - Presentation (reference)" as R9 #FFF4D6 {
+  ' shared/presentation/composables/use-form-validation.js
+  class "use-form-validation.js" as F189x1 <<Function module>> #EEEEEE
+  ' shared/presentation/components/form-field.vue
+  class "FormField" as F181x1 <<Vue SFC / script setup>> #EEEEEE
+  ' shared/presentation/composables/use-formatters.js
+  class "use-formatters.js" as F190x1 <<Function module>> #EEEEEE
+}
+package "Shared - Presentation components (reference)" as H11 #FFF4D6 {
+  ' shared/presentation/components/page-header.vue
+  class "PageHeader" as F186x1 <<Vue SFC / script setup>> #EEEEEE
+  ' shared/presentation/components/feedback-message.vue
+  class "FeedbackMessage" as F180x1 <<Vue SFC / script setup>> #EEEEEE
+}
+F186x1 -[hidden] F180x1
+package "Shared - Presentation components (reference)" as H13 #FFF4D6 {
+  ' shared/presentation/components/metric-card.vue
+  class "MetricCard" as F185x1 <<Vue SFC / script setup>> #EEEEEE
+  ' shared/presentation/components/empty-state.vue
+  class "EmptyState" as F179x1 <<Vue SFC / script setup>> #EEEEEE
+  ' shared/presentation/components/link-button.vue
+  class "LinkButton" as F184x1 <<Vue SFC / script setup>> #EEEEEE
+}
+F185x1 -[hidden] F179x1
+F179x1 -[hidden] F184x1
+package "Application (reference)" as R12 #FFF4D6 {
+  ' production-management/application/production.store.js
+  class "useProductionStore" as F110x2 <<Pinia setup store>> #EEEEEE
+}
+package "Domain (reference)" as R13 #FFF4D6 {
+  ' production-management/domain/model/production-batch.entity.js
+  class "ProductionBatch" as F115x2 <<Aggregate Root>> #EEEEEE
+  ' production-management/domain/model/production-record.entity.js
+  class "ProductionRecord" as F120x2 <<Aggregate Root>> #EEEEEE
+  ' production-management/domain/model/raw-material-reception.entity.js
+  class "RawMaterialReception" as F124x2 <<Aggregate Root>> #EEEEEE
+}
+package "Domain value objects (reference)" as H14 #FFF4D6 {
+  ' production-management/domain/model/batch-code.js
+  class "BatchCode" as F111x2 <<Value Object>> #EEEEEE
+  ' production-management/domain/model/raw-material-reception-id.js
+  class "RawMaterialReceptionId" as F123x2 <<Value Object>> #EEEEEE
+  ' production-management/domain/model/batch-registration-date-time.js
+  class "BatchRegistrationDateTime" as F112x2 <<Value Object>> #EEEEEE
+}
+F111x2 -[hidden] F123x2
+F123x2 -[hidden] F112x2
+package "Identity and Access Management - Presentation (reference)" as R15 #FFF4D6 {
+  ' iam/presentation/composables/use-access-control.js
+  class "use-access-control.js" as F99x2 <<Function module>> #EEEEEE
+}
+package "Shared - Presentation (reference)" as R16 #FFF4D6 {
+  ' shared/presentation/composables/use-formatters.js
+  class "use-formatters.js" as F190x2 <<Function module>> #EEEEEE
+  ' shared/presentation/components/empty-state.vue
+  class "EmptyState" as F179x2 <<Vue SFC / script setup>> #EEEEEE
+  ' shared/presentation/composables/use-form-validation.js
+  class "use-form-validation.js" as F189x2 <<Function module>> #EEEEEE
+  ' shared/presentation/components/form-field.vue
+  class "FormField" as F181x2 <<Vue SFC / script setup>> #EEEEEE
+  ' shared/presentation/components/metric-card.vue
+  class "MetricCard" as F185x2 <<Vue SFC / script setup>> #EEEEEE
+}
+package "Shared - Presentation components (reference)" as H20 #FFF4D6 {
+  ' shared/presentation/components/page-header.vue
+  class "PageHeader" as F186x2 <<Vue SFC / script setup>> #EEEEEE
+  ' shared/presentation/components/feedback-message.vue
+  class "FeedbackMessage" as F180x2 <<Vue SFC / script setup>> #EEEEEE
+  ' shared/presentation/components/link-button.vue
+  class "LinkButton" as F184x2 <<Vue SFC / script setup>> #EEEEEE
+}
+F186x2 -[hidden] F180x2
+F180x2 -[hidden] F184x2
+package "Application (reference)" as R18 #FFF4D6 {
+  ' production-management/application/production.store.js
+  class "useProductionStore" as F110x3 <<Pinia setup store>> #EEEEEE
+}
+package "Domain (reference)" as R19 #FFF4D6 {
+  ' production-management/domain/model/production-status.js
+  enum "ProductionStatus" as F121x3 <<JavaScript enum object>> #EEEEEE
+  ' production-management/domain/model/production-record.entity.js
+  class "ProductionRecord" as F120x3 <<Aggregate Root>> #EEEEEE
+  ' production-management/domain/model/production-status.js
+  class "production-status.js" as F122x3 <<Function module>> #EEEEEE
+}
+package "Domain value objects (reference)" as H24 #FFF4D6 {
+  ' production-management/domain/model/production-batch-id.js
+  class "ProductionBatchId" as F114x3 <<Value Object>> #EEEEEE
+  ' production-management/domain/model/production-details.js
+  class "ProductionDetails" as F116x3 <<Value Object>> #EEEEEE
+  ' production-management/domain/model/production-process-name.js
+  class "ProductionProcessName" as F118x3 <<Value Object>> #EEEEEE
+  ' production-management/domain/model/production-period.js
+  class "ProductionPeriod" as F117x3 <<Value Object>> #EEEEEE
+}
+F114x3 -[hidden] F116x3
+F116x3 -[hidden] F118x3
+F118x3 -[hidden] F117x3
+package "Shared - Domain (reference)" as R21 #FFF4D6 {
+  ' shared/domain/model/weight.js
+  class "Weight" as F175x3 <<Value Object>> #EEEEEE
+}
+package "Shared - Domain types (reference)" as H27 #FFF4D6 {
+  ' shared/domain/model/measurement-unit.js
+  enum "MeasurementUnit" as F173x3 <<JavaScript enum object>> #EEEEEE
+  ' shared/domain/model/measurement-unit.js
+  class "measurement-unit.js" as F174x3 <<Function module>> #EEEEEE
+}
+F173x3 -[hidden] F174x3
+package "Shared - Presentation (reference)" as R23 #FFF4D6 {
+  ' shared/presentation/composables/use-form-validation.js
+  class "use-form-validation.js" as F189x3 <<Function module>> #EEEEEE
+  ' shared/presentation/components/form-field.vue
+  class "FormField" as F181x3 <<Vue SFC / script setup>> #EEEEEE
+  ' shared/presentation/composables/use-formatters.js
+  class "use-formatters.js" as F190x3 <<Function module>> #EEEEEE
+}
+package "Shared - Presentation components (reference)" as H30 #FFF4D6 {
+  ' shared/presentation/components/page-header.vue
+  class "PageHeader" as F186x3 <<Vue SFC / script setup>> #EEEEEE
+  ' shared/presentation/components/feedback-message.vue
+  class "FeedbackMessage" as F180x3 <<Vue SFC / script setup>> #EEEEEE
+  ' shared/presentation/components/empty-state.vue
+  class "EmptyState" as F179x3 <<Vue SFC / script setup>> #EEEEEE
+  ' shared/presentation/components/link-button.vue
+  class "LinkButton" as F184x3 <<Vue SFC / script setup>> #EEEEEE
+}
+F186x3 -[hidden] F180x3
+F180x3 -[hidden] F179x3
+F179x3 -[hidden] F184x3
+F134 .[#5D4037].> F135 : <color:#5D4037>renders</color>
+F135 .[#1E7B34].> F121x3 : <color:#1E7B34>reads</color>
+F136 .[#A61B6B].> F134 : <color:#A61B6B>renders</color>
+F110x2 "1" <-[#0F7C8C]- "1" F137 : <color:#0F7C8C>store</color>
+F115x2 <.[#0F7C8C]. F137 : <color:#0F7C8C>calls</color>
+H14 <.[#0F7C8C]. F137 : <color:#0F7C8C>creates</color>
+F110x2 "1" <-[#B85C00]- "1" F138 : <color:#B85C00>store</color>
+F139 "1" -[#C0282D]-> "1" F110x0 : <color:#C0282D>store</color>
+F121x0 <.[#C0282D]. F139 : <color:#C0282D>reads</color>
+F139 .[#C0282D].> F135 : <color:#C0282D>renders</color>
+F140 "1" -[#1F5FA8]-> "1" F110x0 : <color:#1F5FA8>store</color>
+F121x0 <.[#1F5FA8]. F140 : <color:#1F5FA8>reads</color>
+F140 .[#1F5FA8].> F136 : <color:#1F5FA8>renders</color>
+F110x3 "1" <-[#C0282D]- "1" F141 : <color:#C0282D>store</color>
+F141 .[#C0282D].> F120x3 : <color:#C0282D>calls</color>
+F141 .[#C0282D].> H24 : <color:#C0282D>creates</color>
+F141 .[#C0282D].> F121x3 : <color:#C0282D>reads</color>
+F175x3 <.[#C0282D]. F141 : <color:#C0282D>creates</color>
+F141 .[#C0282D].> H27 : <color:#C0282D>reads</color>
+F110x3 "1" <-[#1F5FA8]- "1" F142 : <color:#1F5FA8>store</color>
+F142 .[#1F5FA8].> F135 : <color:#1F5FA8>renders</color>
+F143 "1" -[#6F42A8]-> "1" F110x1 : <color:#6F42A8>store</color>
+F143 .[#6F42A8].> F124x1 : <color:#6F42A8>calls</color>
+F143 .[#6F42A8].> H6 : <color:#6F42A8>creates</color>
+F175x1 <.[#6F42A8]. F143 : <color:#6F42A8>creates</color>
+H8 <.[#6F42A8]. F143 : <color:#6F42A8>reads</color>
+F144 "1" -[#1E7B34]-> "1" F110x1 : <color:#1E7B34>store</color>
+F134 .[#5D4037].> F190x2 : <color:#5D4037>calls</color>
+F99x2 <.[#5D4037]. F134 : <color:#5D4037>calls</color>
+F115x2 "1" <-[#5D4037]- "1" F134 : <color:#5D4037>props.batch</color>
+F120x2 "0..*" <-[#5D4037]- "1" F134 : <color:#5D4037>props.records</color>
+F136 .[#A61B6B].> F190x2 : <color:#A61B6B>calls</color>
+F136 .[#A61B6B].> F179x2 : <color:#A61B6B>renders</color>
+F99x2 <.[#A61B6B]. F136 : <color:#A61B6B>calls</color>
+F124x2 "0..*" <-[#A61B6B]- "1" F136 : <color:#A61B6B>props.receptions</color>
+F115x2 "0..*" <-[#A61B6B]- "1" F136 : <color:#A61B6B>props.batches</color>
+F120x2 "0..*" <-[#A61B6B]- "1" F136 : <color:#A61B6B>props.recordsByBatchId</color>
+F503 .[#6F42A8].> F140 : <color:#6F42A8>lazy loads</color>
+F503 .[#6F42A8].> F144 : <color:#6F42A8>lazy loads</color>
+F503 .[#6F42A8].> F143 : <color:#6F42A8>lazy loads</color>
+F503 .[#6F42A8].> F138 : <color:#6F42A8>lazy loads</color>
+F503 .[#6F42A8].> F137 : <color:#6F42A8>lazy loads</color>
+F503 .[#6F42A8].> F142 : <color:#6F42A8>lazy loads</color>
+F503 .[#6F42A8].> F141 : <color:#6F42A8>lazy loads</color>
+F503 .[#6F42A8].> F139 : <color:#6F42A8>lazy loads</color>
+F137 .[#0F7C8C].> F189x2 : <color:#0F7C8C>calls</color>
+F137 .[#0F7C8C].> F190x2 : <color:#0F7C8C>calls</color>
+F137 .[#0F7C8C].> H20 : <color:#0F7C8C>renders</color>
+F137 .[#0F7C8C].> F181x2 : <color:#0F7C8C>renders</color>
+F138 .[#B85C00].> F190x2 : <color:#B85C00>calls</color>
+F138 .[#B85C00].> H20 : <color:#B85C00>renders</color>
+F138 .[#B85C00].> F185x2 : <color:#B85C00>renders</color>
+F138 .[#B85C00].> F179x2 : <color:#B85C00>renders</color>
+F122x0 <.[#C0282D]. F139 : <color:#C0282D>reads</color>
+F190x0 <.[#C0282D]. F139 : <color:#C0282D>calls</color>
+F139 .[#C0282D].> H4 : <color:#C0282D>renders</color>
+F179x0 <.[#C0282D]. F139 : <color:#C0282D>renders</color>
+F190x0 <.[#1F5FA8]. F140 : <color:#1F5FA8>calls</color>
+F140 .[#1F5FA8].> H4 : <color:#1F5FA8>renders</color>
+F141 .[#C0282D].> F122x3 : <color:#C0282D>reads</color>
+F189x3 <.[#C0282D]. F141 : <color:#C0282D>calls</color>
+H30 <.[#C0282D]. F141 : <color:#C0282D>renders</color>
+F181x3 <.[#C0282D]. F141 : <color:#C0282D>renders</color>
+F142 .[#1F5FA8].> F122x3 : <color:#1F5FA8>reads</color>
+F190x3 <.[#1F5FA8]. F142 : <color:#1F5FA8>calls</color>
+H30 <.[#1F5FA8]. F142 : <color:#1F5FA8>renders</color>
+F189x1 <.[#6F42A8]. F143 : <color:#6F42A8>calls</color>
+H11 <.[#6F42A8]. F143 : <color:#6F42A8>renders</color>
+F181x1 <.[#6F42A8]. F143 : <color:#6F42A8>renders</color>
+F190x1 <.[#1E7B34]. F144 : <color:#1E7B34>calls</color>
+H11 <.[#1E7B34]. F144 : <color:#1E7B34>renders</color>
+F144 .[#1E7B34].> H13 : <color:#1E7B34>renders</color>
+@enduml
