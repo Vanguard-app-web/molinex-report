@@ -1,0 +1,45 @@
+@startuml
+title Shared Kernel - Frontend - Domain
+top to bottom direction
+set namespaceSeparator none
+hide circle
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 18
+skinparam ranksep 55
+
+' Members are extracted from source declarations; no method bodies or field initializers are included.
+' A reference box may be repeated next to each group that uses it, so that lines stay short and apart.
+package "Domain - Measurement" as G0 #E8F4D4 {
+  ' shared/domain/model/measurement-unit.js
+  enum "MeasurementUnit" as F173 <<JavaScript enum object>> {
+    KILOGRAM
+    METRIC_TON
+  }
+  ' shared/domain/model/measurement-unit.js
+  class "measurement-unit.js" as F174 <<Function module>> {
+    + isMeasurementUnit(value : unknown) : boolean
+    + kilogramsPerUnit(unit : string) : number
+    - {field} KILOGRAMS_PER_UNIT : object
+    + {field} measurementUnits : readonly string[]
+  }
+  ' shared/domain/model/weight.js
+  class "Weight" as F175 <<Value Object>> {
+    - {field} value : number
+    - {field} unit : string
+    + constructor(value : number, unit : string)
+    + {static} create(value : number, unit : string) : Weight
+    + {field} value : number {get}
+    + {field} unit : string {get}
+    + isPositive() : boolean
+    + isNonNegative() : boolean
+    + toKilograms() : number
+    + exceeds(other : Weight) : boolean
+  }
+}
+F175 .[#1E7B34].> F174 : <color:#1E7B34>calls</color>
+@enduml

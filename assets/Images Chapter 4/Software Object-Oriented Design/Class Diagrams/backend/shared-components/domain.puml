@@ -1,0 +1,162 @@
+@startuml
+title Shared Components - Backend - Domain
+left to right direction
+set namespaceSeparator none
+hide circle
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 18
+skinparam ranksep 55
+skinparam linetype polyline
+' Members are extracted from source declarations; no method bodies or field initializers are included.
+' A reference box may be repeated next to each group that uses it, so that lines stay short and apart.
+package "Domain" #E8F4D4 {
+  ' Shared/Domain/Model/Aggregates/AggregateRoot.cs
+  abstract class "AggregateRoot" as B337 <<Base Aggregate>> {
+    - {field} _domainEventFactories : List<Func<IEvent>>
+    + {field} DomainEvents : IReadOnlyCollection<IEvent>
+    + ClearDomainEvents() : void
+    # AddDomainEvent(\n      domainEventFactory : Func<IEvent>)\n      : void
+  }
+  ' Shared/Domain/Model/Aggregates/AuditableAggregateRoot.cs
+  abstract class "AuditableAggregateRoot" as B338 <<Base Aggregate>> {
+    + {field} CreatedAt : DateTime?
+    + {field} UpdatedAt : DateTime?
+  }
+  ' Shared/Domain/Model/Aggregates/IAggregateRoot.cs
+  interface "IAggregateRoot" as B339 <<Aggregate Contract>> {
+    + {field} DomainEvents : IReadOnlyCollection<IEvent>
+    + ClearDomainEvents() : void
+  }
+  ' Shared/Domain/Model/Entities/IAuditableEntity.cs
+  interface "IAuditableEntity" as B340 {
+    + {field} CreatedAt : DateTime?
+    + {field} UpdatedAt : DateTime?
+  }
+  ' Shared/Domain/Model/Events/IEvent.cs
+  interface "IEvent" as B341 <<Event>> {
+  }
+  ' Shared/Domain/Model/Events/IIntegrationEvent.cs
+  interface "IIntegrationEvent" as B342 <<Event>> {
+  }
+  ' Shared/Domain/Model/ValueObjects/IEntityId.cs
+  interface "IEntityId<out T>" as B343 <<Value Object>> {
+    + {field} Value : T
+  }
+  ' Shared/Domain/Model/ValueObjects/MeasurementUnit.cs
+  enum "MeasurementUnit" as B344 <<Value Object>> {
+    Kilogram
+    MetricTon
+  }
+  ' Shared/Domain/Model/ValueObjects/MeasurementUnit.cs
+  class "MeasurementUnitExtensions" as B345 <<Value Object>> {
+    + {field} {static} KilogramCode : string
+    + {field} {static} MetricTonCode : string
+    + {static} ToCode(\n      this unit : MeasurementUnit) : string
+    + {static} FromCode(\n      code : string?) : MeasurementUnit
+  }
+  ' Shared/Domain/Model/ValueObjects/Weight.cs
+  class "Weight" as B346 <<Value Object>> {
+    - {field} {static} KilogramsPerMetricTon : decimal
+    + Weight(value : decimal,\n      unit : MeasurementUnit)
+    + {field} Value : decimal
+    + {field} Unit : MeasurementUnit
+    + {static} From(value : decimal,\n      unitCode : string?) : Weight
+    + ToKilograms() : decimal
+    + Exceeds(other : Weight) : bool
+  }
+  ' Shared/Domain/Model/Errors/Error.cs
+  class "Error" as B517 <<Errors>> {
+    + {field} Code : string
+    + {field} Message : string
+    + {field} Type : EErrorType
+    + {field} {static} None : Error
+    + {static} NotFound(code : string,\n      message : string) : Error
+    + {static} Conflict(code : string,\n      message : string) : Error
+    + {static} Validation(code : string,\n      message : string) : Error
+    + {static} Failure(code : string,\n      message : string) : Error
+    + {static} Unauthorized(code : string,\n      message : string) : Error
+    + {static} Forbidden(code : string,\n      message : string) : Error
+    + {static} Unexpected(code : string,\n      message : string) : Error
+  }
+  ' Shared/Domain/Model/Errors/Error.cs
+  enum "EErrorType" as B516 <<Errors>> {
+    Failure
+    Validation
+    NotFound
+    Conflict
+    Unauthorized
+    Forbidden
+    Unexpected
+  }
+  ' Shared/Domain/Model/Errors/DomainRuleException.cs
+  class "DomainRuleException" as B515 <<Errors>> {
+    + DomainRuleException(error : Error)
+    + {field} Error : Error
+  }
+  ' Shared/Domain/Model/Errors/SharedErrors.cs
+  class "SharedErrors" as B518 <<Errors>> {
+    + {field} {static} InvalidInput : Error
+    + {field} {static} InvalidWeight : Error
+    + {field} {static} InvalidMeasurementUnit : Error
+    + {field} {static} InvalidDateRange : Error
+    + {field} {static} Unauthorized : Error
+    + {field} {static} Conflict : Error
+    + {field} {static} OperationCancelled : Error
+    + {field} {static} UnexpectedError : Error
+  }
+  ' Shared/Domain/Model/Guard.cs
+  class "Guard" as B519 {
+    + {static} Against(invalid : bool,\n      error : Error) : void
+    + {static} RequiredText(value : string?,\n      maxLength : int, error : Error) : string
+    + {static} OptionalText(value : string?,\n      maxLength : int,\n      error : Error) : string?
+    + {static} UtcInstant(value : DateTime,\n      error : Error) : DateTime
+  }
+  ' Shared/Domain/Repositories/IBaseRepository.cs
+  interface "IBaseRepository<TEntity>" as B347 <<Repository>> {
+    + AddAsync(entity : TEntity,\n      cancellationToken : CancellationToken = default)\n      : Task
+    + FindByIdAsync(id : long,\n      cancellationToken : CancellationToken = default)\n      : Task<TEntity?>
+    + FindByIdAsNoTrackingAsync(id : long,\n      cancellationToken : CancellationToken = default)\n      : Task<TEntity?>
+    + ExistsByIdAsync(id : long,\n      cancellationToken : CancellationToken = default)\n      : Task<bool>
+  }
+  ' Shared/Domain/Repositories/IUnitOfWork.cs
+  interface "IUnitOfWork" as B348 <<Repository>> {
+    + CompleteAsync(\n      cancellationToken : CancellationToken = default)\n      : Task
+  }
+}
+note bottom of B515
+  Used inside method bodies by:
+  MeasurementUnitExtensions
+  Also used by the other bounded contexts.
+end note
+note bottom of B517
+  Also used by the other bounded contexts.
+end note
+note bottom of B518
+  Used inside method bodies by:
+  MeasurementUnitExtensions, Weight
+  Also used by the other bounded contexts.
+end note
+note bottom of B519
+  Used inside method bodies by:
+  Weight
+  Also used by the other bounded contexts.
+end note
+B337 .[#1F5FA8].|> B339
+B337 "1" -[#1F5FA8]-> "0..*" B341 : <color:#1F5FA8>_domainEventFactories, DomainEvents</color>
+B338 -[#C0282D]-|> B337
+B338 .[#C0282D].|> B340
+B339 "1" -[#1E7B34]-> "0..*" B341 : <color:#1E7B34>DomainEvents</color>
+B345 .[#1F5FA8].> B344 : <color:#1F5FA8>converts</color>
+B346 "1" -[#C0282D]-> "1" B344 : <color:#C0282D>Unit</color>
+B346 .[#C0282D].> B345 : <color:#C0282D>calls</color>
+B515 "1" -[#B85C00]-> "1" B517 : <color:#B85C00>Error</color>
+B517 "1" -[#1E7B34]-> "1" B516 : <color:#1E7B34>Type</color>
+B518 "1" -[#0F7C8C]-> "8" B517 : <color:#0F7C8C>declares</color>
+B519 .[#A61B6B].> B515 : <color:#A61B6B>creates</color>
+B519 .[#A61B6B].> B517 : <color:#A61B6B>receives</color>
+@enduml

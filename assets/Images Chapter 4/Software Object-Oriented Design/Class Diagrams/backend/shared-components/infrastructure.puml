@@ -1,0 +1,224 @@
+@startuml
+title Shared Components - Backend - Infrastructure
+left to right direction
+set namespaceSeparator none
+hide circle
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 36
+skinparam ranksep 105
+skinparam linetype polyline
+' Members are extracted from source declarations; no method bodies or field initializers are included.
+' A reference box may be repeated next to each group that uses it, so that lines stay short and apart.
+package "Infrastructure - Persistence" as G0 #F0E6FA {
+  ' Shared/Infrastructure/Persistence/EntityFrameworkCore/Configuration/AppDbContext.cs
+  class "AppDbContext" as B352 {
+    + AppDbContext(options : DbContextOptions<AppDbContext>,\n      currentMill : ICurrentMillContext? = null)
+    - {field} CurrentMillId : long
+    # OnConfiguring(builder : DbContextOptionsBuilder) : void
+    # OnModelCreating(builder : ModelBuilder) : void
+    + SaveChanges(acceptAllChangesOnSuccess : bool) : int
+    + SaveChangesAsync(acceptAllChangesOnSuccess : bool,\n      cancellationToken : CancellationToken = default)\n      : Task<int>
+    - ApplyMillIsolation(builder : ModelBuilder) : void
+    - ConfigureMillScoped<TEntity>(\n      builder : ModelBuilder) : void
+    - EnforceMillIsolation() : void
+  }
+  ' Shared/Infrastructure/Persistence/EntityFrameworkCore/Configuration/AppDbContextFactory.cs
+  class "AppDbContextFactory" as B526 {
+    - {field} {static} OfflinePlaceholder : string
+    + CreateDbContext(args : string[]) : AppDbContext
+  }
+  ' Shared/Infrastructure/Persistence/EntityFrameworkCore/Configuration/CurrentMillContext.cs
+  class "CurrentMillContext" as B353 {
+    + {field} MillId : long? {get; private set;}
+    + Set(millId : long) : void
+    + Clear() : void
+  }
+  ' Shared/Infrastructure/Persistence/EntityFrameworkCore/Repositories/BaseRepository.cs
+  abstract class "BaseRepository<TEntity>" as B358 <<Repository>> {
+    + BaseRepository(context : AppDbContext)
+    # {field} Context : AppDbContext
+    - {field} KeyProperty : IProperty
+    + AddAsync(entity : TEntity,\n      cancellationToken : CancellationToken = default)\n      : Task
+    + FindByIdAsync(id : long,\n      cancellationToken : CancellationToken = default)\n      : Task<TEntity?>
+    + FindByIdAsNoTrackingAsync(id : long,\n      cancellationToken : CancellationToken = default)\n      : Task<TEntity?>
+    + ExistsByIdAsync(id : long,\n      cancellationToken : CancellationToken = default)\n      : Task<bool>
+    - BuildKeyEqualsPredicate(\n      id : long) : Expression<Func<TEntity, bool>>
+  }
+  ' Shared/Infrastructure/Persistence/EntityFrameworkCore/Repositories/UnitOfWork.cs
+  class "UnitOfWork" as B359 <<Repository>> {
+    + UnitOfWork(context : AppDbContext)
+    + CompleteAsync(\n      cancellationToken : CancellationToken = default)\n      : Task
+  }
+  ' Shared/Infrastructure/Persistence/EntityFrameworkCore/Configuration/ValueConverters/StronglyTypedIdConverter.cs
+  class "StronglyTypedIdConverter<TId, TValue>" as B529 {
+    + StronglyTypedIdConverter(\n      convertToProvider : Func<TId, TValue>,\n      convertFromProvider : Func<TValue, TId>)
+    + StronglyTypedIdConverter(factory : Func<TValue, TId>)
+  }
+  ' Shared/Infrastructure/Persistence/EntityFrameworkCore/Configuration/Extensions/ModelBuilderExtensions.cs
+  class "ModelBuilderExtensions" as B527 <<Configuration>> {
+    - {field} {static} UtcConverter : ValueConverter<DateTime, DateTime>
+    - {field} {static} NullableUtcConverter : ValueConverter<DateTime?,\n        DateTime?>
+    + {static} ApplySharedConfiguration(\n      this builder : ModelBuilder) : void
+    + {static} UseSnakeCaseNamingConvention(\n      this builder : ModelBuilder) : void
+    - {static} Identifier(name : string) : string
+    - {static} ColumnList(\n      properties : IEnumerable<IMutableProperty>) : string
+  }
+  ' Shared/Infrastructure/Persistence/EntityFrameworkCore/Configuration/Extensions/StringExtensions.cs
+  class "StringExtensions" as B528 {
+    + {static} ToSnakeCase(this text : string) : string
+  }
+}
+package "Infrastructure - Outbox and Interceptors" as G1 #F0E6FA {
+  ' Shared/Infrastructure/Persistence/EntityFrameworkCore/Outbox/OutboxMessage.cs
+  class "OutboxMessage" as B357 <<Outbox>> {
+    - OutboxMessage()
+    + OutboxMessage(type : string, payload : string,\n      occurredAt : DateTime)
+    + {field} Id : Guid {get; private set;}
+    + {field} Type : string {get; private set;}
+    + {field} Payload : string {get; private set;}
+    + {field} OccurredAt : DateTime {get; private set;}
+    + {field} ProcessedAt : DateTime? {get; private set;}
+  }
+  ' Shared/Infrastructure/Persistence/EntityFrameworkCore/Outbox/IntegrationEventOutbox.cs
+  class "IntegrationEventOutbox" as B356 <<Outbox>> {
+    + IntegrationEventOutbox(context : AppDbContext,\n      timeProvider : TimeProvider)
+    + EnqueueAsync<TEvent>(integrationEvent : TEvent,\n      cancellationToken : CancellationToken = default)\n      : Task
+  }
+  ' Shared/Infrastructure/Persistence/EntityFrameworkCore/Interceptors/DispatchDomainEventsInterceptor.cs
+  class "DispatchDomainEventsInterceptor" as B355 {
+    + DispatchDomainEventsInterceptor(mediator : IMediator,\n      logger : ILogger<DispatchDomainEventsInterceptor>)
+    + SavedChanges(eventData : SaveChangesCompletedEventData,\n      result : int) : int
+    + SavedChangesAsync(\n      eventData : SaveChangesCompletedEventData,\n      result : int,\n      cancellationToken : CancellationToken = default)\n      : ValueTask<int>
+    - DispatchDomainEvents(context : DbContext?,\n      cancellationToken : CancellationToken = default)\n      : Task
+  }
+  ' Shared/Infrastructure/Persistence/EntityFrameworkCore/Interceptors/AuditableEntityInterceptor.cs
+  class "AuditableEntityInterceptor" as B354 {
+    + SavingChanges(eventData : DbContextEventData,\n      result : InterceptionResult<int>)\n      : InterceptionResult<int>
+    + SavingChangesAsync(eventData : DbContextEventData,\n      result : InterceptionResult<int>,\n      cancellationToken : CancellationToken = default)\n      : ValueTask<InterceptionResult<int>>
+    - {static} ApplyAuditTimestamps(context : DbContext?) : void
+  }
+}
+package "Infrastructure - Mediator Behaviors" as G2 #F0E6FA {
+  ' Shared/Infrastructure/Mediator/Cortex/Configuration/ExceptionHandlingCommandBehavior.cs
+  class "ExceptionHandlingCommandBehavior<TCommand, TResult>" as B349 {
+    + ExceptionHandlingCommandBehavior(\n      logger : ILogger<ExceptionHandlingCommandBehavior<TCommand, TResult>>)
+    + Handle(command : TCommand,\n      next : CommandHandlerDelegate<TResult>,\n      cancellationToken : CancellationToken) : Task<TResult>
+  }
+  ' Shared/Infrastructure/Mediator/Cortex/Configuration/LoggingCommandBehavior.cs
+  class "LoggingCommandBehavior<TCommand, TResult>" as B350 {
+    + LoggingCommandBehavior(\n      logger : ILogger<LoggingCommandBehavior<TCommand, TResult>>)
+    + Handle(command : TCommand,\n      next : CommandHandlerDelegate<TResult>,\n      cancellationToken : CancellationToken) : Task<TResult>
+  }
+  ' Shared/Infrastructure/Mediator/Cortex/Configuration/TransactionCommandBehavior.cs
+  class "TransactionCommandBehavior<TCommand, TResult>" as B351 {
+    + TransactionCommandBehavior(unitOfWork : IUnitOfWork,\n      logger : ILogger<TransactionCommandBehavior<TCommand, TResult>>)
+    + Handle(command : TCommand,\n      next : CommandHandlerDelegate<TResult>,\n      cancellationToken : CancellationToken) : Task<TResult>
+  }
+}
+package "Infrastructure - Web API" as G3 #F0E6FA {
+  ' Shared/Infrastructure/Interfaces/AspNetCore/Configuration/KebabCaseRouteNamingConvention.cs
+  class "KebabCaseRouteNamingConvention" as B521 {
+    + Apply(controller : ControllerModel) : void
+    - {static} ReplaceControllerTemplate(\n      selector : SelectorModel,\n      name : string) : AttributeRouteModel?
+  }
+  ' Shared/Infrastructure/Interfaces/AspNetCore/Configuration/Extensions/StringExtensions.cs
+  class "StringExtensions" as B520 {
+    + {static} ToKebabCase(this text : string) : string
+    - {static} KebabCaseRegex() : Regex
+  }
+  ' Shared/Infrastructure/Interfaces/AspNetCore/OpenApi/ApiResponsesTransformer.cs
+  class "ApiResponsesTransformer" as B522 {
+    - {field} {static} ErrorStatuses : string[]
+    + TransformAsync(operation : OpenApiOperation,\n      context : OpenApiOperationTransformerContext,\n      cancellationToken : CancellationToken) : Task
+  }
+  ' Shared/Infrastructure/Interfaces/AspNetCore/OpenApi/BearerSecuritySchemeTransformer.cs
+  class "BearerSecuritySchemeTransformer" as B523 {
+    - {field} {static} SchemeName : string
+    + TransformAsync(document : OpenApiDocument,\n      context : OpenApiDocumentTransformerContext,\n      cancellationToken : CancellationToken) : Task
+  }
+  ' Shared/Infrastructure/Interfaces/AspNetCore/OpenApi/Int64SchemaTransformer.cs
+  class "Int64SchemaTransformer" as B524 {
+    + TransformAsync(schema : OpenApiSchema,\n      context : OpenApiSchemaTransformerContext,\n      cancellationToken : CancellationToken) : Task
+  }
+  ' Shared/Infrastructure/Interfaces/AspNetCore/OpenApi/PublicEndpointSecurityTransformer.cs
+  class "PublicEndpointSecurityTransformer" as B525 {
+    + TransformAsync(operation : OpenApiOperation,\n      context : OpenApiOperationTransformerContext,\n      cancellationToken : CancellationToken) : Task
+  }
+  ' Shared/Infrastructure/Pipeline/Middleware/Components/GlobalExceptionHandler.cs
+  class "GlobalExceptionHandler" as B530 {
+    + GlobalExceptionHandler(\n      logger : ILogger<GlobalExceptionHandler>,\n      problemDetailsFactory : ProblemDetailsFactory)
+    - {field} {static} MySqlDuplicateEntry : int
+    + TryHandleAsync(httpContext : HttpContext,\n      exception : Exception,\n      cancellationToken : CancellationToken)\n      : ValueTask<bool>
+  }
+}
+package "Application (reference)" as R0 #FFF4D6 {
+  ' Shared/Application/Context/ICurrentMillContext.cs
+  interface "ICurrentMillContext" as B331x0 #EEEEEE
+  ' Shared/Application/Context/ICurrentMillContext.cs
+  interface "ICurrentMillContextAccessor" as B332x0 #EEEEEE
+}
+package "Domain (reference)" as R1 #FFF4D6 {
+  ' Shared/Domain/Repositories/IBaseRepository.cs
+  interface "IBaseRepository<TEntity>" as B347x0 <<Repository>> #EEEEEE
+  ' Shared/Domain/Repositories/IUnitOfWork.cs
+  interface "IUnitOfWork" as B348x0 <<Repository>> #EEEEEE
+  ' Shared/Domain/Model/ValueObjects/IEntityId.cs
+  interface "IEntityId<out T>" as B343x0 <<Value Object>> #EEEEEE
+}
+package "Application (reference)" as R2 #FFF4D6 {
+  ' Shared/Application/Internal/OutboundServices/IIntegrationEventOutbox.cs
+  interface "IIntegrationEventOutbox" as B334x1 <<Port>> #EEEEEE
+}
+package "Cortex.Mediator (reference)" as R3 #FFF4D6 {
+  ' Cortex.Mediator (external library)
+  interface "IMediator" as FrameworkMediatorx1 <<Cortex.Mediator>> #EEEEEE
+}
+package "Domain (reference)" as R4 #FFF4D6 {
+  ' Shared/Domain/Repositories/IUnitOfWork.cs
+  interface "IUnitOfWork" as B348x2 <<Repository>> #EEEEEE
+}
+package "Domain errors (reference)" as H1 #FFF4D6 {
+  ' Shared/Domain/Model/Errors/Error.cs
+  class "Error" as B517x3 <<Errors>> #EEEEEE
+  ' Shared/Domain/Model/Errors/SharedErrors.cs
+  class "SharedErrors" as B518x3 <<Errors>> #EEEEEE
+}
+B517x3 -[hidden] B518x3
+package "Identity and Access Management - Infrastructure types (reference)" as H2 #FFF4D6 {
+  ' IdentityAndAccessManagement/Infrastructure/Pipeline/Middleware/Attributes/AllowAnonymousAttribute.cs
+  class "AllowAnonymousAttribute" as B146x3 #EEEEEE
+  ' IdentityAndAccessManagement/Infrastructure/Pipeline/Middleware/Attributes/AuthorizeAttribute.cs
+  class "AuthorizeAttribute" as B147x3 #EEEEEE
+}
+B146x3 -[hidden] B147x3
+package "Interfaces (reference)" as R7 #FFF4D6 {
+  ' Shared/Interfaces/Rest/ProblemDetails/ProblemDetailsFactory.cs
+  class "ProblemDetailsFactory" as B531x3 <<Problem Details>> #EEEEEE
+}
+B351 "1" -[#A61B6B]-> "1" B348x2 : <color:#A61B6B>unitOfWork</color>
+B352 "1" -[#1F5FA8]-> "1" B331x0 : <color:#1F5FA8>currentMill</color>
+B352 .[#1F5FA8].> B354 : <color:#1F5FA8>creates</color>
+B353 .[#1E7B34].|> B332x0
+B356 .[#C0282D].|> B334x1
+B356 .[#C0282D].> B352 : <color:#C0282D>receives</color>
+B356 .[#C0282D].> B357 : <color:#C0282D>creates</color>
+B358 .[#6F42A8].|> B347x0
+B358 "1" -[#6F42A8]-> "1" B352 : <color:#6F42A8>Context</color>
+B359 .[#B85C00].|> B348x0
+B359 "1" -[#B85C00]-> "1" B352 : <color:#B85C00>context</color>
+B355 "1" -[#1E7B34]-> "1" FrameworkMediatorx1 : <color:#1E7B34>mediator</color>
+B525 .[#B85C00].> H2 : <color:#B85C00>uses</color>
+B526 .[#C0282D].> B352 : <color:#C0282D>creates</color>
+B527 .[#A61B6B].> B357 : <color:#A61B6B>configures</color>
+B529 .[#0F7C8C].> B343x0 : <color:#0F7C8C>uses</color>
+B530 .[#0F7C8C].> H1 : <color:#0F7C8C>uses</color>
+B530 "1" -[#0F7C8C]-> "1" B531x3 : <color:#0F7C8C>problemDetailsFactory</color>
+B352 .[#1F5FA8].> B527 : <color:#1F5FA8>applies</color>
+B521 .[#5D4037].> B520 : <color:#5D4037>calls</color>
+B527 .[#A61B6B].> B528 : <color:#A61B6B>calls</color>
+@enduml

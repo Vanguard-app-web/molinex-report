@@ -1,0 +1,167 @@
+@startuml
+title Shared Kernel - Frontend - Presentation
+left to right direction
+set namespaceSeparator none
+hide circle
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 18
+skinparam ranksep 55
+skinparam linetype polyline
+' Members are extracted from source declarations; no method bodies or field initializers are included.
+' A reference box may be repeated next to each group that uses it, so that lines stay short and apart.
+package "Presentation" #DCEEF8 {
+  ' shared/presentation/components/layout.vue
+  class "Layout" as F183 <<Vue SFC / script setup>> {
+    + {field} route : RouteLocationNormalizedLoadedGeneric
+    + {field} iam : useIamStore
+    + {field} subscription : useSubscriptionStore
+    + {field} navigationOpen : Ref<boolean, boolean>
+    + {field} commercialGroup : { label: string;\n        items: { label: string; icon: string; to: string;\n        }[]; }
+    + {field} visitorAccountGroup : { label: string;\n        items: { label: string; icon: string; to: string;\n        }[]; }
+    + {field} memberAccountGroup : { label: string;\n        items: { label: string; icon: string; to: string;\n        }[]; }
+    + {field} administrationGroup : { label: string;\n        items: { label: string; icon: string; to: string;\n        }[]; }
+    + {field} operationalGroups : { label: string;\n        permission: "VIEW_OPERATIONAL_INFORMATION";\n        items: ({ label: string; icon: string; to: string;\n        exact: boolean; } | { label: string; icon: string;\n        to: string; exact?: undefined; })[]; }[]
+    + {field} intelligenceGroup : { label: string;\n        permission: "VIEW_OPERATIONAL_INFORMATION";\n        items: { label: string; icon: string; to: string;\n        }[]; }
+    + {field} analyticsGroup : { label: string;\n        permission: "VIEW_REPORTS"; items: { label: string;\n        icon: string; to: string; }[]; }
+    + {field} permittedOperationalGroups : object
+    + {field} navigationGroups : ComputedRef<{ label: string;\n        items: { label: string; icon: string; to: string;\n        }[]; }[]>
+  }
+  ' shared/presentation/components/side-navigation.vue
+  class "SideNavigation" as F187 <<Vue SFC / script setup>> {
+    + {field} props.groups : {label: string,\n        items: {label: string, icon: string, to: object,\n        exact?: boolean}[]}[]
+    + {field} props.compact : boolean
+  }
+  ' shared/presentation/components/top-bar.vue
+  class "TopBar" as F188 <<Vue SFC / script setup>> {
+    + {field} d : ComposerDateTimeFormatting<{ [x: string]: DateTimeFormat;\n        }, string,\n        RemoveIndexSignature<{ [x: string]: DateTimeFormatOptions;\n        }>, never, never, never>
+    + {field} today : ComputedRef<string>
+  }
+  ' shared/presentation/components/language-switcher.vue
+  class "LanguageSwitcher" as F182 <<Vue SFC / script setup>> {
+    + {field} STORAGE_KEY : "molinex.locale"
+    + {field} options : { code: string; short: string; }[]
+  }
+  ' shared/presentation/views/page-not-found.vue
+  class "PageNotFound" as F191 <<Vue SFC / script setup>> {
+    + {field} route : RouteLocationNormalizedLoadedGeneric
+    + {field} unavailableRoute : string
+  }
+  ' shared/presentation/components/empty-state.vue
+  class "EmptyState" as F179 <<Vue SFC / script setup>> {
+    + {field} props.icon : string
+    + {field} props.message : string
+  }
+  ' shared/presentation/components/feedback-message.vue
+  class "FeedbackMessage" as F180 <<Vue SFC / script setup>> {
+    + {field} props.errors : Array<any>
+    + {field} props.retryable : boolean
+  }
+  ' shared/presentation/components/form-field.vue
+  class "FormField" as F181 <<Vue SFC / script setup>> {
+    + {field} props : { readonly id: string;\n        readonly required: boolean; readonly label: string;\n        readonly error: string; readonly hint: string;\n        readonly wide: boolean; }
+    + {field} labelId : ComputedRef<string>
+    + {field} describedBy : ComputedRef<string>
+    + {field} props.id : string
+    + {field} props.label : string
+    + {field} props.error : string
+    + {field} props.hint : string
+    + {field} props.required : boolean
+    + {field} props.wide : boolean
+  }
+  ' shared/presentation/components/link-button.vue
+  class "LinkButton" as F184 <<Vue SFC / script setup>> {
+    + {field} props.to : any
+    + {field} props.label : string
+    + {field} props.icon : string
+    + {field} props.outlined : boolean
+    + {field} props.text : boolean
+    + {field} props.size : string
+    + {field} props.severity : string
+  }
+  ' shared/presentation/components/metric-card.vue
+  class "MetricCard" as F185 <<Vue SFC / script setup>> {
+    + {field} props.icon : string
+    + {field} props.label : string
+    + {field} props.value : any
+    + {field} props.hint : string
+    + {field} props.tone : string
+  }
+  ' shared/presentation/components/page-header.vue
+  class "PageHeader" as F186 <<Vue SFC / script setup>> {
+    + {field} props.eyebrow : string
+    + {field} props.title : string
+    + {field} props.description : string
+  }
+  ' shared/presentation/composables/use-form-validation.js
+  class "use-form-validation.js" as F189 <<Function module>> {
+    + useFormValidation() : object
+    + hasNoErrors(\n      fieldErrors : Record<string, string>) : boolean
+    + required(value : any) : string
+    + requiredText(value : any, maxLength : number) : string
+    + optionalText(value : any, maxLength : number) : string
+    + positiveNumber(value : any) : string
+    + wholeNumber(value : any) : string
+    + percentage(value : any) : string
+    + notInFuture(date : Date) : string
+  }
+  ' shared/presentation/composables/use-formatters.js
+  class "use-formatters.js" as F190 <<Function module>> {
+    + useFormatters() : object
+    + toLocalDateKey(date : Date) : string
+    + formatDateTime(date : Date) : string
+    + formatDate(date : Date) : string
+    + formatTime(date : Date) : string
+    + formatDay(date : Date) : string
+    + formatNumber(value : any, format : string) : string
+    + formatWeight(weight : object|null) : string
+    + formatPercentage(value : any) : string
+  }
+  ' shared/presentation/theme/molinex-preset.js
+  class "MolinexPreset" as F506 <<JavaScript object>> {
+    + {field} semantic.primary : object
+    + {field} semantic.surface : object
+  }
+}
+package "Commercial Engagement - Application (reference)" as R0 #FFF4D6 {
+  ' commercial-engagement/application/subscription.store.js
+  class "useSubscriptionStore" as F31x0 <<Pinia setup store>> #EEEEEE
+}
+package "Commercial Engagement - Domain (reference)" as R1 #FFF4D6 {
+  ' commercial-engagement/domain/model/subscription-access.js
+  class "subscription-access.js" as F46x0 <<Function module>> #EEEEEE
+}
+package "Identity and Access Management - Application (reference)" as R2 #FFF4D6 {
+  ' iam/application/iam.store.js
+  class "useIamStore" as F61x0 <<Pinia setup store>> #EEEEEE
+}
+package "Identity and Access Management - Domain (reference)" as R3 #FFF4D6 {
+  ' iam/domain/model/permission.js
+  enum "Permission" as F72x0 <<JavaScript enum object>> #EEEEEE
+}
+package "Identity and Access Management - Presentation (reference)" as R4 #FFF4D6 {
+  ' iam/presentation/composables/use-session-end-redirect.js
+  class "use-session-end-redirect.js" as F100x0 <<Function module>> #EEEEEE
+  ' iam/presentation/components/authentication-section.vue
+  class "AuthenticationSection" as F96x0 <<Vue SFC / script setup>> #EEEEEE
+}
+package "Identity and Access Management - Presentation (reference)" as R5 #FFF4D6 {
+  ' iam/presentation/composables/use-access-control.js
+  class "use-access-control.js" as F99x1 <<Function module>> #EEEEEE
+}
+F183 .[#1F5FA8].> F187 : <color:#1F5FA8>renders</color>
+F183 .[#1F5FA8].> F188 : <color:#1F5FA8>renders</color>
+F183 "1" -[#1F5FA8]-> "1" F61x0 : <color:#1F5FA8>iam</color>
+F183 .[#1F5FA8].> F72x0 : <color:#1F5FA8>reads</color>
+F183 "1" -[#1F5FA8]-> "1" F31x0 : <color:#1F5FA8>subscription</color>
+F183 .[#1F5FA8].> F46x0 : <color:#1F5FA8>calls</color>
+F188 .[#1E7B34].> F182 : <color:#1E7B34>renders</color>
+F191 .[#B85C00].> F184 : <color:#B85C00>renders</color>
+F183 .[#1F5FA8].> F100x0 : <color:#1F5FA8>calls</color>
+F184 .[#1F5FA8].> F99x1 : <color:#1F5FA8>calls</color>
+F188 .[#1E7B34].> F96x0 : <color:#1E7B34>renders</color>
+@enduml
